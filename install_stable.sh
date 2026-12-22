@@ -101,6 +101,11 @@ declare -A PKG_FUSE_CMD=(
 write_desktop_entry() {
     local desktop_tmp
     local exec_cmd="${EXEC_COMMAND:-$INSTALL_DESTINATION/ACCELA.AppImage %u}"
+    local icon_value="assella"
+
+    if [ -f "${PRIMARY_ICON_PATH:-}" ]; then
+        icon_value="$PRIMARY_ICON_PATH"
+    fi
 
     # Ensure executable path is quoted if unquoted and containing whitespace
     if [[ "$exec_cmd" != \"* ]] && [[ "$exec_cmd" == *" "* ]]; then
@@ -119,11 +124,11 @@ write_desktop_entry() {
     DESKTOP_TMP="$desktop_tmp"
     cat >"$desktop_tmp" <<EOL
 [Desktop Entry]
-Version=2.0
+Version=1.0
 Name=ASSella
 Comment=Steam Game & Depot Management Suite
 Exec=$exec_cmd
-Icon=assella
+Icon=$icon_value
 Terminal=false
 Type=Application
 Categories=Utility;Game;
@@ -1259,17 +1264,21 @@ EOL
         EXEC_COMMAND="$INSTALL_DESTINATION/ACCELA.AppImage %u"
     fi
 
-    # Desktop Shortcut Creation
-    echo -e "${YELLOW}[INFO] Configuring desktop shortcut ($PRIMARY_DESKTOP_ENTRY)...${NC}"
-    write_desktop_entry
-
-    # Application Icon Download
+    # Install the icon before the .desktop entry so desktop watchers do not cache a missing icon.
     echo -e "${YELLOW}[INFO] Applying application icon...${NC}"
     install_application_icon
+
+    echo -e "${YELLOW}[INFO] Configuring desktop shortcut ($PRIMARY_DESKTOP_ENTRY)...${NC}"
+    write_desktop_entry
 
     # Update system desktop database
     if command -v update-desktop-database &>/dev/null; then
         update-desktop-database "$DESKTOP_DIR" 2>/dev/null || true
+    fi
+    if command -v kbuildsycoca6 &>/dev/null; then
+        kbuildsycoca6 >/dev/null 2>&1 || true
+    elif command -v kbuildsycoca5 &>/dev/null; then
+        kbuildsycoca5 >/dev/null 2>&1 || true
     fi
     if [ -z "${XDG_CURRENT_DESKTOP:-}" ] || [[ "$XDG_CURRENT_DESKTOP" != *"KDE"* ]]; then
         command -v gtk-update-icon-cache &>/dev/null && gtk-update-icon-cache "$HOME/.local/share/icons/hicolor" 2>/dev/null || true

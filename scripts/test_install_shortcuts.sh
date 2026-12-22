@@ -36,6 +36,7 @@ write_desktop_entry
 test -f "$PRIMARY_DESKTOP_ENTRY"
 test ! -L "$PRIMARY_DESKTOP_ENTRY"
 test ! -e "$LEGACY_DESKTOP_ENTRY"
+grep -q '^Version=1\.0$' "$PRIMARY_DESKTOP_ENTRY"
 grep -q '^Exec=' "$PRIMARY_DESKTOP_ENTRY"
 grep -q '^Icon=assella$' "$PRIMARY_DESKTOP_ENTRY"
 grep -q '^Comment=Steam Game & Depot Management Suite$' "$PRIMARY_DESKTOP_ENTRY"
@@ -58,6 +59,8 @@ LEGACY_SVG_ICON_PATH="$SCALABLE_ICON_DIR/accela.svg"
 mkdir -p "$ICON_DIR" "$SCALABLE_ICON_DIR"
 echo "existing icon data" > "$PRIMARY_ICON_PATH"
 echo "<svg/>" > "$PRIMARY_SVG_ICON_PATH"
+write_desktop_entry
+grep -q "^Icon=$PRIMARY_ICON_PATH$" "$PRIMARY_DESKTOP_ENTRY"
 # Mock curl failure by pointing to non-existent local port
 if command -v curl &>/dev/null; then
     curl() { return 1; }
