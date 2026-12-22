@@ -39,6 +39,24 @@ curl -fsSL https://raw.githubusercontent.com/LucianoSkx/ASSella-BR/main/install.
 
 O instalador baixa o AppImage deste fork (com a tradução pt-BR). Para o passo a passo completo (Steam Deck etc.), veja a [documentação oficial](https://assella.pages.dev/install).
 
+### Arch Linux (pacman)
+
+Cada release publica o pacote `assella-<versão>-1-x86_64.pkg.tar.zst` e um repositório pacman rolante. Para adicionar o repositório, inclua no `/etc/pacman.conf`:
+
+```ini
+[assella]
+SigLevel = Optional TrustAll
+Server = https://github.com/LucianoSkx/ASSella-BR/releases/download/arch-repo
+```
+
+Depois instale ou atualize com:
+
+```bash
+sudo pacman -Sy assella
+```
+
+O pacote instala o AppImage em `/usr/lib/assella/ASSella.AppImage`, o comando `assella` em `/usr/bin/assella`, o ícone e o atalho `assella.desktop`. Para instalar um pacote avulso, baixe o `.pkg.tar.zst` na [página de releases](https://github.com/LucianoSkx/ASSella-BR/releases) e rode `sudo pacman -U assella-<versão>-1-x86_64.pkg.tar.zst`.
+
 ### Capturas de tela (pt-BR)
 
 <p align="center">
