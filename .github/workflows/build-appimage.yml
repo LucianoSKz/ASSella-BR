@@ -861,7 +861,7 @@ jobs:
           gh release upload "$REPO_RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --clobber \
-            repo/x86_64/assella-*-x86_64.pkg.tar.zst \
+            assella-*-x86_64.pkg.tar.zst \
             repo/x86_64/assella.db.tar.gz \
             repo/x86_64/assella.db \
             repo/x86_64/assella.files.tar.gz \
