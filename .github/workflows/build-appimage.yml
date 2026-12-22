@@ -616,9 +616,116 @@ jobs:
             ASSella-*-linux-source.zip.sha256
           if-no-files-found: warn
 
+  build-arch:
+    name: Build Arch Linux Package (x86_64)
+    needs: [meta, build]
+    runs-on: ubuntu-24.04
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Install Pacman Packaging Tools
+        run: |
+          pacman -Syu --noconfirm --needed base-devel git zstd desktop-file-utils
+          id builder >/dev/null 2>&1 || useradd -m builder
+          echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
+          chmod 0440 /etc/sudoers.d/builder
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download x86_64 Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts-x86_64
+          path: ./dist
+
+      - name: Prepare Arch Package Recipe & Metadata
+        run: |
+          set -euo pipefail
+          BUILD_DIR="packaging/arch-build"
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR"
+
+          cp dist/ASSella.AppImage "$BUILD_DIR/ASSella.AppImage"
+          chmod +x "$BUILD_DIR/ASSella.AppImage"
+          cp src/res/logo/icon.png "$BUILD_DIR/assella.png"
+          cp src/res/logo/icon.svg "$BUILD_DIR/assella.svg"
+          cp packaging/arch/assella.desktop "$BUILD_DIR/assella.desktop"
+
+          RAW_TAG="${{ needs.meta.outputs.tag }}"
+          CLEAN_VER=$(printf '%s' "$RAW_TAG" | sed -e 's/^v//' -e 's/-/./g')
+          if [ -z "$CLEAN_VER" ]; then
+            CLEAN_VER=$(tr -d '[:space:]' < src/res/version)
+          fi
+
+          if printf '%s' "$CLEAN_VER" | grep -qE '[^A-Za-z0-9._+]'; then
+            echo "::error::Derived pkgver '$CLEAN_VER' from tag '$RAW_TAG' contains illegal characters"
+            exit 1
+          fi
+
+          APPIMAGE_SHA=$(sha256sum "$BUILD_DIR/ASSella.AppImage" | awk '{print $1}')
+          ICON_PNG_SHA=$(sha256sum "$BUILD_DIR/assella.png" | awk '{print $1}')
+          ICON_SVG_SHA=$(sha256sum "$BUILD_DIR/assella.svg" | awk '{print $1}')
+          DESKTOP_SHA=$(sha256sum "$BUILD_DIR/assella.desktop" | awk '{print $1}')
+          RELEASE_URL="https://github.com/${{ github.repository }}/releases/download/${RAW_TAG}/ASSella.AppImage"
+
+          sed -e "s|@VERSION@|${CLEAN_VER}|g" \
+              -e "s|@RELEASE_URL@|${RELEASE_URL}|g" \
+              -e "s|@SHA256@|${APPIMAGE_SHA}|g" \
+              -e "s|@ICON_PNG_SHA256@|${ICON_PNG_SHA}|g" \
+              -e "s|@ICON_SVG_SHA256@|${ICON_SVG_SHA}|g" \
+              -e "s|@DESKTOP_SHA256@|${DESKTOP_SHA}|g" \
+              packaging/arch/PKGBUILD.in > "$BUILD_DIR/PKGBUILD"
+
+          if grep -qE '@[A-Z0-9_]+@' "$BUILD_DIR/PKGBUILD"; then
+            echo "::error::PKGBUILD still contains unsubstituted placeholders"
+            exit 1
+          fi
+
+          bash -n "$BUILD_DIR/PKGBUILD"
+          desktop-file-validate "$BUILD_DIR/assella.desktop"
+          chown -R builder:builder "$BUILD_DIR"
+
+      - name: Build & Verify Arch Package via makepkg
+        run: |
+          set -euo pipefail
+          su builder -c "cd packaging/arch-build && makepkg -f --nodeps --noconfirm"
+
+          PKG_FILE=$(find packaging/arch-build -maxdepth 1 -type f -name 'assella-*-x86_64.pkg.tar.zst' ! -name '*-debug-*' | head -n 1)
+          if [ -z "$PKG_FILE" ] || [ ! -s "$PKG_FILE" ]; then
+            echo "::error::makepkg did not produce a valid assella-*-x86_64.pkg.tar.zst package"
+            exit 1
+          fi
+
+          PKG_LIST=$(bsdtar -tf "$PKG_FILE")
+          for expected in \
+            "usr/bin/assella" \
+            "usr/lib/assella/ASSella.AppImage" \
+            "usr/share/applications/assella.desktop" \
+            "usr/share/icons/hicolor/256x256/apps/assella.png" \
+            "usr/share/icons/hicolor/scalable/apps/assella.svg" \
+            "usr/share/pixmaps/assella.png"; do
+            if ! printf '%s\n' "$PKG_LIST" | grep -qxF "$expected"; then
+              echo "::error::Built Arch package missing expected path: $expected"
+              exit 1
+            fi
+          done
+
+          PKG_NAME=$(basename "$PKG_FILE")
+          (cd packaging/arch-build && sha256sum "$PKG_NAME" > "${PKG_NAME}.sha256")
+          echo "Built and verified Arch package: $PKG_NAME"
+
+      - name: Upload Arch Package Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts-arch
+          path: |
+            packaging/arch-build/assella-*-x86_64.pkg.tar.zst
+            packaging/arch-build/assella-*-x86_64.pkg.tar.zst.sha256
+
   publish:
     name: Publish Release & Mirror to R2
-    needs: [meta, build]
+    needs: [meta, build, build-arch]
     runs-on: ubuntu-24.04
     if: needs.meta.outputs.publish == 'true'
     steps:
@@ -650,6 +757,12 @@ jobs:
           name: build-artifacts-aarch64
           path: ./
 
+      - name: Download Arch Linux Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts-arch
+          path: ./
+
       - name: Verify Staged Release Artifacts
         run: |
           echo "Verifying staged release artifacts:"
@@ -662,8 +775,10 @@ jobs:
           test -f "ASSella-arm64.AppImage.zsync" || { echo "::error::Missing ASSella-arm64.AppImage.zsync"; exit 1; }
           test -f "ASSella-arm64.AppImage.sha256" || { echo "::error::Missing ASSella-arm64.AppImage.sha256"; exit 1; }
           test -f "ASSella-arm64.AppImage.zsync.sha256" || { echo "::error::Missing ASSella-arm64.AppImage.zsync.sha256"; exit 1; }
+          compgen -G "assella-*-x86_64.pkg.tar.zst" > /dev/null || { echo "::error::Missing Arch package (.pkg.tar.zst)"; exit 1; }
+          compgen -G "assella-*-x86_64.pkg.tar.zst.sha256" > /dev/null || { echo "::error::Missing Arch package sha256"; exit 1; }
           test -f "release_notes.md" || { echo "::error::Missing release_notes.md"; exit 1; }
-          echo "All required multi-architecture release artifacts present and staged."
+          echo "All required multi-architecture and Arch release artifacts present and staged."
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -683,6 +798,8 @@ jobs:
             ASSella-arm64.AppImage.zsync
             ASSella-arm64.AppImage.sha256
             ASSella-arm64.AppImage.zsync.sha256
+            assella-*-x86_64.pkg.tar.zst
+            assella-*-x86_64.pkg.tar.zst.sha256
             ASSella-${{ needs.meta.outputs.tag }}-linux-source.tar.gz
             ASSella-${{ needs.meta.outputs.tag }}-linux-source.tar.gz.sha256
             ASSella-${{ needs.meta.outputs.tag }}-linux-source.zip
