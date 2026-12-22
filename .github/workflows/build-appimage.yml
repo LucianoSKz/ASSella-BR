@@ -689,7 +689,7 @@ jobs:
       - name: Build & Verify Arch Package via makepkg
         run: |
           set -euo pipefail
-          su builder -c "cd packaging/arch-build && makepkg -f --nodeps --noconfirm"
+          su builder -c "cd packaging/arch-build && PACKAGER='LucianoSkx <https://github.com/LucianoSkx/ASSella-BR>' makepkg -f --nodeps --noconfirm"
 
           PKG_FILE=$(find packaging/arch-build -maxdepth 1 -type f -name 'assella-*-x86_64.pkg.tar.zst' ! -name '*-debug-*' | head -n 1)
           if [ -z "$PKG_FILE" ] || [ ! -s "$PKG_FILE" ]; then
