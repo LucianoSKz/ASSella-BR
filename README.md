@@ -41,7 +41,13 @@ O instalador baixa o AppImage deste fork (com a tradução pt-BR). Para o passo 
 
 ### Arch Linux (pacman)
 
-Cada release publica o pacote `assella-<versão>-1-x86_64.pkg.tar.zst` e um repositório pacman rolante. Para adicionar o repositório, inclua no `/etc/pacman.conf`:
+Instale pelo terminal (adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LucianoSkx/ASSella-BR/main/install_arch.sh | bash
+```
+
+Cada release também publica o pacote `assella-<versão>-1-x86_64.pkg.tar.zst` e um repositório pacman rolante. Para adicionar o repositório manualmente, inclua no `/etc/pacman.conf`:
 
 ```ini
 [assella]

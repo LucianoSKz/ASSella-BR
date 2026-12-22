@@ -168,8 +168,9 @@ jobs:
       # broke updates on Steam Deck, and is hermetic (temp HOME, no network).
       - name: Installer Script Regression
         run: |
-          bash -n install.sh uninstall.sh scripts/install-armada.sh
+          bash -n install.sh uninstall.sh install_arch.sh scripts/install-armada.sh
           ./scripts/test_install_shortcuts.sh
+          ./scripts/test_install_arch.sh
 
       - name: i18n Catalog Check (pt_BR)
         run: |

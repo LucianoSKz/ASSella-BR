@@ -561,8 +561,9 @@ jobs:
           mkdir -p "${PKG_NAME}/bin"
 
           cp install.sh "${PKG_NAME}/"
+          cp install_arch.sh "${PKG_NAME}/"
           cp uninstall.sh "${PKG_NAME}/"
-          chmod +x "${PKG_NAME}/install.sh" "${PKG_NAME}/uninstall.sh"
+          chmod +x "${PKG_NAME}/install.sh" "${PKG_NAME}/install_arch.sh" "${PKG_NAME}/uninstall.sh"
 
           cp requirements.txt "${PKG_NAME}/bin/"
           [ -f "src/res/logo/icon.svg" ] && cp "src/res/logo/icon.svg" "${PKG_NAME}/bin/icon.svg"
@@ -841,7 +842,11 @@ jobs:
             NOTES=$(cat <<EOF
           Rolling pacman repository for ASSella (Arch Linux x86_64).
 
-          Add to /etc/pacman.conf:
+          Install in one command (adds the repository and the package):
+
+              curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/install_arch.sh | bash
+
+          Or add to /etc/pacman.conf:
 
               [assella]
               SigLevel = Optional TrustAll
