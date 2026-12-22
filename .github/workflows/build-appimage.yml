@@ -715,6 +715,21 @@ jobs:
           (cd packaging/arch-build && sha256sum "$PKG_NAME" > "${PKG_NAME}.sha256")
           echo "Built and verified Arch package: $PKG_NAME"
 
+      - name: Assemble Pacman Repository Database
+        run: |
+          set -euo pipefail
+          REPO_DIR="packaging/arch-build/repo/x86_64"
+          mkdir -p "$REPO_DIR"
+          cp packaging/arch-build/assella-*-x86_64.pkg.tar.zst "$REPO_DIR/"
+          cd "$REPO_DIR"
+          repo-add assella.db.tar.gz ./*.pkg.tar.zst
+          # repo-add creates symlinks; GitHub Releases only accepts regular files.
+          rm -f assella.db assella.files
+          cp -f assella.db.tar.gz assella.db
+          cp -f assella.files.tar.gz assella.files
+          echo "Pacman database entries:"
+          bsdtar -tf assella.db.tar.gz
+
       - name: Upload Arch Package Artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -722,6 +737,10 @@ jobs:
           path: |
             packaging/arch-build/assella-*-x86_64.pkg.tar.zst
             packaging/arch-build/assella-*-x86_64.pkg.tar.zst.sha256
+            packaging/arch-build/repo/x86_64/assella.db
+            packaging/arch-build/repo/x86_64/assella.db.tar.gz
+            packaging/arch-build/repo/x86_64/assella.files
+            packaging/arch-build/repo/x86_64/assella.files.tar.gz
 
   publish:
     name: Publish Release & Mirror to R2
@@ -777,6 +796,9 @@ jobs:
           test -f "ASSella-arm64.AppImage.zsync.sha256" || { echo "::error::Missing ASSella-arm64.AppImage.zsync.sha256"; exit 1; }
           compgen -G "assella-*-x86_64.pkg.tar.zst" > /dev/null || { echo "::error::Missing Arch package (.pkg.tar.zst)"; exit 1; }
           compgen -G "assella-*-x86_64.pkg.tar.zst.sha256" > /dev/null || { echo "::error::Missing Arch package sha256"; exit 1; }
+          for repo_file in assella.db assella.db.tar.gz assella.files assella.files.tar.gz; do
+            test -f "repo/x86_64/${repo_file}" || { echo "::error::Missing pacman repo file: repo/x86_64/${repo_file}"; exit 1; }
+          done
           test -f "release_notes.md" || { echo "::error::Missing release_notes.md"; exit 1; }
           echo "All required multi-architecture and Arch release artifacts present and staged."
 
@@ -808,6 +830,42 @@ jobs:
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update Rolling Pacman Repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_RELEASE_TAG: arch-repo
+        run: |
+          set -euo pipefail
+          if ! gh release view "$REPO_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            NOTES=$(cat <<EOF
+          Rolling pacman repository for ASSella (Arch Linux x86_64).
+
+          Add to /etc/pacman.conf:
+
+              [assella]
+              SigLevel = Optional TrustAll
+              Server = https://github.com/${GITHUB_REPOSITORY}/releases/download/${REPO_RELEASE_TAG}
+
+          Then install or update:
+
+              sudo pacman -Sy assella
+          EOF
+            )
+            gh release create "$REPO_RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "ASSella Arch Linux Rolling Repository" \
+              --prerelease \
+              --notes "$NOTES"
+          fi
+          gh release upload "$REPO_RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber \
+            repo/x86_64/assella-*-x86_64.pkg.tar.zst \
+            repo/x86_64/assella.db.tar.gz \
+            repo/x86_64/assella.db \
+            repo/x86_64/assella.files.tar.gz \
+            repo/x86_64/assella.files
 
       - name: Mirror Release to Cloudflare R2
         if: >-
