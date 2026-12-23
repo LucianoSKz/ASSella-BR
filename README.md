@@ -14,15 +14,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LucianoSkx/ASSella-BR/releases"><img src="https://img.shields.io/github/v/tag/LucianoSkx/ASSella-BR?label=beta&color=orange" alt="Beta Release"></a>
-  <a href="https://github.com/LucianoSkx/ASSella-BR/releases/latest"><img src="https://img.shields.io/github/v/release/LucianoSkx/ASSella-BR?label=stable&color=brightgreen" alt="Stable Release"></a>
-  <a href="https://github.com/LucianoSkx/ASSella-BR/releases"><img src="https://img.shields.io/badge/arch-x86__64%20%7C%20arm64-blue" alt="x86_64 | ARM64"></a>
-  <a href="https://github.com/LucianoSkx/ASSella-BR/stargazers"><img src="https://img.shields.io/github/stars/LucianoSkx/ASSella-BR?color=f4c8ab" alt="GitHub Stars"></a>
+  <a href="https://github.com/LucianoSKz/ASSella-BR/releases"><img src="https://img.shields.io/github/v/tag/LucianoSKz/ASSella-BR?label=beta&color=orange" alt="Beta Release"></a>
+  <a href="https://github.com/LucianoSKz/ASSella-BR/releases/latest"><img src="https://img.shields.io/github/v/release/LucianoSKz/ASSella-BR?label=stable&color=brightgreen" alt="Stable Release"></a>
+  <a href="https://github.com/LucianoSKz/ASSella-BR/releases"><img src="https://img.shields.io/badge/arch-x86__64%20%7C%20arm64-blue" alt="x86_64 | ARM64"></a>
+  <a href="https://github.com/LucianoSKz/ASSella-BR/stargazers"><img src="https://img.shields.io/github/stars/LucianoSKz/ASSella-BR?color=f4c8ab" alt="GitHub Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/LucianoSkx/ASSella-BR/releases">Releases</a> &middot;
+  <a href="https://github.com/LucianoSKz/ASSella-BR/releases">Releases</a> &middot;
   <a href="https://assella.pages.dev/install">Guia de instalação (upstream)</a> &middot;
   <a href="https://github.com/niwia/ASSella">ASSella original</a>
 </p>
@@ -34,21 +34,21 @@
 **AppImage (qualquer distro)** — baixa e instala o ASSella-BR:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LucianoSkx/ASSella-BR/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install.sh | bash
 ```
 
 **Arch Linux (pacman)** — adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LucianoSkx/ASSella-BR/main/install_arch.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install_arch.sh | bash
 ```
 
-Também dá para baixar o AppImage ou o `.pkg.tar.zst` direto na [página de releases](https://github.com/LucianoSkx/ASSella-BR/releases). Para adicionar o repositório pacman manualmente, inclua no `/etc/pacman.conf`:
+Também dá para baixar o AppImage ou o `.pkg.tar.zst` direto na [página de releases](https://github.com/LucianoSKz/ASSella-BR/releases). Para adicionar o repositório pacman manualmente, inclua no `/etc/pacman.conf`:
 
 ```ini
 [assella]
 SigLevel = Optional TrustAll
-Server = https://github.com/LucianoSkx/ASSella-BR/releases/download/arch-repo
+Server = https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo
 ```
 
 Depois rode `sudo pacman -Sy assella` (ou `sudo pacman -U assella-<versão>-1-x86_64.pkg.tar.zst` para o pacote avulso).
@@ -73,7 +73,7 @@ O português brasileiro está completo: interface gráfica, CLI/TUI, Web UI, log
 
 ### Sobre este fork
 
-ASSella-BR é um fork de [niwia/ASSella](https://github.com/niwia/ASSella) mantido por [LucianoSkx](https://github.com/LucianoSkx), com tradução pt-BR completa e pequenos ajustes (ex.: botão do GitHub apontando para este repositório). Bugs de tradução: abra uma issue aqui; bugs do ASSella em si: considere reportar também no repo original.
+ASSella-BR é um fork de [niwia/ASSella](https://github.com/niwia/ASSella) mantido por [LucianoSKz](https://github.com/LucianoSKz), com tradução pt-BR completa e pequenos ajustes (ex.: botão do GitHub apontando para este repositório). Bugs de tradução: abra uma issue aqui; bugs do ASSella em si: considere reportar também no repo original.
 
 A tradução para português foi produzida com auxílio de inteligência artificial, pela Muse Ember 1.1, com verificação automatizada de placeholders/cobertura e revisão visual das telas. Encontrou um erro de tradução? Abra uma issue.
 

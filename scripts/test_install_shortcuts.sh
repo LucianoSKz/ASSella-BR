@@ -742,7 +742,7 @@ fi
         exit 1
     fi
     unset -f fetch_github_json
-    grep -q 'https://github.com/LucianoSkx/ASSella-BR/releases' "$out_log"
+    grep -q 'https://github.com/LucianoSKz/ASSella-BR/releases' "$out_log"
     test "$(cat "$INSTALL_DESTINATION/ASSella.AppImage")" = "keep intact"
 
     # 8) Beta publication-order upgrade & R2 fallback accept newer-published v2.9.9beta over v3.0.5-beta.1
@@ -1000,7 +1000,7 @@ PYEOF
             echo "install_stable.sh must fail offline without stale fallback" >&2
             exit 1
         fi
-        grep -q 'https://github.com/LucianoSkx/ASSella-BR/releases' "$out_stable_log"
+        grep -q 'https://github.com/LucianoSKz/ASSella-BR/releases' "$out_stable_log"
     )
     test "$(cat "$INSTALL_DESTINATION/ASSella.AppImage")" = "stable sentinel"
 

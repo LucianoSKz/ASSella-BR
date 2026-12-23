@@ -17,7 +17,7 @@ canal de update e os binários distribuídos são deste repositório.
 
 Use o relatório privado do GitHub deste fork:
 
-👉 **[Submit a Private Security Report](https://github.com/LucianoSkx/ASSella-BR/security/advisories/new)**
+👉 **[Submit a Private Security Report](https://github.com/LucianoSKz/ASSella-BR/security/advisories/new)**
 
 Inclua, se possível: resumo e impacto, passos de reprodução/PoC, componentes
 afetados e detalhes do ambiente (distro e versão do ASSella-BR).

@@ -38,7 +38,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leadership. All complaints will be reviewed and investigated promptly and fairly.
 
-In this fork, community leadership is the maintainer, [@LucianoSkx](https://github.com/LucianoSkx). Reports can be sent via a GitHub issue on this repository or directly to the maintainer's GitHub profile.
+In this fork, community leadership is the maintainer, [@LucianoSKz](https://github.com/LucianoSKz). Reports can be sent via a GitHub issue on this repository or directly to the maintainer's GitHub profile.
 
 ## Attribution
 

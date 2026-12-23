@@ -72,7 +72,7 @@ fi
 
 # 5. Clone / Sync ASSella-BR Source Repository (main branch)
 echo -e "\n${BLUE}[3/5] Setting up ASSella-BR (main branch)...${NC}"
-REPO_URL="https://github.com/LucianoSkx/ASSella-BR.git"
+REPO_URL="https://github.com/LucianoSKz/ASSella-BR.git"
 BRANCH="main"
 
 if [[ -d "$INSTALL_DIR/.git" ]]; then

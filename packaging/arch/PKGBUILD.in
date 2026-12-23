@@ -1,4 +1,4 @@
-# Maintainer: LucianoSkx <https://github.com/LucianoSkx/ASSella-BR>
+# Maintainer: LucianoSKz <https://github.com/LucianoSKz/ASSella-BR>
 # This file is a template. The release workflow substitutes @VERSION@,
 # @RELEASE_URL@, and real SHA-256 checksums, then runs makepkg on the result.
 #
@@ -10,7 +10,7 @@ pkgver=@VERSION@
 pkgrel=1
 pkgdesc="Steam Game & Depot Management Suite (pt-BR)"
 arch=('x86_64')
-url="https://github.com/LucianoSkx/ASSella-BR"
+url="https://github.com/LucianoSKz/ASSella-BR"
 license=('GPL-3.0-or-later')
 
 depends=(

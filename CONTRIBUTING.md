@@ -28,7 +28,7 @@ Mudanças fora do escopo acima só com pedido explícito do mantenedor.
 ## Setup local
 
 ```bash
-git clone https://github.com/LucianoSkx/ASSella-BR.git
+git clone https://github.com/LucianoSKz/ASSella-BR.git
 cd ASSella-BR
 python3 -m venv .venv
 source .venv/bin/activate

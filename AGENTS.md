@@ -73,7 +73,7 @@ Qualquer mudança fora disso precisa ser explicitamente pedida pelo mantenedor.
   `broadcast.json`, `setup_byparr.sh`) continuam apontando para a branch
   `beta` do upstream, como já está (este fork só tem `main`).
 - O canal de update do app (checagem de versão, download e `.zsync`) aponta
-  para **este** fork (`LucianoSkx/ASSella-BR`).
+  para **este** fork (`LucianoSKz/ASSella-BR`).
 - Sem sync automático (cron/PR): conflito de tradução exige resolução manual
   de qualquer forma; automação só geraria PR quebrado. Reavaliar se o
   upstream passar a lançar com cadência alta.

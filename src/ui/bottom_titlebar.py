@@ -567,7 +567,7 @@ class BottomTitleBar(QFrame):
 
     def _open_github_page(self) -> None:
         """Open the ASSella GitHub repository."""
-        self._open_url("https://github.com/LucianoSkx/ASSella-BR")
+        self._open_url("https://github.com/LucianoSKz/ASSella-BR")
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         """Handle mouse press for window movement."""
