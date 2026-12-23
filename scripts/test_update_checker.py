@@ -947,7 +947,7 @@ class TestBuildDateHelpers(unittest.TestCase):
         self.assertEqual(get_build_date_display(), "07/12/2026")
 
     def test_version_file_matches_the_release(self):
-        self.assertEqual(app_version, "3.2.2beta2")
+        self.assertEqual(app_version, "3.2.2beta3")
 
     def test_build_stamp_in_version_file_wins(self):
         """A dated build ('20261024+ASSella-3.0.1') carries its own build date."""
