@@ -843,12 +843,21 @@ jobs:
       - name: Update Rolling Pacman Repository
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO_RELEASE_TAG: arch-repo
+          IS_PRERELEASE: ${{ needs.meta.outputs.prerelease }}
         run: |
           set -euo pipefail
+          if [ "$IS_PRERELEASE" = "true" ]; then
+            REPO_RELEASE_TAG="arch-repo-beta"
+            REPO_RELEASE_TITLE="ASSella Arch Linux Beta Repository"
+            REPO_RELEASE_KIND="Beta pacman repository for ASSella (Arch Linux x86_64)."
+          else
+            REPO_RELEASE_TAG="arch-repo"
+            REPO_RELEASE_TITLE="ASSella Arch Linux Rolling Repository"
+            REPO_RELEASE_KIND="Rolling pacman repository for ASSella (Arch Linux x86_64)."
+          fi
           if ! gh release view "$REPO_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             NOTES=$(cat <<EOF
-          Rolling pacman repository for ASSella (Arch Linux x86_64).
+          ${REPO_RELEASE_KIND}
 
           Install in one command (adds the repository and the package):
 
@@ -867,7 +876,7 @@ jobs:
             )
             gh release create "$REPO_RELEASE_TAG" \
               --repo "$GITHUB_REPOSITORY" \
-              --title "ASSella Arch Linux Rolling Repository" \
+              --title "$REPO_RELEASE_TITLE" \
               --prerelease \
               --notes "$NOTES"
           fi

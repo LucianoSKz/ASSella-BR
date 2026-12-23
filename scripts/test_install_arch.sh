@@ -20,6 +20,13 @@ EOF
 
 cat >"$FAKE_BIN/pacman" <<'EOF'
 #!/usr/bin/env bash
+if [ "$1" = "-Q" ]; then
+    if [ -n "${PACMAN_LOCAL_PKGVER:-}" ]; then
+        echo "assella ${PACMAN_LOCAL_PKGVER}"
+        exit 0
+    fi
+    exit 1
+fi
 printf '%s\n' "$*" >> "$PACMAN_LOG"
 if [ -s "$PACMAN_FAIL_FILE" ]; then
     remaining=$(cat "$PACMAN_FAIL_FILE")
@@ -40,6 +47,7 @@ export ASSELLA_PACMAN_CONF="$PACMAN_CONF"
 export ASSELLA_RETRY_DELAY=0
 
 EXPECTED_SERVER="Server = https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo"
+EXPECTED_BETA_SERVER="Server = https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo-beta"
 
 fail() {
     echo "FAIL: $*" >&2
@@ -111,5 +119,191 @@ if ASSELLA_PACMAN_CONF="$TEST_DIR/missing.conf" bash "$REPO_DIR/install_arch.sh"
     fail "missing pacman.conf should fail"
 fi
 grep -q 'não encontrado' "$TEST_DIR/err.log" || fail "missing pacman.conf error message not shown"
+
+# --help prints usage
+HELP_OUT=$(bash "$REPO_DIR/install_arch.sh" --help)
+grep -q 'ASSella Arch Linux Installer' <<<"$HELP_OUT" || fail "--help output missing title"
+grep -q -- '--stable' <<<"$HELP_OUT" || fail "--help output missing --stable"
+grep -q -- '--beta' <<<"$HELP_OUT" || fail "--help output missing --beta"
+
+# Unknown option fails
+if bash "$REPO_DIR/install_arch.sh" --does-not-exist >/dev/null 2>"$TEST_DIR/unknown.log"; then
+    fail "unknown option should fail"
+fi
+grep -q 'Opção desconhecida' "$TEST_DIR/unknown.log" || fail "unknown option error message missing"
+
+# --beta appends the beta repository
+printf '[options]\nColor\n' >"$PACMAN_CONF"
+: >"$PACMAN_LOG"
+
+bash "$REPO_DIR/install_arch.sh" --beta >/dev/null
+
+grep -qx "^${EXPECTED_BETA_SERVER}$" "$PACMAN_CONF" || fail "--beta did not configure the beta repository"
+[ "$(grep -c '^\[assella\]$' "$PACMAN_CONF")" -eq 1 ] || fail "--beta duplicated the repository section"
+grep -qx -- "$PACMAN_ARGS" "$PACMAN_LOG" || fail "pacman was not invoked with --beta"
+
+# --stable switches the beta repository back to stable in place
+: >"$PACMAN_LOG"
+
+bash "$REPO_DIR/install_arch.sh" --stable >/dev/null
+
+grep -qx "^${EXPECTED_SERVER}$" "$PACMAN_CONF" || fail "--stable did not switch back to the stable repository"
+[ "$(grep -c '^\[assella\]$' "$PACMAN_CONF")" -eq 1 ] || fail "--stable duplicated the repository section"
+
+# Explicit channel replaces a custom Server line
+cat >"$PACMAN_CONF" <<'EOF'
+[options]
+Color
+
+[assella]
+SigLevel = Optional TrustAll
+Server = https://example.invalid/custom-repo
+EOF
+
+bash "$REPO_DIR/install_arch.sh" --beta >/dev/null
+
+grep -qx "^${EXPECTED_BETA_SERVER}$" "$PACMAN_CONF" || fail "--beta did not replace the custom Server line"
+[ "$(grep -c '^\[assella\]$' "$PACMAN_CONF")" -eq 1 ] || fail "--beta duplicated the custom repository section"
+
+# Interactive wizard tests (pty)
+if command -v python3 >/dev/null 2>&1 && command -v script >/dev/null 2>&1; then
+    PTY_HOME="$TEST_DIR/home"
+    PTY_CONF="$TEST_DIR/pacman-pty.conf"
+    RELEASES_JSON="$TEST_DIR/releases.json"
+    PTY_DRIVER="$TEST_DIR/pty_drive.py"
+    mkdir -p "$PTY_HOME"
+
+    cat >"$RELEASES_JSON" <<'EOF'
+[
+  {"tag_name": "v3.2.2", "prerelease": false, "draft": false, "published_at": "2026-12-23T20:45:18Z"},
+  {"tag_name": "v3.2.2beta4", "prerelease": true, "draft": false, "published_at": "2026-12-23T18:14:01Z"},
+  {"tag_name": "v3.2.1", "prerelease": false, "draft": false, "published_at": "2026-12-10T00:00:00Z"},
+  {"tag_name": "arch-repo", "prerelease": true, "draft": false, "published_at": "2026-12-23T21:00:00Z"}
+]
+EOF
+
+    cat >"$PTY_DRIVER" <<'PY'
+import os
+import pty
+import select
+import sys
+import time
+
+spec = sys.argv[1]
+steps = [part.split("::", 1) for part in spec.split(";") if part]
+cmd = sys.argv[2:]
+
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp(cmd[0], cmd)
+
+buf = b""
+step = 0
+deadline = time.time() + 30
+while True:
+    if time.time() > deadline:
+        try:
+            os.kill(pid, 9)
+        except ProcessLookupError:
+            pass
+        sys.stderr.write("PTY timeout waiting for: %s\n" % (steps[step][0] if step < len(steps) else "exit"))
+        sys.exit(1)
+    rlist, _, _ = select.select([fd], [], [], 0.2)
+    if rlist:
+        try:
+            data = os.read(fd, 4096)
+        except OSError:
+            data = b""
+        if not data:
+            break
+        sys.stdout.buffer.write(data)
+        sys.stdout.flush()
+        buf += data
+    if step < len(steps):
+        expected, key = steps[step]
+        if expected.encode() in buf:
+            time.sleep(0.15)
+            os.write(fd, key.encode())
+            buf = b""
+            step += 1
+
+_, status = os.waitpid(pid, 0)
+sys.exit(os.waitstatus_to_exitcode(status))
+PY
+
+    run_pty() {
+        local spec="$1"
+        HOME="$PTY_HOME" \
+        TERM=xterm-256color \
+        ASSELLA_PACMAN_CONF="$PTY_CONF" \
+        ASSELLA_RELEASES_API_URL="file://$RELEASES_JSON" \
+        ASSELLA_RETRY_DELAY=0 \
+        ASSELLA_INSTALL_ATTEMPTS=3 \
+        PATH="$FAKE_BIN:$PATH" \
+        PACMAN_LOG="$PACMAN_LOG" \
+        PACMAN_FAIL_FILE="$PACMAN_FAIL_FILE" \
+        PACMAN_LOCAL_PKGVER="${PACMAN_LOCAL_PKGVER:-}" \
+        python3 "$PTY_DRIVER" "$spec" bash "$REPO_DIR/install_arch.sh" --no-anim
+    }
+
+    # Wizard: skip Headcrab, choose Stable
+    printf '[options]\nColor\n' >"$PTY_CONF"
+    : >"$PACMAN_LOG"
+
+    run_pty "Headcrab (SLSsteam)::2;2/b=Beta::1" >"$TEST_DIR/pty-stable.log" 2>&1 \
+        || fail "interactive stable flow failed"
+    grep -q 'Estável    3.2.2 (recomendado)' "$TEST_DIR/pty-stable.log" || fail "stable version label missing"
+    grep -q 'Beta       3.2.2beta4' "$TEST_DIR/pty-stable.log" || fail "beta version label missing"
+    grep -qx "^${EXPECTED_SERVER}$" "$PTY_CONF" || fail "interactive stable choice did not configure the stable repository"
+    grep -qx -- "$PACMAN_ARGS" "$PACMAN_LOG" || fail "interactive stable choice did not invoke pacman"
+
+    # Wizard: skip Headcrab, choose Beta
+    printf '[options]\nColor\n' >"$PTY_CONF"
+    : >"$PACMAN_LOG"
+
+    run_pty "Headcrab (SLSsteam)::2;2/b=Beta::2" >"$TEST_DIR/pty-beta.log" 2>&1 \
+        || fail "interactive beta flow failed"
+    grep -qx "^${EXPECTED_BETA_SERVER}$" "$PTY_CONF" || fail "interactive beta choice did not configure the beta repository"
+    grep -qx -- "$PACMAN_ARGS" "$PACMAN_LOG" || fail "interactive beta choice did not invoke pacman"
+
+    # Wizard: skip Headcrab, skip ASSella
+    printf '[options]\nColor\n' >"$PTY_CONF"
+    : >"$PACMAN_LOG"
+
+    run_pty "Headcrab (SLSsteam)::2;2/b=Beta::3" >"$TEST_DIR/pty-skip.log" 2>&1 \
+        || fail "interactive skip flow failed"
+    diff -u <(printf '[options]\nColor\n') "$PTY_CONF" || fail "interactive skip changed pacman.conf"
+    [ ! -s "$PACMAN_LOG" ] || fail "interactive skip invoked pacman"
+
+    # Wizard: downgrade warning shown and cancelled
+    printf '[options]\nColor\n' >"$PTY_CONF"
+    : >"$PACMAN_LOG"
+
+    PACMAN_LOCAL_PKGVER="3.2.2-1" run_pty "Headcrab (SLSsteam)::2;2/b=Beta::2;Aviso de downgrade::2" >"$TEST_DIR/pty-dg-cancel.log" 2>&1 \
+        || fail "interactive downgrade cancel flow failed"
+    grep -q 'Aviso de downgrade' "$TEST_DIR/pty-dg-cancel.log" || fail "downgrade warning was not shown"
+    diff -u <(printf '[options]\nColor\n') "$PTY_CONF" || fail "cancelled downgrade changed pacman.conf"
+    [ ! -s "$PACMAN_LOG" ] || fail "cancelled downgrade invoked pacman"
+
+    # Wizard: downgrade warning shown and accepted
+    printf '[options]\nColor\n' >"$PTY_CONF"
+    : >"$PACMAN_LOG"
+
+    PACMAN_LOCAL_PKGVER="3.2.2-1" run_pty "Headcrab (SLSsteam)::2;2/b=Beta::2;Aviso de downgrade::1" >"$TEST_DIR/pty-dg-ok.log" 2>&1 \
+        || fail "interactive downgrade accept flow failed"
+    grep -qx "^${EXPECTED_BETA_SERVER}$" "$PTY_CONF" || fail "accepted downgrade did not configure the beta repository"
+    grep -qx -- "$PACMAN_ARGS" "$PACMAN_LOG" || fail "accepted downgrade did not invoke pacman"
+
+    # Wizard: existing beta repository is shown in the status strip
+    printf '[options]\nColor\n\n[assella]\nSigLevel = Optional TrustAll\n%s\n' "$EXPECTED_BETA_SERVER" >"$PTY_CONF"
+    : >"$PACMAN_LOG"
+
+    run_pty "Headcrab (SLSsteam)::2;2/b=Beta::3" >"$TEST_DIR/pty-status.log" 2>&1 \
+        || fail "interactive status strip flow failed"
+    grep -q 'repo beta' "$TEST_DIR/pty-status.log" || fail "status strip did not show the beta repository"
+    grep -q 'instalado - Não instalado' "$TEST_DIR/pty-status.log" || fail "status strip did not show the local version"
+else
+    echo "SKIP: interactive tests (python3 or script not available)"
+fi
 
 echo "PASS: install_arch.sh"
