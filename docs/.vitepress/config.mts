@@ -1,18 +1,21 @@
 import { defineConfig } from 'vitepress'
 
+// GitHub Pages project site: https://lucianoskz.github.io/ASSella-BR/
+const base = '/ASSella-BR/'
+
 export default defineConfig({
-  title: 'ASSella',
-  description: 'Fast, modern Steam game and DLC management for SteamOS and Linux.',
-  base: '/',
+  title: 'ASSella-BR',
+  description: 'ASSella traduzido para Português (Brasil) — Steam game and DLC management for SteamOS and Linux.',
+  base,
   cleanUrls: true,
   ignoreDeadLinks: true,
   srcExclude: ['**/DEPENDENCIES.md', '**/OPTIONAL_COMPONENTS.md', '**/THEMES.md'],
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/logo.png' }]
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}logo.png` }]
   ],
   themeConfig: {
     logo: '/logo.png',
-    siteTitle: 'ASSella',
+    siteTitle: 'ASSella-BR',
     nav: [
       { text: 'Installation Guide', link: '/install' },
       { text: 'Uran', link: '/uran' },
@@ -28,7 +31,7 @@ export default defineConfig({
           { text: 'Game Mode Boot Loop Fix (TTY)', link: '/recovery-tty' }
         ]
       },
-      { text: 'Releases', link: 'https://github.com/niwia/ASSella/releases' }
+      { text: 'Releases', link: 'https://github.com/LucianoSKz/ASSella-BR/releases' }
     ],
     sidebar: [
       {
@@ -87,7 +90,7 @@ export default defineConfig({
       }
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/niwia/ASSella' }
+      { icon: 'github', link: 'https://github.com/LucianoSKz/ASSella-BR' }
     ],
     search: {
       provider: 'local'

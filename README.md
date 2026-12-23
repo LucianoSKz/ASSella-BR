@@ -53,7 +53,7 @@ Server = https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo
 
 Depois rode `sudo pacman -Sy assella` (ou `sudo pacman -U assella-<versão>-1-x86_64.pkg.tar.zst` para o pacote avulso).
 
-Passo a passo completo (Steam Deck etc.): [documentação oficial](https://assella.pages.dev/install).
+Passo a passo completo (Steam Deck etc.): [documentação do ASSella-BR](https://lucianoskz.github.io/ASSella-BR/install).
 
 ### Capturas de tela (pt-BR)
 

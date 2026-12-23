@@ -1,8 +1,7 @@
 name: Docs
 
-# The published site is built by Cloudflare Pages straight from this repository,
-# so this job only guards against a docs change that no longer builds. It is a
-# separate workflow with a path filter so ordinary code changes never pay for it.
+# Builds the VitePress documentation and publishes it to GitHub Pages:
+# https://lucianoskz.github.io/ASSella-BR/
 
 on:
   push:
@@ -26,6 +25,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: docs-pages
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build documentation
@@ -44,5 +47,26 @@ jobs:
         run: npm ci
 
       - name: Build site
-        # The same command Cloudflare Pages runs.
         run: npm run docs:build
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    name: Deploy documentation
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
