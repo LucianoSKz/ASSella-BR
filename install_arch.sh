@@ -5,8 +5,10 @@ set -euo pipefail
 # the assella package. Safe to run repeatedly.
 
 REPO_NAME="assella"
-REPO_SERVER="https://github.com/LucianoSkx/ASSella-BR/releases/download/arch-repo"
+REPO_SERVER="https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo"
 PACMAN_CONF="${ASSELLA_PACMAN_CONF:-/etc/pacman.conf}"
+MAX_ATTEMPTS="${ASSELLA_INSTALL_ATTEMPTS:-5}"
+RETRY_DELAY="${ASSELLA_RETRY_DELAY:-2}"
 
 SUDO=()
 
@@ -42,13 +44,28 @@ Server = ${REPO_SERVER}
 EOF
 }
 
+run_pacman_install() {
+    if { true </dev/tty; } 2>/dev/null; then
+        "${SUDO[@]}" pacman --disable-download-timeout -Sy --needed assella </dev/tty
+    else
+        "${SUDO[@]}" pacman --disable-download-timeout -Sy --needed assella
+    fi
+}
+
 install_package() {
     echo "Instalando assella..."
-    if { true </dev/tty; } 2>/dev/null; then
-        "${SUDO[@]}" pacman -Sy --needed assella </dev/tty
-    else
-        "${SUDO[@]}" pacman -Sy --needed assella
-    fi
+    local attempt=1
+    while true; do
+        if run_pacman_install; then
+            return 0
+        fi
+        if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
+            die "falha ao instalar assella após ${MAX_ATTEMPTS} tentativas."
+        fi
+        echo "Falha ao baixar/instalar (tentativa ${attempt} de ${MAX_ATTEMPTS}). Retomando..." >&2
+        attempt=$((attempt + 1))
+        sleep "$RETRY_DELAY"
+    done
 }
 
 main() {
