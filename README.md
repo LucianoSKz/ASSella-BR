@@ -29,25 +29,21 @@
 
 ---
 
-### Instalação rápida
+### Instalação
 
-Baixe o AppImage mais recente na [página de releases](https://github.com/LucianoSkx/ASSella-BR/releases/latest) ou instale pelo terminal:
+**AppImage (qualquer distro)** — baixa e instala o ASSella-BR:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LucianoSkx/ASSella-BR/main/install.sh | bash
 ```
 
-O instalador baixa o AppImage deste fork (com a tradução pt-BR). Para o passo a passo completo (Steam Deck etc.), veja a [documentação oficial](https://assella.pages.dev/install).
-
-### Arch Linux (pacman)
-
-Instale pelo terminal (adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote):
+**Arch Linux (pacman)** — adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LucianoSkx/ASSella-BR/main/install_arch.sh | bash
 ```
 
-Cada release também publica o pacote `assella-<versão>-1-x86_64.pkg.tar.zst` e um repositório pacman rolante. Para adicionar o repositório manualmente, inclua no `/etc/pacman.conf`:
+Também dá para baixar o AppImage ou o `.pkg.tar.zst` direto na [página de releases](https://github.com/LucianoSkx/ASSella-BR/releases). Para adicionar o repositório pacman manualmente, inclua no `/etc/pacman.conf`:
 
 ```ini
 [assella]
@@ -55,13 +51,9 @@ SigLevel = Optional TrustAll
 Server = https://github.com/LucianoSkx/ASSella-BR/releases/download/arch-repo
 ```
 
-Depois instale ou atualize com:
+Depois rode `sudo pacman -Sy assella` (ou `sudo pacman -U assella-<versão>-1-x86_64.pkg.tar.zst` para o pacote avulso).
 
-```bash
-sudo pacman -Sy assella
-```
-
-O pacote instala o AppImage em `/usr/lib/assella/ASSella.AppImage`, o comando `assella` em `/usr/bin/assella`, o ícone e o atalho `assella.desktop`. Para instalar um pacote avulso, baixe o `.pkg.tar.zst` na [página de releases](https://github.com/LucianoSkx/ASSella-BR/releases) e rode `sudo pacman -U assella-<versão>-1-x86_64.pkg.tar.zst`.
+Passo a passo completo (Steam Deck etc.): [documentação oficial](https://assella.pages.dev/install).
 
 ### Capturas de tela (pt-BR)
 
