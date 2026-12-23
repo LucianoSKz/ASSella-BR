@@ -38,13 +38,15 @@
 curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install.sh | bash
 ```
 
-**Arch Linux (pacman)** — adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote:
+**Arch Linux (pacman)** — assistente igual ao do AppImage, com passo do Headcrab (SLSsteam) e escolha entre Estável e Beta; adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install_arch.sh | bash
 ```
 
-Também dá para baixar o AppImage ou o `.pkg.tar.zst` direto na [página de releases](https://github.com/LucianoSKz/ASSella-BR/releases). Para adicionar o repositório pacman manualmente, inclua no `/etc/pacman.conf`:
+Para pular o assistente use `| bash -s -- --yes`, ou fixe o canal com `--stable` / `--beta`.
+
+Também dá para baixar o AppImage ou o `.pkg.tar.zst` direto na [página de releases](https://github.com/LucianoSKz/ASSella-BR/releases). Para adicionar o repositório pacman manualmente, inclua no `/etc/pacman.conf` (troque `arch-repo` por `arch-repo-beta` para o canal beta):
 
 ```ini
 [assella]

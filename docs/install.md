@@ -199,15 +199,28 @@ chmod +x ASSella.AppImage
 
 ### Arch Linux (pacman)
 
-**Opção A (recomendada) — instalador em uma linha** (adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote):
+**Opção A (recomendada) — instalador em uma linha**:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install_arch.sh | bash
 ```
 
+Em um terminal, o instalador abre o mesmo assistente do AppImage: animação do logo, status do sistema, passo do Headcrab (SLSsteam) e escolha entre a versão **Estável** e a **Beta**. Ele adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote.
+
+Flags opcionais:
+
+```bash
+# pula o assistente e usa o repositório já configurado (ou o estável)
+curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install_arch.sh | bash -s -- --yes
+
+# fixa o canal
+curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install_arch.sh | bash -s -- --stable
+curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install_arch.sh | bash -s -- --beta
+```
+
 **Opção B — adicionar o repositório pacman manualmente:**
 
-Inclua no `/etc/pacman.conf`:
+Inclua no `/etc/pacman.conf` (usando `arch-repo` para a versão estável ou `arch-repo-beta` para a beta):
 
 ```ini
 [assella]
