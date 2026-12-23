@@ -1,40 +1,40 @@
 # Plugins
 
-The plugins are small Lua scripts that run inside Steam through SLSsteam. They're what make [AT0-M](/at0m-guide) downloads work. You install and update them in **Settings → at0-m → Manage plugins**.
+Os plugins são pequenos scripts Lua que rodam dentro do Steam através do SLSsteam. São eles que fazem os downloads do [AT0-M](/at0m-guide) funcionarem. Você instala e atualiza em **Configurações → at0-m → Gerenciar plugins**.
 
-| Plugin | In one line | Needed? |
+| Plugin | Em uma linha | Necessário? |
 | :--- | :--- | :--- |
-| **SpaceBunny** | Gives Steam the depots, decryption keys and manifest request codes it needs to download your games. | Required |
-| **Styx** | Gives games Steam's ownership "tickets", so SteamStub-protected games start. | Required |
-| **Lobster** | Puts your depots and keys back into `config.yaml` if an SLSsteam update removes them. | Required |
-| **Lettuce** | Retries blocked requests once through your proxy or a Cloudflare worker, for when your internet provider blocks a site. | Optional (on by default) |
-| **Pineapple** | Puts Hubcap manifests into Steam's cache ahead of time, so updates still work when every code provider is down. | Coming soon |
+| **SpaceBunny** | Entrega ao Steam os depots, as chaves de descriptografia e os códigos de solicitação de manifesto necessários para baixar seus jogos. | Obrigatório |
+| **Styx** | Dá aos jogos os "tickets" de propriedade do Steam, para que jogos protegidos por SteamStub iniciem. | Obrigatório |
+| **Lobster** | Recoloca seus depots e chaves em `config.yaml` se uma atualização do SLSsteam os remover. | Obrigatório |
+| **Lettuce** | Tenta novamente, uma vez, requisições bloqueadas pelo seu proxy ou por um Cloudflare worker, para quando sua operadora bloqueia um site. | Opcional (ativo por padrão) |
+| **Pineapple** | Coloca os manifestos do Hubcap no cache do Steam antecipadamente, para que as atualizações continuem funcionando quando todos os provedores de códigos estiverem fora do ar. | Em breve |
 
-## How they work together
+## Como eles trabalham juntos
 
 ```
-Steam wants a depot
+Steam quer um depot
       │
       ▼
- SpaceBunny ── asks the code providers directly (primary, then rescue)
+ SpaceBunny ── pergunta aos provedores de código diretamente (principal, depois resgate)
       │           │
-      │           └─ all failed? ──► Lettuce retries each one once through a proxy/worker
+      │           └─ todos falharam? ──► Lettuce tenta cada um de novo, uma vez, por um proxy/worker
       │
-      ├─ hands Steam the key + code ──► Steam downloads
+      ├─ entrega ao Steam a chave + o código ──► Steam baixa
       │
- Styx ── makes the game's ownership check pass when it starts
- Lobster ── keeps config.yaml complete in the background
+ Styx ── faz a verificação de propriedade do jogo passar quando ele inicia
+ Lobster ── mantém o config.yaml completo em segundo plano
 ```
 
-## Where they live
+## Onde eles ficam
 
-- The plugins: `~/.config/SLSsteam/plugins/`
-- Their settings: `~/.config/SLSsteam/katamari.conf.lua`, written by ASSella (**Settings → at0-m → Advanced**). The Hubcap key is also shared there with Uran and Epsilon.
+- Os plugins: `~/.config/SLSsteam/plugins/`
+- As configurações deles: `~/.config/SLSsteam/katamari.conf.lua`, gravado pelo ASSella (**Configurações → at0-m → Avançado**). A chave do Hubcap também fica compartilhada ali com o Uran e o Epsilon.
 
-::: tip Uran and Epsilon
-[Uran](/uran) and [Epsilon](/epsilon) don't ship their own plugins. They use the ones ASSella installed. If an AT0-M game added from Uran or Epsilon won't download, check **Settings → at0-m → Manage plugins** in ASSella first.
+::: tip Uran e Epsilon
+O [Uran](/uran) e o [Epsilon](/epsilon) não trazem plugins próprios. Eles usam os plugins que o ASSella instalou. Se um jogo do AT0-M adicionado pelo Uran ou pelo Epsilon não baixar, confira primeiro em **Configurações → at0-m → Gerenciar plugins** no ASSella.
 :::
 
-## Custom plugins
+## Plugins personalizados
 
-Only use **I'm using custom plugins (Advanced)** if you run your own plugin set. ASSella then stops checking for or updating its plugins. Plugins that ASSella doesn't know about are listed under **Review**, because they can clash with SpaceBunny and Styx.
+Use **Estou usando plugins personalizados (Avançado)** somente se você roda seu próprio conjunto de plugins. O ASSella então para de verificar ou atualizar os plugins dele. Plugins que o ASSella não conhece aparecem em **Revisar**, porque podem conflitar com o SpaceBunny e o Styx.

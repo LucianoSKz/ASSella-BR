@@ -1,99 +1,99 @@
-# AT0-M (Steam native downloads)
+# AT0-M (downloads nativos do Steam)
 
-**AT0-M** lets the real Steam client download your games. ASSella doesn't download anything itself here. Instead, it tells Steam (through **SLSsteam**) which games, depots and keys to use, and a few small **plugins** inside Steam do the rest.
+O **AT0-M** deixa o cliente do Steam baixar seus jogos. O ASSella não baixa nada sozinho aqui. Em vez disso, ele diz ao Steam (através do **SLSsteam**) quais jogos, depots e chaves usar, e alguns pequenos **plugins** dentro do Steam fazem o resto.
 
-To Steam, an AT0-M game looks like a game you own: it shows in your library, downloads from Steam's servers, and updates itself.
+Para o Steam, um jogo do AT0-M parece um jogo que você possui: aparece na sua biblioteca, baixa dos servidores do Steam e se atualiza sozinho.
 
-::: tip New here?
-Start with [Downloading Games](/downloading). This page explains the settings behind the **AT0-M way** and what happens under the hood.
+::: tip Primeira vez aqui?
+Comece por [Baixar jogos](/downloading). Esta página explica as configurações por trás do **jeito AT0-M** e o que acontece por baixo dos panos.
 :::
 
-## What you need
+## O que você precisa
 
-1. **SLSsteam (Headcrab)** installed and Steam started through it. See the [Installation Guide](/install).
-2. A **Hubcap API key** saved in **Settings → Providers**.
-3. The **plugins** turned on and installed (below).
+1. **SLSsteam (Headcrab)** instalado e o Steam iniciado através dele. Veja o [Guia de instalação](/install).
+2. Uma **chave de API do Hubcap** salva em **Configurações → Provedores**.
+3. Os **plugins** ativados e instalados (abaixo).
 
-If something is missing, **Settings → Health** shows it in red, and the Download Method dialog greys out **Steam**.
+Se faltar algo, **Configurações → Saúde** mostra em vermelho, e o diálogo de método de download deixa **Steam** acinzentado.
 
 ---
 
-## The AT0-M settings tab
+## A aba de configurações do AT0-M
 
-Open **Settings → at0-m**. It has two sub-tabs.
+Abra **Configurações → at0-m**. Ela tem duas sub-abas.
 
-### General
+### Geral
 
-![AT0-M General tab](/images/guide/atom-general.png)
+![Aba Geral do AT0-M](/images/guide/atom-general.png)
 
-| Option | What it does |
+| Opção | O que faz |
 | :--- | :--- |
-| **Enable plugins** | The master switch. Installs the plugins and sets `Plugins: yes` in SLSsteam's `config.yaml`. Turn this on first. |
-| **Start download with Steam** | What Steam does after a game is registered. **Start auto**: starts downloading straight away. **Add only**: only adds it to your library, and you press *Install* yourself. **Always ask**: asks every time. |
-| **DLC-Only Download behaviour** | For games where you own the base game and only add DLC: download the DLC through Steam (**Start Native**), through ASSella (**Start ASSella**), or **Always ask**. See the [DLC-Only Mode guide](/guides/dlc-only). |
-| **Manage plugins** | One button per plugin. **Green** = installed and up to date. Click to check for updates, or to turn an optional plugin off. **Grey** = not installed (click to install) or not available yet. See [Plugins](/plugins). |
-| **Extras** | Optional plugins such as Lettuce. |
-| **I'm using custom plugins (Advanced)** | Only for people who run their own plugins. ASSella stops checking for its plugins. You're on your own with this one. |
+| **Ativar plugins** | A chave mestra. Instala os plugins e define `Plugins: yes` no `config.yaml` do SLSsteam. Ative isto primeiro. |
+| **Iniciar download com o Steam** | O que o Steam faz depois que um jogo é registrado. **Início automático**: começa a baixar na hora. **Adicionar apenas**: só adiciona à sua biblioteca, e você clica em *Instalar* quando quiser. **Perguntar sempre**: pergunta a cada vez. |
+| **Comportamento de download somente DLC** | Para jogos em que você tem o jogo base e só adiciona DLCs: baixar a DLC pelo Steam (**Iniciar nativo**), pelo ASSella (**Iniciar ASSella**) ou **Perguntar sempre**. Veja o [guia do Modo somente DLC](/guides/dlc-only). |
+| **Gerenciar plugins** | Um botão por plugin. **Verde** = instalado e atualizado. Clique para verificar atualizações ou para desligar um plugin opcional. **Cinza** = não instalado (clique para instalar) ou ainda indisponível. Veja [Plugins](/plugins). |
+| **Extras** | Plugins opcionais, como o Lettuce. |
+| **Estou usando plugins personalizados (Avançado)** | Só para quem roda os próprios plugins. O ASSella para de verificar os plugins dele. Você assume o risco. |
 
-If ASSella finds plugins in your SLSsteam folder that it doesn't publish, a **Review** button appears. Unknown plugins can clash with SpaceBunny and Styx.
+Se o ASSella encontrar na sua pasta do SLSsteam plugins que ele não publica, aparece um botão **Revisar**. Plugins desconhecidos podem conflitar com o SpaceBunny e o Styx.
 
-### Advanced
+### Avançado
 
-![AT0-M Advanced tab](/images/guide/atom-advanced.png)
+![Aba Avançado do AT0-M](/images/guide/atom-advanced.png)
 
-- **SpaceBunny MRC provider:** where SpaceBunny asks for the *manifest request code* (see below). **Primary Authority** is asked first; **Secondary Rescue** is asked if the first one fails. *None* turns the rescue off.
-- **Styx:** turns ownership-ticket splicing on, sets the mode (**Insert** is recommended) and the **Fallback AppID** (480).
-- **Lobster:** turns config recovery on, and whether to show a desktop notification when it repairs something.
+- **Provedor MRC do SpaceBunny:** onde o SpaceBunny pede o *manifest request code* (veja abaixo). A **Autoridade principal** é consultada primeiro; o **Resgate secundário**, se a primeira falhar. *Nenhum* desliga o resgate.
+- **Styx:** ativa a emenda de tickets de propriedade, define o modo (**Inserir** é o recomendado) e o **AppID de reserva** (480).
+- **Lobster:** ativa a recuperação de configuração e se deve mostrar uma notificação na área de trabalho quando ele repara algo.
 
-![AT0-M Advanced tab, continued](/images/guide/atom-advanced-2.png)
+![Aba Avançado do AT0-M, continuação](/images/guide/atom-advanced-2.png)
 
-- **Cloudflare Worker:** the backup route used when your internet provider blocks a site. **Proxy Mode** chooses **Fallback** (try direct first; recommended), **Always** (always use the worker) or **Never** (direct only).
-- **Save Changes** writes everything to `~/.config/SLSsteam/katamari.conf.lua`. **Restore Defaults** puts the defaults back.
-
----
-
-## How an AT0-M download works
-
-What happens when you press **Register to AT0-M**:
-
-1. **ASSella writes the game into SLSsteam's `config.yaml`:**
-   - the game and its DLC (`AdditionalApps`),
-   - the depots Steam may download (`AdditionalDepots`),
-   - the keys that unlock them (`DecryptionKeys`).
-
-   SLSsteam picks the change up at once, without restarting Steam.
-2. **Steam starts the download** (or waits for you, if you chose *Add only*). Before Steam can download any depot it needs two things:
-   - **the decryption key:** SpaceBunny hands Steam the key from your config.
-   - **a manifest request code (MRC):** a short-lived code that lets Steam fetch the depot's file list. SpaceBunny fetches it for Steam.
-3. **Steam downloads, installs and later updates the game** on its own, just like a game you own.
-
-### Fallbacks: what happens when something fails
-
-SpaceBunny tries its options in a fixed order, so a single dead website doesn't stop your download:
-
-1. **Direct:** ask the **Primary Authority**, then the **Secondary Rescue** provider over a normal connection.
-2. **Lettuce, once:** if all of those failed (for example, your internet provider blocks them), Lettuce retries each provider **one time** through your proxy, or through the Cloudflare worker if you have no proxy.
-3. **Back off:** if everything failed, SpaceBunny waits a little before trying that depot again, instead of hammering the servers.
-
-Answers are checked before use: anything that isn't a valid code (8–20 digits) is thrown away rather than handed to Steam.
-
-**Lobster** watches your `config.yaml` in the background. If an SLSsteam update strips the depots or keys out of it, Lobster puts them back.
+- **Cloudflare Worker:** a rota alternativa usada quando sua operadora bloqueia um site. O **Modo proxy** escolhe **Reserva** (tenta direto primeiro; recomendado), **Sempre** (sempre usa o worker) ou **Nunca** (só direto).
+- **Salvar alterações** grava tudo em `~/.config/SLSsteam/katamari.conf.lua`. **Restaurar padrões** volta aos padrões.
 
 ---
 
-## Plugins and updates
+## Como funciona um download do AT0-M
 
-- **Install or update:** **Settings → at0-m → Manage plugins**, then click a plugin. ASSella downloads it from its signed plugin list, checks the signature, and copies it into `~/.config/SLSsteam/plugins/`.
-- **Required plugins** (SpaceBunny, Styx, Lobster) can't be turned off while AT0-M is on.
-- **Optional plugins** (Lettuce) can be turned off. Clicking a green optional plugin asks whether to turn it off or check for an update.
-- **After an update**, restart Steam so it loads the new plugin version.
+O que acontece quando você clica em **Registrar no AT0-M**:
 
-What each plugin does: [Plugins](/plugins).
+1. **O ASSella grava o jogo no `config.yaml` do SLSsteam:**
+   - o jogo e as DLCs dele (`AdditionalApps`),
+   - os depots que o Steam pode baixar (`AdditionalDepots`),
+   - as chaves que os desbloqueiam (`DecryptionKeys`).
 
-## Moving games between modes
+   O SLSsteam pega a mudança na hora, sem reiniciar o Steam.
+2. **O Steam inicia o download** (ou espera por você, se escolheu *Adicionar apenas*). Antes de baixar qualquer depot, o Steam precisa de duas coisas:
+   - **a chave de descriptografia:** o SpaceBunny entrega ao Steam a chave da sua configuração.
+   - **um manifest request code (MRC):** um código de curta duração que permite ao Steam buscar a lista de arquivos do depot. O SpaceBunny busca esse código para o Steam.
+3. **O Steam baixa, instala e depois atualiza o jogo** sozinho, como faz com um jogo que você possui.
 
-On a game's [Info tab](/game-details#info), **Move to AT0-M** hands an ASSella-downloaded game to Steam, and **Move to ASSella** does the reverse. If the game has a pinned build, [DLC-only mode](/guides/dlc-only), an EOS proxy or Goldberg applied, ASSella shows what it will do about each one before moving.
+### Alternativas: o que acontece quando algo falha
 
-## Uran and Epsilon use the same setup
+O SpaceBunny tenta suas opções em uma ordem fixa, para que um site fora do ar não pare seu download:
 
-[Uran](/uran) (Game Mode) and [Epsilon](/epsilon) (your browser) register games exactly like ASSella does. They write to the same `config.yaml`, rely on the same [plugins](/plugins), and share the same Hubcap key.
+1. **Direto:** pergunta à **Autoridade principal** e depois ao provedor de **Resgate secundário** por uma conexão normal.
+2. **Lettuce, uma vez:** se todos falharam (por exemplo, sua operadora bloqueia), o Lettuce tenta cada provedor **uma vez** pelo seu proxy, ou pelo Cloudflare worker se você não tiver proxy.
+3. **Recuo:** se tudo falhou, o SpaceBunny espera um pouco antes de tentar aquele depot de novo, em vez de martelar os servidores.
+
+As respostas são conferidas antes de usar: qualquer coisa que não seja um código válido (8–20 dígitos) é descartada, em vez de entregue ao Steam.
+
+O **Lobster** vigia seu `config.yaml` em segundo plano. Se uma atualização do SLSsteam tirar os depots ou as chaves dele, o Lobster coloca de volta.
+
+---
+
+## Plugins e atualizações
+
+- **Instalar ou atualizar:** **Configurações → at0-m → Gerenciar plugins** e clique em um plugin. O ASSella baixa o plugin da sua lista assinada, confere a assinatura e copia para `~/.config/SLSsteam/plugins/`.
+- **Plugins obrigatórios** (SpaceBunny, Styx, Lobster) não podem ser desligados enquanto o AT0-M estiver ativo.
+- **Plugins opcionais** (Lettuce) podem ser desligados. Clicar em um plugin opcional verde pergunta se você quer desligá-lo ou procurar uma atualização.
+- **Depois de atualizar**, reinicie o Steam para ele carregar a nova versão do plugin.
+
+O que cada plugin faz: [Plugins](/plugins).
+
+## Mover jogos entre os modos
+
+Na [aba Info](/game-details#info) de um jogo, **Mover para o AT0-M** entrega um jogo baixado pelo ASSella ao Steam, e **Mover para o ASSella** faz o contrário. Se o jogo tiver build fixada, [modo somente DLC](/guides/dlc-only), proxy EOS ou Goldberg aplicado, o ASSella mostra o que fará com cada um antes de mover.
+
+## O Uran e o Epsilon usam a mesma configuração
+
+O [Uran](/uran) (Modo Jogo) e o [Epsilon](/epsilon) (seu navegador) registram jogos exatamente como o ASSella. Eles gravam no mesmo `config.yaml`, dependem dos mesmos [plugins](/plugins) e compartilham a mesma chave do Hubcap.

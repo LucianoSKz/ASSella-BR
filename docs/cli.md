@@ -1,172 +1,172 @@
-# Command Line Interface (CLI)
+# Interface de linha de comando (CLI)
 
-ASSella includes a modern, headless Command Line Interface powered by [Python Rich](https://github.com/Textualize/rich). It allows you to check for updates, query local Steam libraries, search online manifest repositories, and download games directly from a terminal or headless SSH session without requiring a desktop environment or X11/Wayland display server.
+O ASSella inclui uma CLI moderna, sem interface gráfica, feita com [Python Rich](https://github.com/Textualize/rich). Ela permite verificar atualizações, consultar bibliotecas locais do Steam, pesquisar repositórios de manifestos online e baixar jogos direto do terminal ou de uma sessão SSH headless, sem precisar de ambiente desktop nem de servidor gráfico X11/Wayland.
 
-::: tip Availability
-The modern Rich CLI interface is currently available in the **Canary** release channel (`canary` branch) and can be run via the canary AppImage or directly from source.
+::: tip Disponibilidade
+A interface Rich moderna está atualmente disponível no canal de lançamento **Canary** (branch `canary`) e pode ser executada pelo AppImage canary ou direto do código-fonte.
 :::
 
 ---
 
-## How to Run
+## Como executar
 
-You can invoke CLI commands using the `-cli` (or `--cli`) argument:
+Você invoca os comandos da CLI com o argumento `-cli` (ou `--cli`):
 
 ```bash
-# If using the downloaded AppImage:
-./ASSella.AppImage -cli <command> [arguments] [options]
+# Se estiver usando o AppImage baixado:
+./ASSella.AppImage -cli <comando> [argumentos] [opções]
 
-# If running from source repository:
-python3 src/main.py -cli <command> [arguments] [options]
+# Se estiver rodando do repositório de código:
+python3 src/main.py -cli <comando> [argumentos] [opções]
 
-# Or using the launcher script:
-./run.sh -cli <command> [arguments] [options]
+# Ou usando o script launcher:
+./run.sh -cli <comando> [argumentos] [opções]
 ```
 
-To display the built-in command reference at any time:
+Para exibir a referência de comandos embutida a qualquer momento:
 ```bash
 ./ASSella.AppImage -cli --help
 ```
 
 ---
 
-## Commands & Workflows
+## Comandos e fluxos
 
-### 1. Update All Check (`update-all`)
+### 1. Verificação de atualizações de todos os jogos (`update-all`)
 
-Checks all installed ASSella-managed games across all detected Steam libraries against remote manifest repositories:
+Verifica todos os jogos instalados e gerenciados pelo ASSella em todas as bibliotecas do Steam detectadas, comparando com os repositórios remotos de manifestos:
 
 ```bash
 ./ASSella.AppImage -cli update-all
 ```
 
-**What it does:**
-- Scans all local Steam library folders.
-- Filters for ASSella-managed games (`ACCELA`, `AT0-M`, `DLC-Only`).
-- Queries Hubcap / Steam manifest APIs in headless mode.
-- Renders an interactive results table with status indicators (`✓ Up to date`, `▲ Update Available`, `AT0-M`, `? Unknown`).
-- Caches results to `UpdateStatusCache` and prints a summary breakdown.
+**O que faz:**
+- Escaneia todas as pastas locais de biblioteca do Steam.
+- Filtra os jogos gerenciados pelo ASSella (`ACCELA`, `AT0-M`, `DLC-Only`).
+- Consulta as APIs de manifestos do Hubcap / Steam em modo headless.
+- Mostra uma tabela interativa de resultados com indicadores de status (`✓ Atualizado`, `▲ Atualização disponível`, `AT0-M`, `? Desconhecido`).
+- Guarda o resultado em cache no `UpdateStatusCache` e imprime um resumo detalhado.
 
 ---
 
-### 2. Local Library Search & List (`library search` / `list`)
+### 2. Busca e listagem da biblioteca local (`library search` / `list`)
 
-Search your installed game libraries or list all games currently managed:
+Pesquisa nas bibliotecas de jogos instalados ou lista todos os jogos gerenciados no momento:
 
 ```bash
-# Search for installed games by title or AppID:
+# Busca jogos instalados por título ou AppID:
 ./ASSella.AppImage -cli library search "Slay"
 
-# List all installed games across Steam libraries:
+# Lista todos os jogos instalados nas bibliotecas do Steam:
 ./ASSella.AppImage -cli list
 ```
 
-**Table Columns:**
-- **AppID**: Steam Application ID.
-- **Game Name**: Resolved title from manifests and local metadata.
-- **Build ID**: Currently installed build version.
-- **Mode**: Management mode badge (`ACCELA`, `AT0-M`, `DLC-Only`, or `Steam`).
-- **Library Path**: Steam library directory where game files are stored.
+**Colunas da tabela:**
+- **AppID**: ID de aplicativo do Steam.
+- **Nome do jogo**: título resolvido a partir dos manifestos e dos metadados locais.
+- **Build ID**: versão da build instalada atualmente.
+- **Modo**: selo do modo de gerenciamento (`ACCELA`, `AT0-M`, `DLC-Only` ou `Steam`).
+- **Caminho da biblioteca**: diretório da biblioteca do Steam onde os arquivos do jogo estão guardados.
 
 ---
 
-### 3. Online Hubcap Manifest Search (`search`)
+### 3. Busca online de manifestos no Hubcap (`search`)
 
-Search the online Hubcap manifest repository for games and view upload history:
+Pesquisa no repositório online de manifestos do Hubcap por jogos e mostra o histórico de uploads:
 
 ```bash
 ./ASSella.AppImage -cli search "Cyberpunk"
 ```
 
-**Output:**
-- Displays ranked search results with upload dates and manifest availability flags (`Available` / `Missing`).
-- Displays the exact command to download any discovered AppID.
+**Saída:**
+- Resultados ranqueados com datas de upload e sinalização de disponibilidade do manifesto (`Available` / `Missing`).
+- O comando exato para baixar qualquer AppID encontrado.
 
 ---
 
-### 4. Game Downloads & Installation (`download`)
+### 4. Download e instalação de jogos (`download`)
 
-Download and configure games using DepotDownloader directly from the terminal:
+Baixa e configura jogos usando o DepotDownloader direto do terminal:
 
 ```bash
-# Download by AppID:
+# Baixar por AppID:
 ./ASSella.AppImage -cli download 1091500
 
-# Download by game title (shows ranked search matches if multiple exist):
+# Baixar pelo título do jogo (mostra resultados ranqueados se houver vários):
 ./ASSella.AppImage -cli download "Hollow Knight"
 ```
 
-#### Download Options & Flags
+#### Opções e flags de download
 
-| Flag | Description |
+| Flag | Descrição |
 |---|---|
-| `--auto`, `--smart` | Auto-select recommended depots for the current operating system (skips interactive prompts). |
-| `--all` | Select all available depots (including soundtrack, language packs, and optional content). |
-| `--branch <name>` | Specify target Steam branch to download (e.g. `public`, `beta`, `experimental`). |
-| `--dest <path>` | Install into a specific destination directory instead of querying Steam libraries. |
-| `--help` | Show download command options and examples. |
+| `--auto`, `--smart` | Seleciona automaticamente os depots recomendados para o sistema operacional atual (pula as perguntas interativas). |
+| `--all` | Seleciona todos os depots disponíveis (incluindo trilhas sonoras, pacotes de idioma e conteúdo opcional). |
+| `--branch <name>` | Especifica o branch do Steam de destino a baixar (ex.: `public`, `beta`, `experimental`). |
+| `--dest <path>` | Instala em um diretório de destino específico, em vez de consultar as bibliotecas do Steam. |
+| `--help` | Mostra as opções e exemplos do comando de download. |
 
-#### Examples
+#### Exemplos
 
 ```bash
-# Smart-download with recommended depots for Linux / Proton:
+# Download inteligente com os depots recomendados para Linux / Proton:
 ./ASSella.AppImage -cli download 1091500 --smart
 
-# Download a specific beta branch:
+# Baixar um branch beta específico:
 ./ASSella.AppImage -cli download "Hollow Knight" --branch beta --smart
 
-# Download to a specific custom directory:
+# Baixar para um diretório personalizado:
 ./ASSella.AppImage -cli download 2868840 --dest /mnt/fast_nvme/games --smart
 
-# Download all depots:
+# Baixar todos os depots:
 ./ASSella.AppImage -cli download 1091500 --all
 ```
 
 ---
 
-## Interactive Menu Controls
+## Controles do menu interativo
 
-When running interactively without automated flags:
+Quando executado de forma interativa, sem flags automáticas:
 
-### 1. Branch Selection
-If a game has multiple branches on Steam PICS:
-- A table displays each branch name, build ID, and description.
-- Enter the number (e.g. `2`), branch name (e.g. `beta`), or press <kbd>Enter</kbd> to accept the default/current branch.
+### 1. Seleção de branch
+Se o jogo tiver vários branches no Steam PICS:
+- Uma tabela mostra o nome de cada branch, o build ID e a descrição.
+- Digite o número (ex.: `2`), o nome do branch (ex.: `beta`), ou pressione <kbd>Enter</kbd> para aceitar o branch padrão/atual.
 
-### 2. Depot Selection
-A color-coded table displays all available depots with OS tags, language, size, and an **`Auto`** indicator:
-- **`✓`**: Depot is recommended for your platform (Proton / Linux Native).
-- **`-`**: Depot is optional (bonus soundtracks, artbooks, alternate OS binaries, etc.).
+### 2. Seleção de depots
+Uma tabela colorida mostra todos os depots disponíveis, com marcações de sistema operacional, idioma, tamanho e um indicador **`Auto`**:
+- **`✓`**: depot recomendado para a sua plataforma (Proton / Linux nativo).
+- **`-`**: depot opcional (trilhas sonoras bônus, artbooks, binários de outro sistema operacional etc.).
 
-**Prompt Syntax:**
-- <kbd>Enter</kbd>: Accept all recommended depots automatically.
-- `1,2,4`: Select specific depot numbers.
-- `1-3`: Select a numeric range.
-- `all` or `*`: Select all depots.
-- `none` or `0`: Deselect all depots.
-- `smart` or `auto`: Select the recommended depots.
-- `q`: Cancel the operation.
+**Sintaxe da resposta:**
+- <kbd>Enter</kbd>: aceita todos os depots recomendados automaticamente.
+- `1,2,4`: seleciona números específicos de depots.
+- `1-3`: seleciona um intervalo numérico.
+- `all` ou `*`: seleciona todos os depots.
+- `none` ou `0`: desmarca todos os depots.
+- `smart` ou `auto`: seleciona os depots recomendados.
+- `q`: cancela a operação.
 
-### 3. Destination Selection
-- Renders a table of detected Steam library folders.
-- Press <kbd>Enter</kbd> to select library `[1]`, or pick another number.
+### 3. Seleção de destino
+- Mostra uma tabela com as pastas de biblioteca do Steam detectadas.
+- Pressione <kbd>Enter</kbd> para selecionar a biblioteca `[1]` ou escolha outro número.
 
-### 4. Live Download & Post-Processing
-- Displays a Rich progress bar showing percentage, download speed (`MB/s`), and file status.
-- Once downloaded, automatically triggers post-processing:
-  - Manifest integration and depotcache population.
-  - ACF manifest registration (via SLSsteam native discovery).
-  - Executable permissions (`chmod +x` on Linux).
-  - Optional components (Goldberg emulator auto-apply or Steamless DRM removal if enabled in your settings).
+### 4. Download ao vivo e pós-processamento
+- Exibe uma barra de progresso do Rich com porcentagem, velocidade de download (`MB/s`) e status dos arquivos.
+- Ao terminar, dispara automaticamente o pós-processamento:
+  - Integração do manifesto e preenchimento do depotcache.
+  - Registro do manifesto ACF (pela descoberta nativa do SLSsteam).
+  - Permissões de execução (`chmod +x` no Linux).
+  - Componentes opcionais (aplicação automática do emulador Goldberg ou remoção de DRM com Steamless, se ativados nas configurações).
 
 ---
 
-## Diagnostic & Verbose Output
+## Saída de diagnóstico e detalhada
 
-By default, CLI mode quiets background framework logs and prints only formatted Rich tables and status messages. Full detailed logs continue to be written to:
+Por padrão, o modo CLI silencia os logs de fundo do framework e imprime apenas as tabelas Rich formatadas e mensagens de status. Os logs completos continuam sendo gravados em:
 `~/.local/share/ACCELA/logs/assella_<timestamp>.log`
 
-To print full debug logs directly to the console during execution, pass `--verbose` or `-v`:
+Para imprimir os logs completos de depuração direto no console durante a execução, use `--verbose` ou `-v`:
 
 ```bash
 ./ASSella.AppImage -cli --verbose search "Elden"

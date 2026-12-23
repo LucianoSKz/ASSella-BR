@@ -8,93 +8,93 @@ outline: false
 <script setup>
 const Y = 'yes', N = 'no', P = 'part'
 const groups = [
-  { title: 'Downloading', rows: [
-    ['Download games with DepotDownloader', Y, Y],
-    ['Native Steam downloads (AT0-M)', N, Y, 'Steam itself downloads and updates the game'],
-    ['Delta updates', N, Y, 'Updates download only the changed parts, not the whole game'],
-    ['Auto speed tuning', N, Y, 'Finds the fastest number of parallel downloads for your connection'],
-    ['Smart depot presets & editions', P, Y, 'Platform, language and edition picked for you'],
-    ['DLC-only mode', P, Y, 'Own the base game? Add just the DLC'],
-    ['Bring your own .lua / .manifest', P, Y, 'Drag and drop, or Library → Scan for LUA'],
-    ['Branches and builds', P, Y],
-    ['Tested builds list (Voices)', N, Y, 'Recommends known-good builds for tricky games'],
-    ['Roll back to any SteamDB build', N, Y],
-    ['Pin a build', N, Y],
-    ['Works when your ISP blocks Hubcap', N, Y, 'Cloudflare worker fallback'],
-    ['Animated download progress', P, Y],
+  { title: 'Download', rows: [
+    ['Baixar jogos com o DepotDownloader', Y, Y],
+    ['Downloads nativos do Steam (AT0-M)', N, Y, 'O próprio Steam baixa e atualiza o jogo'],
+    ['Atualizações delta', N, Y, 'As atualizações baixam só as partes alteradas, não o jogo inteiro'],
+    ['Ajuste automático de velocidade', N, Y, 'Descobre o número ideal de downloads paralelos para sua conexão'],
+    ['Predefinições inteligentes de depots e edições', P, Y, 'Plataforma, idioma e edição escolhidos para você'],
+    ['Modo somente DLC', P, Y, 'Tem o jogo base? Adicione só as DLCs'],
+    ['Traga seu próprio .lua / .manifest', P, Y, 'Arraste e solte, ou Biblioteca → Procurar LUA'],
+    ['Branches e builds', P, Y],
+    ['Lista de builds testadas (Vozes)', N, Y, 'Recomenda builds confiáveis para jogos problemáticos'],
+    ['Rollback para qualquer build do SteamDB', N, Y],
+    ['Fixar uma build', N, Y],
+    ['Funciona quando sua operadora bloqueia o Hubcap', N, Y, 'Alternativa com Cloudflare worker'],
+    ['Progresso de download animado', P, Y],
   ]},
-  { title: 'Updates', rows: [
-    ['Update checks', P, Y, 'SteamCMD and Steam PICS checked in parallel'],
-    ['Update All in one click', N, Y],
-    ['Updates without Hubcap (MRC providers)', N, Y, 'AT0-M only; providers can be down, so not always reliable'],
+  { title: 'Atualizações', rows: [
+    ['Verificação de atualizações', P, Y, 'SteamCMD e Steam PICS verificados em paralelo'],
+    ['Atualizar tudo com um clique', N, Y],
+    ['Atualizações sem Hubcap (provedores de MRC)', N, Y, 'Somente AT0-M; provedores podem cair, então não é sempre confiável'],
   ]},
-  { title: 'Steam integration', rows: [
-    ['No Steam restart after installs (SLSsteam API)', P, Y, 'Games appear and disappear instantly'],
-    ['Instant uninstall', N, Y],
-    ['SLSsteam ownership tickets', N, Y, 'Import, verify and remove per game'],
-    ['Health check & one-click config fix', N, Y],
-    ['SLSsteam config fixer (ASShead)', N, Y, 'Rebuilds config.yaml on the latest template, keeping all your entries'],
-    ['Missing keys refetched automatically', N, Y, 'Keys that were missing are fetched again when Hubcap gets them'],
+  { title: 'Integração com o Steam', rows: [
+    ['Sem reiniciar o Steam após instalar (API do SLSsteam)', P, Y, 'Jogos aparecem e somem na hora'],
+    ['Desinstalação instantânea', N, Y],
+    ['Tickets de propriedade do SLSsteam', N, Y, 'Importe, verifique e remova por jogo'],
+    ['Verificação de saúde e correção de configuração em um clique', N, Y],
+    ['Corretor de configuração do SLSsteam (ASShead)', N, Y, 'Reconstrói o config.yaml no modelo mais recente, mantendo todas as suas entradas'],
+    ['Chaves ausentes buscadas de novo automaticamente', N, Y, 'Chaves que faltavam são buscadas de novo quando o Hubcap as recebe'],
   ]},
-  { title: 'Library & game page', rows: [
-    ['Library with uninstall', Y, Y],
-    ['Multi-select: update, uninstall or move many games', N, Y],
-    ['Game details page with tabs', N, Y, 'Info, Depots, Builds, Tools, Tickets'],
-    ['ProtonDB & SteamDB badges', N, Y],
-    ['SteamDB build history', N, Y, 'Direct; Byparr only as an optional fallback'],
-    ['Advanced uninstall (prefix, cloud saves)', Y, Y],
-    ['"I bought the game" clean-up', N, Y],
-    ['Workshop mods', N, Y, 'Through AT0-M (the old downloader is retired)'],
+  { title: 'Biblioteca e página do jogo', rows: [
+    ['Biblioteca com desinstalação', Y, Y],
+    ['Seleção múltipla: atualizar, desinstalar ou mover vários jogos', N, Y],
+    ['Página de detalhes do jogo com abas', N, Y, 'Info, Depots, Builds, Ferramentas, Tickets'],
+    ['Selos do ProtonDB e do SteamDB', N, Y],
+    ['Histórico de builds do SteamDB', N, Y, 'Direto; Byparr só como alternativa opcional'],
+    ['Desinstalação avançada (prefixo, saves na nuvem)', Y, Y],
+    ['Limpeza "Eu comprei o jogo"', N, Y],
+    ['Mods do Workshop', N, Y, 'Pelo AT0-M (o downloader antigo foi descontinuado)'],
   ]},
-  { title: 'Fixes & online', rows: [
+  { title: 'Correções e online', rows: [
     ['SLSonline (Fake AppID 480)', Y, Y],
-    ['Netsock & EOS proxy', N, Y],
-    ['Launcher bypass', N, Y],
-    ['Steamless & Goldberg', Y, Y, 'Downloaded only when you need them in ASSella'],
-    ['Achievements (SLScheevo)', Y, Y],
+    ['Netsock e proxy EOS', N, Y],
+    ['Bypass do launcher', N, Y],
+    ['Steamless e Goldberg', Y, Y, 'No ASSella, baixados só quando você precisa'],
+    ['Conquistas (SLScheevo)', Y, Y],
   ]},
-  { title: 'Ecosystem', rows: [
-    ['Decky plugin for Game Mode (Uran)', N, Y],
-    ['Browser button on Steam & SteamDB (Epsilon)', N, Y],
-    ['Signed, auto-updating SLSsteam plugins', N, Y],
-    ['Web UI / headless mode', N, Y],
+  { title: 'Ecossistema', rows: [
+    ['Plugin do Decky para o Modo Jogo (Uran)', N, Y],
+    ['Botão no navegador na Steam e no SteamDB (Epsilon)', N, Y],
+    ['Plugins do SLSsteam assinados e com atualização automática', N, Y],
+    ['Interface web / modo headless', N, Y],
   ]},
-  { title: 'Desktop & system', rows: [
-    ['Modern, themeable interface', P, Y],
-    ['Smaller app; extras downloaded on demand', N, Y],
-    ['Command line mode', Y, Y],
-    ['Desktop shortcuts with SteamGridDB icons', Y, Y],
-    ['accela:// links & .zip right-click (Windows)', Y, N],
-    ['Sounds & custom GIFs', Y, P],
+  { title: 'Desktop e sistema', rows: [
+    ['Interface moderna e com temas', P, Y],
+    ['App menor; extras baixados sob demanda', N, Y],
+    ['Modo linha de comando', Y, Y],
+    ['Atalhos na área de trabalho com ícones do SteamGridDB', Y, Y],
+    ['Links accela:// e menu de contexto de .zip (Windows)', Y, N],
+    ['Sons e GIFs personalizados', Y, P],
   ]},
 ]
 const highlights = [
-  { t: 'No Steam restarts, ever', d: 'ASSella talks to Steam live through the SLSsteam API. Games you install show up in Steam at once, uninstalls vanish at once, and config changes apply while Steam keeps running.', wide: true },
-  { t: 'Steam does the downloading', d: 'With AT0-M the real Steam client downloads and updates your games, like games you own.', link: '/at0m-guide' },
-  { t: 'Only what changed', d: 'Updates download just the changed parts (delta updates), and the download speed tunes itself.' },
-  { t: 'Smarter updates', d: 'SteamCMD and Steam PICS are checked side by side, and all your games update in one click.' },
-  { t: 'Any version you want', d: 'Roll back to any SteamDB build, pin it, or start from your own .lua and manifest files.', link: '/guides/downgrade' },
-  { t: 'Game Mode and browser', d: 'Uran adds games from Game Mode, Epsilon from the Steam Store and SteamDB in your browser.', link: '/uran' },
-  { t: 'Checks itself', d: 'The Health tab finds broken SLSsteam setups and fixes them in one click. Rarely used tools download only when you need them.' },
+  { t: 'Sem reiniciar o Steam, nunca', d: 'O ASSella fala com o Steam ao vivo pela API do SLSsteam. Jogos que você instala aparecem no Steam na hora, desinstalações somem na hora e mudanças de configuração valem com o Steam aberto.', wide: true },
+  { t: 'É o Steam que baixa', d: 'Com o AT0-M é o cliente do Steam que baixa e atualiza seus jogos, como se fossem jogos que você possui.', link: '/at0m-guide' },
+  { t: 'Só o que mudou', d: 'As atualizações baixam só as partes alteradas (atualizações delta), e a velocidade do download se ajusta sozinha.' },
+  { t: 'Atualizações mais inteligentes', d: 'SteamCMD e Steam PICS são verificados lado a lado, e todos os seus jogos atualizam com um clique.' },
+  { t: 'Qualquer versão que você quiser', d: 'Volte para qualquer build do SteamDB, fixe-a, ou comece a partir dos seus próprios arquivos .lua e manifest.', link: '/guides/downgrade' },
+  { t: 'Modo Jogo e navegador', d: 'O Uran adiciona jogos pelo Modo Jogo, e o Epsilon pela Steam Store e pelo SteamDB no navegador.', link: '/uran' },
+  { t: 'Se verifica sozinho', d: 'A aba Saúde encontra configurações quebradas do SLSsteam e corrige com um clique. Ferramentas raramente usadas só são baixadas quando você precisa.' },
 ]
-const icon = v => v === 'yes' ? '✓' : v === 'no' ? '—' : 'Partly'
+const icon = v => v === 'yes' ? '✓' : v === 'no' ? '—' : 'Em parte'
 </script>
 
 <div class="vs-hero">
   <div class="vs-side">
     <img src="/images/compare/accela.png" alt="ACCELA" />
     <div class="vs-name">ACCELA</div>
-    <div class="vs-sub">The original</div>
+    <div class="vs-sub">O original</div>
   </div>
   <div class="vs-mid">VS</div>
   <div class="vs-side vs-new">
     <img src="/logo.png" alt="ASSella" />
     <div class="vs-name">ASSella</div>
-    <div class="vs-sub">Built on top of it</div>
+    <div class="vs-sub">Construído em cima dele</div>
   </div>
 </div>
 
-<p class="vs-intro">ASSella is built on <b>ACCELA</b> and keeps everything that made it good. Here's what each one can do, side by side.</p>
+<p class="vs-intro">O ASSella é construído em cima do <b>ACCELA</b> e mantém tudo o que fez ele ser bom. Veja o que cada um faz, lado a lado.</p>
 
 <div class="vs-hl">
   <component :is="h.link ? 'a' : 'div'" v-for="h in highlights" :key="h.t" :class="['vs-card', { 'vs-wide': h.wide }]" :href="h.link">
@@ -103,9 +103,9 @@ const icon = v => v === 'yes' ? '✓' : v === 'no' ? '—' : 'Partly'
   </component>
 </div>
 
-<h2 class="vs-h2">Feature by feature</h2>
+<h2 class="vs-h2">Recurso por recurso</h2>
 
-<div class="vs-legend"><span><b class="yes">✓</b> Yes</span><span><b class="part pill">Partly</b> In part</span><span><b class="no">—</b> No</span></div>
+<div class="vs-legend"><span><b class="yes">✓</b> Sim</span><span><b class="part pill">Em parte</b> Parcialmente</span><span><b class="no">—</b> Não</span></div>
 
 <div v-for="g in groups" :key="g.title" class="vs-group">
   <div class="vs-head"><span>{{ g.title }}</span><span>ACCELA</span><span>ASSella</span></div>
@@ -156,21 +156,21 @@ a.vs-card:hover { border-color:var(--vp-c-brand-1); transform:translateY(-2px); 
 }
 </style>
 
-## Moving from ACCELA
+## Migrando do ACCELA
 
-Moving over is painless, because ASSella reads the same places ACCELA used:
+A migração é tranquila, porque o ASSella lê os mesmos lugares que o ACCELA usava:
 
-- **Settings** (API keys, colours, download folder): ASSella uses ACCELA's settings file, so everything carries over.
-- **Downloaded games:** the same Steam libraries and the same `~/.local/share/ACCELA` data folder, so your library shows up straight away.
-- **Manifests and keys:** ACCELA's cached manifest bundles are moved from `morrenus_manifests/` to `hubcap_manifests/` on first start. Your SLSsteam `config.yaml` (depots and decryption keys) is kept as it is.
+- **Configurações** (chaves de API, cores, pasta de download): o ASSella usa o arquivo de configurações do ACCELA, então tudo vem junto.
+- **Jogos baixados:** as mesmas bibliotecas do Steam e a mesma pasta de dados `~/.local/share/ACCELA`, então sua biblioteca aparece na hora.
+- **Manifestos e chaves:** os pacotes de manifestos em cache do ACCELA são movidos de `morrenus_manifests/` para `hubcap_manifests/` na primeira inicialização. Seu `config.yaml` do SLSsteam (depots e chaves de descriptografia) fica como está.
 
-**To switch:**
+**Para trocar:**
 
-1. Close ACCELA.
-2. Install ASSella ([Installation Guide](/install)).
-3. Open it. Your games and settings are already there.
-4. Optional: turn on [AT0-M](/at0m-guide) so Steam downloads and updates games for you.
+1. Feche o ACCELA.
+2. Instale o ASSella ([Guia de instalação](/install)).
+3. Abra-o. Seus jogos e configurações já estão lá.
+4. Opcional: ative o [AT0-M](/at0m-guide) para que o Steam baixe e atualize os jogos para você.
 
-::: tip What ASSella doesn't have (yet)
-ACCELA's `accela://` links and `.zip` right-click menu on Windows, and its sound effects, aren't in ASSella yet. If you rely on one of these, keep ACCELA around for it. Both apps can be installed side by side.
+::: tip O que o ASSella ainda não tem
+Os links `accela://` e o menu de contexto de `.zip` no Windows do ACCELA, além dos efeitos sonoros, ainda não estão no ASSella. Se você depende de um deles, mantenha o ACCELA por perto. Os dois apps podem ficar instalados lado a lado.
 :::

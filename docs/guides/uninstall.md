@@ -1,39 +1,39 @@
-# Uninstall a Game
+# Desinstalar um jogo
 
-Open the game ([Game Details](/game-details)) → **Info** tab → **Uninstall**. You get two choices: **Standard** and **Advanced**.
+Abra o jogo ([Detalhes do jogo](/game-details)) → aba **Info** → **Desinstalar**. Você tem duas opções: **Padrão** e **Avançado**.
 
-## Standard uninstall
+## Desinstalação padrão
 
-The quick, safe option. It removes:
+A opção rápida e segura. Ela remove:
 
-- the **game folder**,
-- Steam's **app manifest** (`appmanifest_<appid>.acf`), so Steam forgets the install,
-- the game's entries in SLSsteam's **config** (apps, depots, keys, Fake AppID, launch options, tokens). This is skipped for depots other games share.
-- for AT0-M games, its entry in the AT0-M library.
+- a **pasta do jogo**,
+- o **manifesto do app** do Steam (`appmanifest_<appid>.acf`), para o Steam esquecer a instalação,
+- as entradas do jogo na **configuração** do SLSsteam (apps, depots, chaves, Fake AppID, opções de inicialização, tokens). Isso é pulado para depots compartilhados com outros jogos.
+- nos jogos AT0-M, a entrada dele na biblioteca do AT0-M.
 
-It **keeps** your Proton prefix (Windows saves) and Steam Cloud saves, so a reinstall later picks up where you left off.
+Ela **mantém** o prefixo do Proton (saves do Windows) e os saves do Steam Cloud, para que uma reinstalação depois continue de onde você parou.
 
-For a **DLC-only** game, Standard removes just the DLC it added and leaves the base game alone.
+Para um jogo em modo **somente DLC**, o Padrão remove apenas as DLCs adicionadas e deixa o jogo base intacto.
 
-## Advanced uninstall
+## Desinstalação avançada
 
-![Advanced uninstall](/images/guide/uninstall-advanced.png)
+![Desinstalação avançada](/images/guide/uninstall-advanced.png)
 
-Choose exactly what goes:
+Escolha exatamente o que sai:
 
-| Option | What it does |
+| Opção | O que faz |
 | :--- | :--- |
-| **I bought the game** | Keeps the game files, saves and prefix. It only removes ASSella's SLSsteam integration (config entries, tokens, EOS proxy, Goldberg), so the game runs as a normal Steam purchase. Use this after buying a game you'd been playing. |
-| **Remove Proton prefix (has Windows saves)** | Also deletes `compatdata/<appid>`: the game's Windows environment, including save games stored in *Documents* / *AppData*. |
-| **Remove local cloud saves** | Also deletes your local copy of the game's Steam Cloud saves in `userdata`. |
+| **Eu comprei o jogo** | Mantém os arquivos, os saves e o prefixo. Remove apenas a integração do ASSella com o SLSsteam (entradas de configuração, tokens, proxy EOS, Goldberg), para o jogo rodar como uma compra normal do Steam. Use depois de comprar um jogo que você vinha jogando. |
+| **Remover prefixo do Proton (tem saves do Windows)** | Também apaga `compatdata/<appid>`: o ambiente Windows do jogo, incluindo os saves guardados em *Documentos* / *AppData*. |
+| **Remover saves locais do Steam Cloud** | Também apaga sua cópia local dos saves do Steam Cloud do jogo, em `userdata`. |
 
-Then **Confirm Uninstall**. ASSella lists exactly what will be deleted before anything happens.
+Depois clique em **Confirmar desinstalação**. O ASSella lista exatamente o que será apagado antes de fazer qualquer coisa.
 
-## ASSella way vs AT0-M way
+## Jeito ASSella vs. jeito AT0-M
 
-- **ASSella games:** ASSella deletes the files itself.
-- **AT0-M games:** ASSella removes the files and the config entries. Steam then sees the game as uninstalled and doesn't download it again.
+- **Jogos do ASSella:** o próprio ASSella apaga os arquivos.
+- **Jogos AT0-M:** o ASSella remove os arquivos e as entradas de configuração. O Steam então vê o jogo como não instalado e não o baixa de novo.
 
 ::: warning Saves
-Deleted saves can't be restored. If you might come back to a game, leave the prefix and cloud saves options unticked.
+Saves apagados não podem ser recuperados. Se for possível que você volte a jogar, deixe as opções de prefixo e de saves da nuvem desmarcadas.
 :::

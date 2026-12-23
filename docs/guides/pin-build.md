@@ -1,30 +1,30 @@
-# Pin a Build
+# Fixar uma build
 
-**Pinning** freezes a game on the version you have now. Use it when an update would break your mods, or after you [downgraded](/guides/downgrade) a game.
+**Fixar** congela um jogo na versão que você tem agora. Use quando uma atualização quebraria seus mods, ou depois de fazer [downgrade](/guides/downgrade) de um jogo.
 
-Turn it on with **Pin Build** on the game's [Info tab](/game-details#info). The tile shows **Active** while the game is pinned. A rollback pins the game for you.
+Ative com **Fixar build** na [aba Info](/game-details#info) do jogo. O bloco mostra **Ativo** enquanto o jogo está fixado. Um rollback fixa o jogo para você.
 
-## ASSella-managed games
+## Jogos gerenciados pelo ASSella
 
-- ASSella treats the game as **up to date**, whatever new builds exist.
-- It's taken out of **Update All** (the Update-All tile switches to *Exclude* and locks).
-- ASSella keeps a copy of the current version's manifest bundle (`accela_fetch_<appid>_build_<build>.zip`), so it can **Verify Pinned Build** later, even after newer versions come out.
+- O ASSella trata o jogo como **atualizado**, sejam quais forem as builds novas.
+- Ele sai do **Atualizar tudo** (o bloco de Atualizar tudo muda para *Excluir* e fica bloqueado).
+- O ASSella guarda uma cópia do pacote de manifestos da versão atual (`accela_fetch_<appid>_build_<build>.zip`), para poder fazer **Verificar build fixada** depois, mesmo depois de saírem versões mais novas.
 
-Turn **Pin Build** off to let updates through again. The game rejoins Update All.
+Desligue **Fixar build** para permitir atualizações de novo. O jogo volta para o Atualizar tudo.
 
-## AT0-M games
+## Jogos AT0-M
 
-Steam updates AT0-M games itself, so pinning has to stop *Steam*:
+É o Steam que atualiza os jogos do AT0-M, então a fixação precisa barrar o *Steam*:
 
-- ASSella writes the game's current depot versions into the **`ManifestIds`** section of SLSsteam's `config.yaml`.
-- SLSsteam then makes Steam ask for exactly those versions, so Steam has nothing new to download.
+- O ASSella grava as versões atuais dos depots do jogo na seção **`ManifestIds`** do `config.yaml` do SLSsteam.
+- O SLSsteam então faz o Steam pedir exatamente aquelas versões, e o Steam não tem nada novo para baixar.
 
-Turn **Pin Build** off to remove those `ManifestIds` lines. Steam then updates the game normally on its next check.
+Desligue **Fixar build** para remover essas linhas de `ManifestIds`. O Steam volta a atualizar o jogo normalmente na próxima verificação.
 
-::: tip DLC-only games
-Pinning a game where you only add DLC is rarely needed and can stop DLC tracking. ASSella asks before it does it.
+::: tip Jogos somente DLC
+Fixar um jogo em que você só adiciona DLCs raramente é necessário e pode impedir o rastreamento de DLCs. O ASSella pergunta antes de fazer isso.
 :::
 
-::: tip Moving a pinned game
-When you move a pinned game to AT0-M, ASSella carries the pin over as `ManifestIds`, so the game stays on its version. **Update All**'s "move to AT0-M" batch skips pinned games on purpose.
+::: tip Mover um jogo fixado
+Quando você move um jogo fixado para o AT0-M, o ASSella leva a fixação junto como `ManifestIds`, então o jogo continua na sua versão. O lote "mover para AT0-M" do **Atualizar tudo** pula jogos fixados de propósito.
 :::

@@ -3,35 +3,35 @@ layout: home
 
 hero:
   name: "ASSella"
-  text: "Make linux great again"
-  tagline: "Depotdownloader made with AI on steroids."
+  text: "Torne o Linux incrível de novo"
+  tagline: "DepotDownloader feito com IA em esteroides."
   image:
     src: /logo.png
-    alt: ASSella Logo
+    alt: Logo do ASSella
   actions:
     - theme: brand
-      text: Installation Guide
+      text: Guia de instalação
       link: /install
     - theme: alt
-      text: Uran (Decky Plugin)
+      text: Uran (Plugin do Decky)
       link: /uran
     - theme: alt
-      text: Epsilon (Browser Bridge)
+      text: Epsilon (Ponte do navegador)
       link: /epsilon
     - theme: alt
-      text: Why ASSella when I have ACCELA?
+      text: Por que o ASSella se eu tenho o ACCELA?
       link: /compare
 ---
 
-## Quick Install
+## Instalação rápida
 
-To install ASSella-BR directly on Steam Deck or Linux terminal:
+Para instalar o ASSella-BR direto no Steam Deck ou no terminal do Linux:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install.sh | bash
 ```
 
-Read the full step-by-step setup in the [Installation Guide](/install).
+Veja o passo a passo completo no [Guia de instalação](/install).
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
@@ -126,7 +126,7 @@ onUnmounted(() => {
 </script>
 
 <div class="testers-section">
-  <p class="testers-title">Special thanks to early testers &amp; contributors</p>
+  <p class="testers-title">Agradecimentos especiais aos primeiros testadores e contribuidores</p>
   <div class="testers-cloud">
     <div
       v-for="(slot, i) in slots"

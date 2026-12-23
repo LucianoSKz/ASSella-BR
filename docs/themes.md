@@ -1,45 +1,45 @@
-# Custom Themes Guide for ASSella
+# Guia de temas personalizados do ASSella
 
-ASSella 3.0 supports custom, user-defined themes loaded directly from your personal configuration directory. You can customize the accent color, background color, background wallpaper, and themed checkbox/table indicator icons.
+O ASSella 3.0 suporta temas personalizados definidos pelo usuário, carregados diretamente do seu diretório de configuração pessoal. Você pode personalizar a cor de destaque, a cor de fundo, o papel de parede de fundo e os ícones de indicador de caixa de seleção/tabela do tema.
 
 ---
 
-## 1. Where to Place Your Theme Files
+## 1. Onde colocar os arquivos do tema
 
-All custom themes and associated assets live in:
+Todos os temas personalizados e os assets associados ficam em:
 
 ```text
 ~/.local/share/ACCELA/themes/
 ```
 
-> **Note:** If this directory does not exist yet, ASSella will automatically generate it on first launch, complete with an `example_theme.json.template` file. You can also create it manually with:
+> **Nota:** Se este diretório ainda não existir, o ASSella o cria automaticamente na primeira inicialização, com um arquivo `example_theme.json.template` de exemplo. Você também pode criá-lo manualmente com:
 > ```bash
 > mkdir -p ~/.local/share/ACCELA/themes
 > ```
 
 ---
 
-## 2. Theme JSON Structure
+## 2. Estrutura do JSON do tema
 
-Each theme is a separate `.json` file placed in the `themes/` folder (e.g. `~/.local/share/ACCELA/themes/cyberpunk.json`).
+Cada tema é um arquivo `.json` separado dentro da pasta `themes/` (ex.: `~/.local/share/ACCELA/themes/cyberpunk.json`).
 
-### Key Properties
+### Propriedades principais
 
-| Property | Type | Required? | Description |
+| Propriedade | Tipo | Obrigatória? | Descrição |
 | :--- | :--- | :--- | :--- |
-| `id` | `string` | Recommended | Unique internal identifier (lowercase alphanumeric, e.g. `"cyberpunk"`). |
-| `name` | `string` | **Yes** | Display name shown in ASSella's Theme dropdown in Settings. |
-| `accent_color` | `string` | **Yes** | Hex color (`#RRGGBB`) used for buttons, active tabs, highlights, and borders. |
-| `background_color`| `string` | **Yes** | Hex color (`#RRGGBB`) used as base window and panel background. |
-| `background_image`| `string` | *Optional* | Image filename (PNG/JPG) relative to `themes/` or an absolute path. |
-| `checkbox_unlit` | `string` | *Optional* | Icon (PNG/SVG) displayed for **unchecked** checkboxes and table items. |
-| `checkbox_lit` | `string` | *Optional* | Icon (PNG/SVG) displayed for **checked** checkboxes and table items. |
+| `id` | `string` | Recomendada | Identificador interno único (alfanumérico minúsculo, ex.: `"cyberpunk"`). |
+| `name` | `string` | **Sim** | Nome exibido no menu suspenso de temas do ASSella, em Configurações. |
+| `accent_color` | `string` | **Sim** | Cor hexadecimal (`#RRGGBB`) usada em botões, abas ativas, destaques e bordas. |
+| `background_color`| `string` | **Sim** | Cor hexadecimal (`#RRGGBB`) usada como fundo base da janela e dos painéis. |
+| `background_image`| `string` | *Opcional* | Nome do arquivo de imagem (PNG/JPG) relativo a `themes/` ou um caminho absoluto. |
+| `checkbox_unlit` | `string` | *Opcional* | Ícone (PNG/SVG) exibido nas caixas de seleção e itens de tabela **desmarcados**. |
+| `checkbox_lit` | `string` | *Opcional* | Ícone (PNG/SVG) exibido nas caixas de seleção e itens de tabela **marcados**. |
 
 ---
 
-## 3. Examples
+## 3. Exemplos
 
-### A. Minimal Theme (`minimal_purple.json`)
+### A. Tema mínimo (`minimal_purple.json`)
 
 ```json
 {
@@ -50,7 +50,7 @@ Each theme is a separate `.json` file placed in the `themes/` folder (e.g. `~/.l
 }
 ```
 
-### B. Complete Theme with Wallpaper & Custom Indicators (`halloween_custom.json`)
+### B. Tema completo com papel de parede e indicadores personalizados (`halloween_custom.json`)
 
 ```json
 {
@@ -64,7 +64,7 @@ Each theme is a separate `.json` file placed in the `themes/` folder (e.g. `~/.l
 }
 ```
 
-Directory structure for this theme:
+Estrutura de diretório deste tema:
 ```text
 ~/.local/share/ACCELA/themes/
 ├── halloween_custom.json
@@ -75,29 +75,29 @@ Directory structure for this theme:
 
 ---
 
-## 4. How Material You & Pastel Color Utilities Work
+## 4. Como o Material You e os utilitários de cor pastel funcionam
 
-You don't need to specify every shade of every UI element. ASSella's built-in **Material You color engine** automatically calculates:
-- **Surface & Container Tones:** Generates softened surface tints derived from your `accent_color` and `background_color`.
-- **Selected Row Backgrounds:** Deep muted container shades so text remains crisp and readable.
-- **Hover & Focus States:** Dynamic translucency values based on RGB decomposition.
-- **Semantic Badges:** Harmonized pastel indicators for status messages (e.g. pastel sage green for `Verify Files` / `Validated`, warm amber for `Update Available`).
-
----
-
-## 5. Themed Checkbox & Indicator Guidelines
-
-When providing `checkbox_unlit` and `checkbox_lit`:
-- **Recommended Size:** 16×16 to 32×32 pixels (PNG with alpha channel transparency or SVG).
-- **Design Tip:** High-contrast silhouettes work best (e.g. an outline or silhouette for `unlit`, and a bright, illuminated graphic for `lit`).
-- If omitted, ASSella will automatically use sleek rounded geometric indicators styled with your theme's `accent_color`.
+Você não precisa especificar cada tom de cada elemento da interface. O **motor de cores Material You** embutido no ASSella calcula automaticamente:
+- **Tons de superfície e contêiner:** gera tintas suaves de superfície derivadas do seu `accent_color` e `background_color`.
+- **Fundo de linhas selecionadas:** tons profundos e suaves de contêiner para o texto continuar nítido e legível.
+- **Estados de foco e hover:** valores dinâmicos de translucidez baseados na decomposição RGB.
+- **Selos semânticos:** indicadores pastel harmonizados para mensagens de status (ex.: verde sálvia pastel para `Verificar arquivos` / `Validado`, âmbar quente para `Atualização disponível`).
 
 ---
 
-## 6. How to Apply Your Theme in ASSella
+## 5. Diretrizes para caixas de seleção e indicadores temáticos
 
-1. Drop your `.json` file and any accompanying image files into `~/.local/share/ACCELA/themes/`.
-2. Open **ASSella**.
-3. Go to **Settings** (`Ctrl+S` or Gear icon) → **Style** tab.
-4. In the **Theme Preset** dropdown, your new theme will appear with its custom name.
-5. Select it — your color palette, wallpaper, and indicators will apply immediately!
+Ao fornecer `checkbox_unlit` e `checkbox_lit`:
+- **Tamanho recomendado:** 16×16 a 32×32 pixels (PNG com canal alfa ou SVG).
+- **Dica de design:** silhuetas com alto contraste funcionam melhor (ex.: um contorno ou silhueta para `unlit`, e um gráfico brilhante e iluminado para `lit`).
+- Se omitidos, o ASSella usa automaticamente indicadores geométricos arredondados elegantes, estilizados com a cor `accent_color` do seu tema.
+
+---
+
+## 6. Como aplicar seu tema no ASSella
+
+1. Coloque seu arquivo `.json` e quaisquer imagens que o acompanham em `~/.local/share/ACCELA/themes/`.
+2. Abra o **ASSella**.
+3. Vá em **Configurações** (`Ctrl+S` ou o ícone de engrenagem) → aba **Estilo**.
+4. No menu suspenso **Predefinição de tema**, seu novo tema aparece com o nome personalizado.
+5. Selecione-o — sua paleta de cores, papel de parede e indicadores são aplicados na hora!

@@ -1,29 +1,29 @@
-# Launcher Bypass
+# Bypass do launcher
 
-Some games start a separate **launcher** first (a publisher's own launcher, a "Play" window, an account login). Those launchers often break under SLSsteam, or simply get in the way. **Launcher Bypass** makes Steam start the game's real program directly and skip the launcher.
+Alguns jogos iniciam primeiro um **launcher** separado (o launcher da publisher, uma janela de "Jogar", um login de conta). Esses launchers muitas vezes quebram com o SLSsteam, ou simplesmente atrapalham. O **Bypass do launcher** faz o Steam iniciar o programa real do jogo diretamente, pulando o launcher.
 
-::: danger This needs a crack
-Skipping the launcher only works if the game itself runs without it. Many launchers handle DRM or online logins, so the game's own `.exe` refuses to start without them. In that case, the bypass only works if the game's executable is **cracked** (patched to run without its launcher/DRM). ASSella doesn't provide cracks. Bypassing DRM is illegal in many countries, so make sure you know the rules where you live.
+::: danger Isso exige um crack
+Pular o launcher só funciona se o jogo rodar sem ele. Muitos launchers cuidam de DRM ou de login online, então o `.exe` do próprio jogo se recusa a iniciar sem eles. Nesse caso, o bypass só funciona se o executável do jogo estiver **crackeado** (modificado para rodar sem o launcher/DRM). O ASSella não fornece cracks. Burlar DRM é ilegal em muitos países, então confira as regras do seu país.
 :::
 
-## How to set it up
+## Como configurar
 
-1. Open the game ([Game Details](/game-details)) → **Info** tab.
-2. Under **Online**, click **Bypass**.
-3. Pick the real game executable. **Root Executables** (in the game's main folder) are usually right; launchers often live in a subfolder.
+1. Abra o jogo ([Detalhes do jogo](/game-details)) → aba **Info**.
+2. Em **Online**, clique em **Bypass**.
+3. Escolha o executável real do jogo. Os **executáveis da raiz** (na pasta principal do jogo) normalmente são o certo; os launchers costumam ficar em uma subpasta.
 
-   ![Launcher bypass picker](/images/guide/bypass-picker.png)
+   ![Seletor de bypass do launcher](/images/guide/bypass-picker.png)
 
-4. Press **Select**, then start the game from Steam as usual.
+4. Clique em **Selecionar** e inicie o jogo pelo Steam como de costume.
 
-To change or remove it, click **Bypass** again: pick another file, or **Clear Bypass**.
+Para trocar ou remover, clique em **Bypass** de novo: escolha outro arquivo ou use **Limpar bypass**.
 
-## What happens underneath
+## O que acontece por baixo
 
-ASSella adds a **launch option** for the game to SLSsteam's `config.yaml`. When Steam starts the game, that launch option swaps the launcher for the program you picked. It works the same for Proton (Windows) games and native ones. Nothing in the game folder changes, so clearing the bypass fully undoes it.
+O ASSella adiciona uma **opção de inicialização** do jogo ao `config.yaml` do SLSsteam. Quando o Steam inicia o jogo, essa opção troca o launcher pelo programa que você escolheu. Funciona igual em jogos do Proton (Windows) e nativos. Nada na pasta do jogo é alterado, então limpar o bypass desfaz tudo por completo.
 
-## Things to know
+## Coisas para saber
 
-- **Bypass and Netsock can't be on together.** Both use the game's launch options; turn one off before using the other.
-- Works for both ASSella and AT0-M games.
-- If the game shows a black screen or closes right away, you probably picked the wrong file, or the game needs its launcher (see the warning above). Try another executable or clear the bypass.
+- **Bypass e Netsock não podem ficar ligados juntos.** Os dois usam as opções de inicialização do jogo; desligue um antes de usar o outro.
+- Funciona em jogos do ASSella e do AT0-M.
+- Se o jogo mostrar tela preta ou fechar na hora, provavelmente você escolheu o arquivo errado, ou o jogo precisa do launcher (veja o aviso acima). Tente outro executável ou limpe o bypass.

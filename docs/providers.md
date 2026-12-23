@@ -1,94 +1,94 @@
-# Manifest & key providers
+# Provedores de manifestos e chaves
 
-Assella fetches Steam manifests and depot keys through a pluggable backend. A
-provider declares what it can do with `Capability` flags, and the facade routes
-each operation to a provider that can serve it.
+O ASSella busca manifestos do Steam e chaves de depots através de um backend plugável. Cada
+provedor declara o que sabe fazer com flags de `Capability`, e a fachada direciona
+cada operação para um provedor que possa atendê-la.
 
-Bundle downloads use the provider selected in Settings, and that selection is
-**strict**: an error from it is reported to the user rather than silently
-answered by a different backend. The automatic fallback chain still serves the
-read-only aggregations (contents, health, account stats, search, depot-key
-index) and the manual `auto` value, which no UI writes.
+Os downloads de pacote (bundle) usam o provedor selecionado nas Configurações, e essa escolha é
+**estrita**: um erro dele é reportado ao usuário em vez de ser respondido em silêncio por outro
+backend. A cadeia automática de alternativas continua atendendo as agregações somente leitura
+(contents, health, account stats, search, depot-key
+index) e o valor manual `auto`, que nenhuma interface grava.
 
-`core.morrenus_api` is now a **compatibility shim** that re-exports
-`core.manifest_provider`; every existing call site keeps working unchanged. New
-code should import `core.manifest_provider`.
+`core.morrenus_api` agora é um **shim de compatibilidade** que reexporta
+`core.manifest_provider`; todos os pontos de chamada existentes continuam funcionando sem mudança. Código novo
+deve importar `core.manifest_provider`.
 
-## Layers
+## Camadas
 
-- `core/providers/base.py` — `Capability`, `ManifestProvider`, typed errors,
-  `normalize_bundle()` (flattens nested ZIPs into the canonical layout).
-- `core/providers/registry.py` — provider registration and capability lookup.
-- `core/providers/hubcap_impl.py` — Hubcap HTTP client (the old
-  `core.morrenus_api` internals).
-- `core/providers/hubcap.py` — Hubcap provider adapter.
-- `core/providers/vapor.py` — local at0-m engine (free single manifest by GID).
+- `core/providers/base.py` — `Capability`, `ManifestProvider`, erros tipados,
+  `normalize_bundle()` (achata ZIPs aninhados no layout canônico).
+- `core/providers/registry.py` — registro de provedores e consulta de capacidades.
+- `core/providers/hubcap_impl.py` — cliente HTTP do Hubcap (o antigo
+  interior do `core.morrenus_api`).
+- `core/providers/hubcap.py` — adaptador do provedor Hubcap.
+- `core/providers/vapor.py` — motor local at0-m (um manifesto grátis por GID).
 - `core/providers/ryuu.py` — Ryuu's Manifests.
-- `core/providers/luatools.py` — LuaTools (Luie) + optional Sushi fallback.
-- `core/manifest_provider.py` — facade: selection, canonical cache
-  paths, branch selection, capability aggregation.
-- `utils/isp_bypass.py` — Hubcap's transport: `execute_provider_request(...)`
-  (domain/rate-limit parameterized); `execute_hubcap_request` is the
-  Hubcap-preserving wrapper.
-- `utils/kuroko/` — the Stealth transport: `stealth_http_request(...)` routes
-  Ryuu/LuaTools traffic through WARP/WireGuard/custom proxies and enforces the
-  provider's declared `rate_limit`.
+- `core/providers/luatools.py` — LuaTools (Luie) + fallback opcional do Sushi.
+- `core/manifest_provider.py` — fachada: seleção, caminhos canônicos de cache,
+  seleção de branch, agregação de capacidades.
+- `utils/isp_bypass.py` — transporte do Hubcap: `execute_provider_request(...)`
+  (domínio/limite de taxa parametrizados); `execute_hubcap_request` é o
+  embrulho que preserva o comportamento do Hubcap.
+- `utils/kuroko/` — o transporte Stealth: `stealth_http_request(...)` roteia o tráfego
+  do Ryuu/LuaTools por WARP/WireGuard/proxies personalizados e aplica o
+  `rate_limit` declarado pelo provedor.
 
-## Capability matrix (verified)
+## Matriz de capacidades (verificada)
 
-| Capability | vapor | hubcap | ryuu | luatools |
+| Capacidade | vapor | hubcap | ryuu | luatools |
 |---|---|---|---|---|
 | `SINGLE_MANIFEST` | ✅ | ✅ | ❌ | ❌ |
 | `BUNDLE_DOWNLOAD` | ❌ | ✅ | ✅ | ✅ |
 | `NATIVE_BRANCH` | n/a | ❌ | ✅ | ❌ |
-| `CONTENTS` | ❌ | ✅ | ❌ (derived from ZIP) | ❌ (derived from ZIP) |
+| `CONTENTS` | ❌ | ✅ | ❌ (derivado do ZIP) | ❌ (derivado do ZIP) |
 | `DEPOT_KEY_INDEX` | ❌ | ✅ | ❌ | ❌ |
-| `SEARCH` | ❌ | ✅ | ❌ (optional local `ryuu_games.json`) | ❌ |
+| `SEARCH` | ❌ | ✅ | ❌ (`ryuu_games.json` local opcional) | ❌ |
 | `ACCOUNT_STATS` | ❌ | ✅ | ❌ | ❌ |
 | `HEALTH` | ❌ | ✅ | ✅ | ✅ |
 | `REQUEST_MISSING` | ❌ | ❌ | ✅ | ❌ |
 
-## Selection & strictness
+## Seleção e estritividade
 
-- Setting `manifest_bundle_provider` (Settings → Providers):
-  `hubcap` (default), `ryuu`, or `luatools`.
-- Selection is strict: the chosen provider serves every bundle, and its errors
-  are surfaced instead of retried against another provider. No UI writes `auto`.
-- The fallback chain applies to the read-only aggregations above and to a
-  hand-set `auto`.
-- Single manifests always try the local Vapor engine first, then Hubcap.
-- Bundles without a provider `/contents` endpoint derive contents from the cached
-  ZIP; with no search provider, search falls back to Steam Community SearchApps.
+- Configuração `manifest_bundle_provider` (Configurações → Provedores):
+  `hubcap` (padrão), `ryuu` ou `luatools`.
+- A seleção é estrita: o provedor escolhido atende todos os pacotes, e os erros dele
+  aparecem para o usuário em vez de serem tentados de novo em outro provedor. Nenhuma interface grava `auto`.
+- A cadeia de alternativas vale para as agregações somente leitura acima e para um
+  `auto` definido à mão.
+- Manifestos avulsos sempre tentam primeiro o motor local Vapor e depois o Hubcap.
+- Pacotes de provedores sem endpoint `/contents` derivam o conteúdo do ZIP em cache;
+  sem provedor de busca, a pesquisa recorre ao Steam Community SearchApps.
 
-## Ryuu notes (verified 2026-11-27)
+## Notas do Ryuu (verificadas em 2026-11-27)
 
-- Base URL `https://generator.ryuu.lol`; auth via `X-Auth-Key`
-  (`ryuu_auth_key`, permanent code from `/login`).
-- `GET /api/download/{appid}` returns a ZIP with `{appid}.lua` and flat
-  `{depot}_{gid}.manifest` members — already canonical, no adapter needed.
-  `file_type=manifest` is identical; `file_type=lua` returns the lua as text.
-- Branch bundles are native: `?branch=<name>` returns a canonical branch ZIP.
-  **Never send `branch=public`** — it 404s ("Game not found").
-- Downloads work anonymously; an invalid/expired key must not block them, so the
-  client retries once without the header on 401/403. `/request*` require the key.
-- `/api/manifest-keys` is 403 even with a valid key → no depot-key index.
-- Rate limiting is tight (~5 burst → HTTP 429). Requests go through the Stealth
-  transport, which enforces the declared `(1, 5s)` ceiling per host; the provider
-  adds a 60s cooldown after a 429.
-- No search, quota/stats, or per-depot generate endpoint.
+- URL base `https://generator.ryuu.lol`; autenticação via `X-Auth-Key`
+  (`ryuu_auth_key`, código permanente obtido em `/login`).
+- `GET /api/download/{appid}` retorna um ZIP com `{appid}.lua` e membros planos
+  `{depot}_{gid}.manifest` — já no formato canônico, sem adaptador.
+  `file_type=manifest` é idêntico; `file_type=lua` retorna o lua como texto.
+- Pacotes de branch são nativos: `?branch=<name>` retorna um ZIP canônico do branch.
+  **Nunca envie `branch=public`** — isso dá 404 ("Game not found").
+- Os downloads funcionam de forma anônima; uma chave inválida/expirada não pode bloqueá-los, então
+  o cliente tenta mais uma vez sem o cabeçalho em 401/403. `/request*` exigem a chave.
+- `/api/manifest-keys` dá 403 mesmo com chave válida → não há índice de chaves de depots.
+- O limite de taxa é rígido (~5 requisições de rajada → HTTP 429). As requisições passam pelo transporte Stealth,
+  que aplica o teto declarado de `(1, 5s)` por host; o provedor
+  adiciona um intervalo de espera de 60s após um 429.
+- Sem busca, cota/estatísticas ou endpoint de geração por depot.
 
-## Adding a provider
+## Adicionando um provedor
 
-1. Subclass `ManifestProvider` in `core/providers/<name>.py`.
+1. Crie uma subclasse de `ManifestProvider` em `core/providers/<name>.py`.
 2. Declare `meta = ProviderMeta(id=..., label=..., capabilities=frozenset({...}))`.
-3. Implement only the methods for the declared capabilities. Defaults raise
-   `CapabilityNotSupported`, which the facade treats as "try the next provider".
-4. Declare `rate_limit = (requests, per_seconds)` if the endpoint is
-   rate-limited, and send requests through
-   `utils.kuroko.stealth_http_request(..., rate_limit=...)` so the Stealth proxy
-   and pacing apply. (`utils.isp_bypass.execute_provider_request` is the
-   alternative transport, the one Hubcap uses.)
-5. Register it in `core/providers/__init__.py::register_builtins`.
-6. Add credentials under a new setting and extend `utils/logger.py` redaction.
-7. Add a script under `scripts/test_*.py` that exercises it with fakes — no
-   network in CI.
+3. Implemente só os métodos das capacidades declaradas. Os padrões levantam
+   `CapabilityNotSupported`, que a fachada trata como "tente o próximo provedor".
+4. Declare `rate_limit = (requests, per_seconds)` se o endpoint tiver limite de
+   taxa, e envie as requisições por
+   `utils.kuroko.stealth_http_request(..., rate_limit=...)` para que o proxy Stealth
+   e o ritmo sejam aplicados. (`utils.isp_bypass.execute_provider_request` é o
+   transporte alternativo, o que o Hubcap usa.)
+5. Registre em `core/providers/__init__.py::register_builtins`.
+6. Adicione as credenciais em uma nova configuração e estenda a ocultação de dados em `utils/logger.py`.
+7. Adicione um script em `scripts/test_*.py` que o exercite com fakes — sem
+   rede na CI.

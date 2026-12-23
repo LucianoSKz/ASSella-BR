@@ -1,100 +1,100 @@
-# Steam Stuck on Loading Screen in Game Mode? (TTY Recovery Guide)
+# Steam preso na tela de carregamento no Modo Jogo? (Guia de recuperação pelo TTY)
 
-If your Steam keeps restarting or never makes it into Game Mode, and you've been using SLSsteam, the odds are good that SLSsteam is what broke it. It happens, it's fixable, and you won't lose your games.
+Se o seu Steam não para de reiniciar ou nunca entra no Modo Jogo, e você tem usado o SLSsteam, as chances são grandes de que o SLSsteam seja o culpado. Acontece, tem conserto, e você não vai perder seus jogos.
 
-You just can't fix it from Game Mode, because Game Mode is the thing that's stuck. We'll use a plain text terminal (called a **TTY**) instead, and it's easier than it sounds.
+Só que você não consegue consertar pelo Modo Jogo, porque o Modo Jogo é justamente o que está travado. Vamos usar um terminal de texto simples (chamado de **TTY**), e é mais fácil do que parece.
 
 ---
 
-## Step 1: Get a Keyboard
+## Passo 1: Arranje um teclado
 
-You'll need to type a few commands, so plug in a USB keyboard.
+Você vai precisar digitar alguns comandos, então conecte um teclado USB.
 
-::: tip SSH Alternative
-You can also **SSH** into the Steam Deck or PC from another computer or mobile device if you configured SSH beforehand. If connected via SSH, you can skip Step 2 and jump straight to [Step 3](#step-3-quick-fix-boot-to-desktop-mode-steamos).
+::: tip Alternativa via SSH
+Você também pode entrar por **SSH** no Steam Deck ou no PC a partir de outro computador ou dispositivo móvel, se tiver configurado SSH antes. Se estiver conectado por SSH, pule o Passo 2 e vá direto para o [Passo 3](#step-3-quick-fix-boot-to-desktop-mode-steamos).
 :::
 
 ---
 
-## Step 2: Open the TTY
+## Passo 2: Abra o TTY
 
-1. With the keyboard connected, press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F3</kbd> simultaneously.
-2. The screen should switch to a black screen with a login prompt.
-3. If it stays blank or nothing happens, wait a few seconds and try <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F4</kbd> instead.
-   - You can try keys up to <kbd>F10</kbd> (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F3</kbd> through <kbd>F10</kbd>) as the designated TTY shortcut can vary between Linux distributions and kernels.
-   - You can always exit TTY mode and return to the graphical session / Game Mode by pressing <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F1</kbd> or <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F2</kbd>.
+1. Com o teclado conectado, pressione <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F3</kbd> ao mesmo tempo.
+2. A tela deve mudar para uma tela preta com um pedido de login.
+3. Se ficar em branco ou não acontecer nada, espere alguns segundos e tente <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F4</kbd>.
+   - Dá para tentar até <kbd>F10</kbd> (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F3</kbd> até <kbd>F10</kbd>), pois o atalho de TTY varia entre distribuições e kernels.
+   - Você pode sempre sair do TTY e voltar à sessão gráfica / Modo Jogo pressionando <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F1</kbd> ou <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F2</kbd>.
 
-4. **Log in to your account**:
-   - Username: on a Steam Deck, that is usually `deck`.
-   - Password: enter your user password.
+4. **Entre na sua conta**:
+   - Usuário: no Steam Deck, geralmente é `deck`.
+   - Senha: digite sua senha de usuário.
 
-::: warning Invisible Password Entry
-Don't be alarmed when nothing shows up as you type your password. Linux hides it completely (not even asterisks or dots appear), but it is actively registering your keys. Just type your password and press <kbd>Enter</kbd>.
+::: warning Senha invisível
+Não se assuste quando nada aparecer enquanto digita a senha. O Linux esconde tudo (nem asteriscos nem pontos aparecem), mas ele está registrando as teclas. Só digite a senha e pressione <kbd>Enter</kbd>.
 :::
 
-::: details Never set a sudo/deck password?
-If you never set a password, you will need one before you can log in to a TTY. If you can access Desktop Mode or a terminal window, run `passwd` to create one.
+::: details Nunca definiu uma senha de sudo/deck?
+Se você nunca definiu uma senha, vai precisar de uma antes de conseguir entrar no TTY. Se tiver acesso ao Modo Desktop ou a uma janela de terminal, rode `passwd` para criar uma.
 :::
 
 ---
 
-## Step 3: Quick Fix — Boot to Desktop Mode (SteamOS)
+## Passo 3: Correção rápida — iniciar no Modo Desktop (SteamOS) {#step-3-quick-fix-boot-to-desktop-mode-steamos}
 
-Before trying manual TTY commands, the fastest and easiest way out on **SteamOS / Steam Deck** is to switch directly into **Desktop Mode**:
+Antes de tentar comandos manuais no TTY, o caminho mais rápido e fácil no **SteamOS / Steam Deck** é mudar direto para o **Modo Desktop**:
 
 ```bash
 steamos-session-select plasma
 ```
 
-You do **not** need to run `sudo reboot` — this immediately switches your session to Desktop Mode.
+Você **não** precisa rodar `sudo reboot` — isso já troca a sessão para o Modo Desktop na hora.
 
-Once in **Desktop Mode**:
-1. Open **Konsole** and run the Headcrab uninstaller (`reset2vanilla`) to remove Headcrab and SLSsteam:
+No **Modo Desktop**:
+1. Abra o **Konsole** e rode o desinstalador do Headcrab (`reset2vanilla`) para remover o Headcrab e o SLSsteam:
    ```bash
    curl -fsSL "https://raw.githubusercontent.com/Deadboy666/h3adcr-b-modul3s/refs/heads/main/reset2vanilla.sh" | bash
    ```
-2. Launch **Steam** in Desktop Mode and confirm it loads and works normally.
-3. Once Steam is verified working, you can start the setup over again from the [Installation Guide](/install).
+2. Abra o **Steam** no Modo Desktop e confirme que ele carrega e funciona normalmente.
+3. Com o Steam funcionando, você pode começar a configuração de novo pelo [Guia de instalação](/install).
 
 ---
 
-## Step 4: Fallback — Manual TTY Fixes (Only If Step 3 Fails)
+## Passo 4: Alternativa — correções manuais no TTY (só se o Passo 3 falhar)
 
-Only use these fallback steps if `steamos-session-select plasma` does not work (for example, on non-SteamOS Linux distros or if Desktop Mode also fails to start).
+Use estes passos alternativos só se `steamos-session-select plasma` não funcionar (por exemplo, em distros Linux que não são SteamOS ou se o Modo Desktop também não iniciar).
 
-### Option A: Remove the SLSsteam Runtime Folder
+### Opção A: Remover a pasta de runtime do SLSsteam
 
-This removes the SLSsteam runtime folder so Steam can boot vanilla without hooks:
+Isso remove a pasta de runtime do SLSsteam para o Steam iniciar sem hooks:
 
 ```bash
 rm -rf ~/.local/share/SLSsteam
 ```
 
-::: tip No News is Good News
-Copy and run the command exactly as written. Nothing will print when it succeeds.
+::: tip Sem notícia, boa notícia
+Copie e rode o comando exatamente como está escrito. Nada será impresso quando der certo.
 :::
 
-Then return to your graphical session by pressing <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F1</kbd> (or <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F2</kbd>) — no `sudo reboot` needed.
+Depois volte para sua sessão gráfica pressionando <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F1</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F2</kbd>) — não é preciso `sudo reboot`.
 
-### Option B: Run the Reset Script Directly in TTY
+### Opção B: Rodar o script de reset direto no TTY
 
-If Steam is still stuck after Option A, run the `reset2vanilla` script directly in the TTY:
+Se o Steam continuar travado depois da Opção A, rode o script `reset2vanilla` direto no TTY:
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/Deadboy666/h3adcr-b-modul3s/refs/heads/main/reset2vanilla.sh" | bash
 ```
 
-### What this script does:
-- Undoes the changes Headcrab made to how Steam launches and cleans up Headcrab/SLSsteam hooks.
-- You may see a prompt asking about removing **Millennium**. It will usually skip past it on its own when piped into `bash`. If you also have Millennium installed, let us know on Discord and we will walk you through removing it separately.
-- On **Bazzite**, the script also cleans up legacy files and asks for your password.
+### O que este script faz:
+- Desfaz as mudanças que o Headcrab fez na forma como o Steam inicia e limpa os hooks do Headcrab/SLSsteam.
+- Pode aparecer uma pergunta sobre remover o **Millennium**. Normalmente ele é pulado sozinho quando o script é enviado para o `bash`. Se você também tem o Millennium instalado, avise no Discord e nós te orientamos a remover separadamente.
+- No **Bazzite**, o script também limpa arquivos legados e pede sua senha.
 
-Once finished, switch back to your graphical session with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F1</kbd> (or <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F2</kbd>), or run `steamos-session-select plasma` on SteamOS to enter Desktop Mode.
+Ao terminar, volte para sua sessão gráfica com <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F1</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F2</kbd>), ou rode `steamos-session-select plasma` no SteamOS para entrar no Modo Desktop.
 
 ---
 
-## What to Expect After Fixing It
+## O que esperar depois de corrigir
 
-- **First launch can be slow**: Steam may need to re-download or repair a few of its own genuine files. Ensure you are connected to Wi-Fi and give it a few minutes before assuming it is stuck again.
-- **Your games and saves are 100% safe**: These recovery steps only touch launcher injection wrappers and hooks; your installed games, Steam library, and save files are completely unaffected.
-- **Reinstalling SLSsteam**: If you want SLSsteam back afterwards, wait until it has been updated or ask in the community channel before reinstalling, so you don't land right back in the same boot loop.
+- **A primeira inicialização pode demorar**: o Steam pode precisar baixar de novo ou reparar alguns arquivos próprios legítimos. Confirme que está no Wi-Fi e dê uns minutos antes de achar que travou de novo.
+- **Seus jogos e saves estão 100% seguros**: estes passos de recuperação só mexem em wrappers de injeção e hooks de inicialização; os jogos instalados, a biblioteca do Steam e os arquivos de save não são afetados.
+- **Reinstalar o SLSsteam**: se quiser o SLSsteam de volta depois, espere até ele ter sido atualizado ou pergunte no canal da comunidade antes de reinstalar, para não cair no mesmo loop de inicialização.

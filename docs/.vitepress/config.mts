@@ -5,7 +5,8 @@ const base = '/ASSella-BR/'
 
 export default defineConfig({
   title: 'ASSella-BR',
-  description: 'ASSella traduzido para Português (Brasil) — Steam game and DLC management for SteamOS and Linux.',
+  description: 'ASSella traduzido para Português (Brasil) — gerenciador de jogos e DLCs do Steam para SteamOS e Linux.',
+  lang: 'pt-BR',
   base,
   cleanUrls: true,
   ignoreDeadLinks: true,
@@ -17,36 +18,36 @@ export default defineConfig({
     logo: '/logo.png',
     siteTitle: 'ASSella-BR',
     nav: [
-      { text: 'Installation Guide', link: '/install' },
+      { text: 'Guia de instalação', link: '/install' },
       { text: 'Uran', link: '/uran' },
       { text: 'Epsilon', link: '/epsilon' },
       {
-        text: 'Documentation',
+        text: 'Documentação',
         items: [
-          { text: 'Command Line Interface (CLI)', link: '/cli' },
-          { text: 'Online Multiplayer', link: '/online-multiplayer' },
-          { text: 'Themes', link: '/themes' },
-          { text: 'Dependencies', link: '/dependencies' },
-          { text: 'Optional Components', link: '/optional-components' },
-          { text: 'Game Mode Boot Loop Fix (TTY)', link: '/recovery-tty' }
+          { text: 'Interface de linha de comando (CLI)', link: '/cli' },
+          { text: 'Multijogador online', link: '/online-multiplayer' },
+          { text: 'Temas', link: '/themes' },
+          { text: 'Dependências', link: '/dependencies' },
+          { text: 'Componentes opcionais', link: '/optional-components' },
+          { text: 'Correção de boot loop no Modo Jogo (TTY)', link: '/recovery-tty' }
         ]
       },
-      { text: 'Releases', link: 'https://github.com/LucianoSKz/ASSella-BR/releases' }
+      { text: 'Lançamentos', link: 'https://github.com/LucianoSKz/ASSella-BR/releases' }
     ],
     sidebar: [
       {
         text: 'ASSella',
         items: [
-          { text: 'Installation Guide', link: '/install' },
+          { text: 'Guia de instalação', link: '/install' },
           {
-            text: 'Downloading Games',
+            text: 'Baixar jogos',
             link: '/downloading',
             items: [
-              { text: 'Bring Your Own .lua', link: '/guides/import-lua' }
+              { text: 'Traga seu próprio .lua', link: '/guides/import-lua' }
             ]
           },
-          { text: 'Library', link: '/library' },
-          { text: 'Game Details', link: '/game-details' },
+          { text: 'Biblioteca', link: '/library' },
+          { text: 'Detalhes do jogo', link: '/game-details' },
           {
             text: 'AT0-M',
             link: '/at0m-guide',
@@ -55,37 +56,37 @@ export default defineConfig({
             ]
           },
           {
-            text: 'Guides',
+            text: 'Guias',
             collapsed: false,
             items: [
-              { text: 'DLC-Only Mode', link: '/guides/dlc-only' },
-              { text: 'Downgrade a Game', link: '/guides/downgrade' },
-              { text: 'Pin a Build', link: '/guides/pin-build' },
-              { text: 'Uninstall a Game', link: '/guides/uninstall' },
-              { text: 'Launcher Bypass', link: '/guides/launcher-bypass' }
+              { text: 'Modo somente DLC', link: '/guides/dlc-only' },
+              { text: 'Fazer downgrade de um jogo', link: '/guides/downgrade' },
+              { text: 'Fixar uma build', link: '/guides/pin-build' },
+              { text: 'Desinstalar um jogo', link: '/guides/uninstall' },
+              { text: 'Bypass do launcher', link: '/guides/launcher-bypass' }
             ]
           },
-          { text: 'Why ASSella?', link: '/compare' }
+          { text: 'Por que o ASSella?', link: '/compare' }
         ]
       },
       {
         text: 'Uran',
-        items: [{ text: 'Uran (Decky Plugin)', link: '/uran' }]
+        items: [{ text: 'Uran (Plugin do Decky)', link: '/uran' }]
       },
       {
         text: 'Epsilon',
-        items: [{ text: 'Epsilon (Browser Bridge)', link: '/epsilon' }]
+        items: [{ text: 'Epsilon (Ponte do navegador)', link: '/epsilon' }]
       },
       {
-        text: 'Documentation',
+        text: 'Documentação',
         collapsed: true,
         items: [
-          { text: 'Command Line Interface (CLI)', link: '/cli' },
-          { text: 'Online Multiplayer Guide', link: '/online-multiplayer' },
-          { text: 'Themes Guide', link: '/themes' },
-          { text: 'Dependencies', link: '/dependencies' },
-          { text: 'Optional Components', link: '/optional-components' },
-          { text: 'Game Mode Boot Loop Fix (TTY)', link: '/recovery-tty' }
+          { text: 'Interface de linha de comando (CLI)', link: '/cli' },
+          { text: 'Guia de multijogador online', link: '/online-multiplayer' },
+          { text: 'Guia de temas', link: '/themes' },
+          { text: 'Dependências', link: '/dependencies' },
+          { text: 'Componentes opcionais', link: '/optional-components' },
+          { text: 'Correção de boot loop no Modo Jogo (TTY)', link: '/recovery-tty' }
         ]
       }
     ],
@@ -93,11 +94,52 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/LucianoSKz/ASSella-BR' }
     ],
     search: {
-      provider: 'local'
+      provider: 'local',
+      options: {
+        translations: {
+          button: {
+            buttonText: 'Pesquisar',
+            buttonAriaLabel: 'Pesquisar'
+          },
+          modal: {
+            displayDetails: 'Exibir lista detalhada',
+            resetButtonTitle: 'Limpar pesquisa',
+            backButtonTitle: 'Fechar pesquisa',
+            noResultsText: 'Nenhum resultado para',
+            footer: {
+              selectText: 'para selecionar',
+              selectKeyAriaLabel: 'enter',
+              navigateText: 'para navegar',
+              navigateUpKeyAriaLabel: 'seta para cima',
+              navigateDownKeyAriaLabel: 'seta para baixo',
+              closeText: 'para fechar',
+              closeKeyAriaLabel: 'esc'
+            }
+          }
+        }
+      }
+    },
+    outlineTitle: 'Nesta página',
+    returnToTopLabel: 'Voltar ao topo',
+    sidebarMenuLabel: 'Menu',
+    darkModeSwitchLabel: 'Aparência',
+    lightModeSwitchTitle: 'Mudar para o tema claro',
+    darkModeSwitchTitle: 'Mudar para o tema escuro',
+    langMenuLabel: 'Alterar idioma',
+    skipToContentLabel: 'Pular para o conteúdo',
+    docFooter: {
+      prev: 'Página anterior',
+      next: 'Próxima página'
+    },
+    notFound: {
+      title: 'PÁGINA NÃO ENCONTRADA',
+      quote: 'Mas se você não mudar de direção e continuar procurando, pode acabar chegando onde está indo.',
+      linkText: 'Voltar para a página inicial',
+      linkLabel: 'ir para a página inicial'
     },
     footer: {
-      message: 'Assella is a personal passion project, built on top of the Lain project. It was developed over several months by a swarm of AI agents, and tested by a small group of human volunteers.',
-      copyright: 'AI agents involved: Google Gemini (Hydrogen, Neon, 3.8, 3.5, 2.5) · Anthropic Claude (Sonnet 5.5, 4.6) · DeepSeek 4.1 · Kimi 2.5 · MiniMax M3.1 · GLM 5.3 · Codex GPT (6.2 Astra, 6.1 Sol, 6 Luna)'
+      message: 'O Assella é um projeto pessoal feito por paixão, construído em cima do projeto Lain. Foi desenvolvido ao longo de vários meses por um enxame de agentes de IA e testado por um pequeno grupo de voluntários humanos.',
+      copyright: 'Agentes de IA envolvidos: Google Gemini (Hydrogen, Neon, 3.8, 3.5, 2.5) · Anthropic Claude (Sonnet 5.5, 4.6) · DeepSeek 4.1 · Kimi 2.5 · MiniMax M3.1 · GLM 5.3 · Codex GPT (6.2 Astra, 6.1 Sol, 6 Luna)'
     }
   }
 })

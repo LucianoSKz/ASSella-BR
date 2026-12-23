@@ -1,85 +1,85 @@
-# Game Details
+# Detalhes do jogo
 
-Click any game in [Library](/library) to open its details. The header shows the game's art, size on disk, installed build and a **SteamDB** shortcut. The tabs below change with the game: AT0-M games get a **Depots** tab, games with downloaded mods get **Workshop**.
+Clique em qualquer jogo na [Biblioteca](/library) para abrir os detalhes dele. O cabeçalho mostra a arte do jogo, o tamanho em disco, a build instalada e um atalho para o **SteamDB**. As abas abaixo mudam conforme o jogo: jogos do AT0-M ganham a aba **Depots**, jogos com mods baixados ganham **Workshop**.
 
 ---
 
-## Info
+## Info {#info}
 
-![Info tab (ASSella-managed game)](/images/guide/details-info-assella.png)
+![Aba Info (jogo gerenciado pelo ASSella)](/images/guide/details-info-assella.png)
 
-- **Branch & build** (dropdown) — which branch the game follows and its current build. Switching branch downloads that branch's build.
-- **Main action button** — changes with the game's state:
-  - **Update** when a newer build exists,
-  - **Verify Files** to check the installed files,
-  - **Refetch** when the game's manifest or key data is missing,
-  - **Verify Pinned Build** while the build is pinned.
-- **Open folder** — opens the install folder (and shows which library it is in).
-- **Pin Build** — freezes the game on its current build: Update All and update checks leave it alone. [How pinning works](/guides/pin-build).
-- **Update-All** — include or exclude this game from the main screen's **Update All**.
-- **Uninstall** — *Standard* removes the game; *Advanced* lets you choose what else goes. [Uninstall guide](/guides/uninstall).
+- **Branch e build** (menu suspenso) — qual branch o jogo segue e a build atual. Trocar de branch baixa a build desse branch.
+- **Botão de ação principal** — muda conforme o estado do jogo:
+  - **Atualizar** quando existe uma build mais nova,
+  - **Verificar arquivos** para conferir os arquivos instalados,
+  - **Obter novamente** quando faltam dados de manifesto ou de chaves do jogo,
+  - **Verificar build fixada** enquanto a build estiver fixada.
+- **Abrir pasta** — abre a pasta de instalação (e mostra em qual biblioteca ela está).
+- **Fixar build** — congela o jogo na build atual: o Atualizar tudo e as verificações de atualização deixam ele de lado. [Como a fixação funciona](/guides/pin-build).
+- **Atualizar tudo** — inclui ou exclui este jogo do **Atualizar tudo** da tela principal.
+- **Desinstalar** — *Padrão* remove o jogo; *Avançado* permite escolher o que mais vai junto. [Guia de desinstalação](/guides/uninstall).
 - **Online**
-  - **SLSonline** — gives the game a Fake AppID (480, *Spacewar*) so Steam multiplayer and lobbies work with friends.
-  - **Netsock** — Steam Networking Sockets fix for games that disconnect under Proton. Needs SLSonline.
-  - **Bypass** — skips a third-party launcher and starts the game's real executable. Cannot be on together with Netsock. [Launcher Bypass guide](/guides/launcher-bypass).
-- **Managed by** — whether ASSella or Steam (AT0-M) updates the game, with **Move to AT0-M** / **Move to ASSella** to switch.
+  - **SLSonline** — dá ao jogo um Fake AppID (480, *Spacewar*) para que o multijogador e os lobbies do Steam funcionem com amigos.
+  - **Netsock** — correção de Steam Networking Sockets para jogos que desconectam no Proton. Precisa do SLSonline.
+  - **Bypass** — ignora um launcher de terceiros e inicia o executável real do jogo. Não pode ficar ligado junto com o Netsock. [Guia de bypass do launcher](/guides/launcher-bypass).
+- **Gerenciado por** — se é o ASSella ou o Steam (AT0-M) que atualiza o jogo, com **Mover para o AT0-M** / **Mover para o ASSella** para alternar.
 
-![Info tab (AT0-M game)](/images/guide/details-info-atom.png)
+![Aba Info (jogo do AT0-M)](/images/guide/details-info-atom.png)
 
-For AT0-M games Steam owns updates, so the branch picker, verification and Update-All are disabled.
+Nos jogos do AT0-M é o Steam que cuida das atualizações, por isso o seletor de branch, a verificação e o Atualizar tudo ficam desativados.
 
 ---
 
-## Depots (AT0-M games)
+## Depots (jogos do AT0-M)
 
-![Depots tab](/images/guide/details-depots.png)
+![Aba Depots](/images/guide/details-depots.png)
 
-What this game has in SLSsteam's config, in three lists:
+O que este jogo tem na configuração do SLSsteam, em três listas:
 
-- **AppIDs & licenses** (`AdditionalApps`) — the game and each DLC.
-- **Depots registered** (`AdditionalDepots`) — the depots Steam may download.
-- **AES decryption keys** (`DecryptionKeys`) — the keys that unlock them.
+- **AppIDs e licenças** (`AdditionalApps`) — o jogo e cada DLC.
+- **Depots registrados** (`AdditionalDepots`) — os depots que o Steam pode baixar.
+- **Chaves de descriptografia AES** (`DecryptionKeys`) — as chaves que os desbloqueiam.
 
-**View** is read-only. **Edit** turns the switches on — turning an app off also turns off its depots — then **Save** writes the changes. **Refetch keys** asks Hubcap again for keys that were missing, and offers DLC that became available. Depots shared with other games stay protected. For games where you only own the base game, see [DLC-Only Mode](/guides/dlc-only).
+**Ver** é somente leitura. **Editar** liga os interruptores — desligar um app também desliga os depots dele — e depois **Salvar** grava as mudanças. **Obter chaves novamente** pergunta ao Hubcap de novo pelas chaves que faltavam e oferece DLCs que ficaram disponíveis. Depots compartilhados com outros jogos continuam protegidos. Para jogos em que você só tem o jogo base, veja o [Modo somente DLC](/guides/dlc-only).
 
 ---
 
 ## Builds
 
-The game's patch history from SteamDB. Pick an older build to see its depots and **Download Selected** to roll back, or **Manual** to enter a manifest by hand.
+O histórico de patches do jogo no SteamDB. Escolha uma build anterior para ver os depots dela e clique em **Baixar selecionados** para fazer rollback, ou em **Manual** para informar um manifesto na mão.
 
-ASSella reads SteamDB directly. **Byparr** (a helper that gets past SteamDB's bot check) is **optional**: it's only used as a fallback, for example to load the full history. If the direct route is blocked on your network, the tab offers to install it. Step by step: [Downgrade a Game](/guides/downgrade).
+O ASSella lê o SteamDB diretamente. O **Byparr** (um auxiliar que passa pela verificação de bot do SteamDB) é **opcional**: ele só é usado como reserva, por exemplo para carregar o histórico completo. Se a rota direta estiver bloqueada na sua rede, a aba oferece instalá-lo. Passo a passo: [Fazer downgrade de um jogo](/guides/downgrade).
 
 ---
 
-## Tools
+## Ferramentas
 
-![Tools tab](/images/guide/details-tools.png)
+![Aba Ferramentas](/images/guide/details-tools.png)
 
-- **DRM & emulation**
-  - **Steamless** (Python or .NET) — removes the SteamStub DRM wrapper from the game's executable.
-  - **Apply / Remove Goldberg** — swaps in the Goldberg Steam emulator for offline play.
-- **Depots & installation**
-  - **Depots: Select** — choose which depots this game keeps (**Reset** returns to the default).
-  - **Fix Installation** — repairs the install and makes Steam verify it.
-  - **Desktop** — adds the game to your app menu with its SteamGridDB icon; the shortcut starts it through Steam. Click again (**Desktop: Remove**) to take it away. Linux, ASSella-managed games. To do this for every new download, turn on **Settings → Downloads → Create a desktop shortcut after install**.
-- **Utility & store links** — **Open Store**, **Open SteamDB**, **Copy App ID**, **Copy Path**.
-- **Move DLC to DlcData (Advanced)** — maps DLC entitlements to the game's AppID in SLSsteam's `DlcData` section to bypass Steam's 64 DLC limit. See the [DLC-Only Mode guide](/guides/dlc-only).
+- **DRM e emulação**
+  - **Steamless** (Python ou .NET) — remove o invólucro de DRM SteamStub do executável do jogo.
+  - **Aplicar / remover Goldberg** — troca pelo emulador Steam do Goldberg para jogar offline.
+- **Depots e instalação**
+  - **Depots: Selecionar** — escolha quais depots este jogo mantém (**Redefinir** volta ao padrão).
+  - **Corrigir instalação** — repara a instalação e faz o Steam verificá-la.
+  - **Desktop** — adiciona o jogo ao menu de aplicativos com o ícone do SteamGridDB; o atalho inicia o jogo pelo Steam. Clique de novo (**Área de trabalho: Remover**) para remover. Apenas jogos Linux gerenciados pelo ASSella. Para fazer isso em todo download novo, ative **Configurações → Downloads → Criar um atalho na área de trabalho após instalar**.
+- **Links da loja e utilitários** — **Abrir loja**, **Abrir SteamDB**, **Copiar App ID**, **Copiar caminho**.
+- **Mover DLC para DlcData (Avançado)** — mapeia os direitos das DLCs para o AppID do jogo na seção `DlcData` do SLSsteam para contornar o limite de 64 DLCs do Steam. Veja o [guia do Modo somente DLC](/guides/dlc-only).
 
 ---
 
 ## Tickets
 
-![Tickets tab](/images/guide/details-tickets.png)
+![Aba Tickets](/images/guide/details-tickets.png)
 
-SLSsteam ownership tickets for this game. Drag a ticket `.yaml` onto the box, browse to one, or paste its base64 text. **Verify Ticket Status** checks it; **Delete Ticket** removes it.
+Tickets de propriedade do SLSsteam para este jogo. Arraste um `.yaml` de ticket para a caixa, procure um arquivo ou cole o texto em base64. **Verificar status do ticket** confere; **Excluir ticket** remove.
 
 ---
 
 ## Workshop
 
-::: warning Retired
-The old Workshop downloader no longer works reliably and is switched off by default. Use [AT0-M](/at0m-guide) instead: subscribe to mods in Steam and Steam downloads and updates them for you.
+::: warning Descontinuado
+O antigo downloader de Workshop não funciona mais de forma confiável e vem desativado por padrão. Use o [AT0-M](/at0m-guide) em vez disso: inscreva-se nos mods pelo Steam e o Steam baixa e atualiza eles para você.
 :::
 
-If you turn the old downloader back on (**Settings → Advanced**), this tab lists the game's installed mods and updates outdated ones.
+Se você reativar o downloader antigo (**Configurações → Avançado**), esta aba lista os mods instalados do jogo e atualiza os desatualizados.

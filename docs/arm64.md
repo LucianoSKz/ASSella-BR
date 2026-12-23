@@ -1,94 +1,94 @@
-# ASSella for ARM64 & Armada OS
+# ASSella para ARM64 e Armada OS
 
-::: warning Early Testing Preview
-Native ARM64 support is currently in **early testing and active development**. Features may be experimental, incomplete, or behave unpredictably. Expect occasional manual troubleshooting as the ecosystem and tools mature.
+::: warning Prévia em testes iniciais
+O suporte nativo a ARM64 está atualmente em **testes iniciais e desenvolvimento ativo**. Recursos podem ser experimentais, incompletos ou se comportar de forma imprevisível. Espere precisar de alguma resolução manual de problemas enquanto o ecossistema e as ferramentas amadurecem.
 :::
 
-::: danger Critical Prerequisite: SLSsteam ARM64 Release Preview Required
-To use ASSella's game management and native Steam integration on ARM64, you **must** be running an early **SLSsteam ARM64 release preview** build (the `aarm64` branch / preview builds providing `SLSsteam.so` for aarch64). 
+::: danger Pré-requisito crítico: preview de release do SLSsteam para ARM64
+Para usar o gerenciamento de jogos e a integração nativa com o Steam do ASSella em ARM64, você **precisa** estar usando uma build de **preview de release do SLSsteam para ARM64** (a branch `aarm64` / builds de preview que fornecem `SLSsteam.so` para aarch64).
 
-Standard x86 SLSsteam binaries or older releases will **not** inject into native ARM64 Steam. Without an ARM64-compatible SLSsteam release preview, ASSella will safely fall back to Standalone Mode.
+Binários padrão do SLSsteam para x86 ou releases antigos **não** vão injetar no Steam nativo de ARM64. Sem um preview compatível com ARM64, o ASSella volta com segurança para o Modo Autônomo.
 :::
 
 ---
 
-## Overview
+## Visão geral
 
-ASSella provides native 64-bit ARM (`aarch64`) builds designed specifically for modern ARM handheld devices running **Armada OS** (a Fedora `bootc` immutable gaming distribution) and other 64-bit ARM Linux environments.
+O ASSella fornece builds nativas de ARM 64 bits (`aarch64`) feitas especificamente para dispositivos portáteis ARM modernos rodando **Armada OS** (distribuição imutável de jogos Fedora `bootc`) e outros ambientes Linux ARM64.
 
-The ARM64 port delivers the same Material You interface, downloading workflows, and library management features available on x86, while adapting under the hood to the unique requirements of ARM handheld hardware and immutable system architectures.
-
----
-
-## Key Handheld & OS Adaptations
-
-### 1. Bundled .NET 9 Runtime
-Armada OS utilizes an immutable root filesystem (`bootc`), meaning users cannot easily install packages into system directories.
-- ASSella bundles the native ARM64 **.NET 9** runtime internally.
-- Features requiring .NET work immediately without requiring host-level modifications, root privileges, or running manual install scripts into system paths.
-
-### 2. Static FUSE3 Runtime Support
-Modern Linux distributions and immutable operating systems no longer ship legacy `libfuse.so.2` by default.
-- Traditional AppImages fail on modern images with `dlopen(): error loading libfuse.so.2`.
-- The ARM64 AppImage is built with static FUSE3 compatibility so it runs directly on double-click without needing extra compatibility packages.
-
-### 3. Gamescope & Wayland Native Windowing
-Armada OS boots directly into a Gamescope Wayland session in Game Mode and KDE Plasma in Desktop Mode.
-- ASSella includes native Wayland and XCB display platform plugins.
-- Operates smoothly when launched as a Non-Steam Game inside Gamescope Game Mode without relying on an external Xwayland bridge.
-
-### 4. Handheld Fractional Scaling & Screen Clamping
-ARM64 handheld screens frequently use 720p or 800p displays paired with 125%–150% fractional scaling.
-- The window geometry dynamically detects available screen bounds and clamps dimensions to fit the display.
-- Action bars, sidebars, and dialog buttons remain accessible without clipping offscreen.
-
-### 5. Native ARM64 Steam Detection
-Steam on ARM64 Linux resides in dedicated ARM runtime directories:
-- ASSella automatically resolves and hooks native ARM Steam at `~/.local/share/Steam/steamrtarm64`.
-- Manifest discovery and client version probing natively inspect ARM64 manifest structures.
+O port para ARM64 entrega a mesma interface Material You, os mesmos fluxos de download e os mesmos recursos de gerenciamento de biblioteca do x86, adaptando por baixo dos panos às exigências específicas do hardware portátil ARM e de sistemas imutáveis.
 
 ---
 
-## Requirements Checklist
+## Principais adaptações para portáteis e sistemas
 
-Before testing ASSella on ARM64, ensure your environment meets these requirements:
+### 1. Runtime .NET 9 embutido
+O Armada OS usa um sistema de arquivos raiz imutável (`bootc`), ou seja, o usuário não consegue instalar pacotes facilmente em diretórios do sistema.
+- O ASSella embute internamente o runtime **.NET 9** nativo para ARM64.
+- Recursos que dependem de .NET funcionam na hora, sem modificações no sistema, sem privilégios de root e sem rodar scripts de instalação manual em caminhos do sistema.
 
-- [x] **64-bit ARM Handheld**: Powered by an ARM64 (aarch64) SoC.
-- [x] **Supported OS**: Armada OS or compatible ARM64 Linux distribution.
-- [x] **Native ARM Steam Client**: Native Steam installed under `~/.local/share/Steam/steamrtarm64/steam`.
-- [x] **SLSsteam ARM64 Preview**: Early preview build of `SLSsteam.so` built for ARM64 installed in `~/.local/share/SLSsteam/SLSsteam.so`.
-- [x] **Hubcap Manifest API Key**: Connected Discord account and active Hubcap API key (see [Installation Guide](/install)).
+### 2. Suporte estático a FUSE3
+Distribuições Linux modernas e sistemas imutáveis não trazem mais o antigo `libfuse.so.2` por padrão.
+- AppImages tradicionais falham em imagens modernas com `dlopen(): error loading libfuse.so.2`.
+- O AppImage ARM64 é compilado com compatibilidade estática com FUSE3, então roda direto ao clicar duas vezes, sem precisar de pacotes extras de compatibilidade.
+
+### 3. Janela nativa com Gamescope e Wayland
+O Armada OS inicia direto em uma sessão Wayland do Gamescope no Modo Jogo e no KDE Plasma no Modo Desktop.
+- O ASSella inclui plugins nativos de plataforma de exibição Wayland e XCB.
+- Funciona tranquilamente quando iniciado como jogo não-Steam dentro do Modo Jogo do Gamescope, sem depender de uma ponte externa do Xwayland.
+
+### 4. Escala fracionária e ajuste à tela em portáteis
+Telas de portáteis ARM64 costumam ser 720p ou 800p com escala fracionária de 125%–150%.
+- A geometria da janela detecta dinamicamente os limites da tela disponível e ajusta as dimensões para caber nela.
+- Barras de ação, barras laterais e botões de diálogo continuam acessíveis, sem ficar cortados fora da tela.
+
+### 5. Detecção nativa do Steam para ARM64
+O Steam em Linux ARM64 fica em diretórios de runtime específicos de ARM:
+- O ASSella resolve e conecta automaticamente ao Steam ARM nativo em `~/.local/share/Steam/steamrtarm64`.
+- A descoberta de manifestos e a verificação de versão do cliente inspecionam nativamente as estruturas de manifesto de ARM64.
 
 ---
 
-## How to Run
+## Lista de requisitos
 
-### Step 1: Download the ARM64 AppImage Preview
-Obtain the latest preview binary (`ASSella-arm64.AppImage`) for your ARM64 device.
+Antes de testar o ASSella em ARM64, confirme que seu ambiente atende a estes requisitos:
 
-### Step 2: Grant Execution Permissions
-Open your terminal in Desktop Mode and make the AppImage executable:
+- [x] **Portátil ARM de 64 bits**: com SoC ARM64 (aarch64).
+- [x] **Sistema suportado**: Armada OS ou distribuição Linux ARM64 compatível.
+- [x] **Cliente Steam nativo para ARM**: Steam nativo instalado em `~/.local/share/Steam/steamrtarm64/steam`.
+- [x] **Preview do SLSsteam para ARM64**: build de preview do `SLSsteam.so` para ARM64 instalado em `~/.local/share/SLSsteam/SLSsteam.so`.
+- [x] **Chave de API do Hubcap Manifest**: conta do Discord conectada e chave de API do Hubcap ativa (veja o [Guia de instalação](/install)).
+
+---
+
+## Como rodar
+
+### Passo 1: Baixe a prévia do AppImage ARM64
+Pegue o binário de preview mais recente (`ASSella-arm64.AppImage`) para o seu dispositivo ARM64.
+
+### Passo 2: Dê permissão de execução
+Abra o terminal no Modo Desktop e torne o AppImage executável:
 
 ```bash
 chmod +x ASSella-arm64.AppImage
 ```
 
-### Step 3: Launch in Desktop Mode
-You can launch ASSella directly from the terminal or file manager:
+### Passo 3: Inicie no Modo Desktop
+Você pode abrir o ASSella direto pelo terminal ou pelo gerenciador de arquivos:
 
 ```bash
 ./ASSella-arm64.AppImage
 ```
 
-### Step 4: (Optional) Add to Steam for Game Mode
-To access ASSella directly from the handheld gaming UI:
-1. Open Steam in Desktop Mode.
-2. Select **Games** $\rightarrow$ **Add a Non-Steam Game to My Library...**
-3. Browse and select `ASSella-arm64.AppImage`.
-4. Return to Gaming Mode / Gamescope and launch ASSella whenever needed.
+### Passo 4: (Opcional) Adicione ao Steam para o Modo Jogo
+Para abrir o ASSella direto da interface de jogo do portátil:
+1. Abra o Steam no Modo Desktop.
+2. Selecione **Jogos** $\rightarrow$ **Adicionar um jogo não-Steam à minha biblioteca...**
+3. Navegue até `ASSella-arm64.AppImage` e selecione-o.
+4. Volte ao Modo Jogo / Gamescope e inicie o ASSella quando quiser.
 
 ---
 
-## Current Status & Feedback
+## Status atual e feedback
 
-Because ARM64 gaming on Linux is an actively evolving space, certain features may undergo adjustments between releases. If you run into issues, unexpected behaviors, or visual glitches on your specific handheld hardware, sharing testing feedback and logs helps stabilize the experience for everyone.
+Como o jogo em Linux ARM64 é um espaço em evolução ativa, alguns recursos podem mudar entre releases. Se você encontrar problemas, comportamentos inesperados ou falhas visuais no seu hardware portátil, compartilhar seus testes e logs ajuda a estabilizar a experiência para todos.

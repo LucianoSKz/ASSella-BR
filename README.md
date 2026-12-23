@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/public/logo.png" width="128" height="128" alt="ASSella Logo" />
+  <img src="docs/public/logo.png" width="128" height="128" alt="Logo do ASSella" />
 </p>
 
 <h1 align="center">ASSella-BR</h1>
@@ -14,17 +14,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LucianoSKz/ASSella-BR/releases"><img src="https://img.shields.io/github/v/tag/LucianoSKz/ASSella-BR?label=beta&color=orange" alt="Beta Release"></a>
-  <a href="https://github.com/LucianoSKz/ASSella-BR/releases/latest"><img src="https://img.shields.io/github/v/release/LucianoSKz/ASSella-BR?label=stable&color=brightgreen" alt="Stable Release"></a>
+  <a href="https://github.com/LucianoSKz/ASSella-BR/releases"><img src="https://img.shields.io/github/v/tag/LucianoSKz/ASSella-BR?label=beta&color=orange" alt="Release beta"></a>
+  <a href="https://github.com/LucianoSKz/ASSella-BR/releases/latest"><img src="https://img.shields.io/github/v/release/LucianoSKz/ASSella-BR?label=stable&color=brightgreen" alt="Release estável"></a>
   <a href="https://github.com/LucianoSKz/ASSella-BR/releases"><img src="https://img.shields.io/badge/arch-x86__64%20%7C%20arm64-blue" alt="x86_64 | ARM64"></a>
-  <a href="https://github.com/LucianoSKz/ASSella-BR/stargazers"><img src="https://img.shields.io/github/stars/LucianoSKz/ASSella-BR?color=f4c8ab" alt="GitHub Stars"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License"></a>
+  <a href="https://github.com/LucianoSKz/ASSella-BR/stargazers"><img src="https://img.shields.io/github/stars/LucianoSKz/ASSella-BR?color=f4c8ab" alt="Estrelas no GitHub"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="Licença"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/LucianoSKz/ASSella-BR/releases">Releases</a> &middot;
   <a href="https://lucianoskz.github.io/ASSella-BR/">Documentação</a> &middot;
-  <a href="docs/install.md">Guia de instalação (ASSella-BR)</a> &middot;
+  <a href="https://lucianoskz.github.io/ASSella-BR/install">Guia de instalação (ASSella-BR)</a> &middot;
   <a href="https://github.com/niwia/ASSella">ASSella original</a>
 </p>
 

@@ -1,21 +1,21 @@
-# MainWindow Refactor Plan & Dependency Upgrades
+# Plano de refatoração da MainWindow e atualizações de dependências
 
-## Current State
+## Estado atual
 
-- **File:** `src/ui/main_window.py`
-- **Size:** 2867 lines, 105 methods, 173 instance attributes
-- **Coupling:** 473 references from other modules (`self.main_window.*`)
-- **Key dependents:** `ui_state_manager.py` (20+ direct attribute accesses), `simplified_terminal.py`, `game_details/workshop_tab.py`, `resize_handle.py`
-- **Managers owned:** TaskManager, UIStateManager, JobQueueManager, GameManager, AppUpdateManager, WebServerManager
+- **Arquivo:** `src/ui/main_window.py`
+- **Tamanho:** 2867 linhas, 105 métodos, 173 atributos de instância
+- **Acoplamento:** 473 referências de outros módulos (`self.main_window.*`)
+- **Principais dependentes:** `ui_state_manager.py` (20+ acessos diretos a atributos), `simplified_terminal.py`, `game_details/workshop_tab.py`, `resize_handle.py`
+- **Managers que ela possui:** TaskManager, UIStateManager, JobQueueManager, GameManager, AppUpdateManager, WebServerManager
 
-## Recent Dependency Upgrades (Q4 2026)
+## Atualizações recentes de dependências (Q4 2026)
 
-These upgrades have been applied and should be factored into any refactor work:
+Essas atualizações já foram aplicadas e devem ser levadas em conta em qualquer trabalho de refatoração:
 
 ### 1. Qt 6.11.0 / PyQt6 6.11.0
-- **Impact:** Native Wayland `fractional-scale-v1` and `cursor-shape-v1` protocol support
-- **Benefit:** Crisp rendering at 125%, 150%, 175% scaling on docked Steam Deck
-- **Required change:** Add DPI PassThrough policy to `src/main.py` before `QApplication()` init:
+- **Impacto:** suporte nativo aos protocolos Wayland `fractional-scale-v1` e `cursor-shape-v1`
+- **Benefício:** renderização nítida em escala de 125%, 150% e 175% no Steam Deck acoplado
+- **Mudança necessária:** adicionar a política DPI PassThrough em `src/main.py` antes de inicializar o `QApplication()`:
 
 ```python
 from PyQt6.QtCore import Qt
@@ -23,98 +23,98 @@ from PyQt6.QtCore import Qt
 app.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
 ```
 
-- **Note:** This has NOT been applied yet - add it during refactor Phase 0.
+- **Nota:** isso ainda NÃO foi aplicado — deve ser feito na Fase 0 da refatoração.
 
-### 2. Python Rich CLI Migration
-- **Impact:** Replaced `urwid` with `rich` for terminal workflows
-- **New files:** `src/ui/text_menus.py` (1010 lines of Rich-based menus)
-- **Updated files:** `src/managers/cli_manager.py` (840 lines updated)
-- **Benefit:** Interactive CLI for depot selection, DLC choices, SSH access without X11 forwarding
+### 2. Migração da CLI Python para o Rich
+- **Impacto:** substituiu o `urwid` pelo `rich` nos fluxos de terminal
+- **Novos arquivos:** `src/ui/text_menus.py` (1010 linhas de menus com Rich)
+- **Arquivos atualizados:** `src/managers/cli_manager.py` (840 linhas atualizadas)
+- **Benefício:** CLI interativa para seleção de depots, escolha de DLCs e acesso via SSH sem redirecionamento X11
 
-### 3. Python 3.13.18 Standalone Build
-- **Impact:** Stripped CPython reduces AppImage size
-- **Benefit:** Smaller downloads, slightly reduced disk footprint
+### 3. Build standalone com Python 3.13.18
+- **Impacto:** CPython enxuto reduz o tamanho do AppImage
+- **Benefício:** downloads menores e pegada em disco um pouco menor
 
-## Problem
+## Problema
 
-MainWindow is a god object. It owns UI construction, manager orchestration, boot sequencing, dashboard stats, progress tracking, theme state, drag-and-drop, web server bridging, resize handles, quote rotation, and update checking — all in one file. This makes it hard to test, hard to navigate, and creates deep coupling where managers reach into MainWindow's widget tree directly.
+A MainWindow é um "objeto-deus" (god object). Ela cuida da construção da UI, orquestração de managers, sequência de boot, estatísticas do painel, rastreamento de progresso, estado do tema, arrastar e soltar, ponte com o servidor web, alças de redimensionamento, rotação de frases e verificação de atualizações — tudo em um arquivo só. Isso torna difícil testar, difícil de navegar e cria um acoplamento profundo, em que managers acessam direto a árvore de widgets da MainWindow.
 
-## Proposed Module Split
+## Divisão proposta em módulos
 
-| Target Module | Lines (est.) | Responsibility | Extracted From |
+| Módulo alvo | Linhas (est.) | Responsabilidade | Extraído de |
 |---|---|---|---|
-| `main_window.py` | ~700 | Window shell, manager orchestration, event routing, drag/drop, resize | Remains |
-| `ui/dashboard.py` | ~400 | Stats display, SLS status, Denuvo sync, Hubcap stats, quotes | `_create_drop_zone` L1173, `refresh_system_status` L1559, `_collect_system_status` L1598, `refresh_hubcap_stats` L1918, `rotate_quote` L1802 |
-| `ui/progress.py` | ~350 | Download progress bar, speed label, media controls, style updates | `_create_progress_section` L1373, `_update_progress_bar_style` L1479, `update_progress_bar_style` L1447 |
-| `ui/boot.py` | ~300 | Startup checks, steamdb warmup, plugin archiving, Denuvo cache, image cleanup | `__init__` L299-345 (`run_boot_checks`), `_schedule_steamdb_warmup` L895 |
-| `ui/theme_proxy.py` | ~100 | Accent/background color, font, semantic color resolution | Scattered across `__init__`, `ui_state_manager.py` accesses |
+| `main_window.py` | ~700 | Casca da janela, orquestração de managers, roteamento de eventos, arrastar/soltar, redimensionamento | Permanece |
+| `ui/dashboard.py` | ~400 | Exibição de estatísticas, status do SLS, sincronização Denuvo, estatísticas do Hubcap, frases | `_create_drop_zone` L1173, `refresh_system_status` L1559, `_collect_system_status` L1598, `refresh_hubcap_stats` L1918, `rotate_quote` L1802 |
+| `ui/progress.py` | ~350 | Barra de progresso do download, rótulo de velocidade, controles de mídia, atualização de estilo | `_create_progress_section` L1373, `_update_progress_bar_style` L1479, `update_progress_bar_style` L1447 |
+| `ui/boot.py` | ~300 | Verificações de inicialização, aquecimento do steamdb, arquivamento de plugins, cache Denuvo, limpeza de imagens | `__init__` L299-345 (`run_boot_checks`), `_schedule_steamdb_warmup` L895 |
+| `ui/theme_proxy.py` | ~100 | Cor de destaque/fundo, fonte, resolução de cores semânticas | Espalhado pelo `__init__`, acessos do `ui_state_manager.py` |
 
-## Refactoring Phases
+## Fases da refatoração
 
-### Phase 0: DPI PassThrough Fix (1 line, do first)
-**File:** `src/main.py`
-**Change:** Add before `app = QApplication(sys.argv)`:
+### Fase 0: correção DPI PassThrough (1 linha, fazer primeiro)
+**Arquivo:** `src/main.py`
+**Mudança:** adicionar antes de `app = QApplication(sys.argv)`:
 ```python
 app.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
 ```
-**Why:** Qt 6.11 supports fractional scaling natively, but default rounding causes blurry UI on Wayland with 125%/150%/175% scaling. This is a one-line fix that takes precedence over all other work.
+**Por quê:** o Qt 6.11 suporta escala fracionária nativamente, mas o arredondamento padrão deixa a UI borrada no Wayland com escala de 125%/150%/175%. É uma correção de uma linha que tem prioridade sobre todo o resto.
 
-### Phase 1: Extract Progress Section (Low risk, quick win)
-- Create `ui/progress.py` with `ProgressSection(QWidget)` class
-- Move `_create_progress_section()` (L1373), `_update_progress_bar_style()` (L1479), `update_progress_bar_style()` (L1447), `update_media_buttons_style()` (L1451)
-- Attributes to move: `progress_container`, `progress_layout`, `progress_bar`, `speed_label`, `progress_controls_widget`, `media_pause_button`, `media_cancel_button`, `_web_status_snapshot`
-- Expose signals: `pause_clicked`, `cancel_clicked`
-- MainWindow holds `self.progress_section = ProgressSection()` and connects signals
+### Fase 1: extrair a seção de progresso (baixo risco, ganho rápido)
+- Criar `ui/progress.py` com a classe `ProgressSection(QWidget)`
+- Mover `_create_progress_section()` (L1373), `_update_progress_bar_style()` (L1479), `update_progress_bar_style()` (L1447), `update_media_buttons_style()` (L1451)
+- Atributos a mover: `progress_container`, `progress_layout`, `progress_bar`, `speed_label`, `progress_controls_widget`, `media_pause_button`, `media_cancel_button`, `_web_status_snapshot`
+- Expor sinais: `pause_clicked`, `cancel_clicked`
+- A MainWindow guarda `self.progress_section = ProgressSection()` e conecta os sinais
 
-### Phase 2: Extract Dashboard (Medium risk)
-- Create `ui/dashboard.py` with `DashboardWidget(QWidget)` class
-- Move `_create_drop_zone()` dashboard portion (L1203-1370), `refresh_system_status()` (L1559), `_collect_system_status()` (L1598), `refresh_hubcap_stats()` (L1918), `rotate_quote()` (L1802), `_refresh_quote_display()` (L1814)
-- Attributes to move: `dashboard_widget`, `usage_value`, `expiry_value`, `update_all_btn`, `steam_updates_value`, `sls_lbl`, `sls_status_value`, `slssteam_lbl`, `slssteam_status_value`, `denuvo_sync_lbl`, `denuvo_sync_value`, `hubcap_api_value`, `quote_label`, `quote_timer`, `quotes` list
-- StatusPager stays separate (already its own widget at `ui/status_pager.py`)
-- Dashboard emits signals: `update_all_clicked`, `status_refresh_needed`
+### Fase 2: extrair o painel (risco médio)
+- Criar `ui/dashboard.py` com a classe `DashboardWidget(QWidget)`
+- Mover a parte do painel de `_create_drop_zone()` (L1203-1370), `refresh_system_status()` (L1559), `_collect_system_status()` (L1598), `refresh_hubcap_stats()` (L1918), `rotate_quote()` (L1802), `_refresh_quote_display()` (L1814)
+- Atributos a mover: `dashboard_widget`, `usage_value`, `expiry_value`, `update_all_btn`, `steam_updates_value`, `sls_lbl`, `sls_status_value`, `slssteam_lbl`, `slssteam_status_value`, `denuvo_sync_lbl`, `denuvo_sync_value`, `hubcap_api_value`, `quote_label`, `quote_timer`, lista `quotes`
+- O StatusPager continua separado (já é um widget próprio em `ui/status_pager.py`)
+- O painel emite os sinais: `update_all_clicked`, `status_refresh_needed`
 
-### Phase 3: Theme Proxy (Reduces coupling)
-- Create `ui/theme_proxy.py` with `ThemeProxy(QObject)` class
-- Properties: `accent_color`, `background_color`, `font`
-- Emits `theme_changed(accent, background, font)` signal
-- Replace all `self.main_window.accent_color` → `self.main_window.theme.accent_color`
-- Update `ui_state_manager.py` to read/write through proxy instead of direct attribute access
-- This alone eliminates ~20 cross-module attribute accesses
+### Fase 3: proxy de tema (reduz o acoplamento)
+- Criar `ui/theme_proxy.py` com a classe `ThemeProxy(QObject)`
+- Propriedades: `accent_color`, `background_color`, `font`
+- Emite o sinal `theme_changed(accent, background, font)`
+- Substituir todos os `self.main_window.accent_color` → `self.main_window.theme.accent_color`
+- Atualizar o `ui_state_manager.py` para ler/gravar pelo proxy em vez de acessar o atributo direto
+- Só isso elimina ~20 acessos de atributos entre módulos
 
-### Phase 4: Boot Manager (Higher risk, needs testing)
-- Create `ui/boot.py` with `BootSequence` class (not a widget — pure orchestrator)
-- Move `run_boot_checks()` inner function (L299-345), `_schedule_steamdb_warmup()` (L895), `_show_canary_welcome()` (L355), `_prompt_experimental_features_once_if_needed()` (L364)
-- BootSequence takes `main_window` reference and `settings` as constructor args
-- Runs on background thread, emits signals for main-thread UI updates
-- MainWindow calls `self.boot = BootSequence(self, self.settings); self.boot.run()`
+### Fase 4: gerenciador de boot (risco maior, precisa de testes)
+- Criar `ui/boot.py` com a classe `BootSequence` (não é widget — é um orquestrador puro)
+- Mover a função interna `run_boot_checks()` (L299-345), `_schedule_steamdb_warmup()` (L895), `_show_canary_welcome()` (L355), `_prompt_experimental_features_once_if_needed()` (L364)
+- A BootSequence recebe `main_window` e `settings` como argumentos do construtor
+- Roda em uma thread de fundo e emite sinais para atualizações de UI na thread principal
+- A MainWindow chama `self.boot = BootSequence(self, self.settings); self.boot.run()`
 
-### Phase 5: Cleanup
-- Remove redundant `from ui.main_window import MainWindow` type-hint imports where possible
-- Update `ui_state_manager.py` to use theme proxy
-- Verify no regressions in boot time or UI responsiveness
+### Fase 5: limpeza
+- Remover imports redundantes de tipo `from ui.main_window import MainWindow` onde possível
+- Atualizar o `ui_state_manager.py` para usar o proxy de tema
+- Verificar que não há regressões no tempo de boot nem na responsividade da UI
 
-## Hard Constraints
+## Restrições rígidas
 
-1. **No behavior changes** — this is pure structural refactoring
-2. **All Qt signals/slots must remain functional** — extracted widgets emit signals, MainWindow connects them
-3. **`self.main_window` references in managers** — reduce via theme proxy, but don't eliminate entirely (managers legitimately need window context for dialogs)
-4. **Drag and drop stays in MainWindow** — `dragEnterEvent`/`dropEvent` are tightly coupled to window geometry
-5. **Manager initialization stays in MainWindow** — `_initialize_managers()` (line 553) is the composition root
-6. **Rich CLI must continue working** — do not break `ui/text_menus.py` or `cli_manager.py` during refactor
+1. **Nenhuma mudança de comportamento** — é refatoração puramente estrutural
+2. **Todos os sinais/slots Qt devem continuar funcionando** — widgets extraídos emitem sinais e a MainWindow os conecta
+3. **Referências `self.main_window` nos managers** — reduzir via proxy de tema, mas não eliminar de todo (managers legitimamente precisam do contexto da janela para abrir diálogos)
+4. **Arrastar e soltar continua na MainWindow** — `dragEnterEvent`/`dropEvent` estão fortemente acoplados à geometria da janela
+5. **A inicialização dos managers continua na MainWindow** — `_initialize_managers()` (linha 553) é a raiz de composição
+6. **A CLI Rich deve continuar funcionando** — não quebrar `ui/text_menus.py` nem `cli_manager.py` durante a refatoração
 
-## Success Metrics
+## Métricas de sucesso
 
-- `main_window.py` under 800 lines
-- Zero `self.main_window.accent_color` style accesses outside MainWindow
-- Each extracted module independently importable without triggering full UI stack
-- No regression in boot time or UI responsiveness
-- DPI PassThrough policy applied (fractional scaling works on Wayland)
+- `main_window.py` com menos de 800 linhas
+- Zero acessos do tipo `self.main_window.accent_color` fora da MainWindow
+- Cada módulo extraído importável de forma independente, sem acionar toda a pilha de UI
+- Nenhuma regressão no tempo de boot nem na responsividade da UI
+- Política DPI PassThrough aplicada (escala fracionária funcionando no Wayland)
 
-## Dependencies to Consider
+## Dependências a considerar
 
-- `ui/widgets/simplified_terminal.py` - type-hint import of MainWindow
-- `ui/widgets/resize_handle.py` - type-hint import of MainWindow
-- `ui/dialogs/game_details/workshop_tab.py` - type-hint import of MainWindow
-- `managers/ui_state_manager.py` - 20+ direct attribute accesses
-- `managers/cli_manager.py` - uses Rich CLI, ensure compatibility
-- `ui/text_menus.py` - Rich-based menus, should not be affected by MainWindow refactor
+- `ui/widgets/simplified_terminal.py` - import de tipo da MainWindow
+- `ui/widgets/resize_handle.py` - import de tipo da MainWindow
+- `ui/dialogs/game_details/workshop_tab.py` - import de tipo da MainWindow
+- `managers/ui_state_manager.py` - 20+ acessos diretos a atributos
+- `managers/cli_manager.py` - usa a CLI Rich, garantir compatibilidade
+- `ui/text_menus.py` - menus com Rich, não devem ser afetados pela refatoração da MainWindow

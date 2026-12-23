@@ -1,95 +1,95 @@
-# Epsilon (Browser Bridge)
+# Epsilon (Ponte do navegador)
 
-**Epsilon** is a lightweight, zero-idle-overhead background service for Linux and SteamOS. Working alongside the **Photar** browser script, it lets you register games and decryption keys directly into **SLSsteam** and **AT0-M** straight from the official Steam Store and SteamDB websites with a single click.
+O **Epsilon** é um serviço em segundo plano leve e sem consumo em ociosidade para Linux e SteamOS. Junto com o script de navegador **Photar**, ele permite registrar jogos e chaves de descriptografia diretamente no **SLSsteam** e no **AT0-M** pelo site oficial da Loja do Steam e pelo SteamDB, com um único clique.
 
-It is designed for desktop Linux users and Steam Deck owners who browse the store in Desktop Mode or on their PC, without needing to open Game Mode or launch a full GUI application.
-
----
-
-## How It Works
-
-Epsilon and Photar work seamlessly behind the scenes:
-
-- **Photar (Browser Script)**: A Tampermonkey / Violentmonkey userscript that adds an **Add to at0-m** button to game pages on `store.steampowered.com` and `steamdb.info`.
-- **Epsilon (System Service)**: A small, highly optimized companion bridge that communicates securely with your local Steam and SLSsteam installation on port `1952`.
-- **Zero Idle Footprint**: Epsilon uses Linux systemd socket activation. The service consumes **0% CPU** and **0 MB RAM** while idle. It wakes up on demand when you click the button in your browser, runs the task, and powers down automatically after 120 seconds of inactivity.
-- **Strict Localhost Security**: Epsilon listens exclusively on `127.0.0.1:1952`, enforces Host header verification to prevent DNS rebinding attacks, and restricts CORS strictly to official Steam Store and SteamDB domains.
+Ele foi feito para usuários de Linux desktop e donos de Steam Deck que navegam pela loja no Modo Desktop ou no PC, sem precisar abrir o Modo Jogo nem iniciar um aplicativo gráfico completo.
 
 ---
 
-## Which Setup Describes You?
+## Como funciona
 
-::: tip Path 1: Already using ASSella or Uran?
-If you already have ASSella or the Uran Decky plugin set up on your machine:
-- SLSsteam is already installed and configured.
-- Your Hubcap API key is already saved, and Epsilon shares it automatically (newest key wins).
-- Required Lua interceptor plugins are already deployed.
+O Epsilon e o Photar trabalham juntos sem você perceber:
 
-You can jump straight to **[Step 1: Install Epsilon Service](#step-1-install-epsilon-service)**.
+- **Photar (script de navegador)**: um userscript de Tampermonkey / Violentmonkey que adiciona um botão **Adicionar ao at0-m** às páginas de jogos em `store.steampowered.com` e `steamdb.info`.
+- **Epsilon (serviço do sistema)**: uma pequena ponte complementar, bem otimizada, que se comunica com segurança com sua instalação local do Steam e do SLSsteam na porta `1952`.
+- **Consumo zero em ociosidade**: o Epsilon usa ativação por socket do systemd. O serviço consome **0% de CPU** e **0 MB de RAM** enquanto ocioso. Ele acorda sob demanda quando você clica no botão no navegador, executa a tarefa e desliga sozinho após 120 segundos sem uso.
+- **Segurança estrita em localhost**: o Epsilon escuta exclusivamente em `127.0.0.1:1952`, verifica o cabeçalho Host para evitar ataques de DNS rebinding e restringe o CORS estritamente aos domínios oficiais da Loja do Steam e do SteamDB.
+
+---
+
+## Qual configuração é a sua?
+
+::: tip Caminho 1: Já usa o ASSella ou o Uran?
+Se você já tem o ASSella ou o plugin Uran do Decky configurado na sua máquina:
+- O SLSsteam já está instalado e configurado.
+- Sua chave de API do Hubcap já está salva, e o Epsilon a compartilha automaticamente (a chave mais nova vence).
+- Os plugins interceptadores Lua necessários já estão implantados.
+
+Você pode pular direto para **[Passo 1: Instalar o serviço Epsilon](#step-1-install-epsilon-service)**.
 :::
 
-::: info Path 2: Starting Fresh on Linux or Steam Deck?
-If you are configuring a fresh system without ASSella or Uran, ensure you complete these essential prerequisites first:
-1. **Install SLSsteam (Headcrab)**: SLSsteam is required to manage decryption keys and manifests. Follow our [Headcrab Setup Guide](/install#_3-reset-steam-to-vanilla).
-2. **Get a Hubcap Manifest API Key**: Get your free API key at [hubcapmanifest.com](https://hubcapmanifest.com/) (see the [Hubcap Key Setup Guide](/install#_1-get-your-hubcap-manifest-api-key)).
-3. **Save your API Key**: Place your API key in `~/.config/assella-decky/settings.json` under `"manifest_api_key"`, or in the `hubcap` section of `~/.config/SLSsteam/katamari.conf.lua`.
+::: info Caminho 2: Começando do zero no Linux ou no Steam Deck?
+Se você está configurando um sistema limpo, sem o ASSella nem o Uran, faça primeiro estes pré-requisitos essenciais:
+1. **Instale o SLSsteam (Headcrab)**: o SLSsteam é necessário para gerenciar chaves de descriptografia e manifestos. Siga nosso [guia de configuração do Headcrab](/install#_3-reset-steam-to-vanilla).
+2. **Obtenha uma chave de API do Hubcap Manifest**: pegue sua chave gratuita em [hubcapmanifest.com](https://hubcapmanifest.com/) (veja o [guia da chave do Hubcap](/install#_1-get-your-hubcap-manifest-api-key)).
+3. **Salve sua chave de API**: coloque a chave em `~/.config/assella-decky/settings.json`, no campo `"manifest_api_key"`, ou na seção `hubcap` de `~/.config/SLSsteam/katamari.conf.lua`.
 :::
 
-::: info One Hubcap key for everything
-ASSella, Uran, Epsilon and the AT0-M plugins share one Hubcap API key. It lives in
-`~/.config/SLSsteam/katamari.conf.lua` (the `hubcap` section), which the plugins read.
-Whenever the key changes anywhere, the **newest one wins** and is copied to the others the
-next time each app looks at it. In ASSella this is the **AT0-M Sync** switch under
-**Settings → Providers → Hubcap**.
+::: info Uma chave do Hubcap para tudo
+ASSella, Uran, Epsilon e os plugins do AT0-M compartilham uma única chave de API do Hubcap. Ela fica em
+`~/.config/SLSsteam/katamari.conf.lua` (seção `hubcap`), que os plugins leem.
+Sempre que a chave mudar em algum lugar, a **mais nova vence** e é copiada para os outros na
+próxima vez que cada app olhar para ela. No ASSella, isso é o botão **Sincronização AT0-M** em
+**Configurações → Provedores → Hubcap**.
 :::
 
 ---
 
-## Install & Manage from ASSella (easiest)
+## Instalar e gerenciar pelo ASSella (mais fácil)
 
-If you use ASSella, you don't need the terminal at all. Open **Settings → Companions → Epsilon**:
+Se você usa o ASSella, nem precisa do terminal. Abra **Configurações → Companheiros → Epsilon**:
 
-- **Not installed:** click **Install Epsilon**. ASSella runs the same one-line installer shown below and switches to the status view when it is done. **Guides** opens this page.
-- **Installed:** you get a live overview:
+- **Não instalado:** clique em **Instalar Epsilon**. O ASSella roda o mesmo instalador de uma linha mostrado abaixo e passa para a tela de status quando termina. **Guias** abre esta página.
+- **Instalado:** você tem uma visão ao vivo:
 
-  | Shown | Meaning |
+  | Exibido | Significado |
   | :--- | :--- |
-  | **Bridge** | *running*, *listening (asleep)* — waiting for a click, uses nothing — or *off* |
-  | **Version** | Installed Epsilon version |
-  | **Auto-update** | Whether the daily updater timer is on |
-  | **Games added (7 days)** | Games added through Photar this week (failures shown in brackets) |
-  | **Last added** | When the last game came in |
+  | **Ponte** | *em execução*, *escutando (dormindo)* — esperando um clique, sem consumir nada — ou *desligada* |
+  | **Versão** | Versão do Epsilon instalada |
+  | **Atualização automática** | Se o timer diário do atualizador está ligado |
+  | **Jogos adicionados (7 dias)** | Jogos adicionados pelo Photar nesta semana (falhas entre parênteses) |
+  | **Último adicionado** | Quando chegou o último jogo |
 
-- **Buttons:** Refresh, Restart, Update, Logs, Guides — plus **Install Photar**, **Repair service** (re-creates the systemd units) and **Uninstall** (choose to keep or delete the `~/epsilon` folder).
-- **Settings** at the bottom: DLC options and the Hubcap route, saved straight to Epsilon's settings file.
+- **Botões:** Atualizar, Reiniciar, Atualizar, Logs, Guias — além de **Instalar Photar**, **Reparar serviço** (recria as units do systemd) e **Desinstalar** (escolha manter ou apagar a pasta `~/epsilon`).
+- **Configurações** no final: opções de DLC e rota do Hubcap, gravadas direto no arquivo de configurações do Epsilon.
 
-ASSella detects Epsilon from its systemd user units, so a custom install folder is found too. When ASSella runs as a Flatpak it manages Epsilon on the host for you.
+O ASSella detecta o Epsilon pelas units de usuário do systemd, então uma pasta de instalação personalizada também é encontrada. Quando o ASSella roda como Flatpak, ele gerencia o Epsilon no host para você.
 
 ---
 
 ::: tip Plugins
-Epsilon adds games the AT0-M way, so it relies on the same [plugins](/plugins) ASSella installs. See [AT0-M](/at0m-guide) for how the download works underneath.
+O Epsilon adiciona jogos do jeito AT0-M, então depende dos mesmos [plugins](/plugins) que o ASSella instala. Veja [AT0-M](/at0m-guide) para entender como o download funciona por baixo.
 :::
 
-## Step 1: Install Epsilon Service
+## Passo 1: Instalar o serviço Epsilon {#step-1-install-epsilon-service}
 
-You can install Epsilon with a single terminal command.
+Você pode instalar o Epsilon com um único comando de terminal.
 
-Open a terminal (Konsole on Steam Deck) and run:
+Abra um terminal (Konsole no Steam Deck) e rode:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/niwia/Uran/main/install_epsilon.sh | bash
 ```
 
-### What This Does
+### O que isso faz
 
-1. Downloads the lightweight backend components to `~/epsilon`.
-2. Verifies that python3 and required dependencies are available.
-3. Automatically runs an environment check to verify that SLSsteam, plugins, and your Hubcap key are present.
-4. Generates and activates a user systemd socket `epsilon.socket` listening on `127.0.0.1:1952`.
+1. Baixa os componentes leves do backend para `~/epsilon`.
+2. Verifica se o python3 e as dependências necessárias estão disponíveis.
+3. Roda automaticamente uma checagem de ambiente para confirmar que o SLSsteam, os plugins e sua chave do Hubcap estão presentes.
+4. Gera e ativa o socket de usuário do systemd `epsilon.socket`, escutando em `127.0.0.1:1952`.
 
-::: tip Custom Installation Directory
-By default, Epsilon installs to `~/epsilon`. If you prefer a custom folder inside your home directory, pass it as an argument:
+::: tip Diretório de instalação personalizado
+Por padrão, o Epsilon instala em `~/epsilon`. Se preferir outra pasta dentro do seu diretório pessoal, passe-a como argumento:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/niwia/Uran/main/install_epsilon.sh | bash -s -- "$HOME/my_epsilon"
 ```
@@ -97,105 +97,105 @@ curl -fsSL https://raw.githubusercontent.com/niwia/Uran/main/install_epsilon.sh 
 
 ---
 
-## Step 2: Install Photar Browser Script
+## Passo 2: Instalar o script de navegador Photar
 
-Photar is the browser script that injects the **Add to at0-m** button into Steam and SteamDB.
+O Photar é o script de navegador que injeta o botão **Adicionar ao at0-m** no Steam e no SteamDB.
 
-1. **Install a Userscript Extension**:
-   Install **Tampermonkey** or **Violentmonkey** in your web browser:
-   - [Tampermonkey for Firefox](https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/)
-   - [Tampermonkey for Chrome / Brave / Edge](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo)
+1. **Instale uma extensão de userscripts**:
+   Instale o **Tampermonkey** ou o **Violentmonkey** no seu navegador:
+   - [Tampermonkey para Firefox](https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/)
+   - [Tampermonkey para Chrome / Brave / Edge](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo)
 
-2. **Install the Photar Script**:
-   Click the link below to install the userscript:
+2. **Instale o script Photar**:
+   Clique no link abaixo para instalar o userscript:
 
-   **[Install Photar Userscript](https://raw.githubusercontent.com/niwia/Uran/main/photar/photar.user.js)**
+   **[Instalar o userscript Photar](https://raw.githubusercontent.com/niwia/Uran/main/photar/photar.user.js)**
 
-3. When prompted by Tampermonkey, click **Install**.
-
----
-
-## Using Epsilon & Photar
-
-Once installed, simply browse games in your web browser:
-
-### 1. Steam Store Website
-
-Navigate to any game page on `https://store.steampowered.com/app/<id>/`.
-
-- An **Add to at0-m** button will appear in the queue actions bar alongside the Wishlist button, styled to match Steam's native theme.
-- Clicking the button registers the game into SLSsteam and fetches decryption keys in the background.
-- Once added or if already installed in your Steam library, the button automatically updates to **In Library**.
-- Clicking **In Library** allows you to re-fetch keys or re-project configurations if needed.
-
-### 2. SteamDB Website
-
-Navigate to any game page on `https://steamdb.info/app/<id>/`.
-
-- An **Add to at0-m** button will appear in the action buttons row.
-- Games already present in your local SLSsteam configuration or Steam library will display with green borders and show **In Library**.
-
-### 3. Missing Prerequisites Detection
-
-If your SLSsteam setup, Lua plugins, or Hubcap API key are missing or not yet configured:
-- The button detects this status automatically and shows a tooltip: `Setup required: SLSsteam, plugins, or Hubcap key missing. Click to open guide.`
-- Clicking the button displays a confirmation dialog offering to open this guide so you can finish setting up.
+3. Quando o Tampermonkey perguntar, clique em **Instalar**.
 
 ---
 
-## Managing the Background Service
+## Usando o Epsilon e o Photar
 
-Because Epsilon runs as a standard systemd user service, you can manage it with standard `systemctl` commands:
+Depois de instalados, é só navegar pelos jogos no seu navegador:
 
-### Check Service & Socket Status
+### 1. Site da Loja do Steam
+
+Acesse qualquer página de jogo em `https://store.steampowered.com/app/<id>/`.
+
+- Um botão **Adicionar ao at0-m** aparece na barra de ações da fila, ao lado do botão de Lista de desejos, com o visual nativo do Steam.
+- Clicar no botão registra o jogo no SLSsteam e busca as chaves de descriptografia em segundo plano.
+- Depois de adicionado, ou se o jogo já estiver na sua biblioteca do Steam, o botão atualiza sozinho para **Na biblioteca**.
+- Clicar em **Na biblioteca** permite buscar as chaves novamente ou reaplicar as configurações, se precisar.
+
+### 2. Site do SteamDB
+
+Acesse qualquer página de jogo em `https://steamdb.info/app/<id>/`.
+
+- Um botão **Adicionar ao at0-m** aparece na linha de botões de ação.
+- Jogos que já estão na sua configuração local do SLSsteam ou na biblioteca do Steam aparecem com bordas verdes e mostram **Na biblioteca**.
+
+### 3. Detecção de pré-requisitos ausentes
+
+Se a configuração do SLSsteam, os plugins Lua ou a chave de API do Hubcap estiverem faltando ou ainda não configurados:
+- O botão detecta isso automaticamente e mostra a dica: `Setup required: SLSsteam, plugins, or Hubcap key missing. Click to open guide.`
+- Clicar no botão abre um diálogo de confirmação oferecendo abrir este guia para você terminar a configuração.
+
+---
+
+## Gerenciando o serviço em segundo plano
+
+Como o Epsilon roda como um serviço de usuário padrão do systemd, você pode gerenciá-lo com os comandos normais do `systemctl`:
+
+### Ver o status do serviço e do socket
 
 ```bash
 systemctl --user status epsilon.socket
 ```
 
-### View Live Logs
+### Ver os logs ao vivo
 
 ```bash
 journalctl --user -u epsilon.service -f
 ```
 
-### Temporarily Stop Epsilon
+### Parar o Epsilon temporariamente
 
 ```bash
 systemctl --user stop epsilon.socket epsilon.service
 ```
 
-### Restart Epsilon
+### Reiniciar o Epsilon
 
 ```bash
 systemctl --user restart epsilon.socket
 ```
 
-### Updating Epsilon from GitHub
+### Atualizar o Epsilon pelo GitHub
 
-Epsilon can be kept updated in multiple ways:
+O Epsilon pode ser mantido atualizado de várias formas:
 
-1. **Automatic Daily Updates**:
-   The installer automatically configures and enables a user systemd timer (`epsilon-updater.timer`) that silently checks GitHub main and applies code updates once a day in the background.
+1. **Atualizações automáticas diárias**:
+   O instalador configura e ativa automaticamente um timer de usuário do systemd (`epsilon-updater.timer`) que verifica a branch main do GitHub em silêncio e aplica atualizações de código uma vez por dia, em segundo plano.
 
-2. **Manual 1-Command Update**:
-   To immediately pull the latest code and reload the bridge at any time, run:
+2. **Atualização manual com 1 comando**:
+   Para puxar o código mais recente e recarregar a ponte na hora, rode:
    ```bash
    ~/epsilon/epsilon/update.sh
    ```
-   Alternatively, you can re-run the remote curl installer at any time to refresh components in-place:
+   Alternativamente, você pode rodar o instalador remoto via curl de novo a qualquer momento para atualizar os componentes no lugar:
    ```bash
    curl -fsSL https://raw.githubusercontent.com/niwia/Uran/main/install_epsilon.sh | bash
    ```
 
-### Updating the Photar Browser Script
+### Atualizar o script de navegador Photar
 
-Photar includes built-in Tampermonkey auto-update URLs (`@updateURL` and `@downloadURL`).
-Tampermonkey checks GitHub automatically in the background and updates Photar whenever a new version is published. You can also trigger an update check manually inside Tampermonkey's dashboard under **Installed Userscripts &rarr; Check for script updates**.
+O Photar tem URLs de atualização automática embutidas do Tampermonkey (`@updateURL` e `@downloadURL`).
+O Tampermonkey verifica o GitHub automaticamente em segundo plano e atualiza o Photar sempre que sai uma versão nova. Você também pode forçar uma verificação no painel do Tampermonkey em **Userscripts instalados &rarr; Verificar atualizações de scripts**.
 
-### Uninstall Epsilon
+### Desinstalar o Epsilon
 
-In ASSella: **Settings → Companions → Epsilon → Uninstall**. From a terminal, to completely remove Epsilon, its updater timer, and its systemd socket:
+No ASSella: **Configurações → Companheiros → Epsilon → Desinstalar**. Pelo terminal, para remover completamente o Epsilon, o timer do atualizador e o socket do systemd:
 
 ```bash
 ~/epsilon/epsilon/uninstall.sh
@@ -203,44 +203,44 @@ In ASSella: **Settings → Companions → Epsilon → Uninstall**. From a termin
 
 ---
 
-## Troubleshooting & Error Codes
+## Solução de problemas e códigos de erro
 
-When a prerequisite is missing or an error occurs during injection, the button in your browser displays a **3-digit error code in red** (such as `501`, `502`, `401`, or `505`). Clicking the button immediately opens the corresponding troubleshooting entry below.
+Quando falta um pré-requisito ou ocorre um erro durante a injeção, o botão no navegador mostra um **código de erro de 3 dígitos em vermelho** (como `501`, `502`, `401` ou `505`). Clicar no botão abre na hora a entrada de solução de problemas correspondente abaixo.
 
-### Error Codes Reference
+### Referência de códigos de erro
 
-| Code | Cause | Resolution |
+| Código | Causa | Resolução |
 | :--- | :--- | :--- |
-| **[401](#err-401)** | Hubcap API Key Missing or Invalid | Save your Hubcap API key in ASSella, Uran, or `katamari.conf.lua` |
-| **[402](#err-402)** | Hubcap Daily Quota Exhausted | Wait for daily quota reset or upgrade tier on Hubcap |
-| **[404](#err-404)** | Manifest Not Found on Hubcap | Game manifest bundle is not available on Hubcap |
-| **[429](#err-429)** | Hubcap Rate Limit Reached | Wait a moment before requesting more games |
-| **[501](#err-501)** | SLSsteam Offline or Inactive | Start Steam with SLSsteam active |
-| **[502](#err-502)** | SLSsteam Lua Plugins Missing | Add your Lua interceptor plugin to `~/.config/SLSsteam/plugins/` |
-| **[503](#err-503)** | Plugins Disabled in SLSsteam Config | Set `Plugins: yes` in `~/.config/SLSsteam/config.yaml` |
-| **[504](#err-504)** | SLSsteam config.yaml Not Found | Launch Steam with SLSsteam once to generate config |
-| **[505](#err-505)** | Epsilon Bridge Offline | Enable and start `epsilon.socket` via systemctl |
-| **[701](#err-701)** | Decryption Keys Not Found | No candidate depot keys found for this title |
-| **[707](#err-707)** | General Injection Error | Review daemon log via `journalctl --user -u epsilon.service` |
+| **[401](#err-401)** | Chave de API do Hubcap ausente ou inválida | Salve sua chave de API do Hubcap no ASSella, no Uran ou no `katamari.conf.lua` |
+| **[402](#err-402)** | Cota diária do Hubcap esgotada | Aguarde a renovação da cota diária ou melhore o plano no Hubcap |
+| **[404](#err-404)** | Manifesto não encontrado no Hubcap | O pacote de manifestos do jogo não está disponível no Hubcap |
+| **[429](#err-429)** | Limite de requisições do Hubcap atingido | Espere um pouco antes de pedir mais jogos |
+| **[501](#err-501)** | SLSsteam offline ou inativo | Inicie o Steam com o SLSsteam ativo |
+| **[502](#err-502)** | Plugins Lua do SLSsteam ausentes | Coloque seu plugin interceptador Lua em `~/.config/SLSsteam/plugins/` |
+| **[503](#err-503)** | Plugins desativados na configuração do SLSsteam | Defina `Plugins: yes` em `~/.config/SLSsteam/config.yaml` |
+| **[504](#err-504)** | `config.yaml` do SLSsteam não encontrado | Inicie o Steam com o SLSsteam uma vez para gerar a configuração |
+| **[505](#err-505)** | Ponte Epsilon offline | Ative e inicie o `epsilon.socket` pelo systemctl |
+| **[701](#err-701)** | Chaves de descriptografia não encontradas | Nenhum depot ou chave de depot candidato encontrado para este título |
+| **[707](#err-707)** | Erro geral de injeção | Veja o log do daemon em `journalctl --user -u epsilon.service` |
 
 ---
 
 <a id="err-401"></a>
-### Error 401: Hubcap API Key Missing or Invalid
+### Erro 401: Chave de API do Hubcap ausente ou inválida
 
-**Cause**: No Hubcap API key is configured on your system, or the key has expired or is invalid.
+**Causa**: nenhuma chave de API do Hubcap está configurada no sistema, ou a chave expirou ou é inválida.
 
-**Resolution**:
-1. Get a free API key at [hubcapmanifest.com](https://hubcapmanifest.com/).
-2. Save your API key using any of the following methods:
-   - If using ASSella / Uran: Enter it in plugin settings under Hubcap Key.
-   - If using standalone Epsilon: Place it in `~/.config/assella-decky/settings.json`:
+**Resolução**:
+1. Pegue uma chave de API gratuita em [hubcapmanifest.com](https://hubcapmanifest.com/).
+2. Salve sua chave de API usando um dos métodos abaixo:
+   - Se usar ASSella / Uran: informe-a nas configurações do plugin, no campo de chave do Hubcap.
+   - Se usar o Epsilon avulso: coloque-a em `~/.config/assella-decky/settings.json`:
      ```json
      {
        "manifest_api_key": "YOUR_KEY_HERE"
      }
      ```
-   - Or add it directly to the `hubcap` section of `~/.config/SLSsteam/katamari.conf.lua`:
+   - Ou adicione direto na seção `hubcap` de `~/.config/SLSsteam/katamari.conf.lua`:
      ```lua
      hubcap = {
        api_key = "YOUR_KEY_HERE",
@@ -250,135 +250,134 @@ When a prerequisite is missing or an error occurs during injection, the button i
 ---
 
 <a id="err-402"></a>
-### Error 402: Hubcap Daily Quota Exhausted
+### Erro 402: Cota diária do Hubcap esgotada
 
-**Cause**: Your Hubcap API key has exceeded its allowed daily request limit (`can_make_requests: false` or `daily_usage >= daily_limit`).
+**Causa**: sua chave de API do Hubcap ultrapassou o limite diário de requisições (`can_make_requests: false` ou `daily_usage >= daily_limit`).
 
-**Resolution**:
-1. Wait for your daily limit to reset at midnight UTC.
-2. Check your current quota and tier usage on [hubcapmanifest.com/dashboard](https://hubcapmanifest.com/).
+**Resolução**:
+1. Aguarde o limite diário resetar à meia-noite UTC.
+2. Veja sua cota e uso do plano atual em [hubcapmanifest.com/dashboard](https://hubcapmanifest.com/).
 
 ---
 
 <a id="err-404"></a>
-### Error 404: Manifest Not Found on Hubcap
+### Erro 404: Manifesto não encontrado no Hubcap
 
-**Cause**: Hubcap does not have manifest data or depot keys indexed for this specific AppID.
+**Causa**: o Hubcap não tem dados de manifesto ou chaves de depots indexados para este AppID específico.
 
-**Resolution**:
-1. Verify that the AppID is a standalone base game.
-2. Check if the game is newly released and not yet synced to Hubcap's repository.
+**Resolução**:
+1. Verifique se o AppID é de um jogo base independente.
+2. Veja se o jogo foi lançado há pouco e ainda não foi sincronizado com o repositório do Hubcap.
 
 ---
 
 <a id="err-429"></a>
-### Error 429: Hubcap Rate Limit Reached
+### Erro 429: Limite de requisições do Hubcap atingido
 
-**Cause**: Too many requests were sent to the Hubcap API in a short burst.
+**Causa**: foram enviadas requisições demais à API do Hubcap em pouco tempo.
 
-**Resolution**:
-1. Pause for 30 to 60 seconds before clicking inject again.
-2. Avoid rapid repetitive clicks on store pages.
+**Resolução**:
+1. Espere de 30 a 60 segundos antes de clicar em injetar de novo.
+2. Evite cliques rápidos e repetidos nas páginas da loja.
 
 ---
 
 <a id="err-501"></a>
-### Error 501: SLSsteam Offline or Inactive
+### Erro 501: SLSsteam offline ou inativo
 
-**Cause**: Steam is running normally without the `SLSsteam.so` library loaded in memory, or SLSsteam is not installed.
+**Causa**: o Steam está rodando normalmente sem a biblioteca `SLSsteam.so` carregada na memória, ou o SLSsteam não está instalado.
 
-**Resolution**:
-1. Ensure SLSsteam is installed in your Steam environment. Refer to the [Headcrab Guide](/install#_3-reset-steam-to-vanilla).
-2. Launch Steam via the SLSsteam wrapper script or Desktop shortcut so that `LD_PRELOAD` injects `SLSsteam.so`.
-3. If Steam is already running, exit Steam completely and relaunch via SLSsteam.
+**Resolução**:
+1. Confirme que o SLSsteam está instalado no seu ambiente Steam. Consulte o [guia do Headcrab](/install#_3-reset-steam-to-vanilla).
+2. Inicie o Steam pelo script wrapper do SLSsteam ou pelo atalho do Desktop, para que o `LD_PRELOAD` injete o `SLSsteam.so`.
+3. Se o Steam já estiver aberto, feche-o completamente e abra de novo pelo SLSsteam.
 
 ---
 
 <a id="err-502"></a>
-### Error 502: SLSsteam Lua Plugins Missing
+### Erro 502: Plugins Lua do SLSsteam ausentes
 
-**Cause**: The SLSsteam `plugins/` directory contains no active `.lua` scripts.
+**Causa**: o diretório `plugins/` do SLSsteam não contém nenhum script `.lua` ativo.
 
-**Resolution**:
-1. Check your SLSsteam plugins folder:
-   - Native: `~/.config/SLSsteam/plugins/`
+**Resolução**:
+1. Verifique a pasta de plugins do SLSsteam:
+   - Nativo: `~/.config/SLSsteam/plugins/`
    - Flatpak: `~/.var/app/com.valvesoftware.Steam/.config/SLSsteam/plugins/`
-2. Place your preferred Lua download plugin (e.g. `spacebunny.lua` or `download.lua`) into that folder.
+2. Coloque ali o seu plugin Lua de download preferido (ex.: `spacebunny.lua` ou `download.lua`).
 
 ---
 
 <a id="err-503"></a>
-### Error 503: Plugins Disabled in config.yaml
+### Erro 503: Plugins desativados no config.yaml
 
-**Cause**: The plugins toggle in SLSsteam configuration is explicitly set to `Plugins: no`.
+**Causa**: o interruptor de plugins na configuração do SLSsteam está explicitamente em `Plugins: no`.
 
-**Resolution**:
-1. Open `~/.config/SLSsteam/config.yaml` in a text editor.
-2. Locate the line `Plugins: no` and change it to:
+**Resolução**:
+1. Abra `~/.config/SLSsteam/config.yaml` em um editor de texto.
+2. Encontre a linha `Plugins: no` e mude para:
    ```yaml
    Plugins: yes
    ```
-3. Save the file and restart Steam.
+3. Salve o arquivo e reinicie o Steam.
 
 ---
 
 <a id="err-504"></a>
-### Error 504: SLSsteam config.yaml Not Found
+### Erro 504: `config.yaml` do SLSsteam não encontrado
 
-**Cause**: `~/.config/SLSsteam/config.yaml` does not exist. SLSsteam must be launched at least once to create its default configuration structure.
+**Causa**: `~/.config/SLSsteam/config.yaml` não existe. O SLSsteam precisa ser iniciado pelo menos uma vez para criar a estrutura padrão da configuração.
 
-**Resolution**:
-1. Launch Steam via SLSsteam once.
-2. Wait for Steam to reach the main store or library view.
-3. Verify that `~/.config/SLSsteam/config.yaml` has been generated.
+**Resolução**:
+1. Inicie o Steam pelo SLSsteam uma vez.
+2. Espere o Steam chegar à tela principal da loja ou da biblioteca.
+3. Confirme que `~/.config/SLSsteam/config.yaml` foi gerado.
 
 ---
 
 <a id="err-505"></a>
-### Error 505: Epsilon Bridge Offline
+### Erro 505: Ponte Epsilon offline
 
-**Cause**: The browser script cannot connect to `http://127.0.0.1:1952`. The systemd user socket is either not started or Epsilon is not installed.
+**Causa**: o script do navegador não consegue conectar a `http://127.0.0.1:1952`. O socket de usuário do systemd não foi iniciado ou o Epsilon não está instalado.
 
-**Resolution**:
-1. Check the socket status:
+**Resolução**:
+1. Veja o status do socket:
    ```bash
    systemctl --user status epsilon.socket
    ```
-2. Enable and start the socket:
+2. Ative e inicie o socket:
    ```bash
    systemctl --user enable --now epsilon.socket
    ```
-3. Test connectivity locally:
+3. Teste a conectividade localmente:
    ```bash
    curl -s http://127.0.0.1:1952/ping
    ```
-   If it returns JSON with `"service": "epsilon"`, refresh your store page.
+   Se retornar um JSON com `"service": "epsilon"`, atualize a página da loja.
 
 ---
 
 <a id="err-701"></a>
-### Error 701: Decryption Keys Not Found
+### Erro 701: Chaves de descriptografia não encontradas
 
-**Cause**: No valid candidate depots or decryption keys could be resolved for this title.
+**Causa**: não foi possível resolver depots ou chaves de descriptografia válidos para este título.
 
-**Resolution**:
-1. Confirm whether this game requires third-party accounts or external launcher DRM.
-2. Verify that manifest bundles exist on Hubcap for this AppID.
+**Resolução**:
+1. Confirme se o jogo exige contas de terceiros ou DRM de launcher externo.
+2. Verifique se existem pacotes de manifestos para este AppID no Hubcap.
 
 ---
 
 <a id="err-707"></a>
-### Error 707: General Injection Error
+### Erro 707: Erro geral de injeção
 
-**Cause**: An unexpected exception occurred while processing the injection request.
+**Causa**: ocorreu uma exceção inesperada ao processar o pedido de injeção.
 
-**Resolution**:
-1. Inspect the live systemd service log for details:
+**Resolução**:
+1. Veja o log ao vivo do serviço do systemd para mais detalhes:
    ```bash
    journalctl --user -u epsilon.service -n 50 --no-pager
    ```
-2. If issues persist, test restarting the socket:
+2. Se o problema persistir, teste reiniciar o socket:
    ```bash
    systemctl --user restart epsilon.socket
    ```
-

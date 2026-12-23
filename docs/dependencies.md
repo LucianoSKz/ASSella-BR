@@ -1,30 +1,30 @@
-# Dependencies
+# Dependências
 
-## Locked
+## Travadas
 
-`requirements.txt` is **generated**. Do not hand-edit it.
+O `requirements.txt` é **gerado**. Não edite à mão.
 
 ```bash
 uv pip compile requirements.in -o requirements.txt --python-version 3.13
 ```
 
-`requirements.in` holds the human-maintained top-level requirements; the
-compiled file carries exact versions for every transitive dependency.
+O `requirements.in` guarda as dependências de topo mantidas à mão; o
+arquivo compilado traz as versões exatas de cada dependência transitiva.
 
-## Git dependencies are pinned to commits
+## Dependências git fixadas em commits
 
-`steam` and `vdf` come from git, and both originally tracked a **moving
-reference** (`@master` and a `v4.0` tag). That means a build could change
-without any code change of yours — "worked yesterday, broken today".
+`steam` e `vdf` vêm do git, e ambos apontavam originalmente para uma **referência
+móvel** (`@master` e a tag `v4.0`). Isso significa que uma build podia mudar
+sem nenhuma alteração no seu código — "ontem funcionava, hoje quebrou".
 
-They are now pinned:
+Agora eles estão fixados:
 
 ```
 steam @ git+https://github.com/solsticegamestudios/steam.git@1373e885f26bb636225443787f54d4082283e5f3
 vdf   @ git+https://github.com/solsticegamestudios/vdf.git@fb88ea7e38a85476743f5601b0c80d5715034623
 ```
 
-To bump them:
+Para atualizá-los:
 
 ```bash
 git ls-remote https://github.com/solsticegamestudios/steam.git HEAD
@@ -32,61 +32,61 @@ git ls-remote https://github.com/solsticegamestudios/steam.git HEAD
 uv pip compile requirements.in -o requirements.txt --python-version 3.13
 ```
 
-Note: `steam` declares `vdf` internally via `git+...@v4.0`. uv rejects the same
-package coming from two different URLs, so `vdf` is declared with the upstream
-ref and uv resolves it to a commit during locking — which is what actually pins
-the build.
+Nota: o `steam` declara o `vdf` internamente via `git+...@v4.0`. O uv rejeita o
+mesmo pacote vindo de duas URLs diferentes, então o `vdf` é declarado com a ref do
+upstream e o uv o resolve para um commit durante o travamento — que é o que de fato fixa
+a build.
 
-## Target Python is 3.13
+## O Python alvo é o 3.13
 
-The AppImage bundles **Python 3.13**, and CI uses 3.13. Always compile against
+O AppImage traz **Python 3.13** embutido, e a CI usa 3.13. Compile sempre com
 `--python-version 3.13`.
 
-This matters more than it looks: **Python 3.14 evaluates annotations lazily**
-(PEP 649). A missing typing import such as `Optional` in a function signature
-will import cleanly on 3.14 and crash immediately on 3.13. Developing on 3.14
-hides bugs that break the shipped build.
+Isso importa mais do que parece: **o Python 3.14 avalia anotações de forma preguiçosa**
+(PEP 649). Um import de tipagem faltando, como `Optional` na assinatura de uma função,
+importa sem erro no 3.14 e quebra na hora no 3.13. Desenvolver no 3.14
+esconde bugs que quebram a build distribuída.
 
-Use `scripts/smoke_import_check.py` after any change — it imports every module
-*and* force-resolves annotations, mimicking 3.13's eager behaviour.
+Use `scripts/smoke_import_check.py` depois de qualquer alteração — ele importa cada módulo
+*e* resolve as anotações à força, imitando o comportamento imediato do 3.13.
 
 ```bash
 python3 scripts/smoke_import_check.py     # must exit 0 before building
 ```
 
-## Removed as unused
+## Removidas por não serem usadas
 
-Verified zero imports anywhere outside `src/deps/` vendored sample scripts:
+Verificado zero imports fora dos scripts de exemplo embutidos em `src/deps/`:
 
-| Package | Why removed |
+| Pacote | Por que foi removido |
 |---|---|
-| `numpy` | Never imported anywhere in the project |
-| `configobj` | Unused across `src/` (zero imports) |
-| `pycryptodome` | Redundant fork of `pycryptodomex` (`Cryptodome`), which is installed via `steam` |
-| `just-playback`, `tinytag`, `Pillow` | Only referenced by vendored sample scripts under `src/deps/` |
+| `numpy` | Nunca importado em lugar nenhum do projeto |
+| `configobj` | Não usado em `src/` (zero imports) |
+| `pycryptodome` | Fork redundante do `pycryptodomex` (`Cryptodome`), que é instalado via `steam` |
+| `just-playback`, `tinytag`, `Pillow` | Só referenciados por scripts de exemplo embutidos em `src/deps/` |
 
-If you later add code that needs one of these, add it back to
-`requirements.in` and recompile — do not edit `requirements.txt`.
+Se depois você adicionar código que precise de um deles, adicione de volta ao
+`requirements.in` e recompile — não edite o `requirements.txt`.
 
-### `rich` replaces `urwid` for CLI mode
+### `rich` substitui `urwid` no modo CLI
 
-`rich` powers the terminal UI in CLI mode (`ui/text_menus.py` and `managers/cli_manager.py`).
-`managers/cli_manager.py` imports `ui/text_menus.py` at module level, so `rich` is a declared
-runtime dependency. `urwid` was previously used but was replaced by `rich` to provide clean,
-accessible terminal menus, tables, and progress bars without curses screen-hijacking.
+O `rich` faz a interface de terminal no modo CLI (`ui/text_menus.py` e `managers/cli_manager.py`).
+O `managers/cli_manager.py` importa `ui/text_menus.py` no nível do módulo, então `rich` é uma
+dependência de execução declarada. O `urwid` era usado antes, mas foi substituído pelo `rich` para
+dar menus de terminal limpos e acessíveis, tabelas e barras de progresso sem sequestrar a tela com curses.
 
 
-## The smoke import gate
+## A barreira de importação (smoke import)
 
-`scripts/smoke_import_check.py` imports every module under `src/` and resolves
-every annotation. It is the gate that catches both of the classes of bug above:
+O `scripts/smoke_import_check.py` importa cada módulo de `src/` e resolve
+cada anotação. É a barreira que pega as duas classes de erro acima:
 
-- a missing typing import that only crashes on 3.13 (lazy annotations on 3.14
-  hide it), and
-- a declared dependency that is absent from the environment.
+- um import de tipagem faltando que só quebra no 3.13 (as anotações preguiçosas
+  do 3.14 escondem isso), e
+- uma dependência declarada que não está no ambiente.
 
-A missing dependency is reported as a **failure**, not a skip. It used to be
-silently skipped, which is exactly what let the missing `urwid` slip through:
+Uma dependência faltando é reportada como **falha**, não como pulo. Antes ela era
+pulada em silêncio, que é exatamente o que deixou passar o `urwid` ausente:
 
 ```
 managers.cli_manager
@@ -94,18 +94,18 @@ managers.cli_manager
     the build would ship broken.
 ```
 
-Modules that genuinely cannot be imported headless must be listed explicitly in
-`EXPECTED_SKIPS` with a reason — "its dependency happens to be missing" is not
-an acceptable reason.
+Módulos que realmente não podem ser importados sem interface gráfica precisam ser listados
+explicitamente em `EXPECTED_SKIPS` com o motivo — "a dependência dele por acaso está faltando"
+não é um motivo aceitável.
 
-Run it after every change, in the locked environment:
+Rode depois de cada alteração, no ambiente travado:
 
 ```bash
 QT_QPA_PLATFORM=offscreen /path/to/venv313/bin/python scripts/smoke_import_check.py
 ```
 
-## Optional runtime components
+## Componentes opcionais de execução
 
-Large binaries (Goldberg, Steamless, SLScheevo) are **not** Python dependencies
-and are not in this file. They are downloaded on demand from R2. See the
-[Optional Components Guide](/optional-components).
+Binários grandes (Goldberg, Steamless, SLScheevo) **não** são dependências
+do Python e não estão neste arquivo. Eles são baixados sob demanda do R2. Veja o
+[Guia de componentes opcionais](/optional-components).

@@ -1,28 +1,28 @@
-# Optional components
+# Componentes opcionais
 
-Goldberg, Steamless and SLScheevo are **not** bundled with ASSella. They are
-downloaded on demand from Cloudflare R2 the first time they are needed.
+Goldberg, Steamless e SLScheevo **não** vêm embutidos no ASSella. Eles são
+baixados sob demanda do Cloudflare R2 na primeira vez que forem necessários.
 
-Goldberg alone was 81 MB of the 98 MB in `src/deps/` — 34.8 MB compressed — and
-only a minority of games need it (those whose Steam build emulates
-multiplayer). Keeping it out means a new Goldberg release ships without
-rebuilding the AppImage.
+Só o Goldberg ocupava 81 MB dos 98 MB em `src/deps/` — 34,8 MB comprimido — e
+apenas uma minoria dos jogos precisa dele (os que têm build do Steam que emula
+multijogador). Mantê-lo fora significa que uma nova versão do Goldberg pode sair sem
+recompilar o AppImage.
 
-## For users
+## Para usuários
 
-Open **Settings → Tools → Optional Components**. Each component has one button:
+Abra **Configurações → Ferramentas → Componentes opcionais**. Cada componente tem um botão:
 
-- **Download** — not installed
-- **Update** — installed, but a newer version is available
-- disabled — installed and up to date
+- **Baixar** — não instalado
+- **Atualizar** — instalado, mas há uma versão mais nova disponível
+- desativado — instalado e atualizado
 
-Nothing is downloaded until you ask for it, and no action fails because a
-component is missing: pressing *Apply Goldberg* on a game, or enabling
-*Apply Goldberg automatically* during a download, will simply offer you the
-download button instead.
+Nada é baixado até você pedir, e nenhuma ação falha por falta de um
+componente: ao clicar em *Aplicar Goldberg* em um jogo, ou ao ativar
+*Aplicar Goldberg automaticamente* durante um download, o ASSella simplesmente
+oferece o botão de download no lugar.
 
-Installs are verified against a SHA-256 from `components_manifest.json`. A
-corrupt or interrupted download never replaces a working install.
+As instalações são verificadas com um SHA-256 de `components_manifest.json`. Um
+download corrompido ou interrompido nunca substitui uma instalação que funciona.
 
-## Architecture
-The application downloads optional components on demand from Cloudflare R2, verifying their integrity via SHA-256 hashes against `components_manifest.json`.
+## Arquitetura
+O aplicativo baixa componentes opcionais sob demanda do Cloudflare R2, verificando a integridade via hashes SHA-256 contra `components_manifest.json`.

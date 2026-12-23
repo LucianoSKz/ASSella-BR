@@ -1,53 +1,53 @@
-# DLC-Only Mode
+# Modo somente DLC
 
-**DLC-Only Mode** is designed for games where you already own the base game legitimately on Steam (or have it installed through Steam), and you only want to add, download, or unlock DLCs—without re-downloading the base game or disturbing your existing Steam installation.
+O **Modo somente DLC** foi feito para jogos em que você já possui o jogo base legitimamente no Steam (ou o tem instalado pelo Steam) e quer apenas adicionar, baixar ou desbloquear DLCs — sem baixar o jogo base de novo e sem mexer na sua instalação existente do Steam.
 
-ASSella lets you manage DLCs in two ways: through **AT0-M** (Steam native) or through **ASSella** (the built-in downloader).
+O ASSella permite gerenciar DLCs de duas formas: pelo **AT0-M** (Steam nativo) ou pelo **ASSella** (o downloader embutido).
 
 ---
 
-## At a Glance: Two Ways to Handle DLCs
+## Resumo: duas formas de lidar com DLCs
 
-| Feature | **AT0-M Mode** (Steam Native) | **ASSella Mode** (Built-in Downloader) |
+| Recurso | **Modo AT0-M** (Steam nativo) | **Modo ASSella** (download interno) |
 | :--- | :--- | :--- |
-| **Who downloads files** | Steam client directly | ASSella's internal downloader |
-| **Depot-less (License-only) DLCs** | Instant activation (0 KB download) | Activated in config (0 KB download) |
-| **Depot-backed DLCs** | Steam downloads and updates the DLC content | ASSella downloads DLC files to the game directory |
-| **Base game manifest (`.acf`)** | Untouched; managed entirely by Steam | Untouched; managed entirely by Steam |
-| **Best for** | Most games; automatic Steam integration | Modded games, offline setups, or specific builds |
+| **Quem baixa os arquivos** | O cliente do Steam diretamente | O downloader interno do ASSella |
+| **DLCs sem depot (somente licença)** | Ativação instantânea (download de 0 KB) | Ativados na configuração (download de 0 KB) |
+| **DLCs com depot** | O Steam baixa e atualiza o conteúdo da DLC | O ASSella baixa os arquivos da DLC para a pasta do jogo |
+| **Manifesto do jogo base (`.acf`)** | Intocado; gerenciado inteiramente pelo Steam | Intocado; gerenciado inteiramente pelo Steam |
+| **Ideal para** | A maioria dos jogos; integração automática com o Steam | Jogos com mods, configurações offline ou builds específicas |
 
-::: tip Configurable Default
-You can choose how ASSella handles DLC downloads by default under **Settings → at0-m → General → DLC-Only Download behaviour**:
-- **Start Native (at0-m)**: Automatically registers DLCs to Steam.
-- **Start ASSella**: Automatically downloads through ASSella.
-- **Always ask**: Prompts you to choose each time.
+::: tip Padrão configurável
+Você pode escolher como o ASSella trata downloads de DLC por padrão em **Configurações → at0-m → Geral → Comportamento de download somente DLC**:
+- **Iniciar nativo (at0-m)**: registra as DLCs automaticamente no Steam.
+- **Iniciar ASSella**: baixa automaticamente pelo ASSella.
+- **Perguntar sempre**: pergunta a você a cada vez.
 :::
 
 ---
 
-## Understanding DLC Types: Depot-Backed vs. Depot-Less
+## Entendendo os tipos de DLC: com depot e sem depot
 
-DLCs on Steam fall into two distinct technical categories:
+As DLCs do Steam se dividem em duas categorias técnicas:
 
-### 1. Depot-Backed DLCs (Real Files to Download)
-These are expansions, new maps, high-resolution textures, or separate campaigns (e.g. *Elden Ring: Shadow of the Erdtree* or *Cyberpunk 2077: Phantom Liberty*). They contain dedicated Steam depots with downloadable files and require AES decryption keys.
-- **In AT0-M mode**: Steam downloads these files from Steam's CDN once registered.
-- **In ASSella mode**: ASSella downloads the files directly into the game folder.
+### 1. DLCs com depot (arquivos de verdade para baixar)
+São expansões, novos mapas, texturas em alta resolução ou campanhas separadas (por exemplo, *Elden Ring: Shadow of the Erdtree* ou *Cyberpunk 2077: Phantom Liberty*). Elas têm depots dedicados no Steam, com arquivos baixáveis, e exigem chaves de descriptografia AES.
+- **No modo AT0-M**: o Steam baixa esses arquivos do CDN do Steam depois que são registrados.
+- **No modo ASSella**: o ASSella baixa os arquivos direto para a pasta do jogo.
 
-### 2. Depot-Less / License-Only DLCs (Instant Unlock)
-Many modern games—especially fighting games, RPGs, sports games, and live-service titles—include all DLC assets (characters, costumes, weapons, soundtrack files) in the regular base game updates. The DLC itself is merely a license token (0 KB or a small stub depot).
-- **No download is needed!** Once the entitlement is written to SLSsteam, the game engine checks Steamworks (`ISteamApps::BIsSubscribedApp`), verifies the license, and immediately unlocks the content upon game launch.
+### 2. DLCs sem depot / somente licença (desbloqueio instantâneo)
+Muitos jogos modernos — especialmente jogos de luta, RPGs, esportes e serviços contínuos — incluem todos os recursos das DLCs (personagens, roupas, armas, trilhas sonoras) nas atualizações normais do jogo base. A DLC em si é apenas um token de licença (0 KB ou um pequeno depot stub).
+- **Não é preciso baixar nada!** Assim que o direito é gravado no SLSsteam, o motor do jogo consulta o Steamworks (`ISteamApps::BIsSubscribedApp`), valida a licença e desbloqueia o conteúdo na hora, ao iniciar o jogo.
 
 ---
 
-## The 64+ DLC Limit and `DlcData`
+## O limite de 64+ DLCs e o `DlcData`
 
-Steam and Steamworks have an internal architecture where passing too many DLC licenses (typically **64 or more**) through standard app license tables (`AdditionalApps`) can hit a hard cutoff or cause game launch crashes. Games with vast catalogs of cosmetics or songs (such as *The Sims 4*, *Dead or Alive*, *Payday 2*, *Rocksmith*, or *Train Simulator*) easily exceed this limit.
+O Steam e o Steamworks têm uma arquitetura em que passar licenças de DLC demais (normalmente **64 ou mais**) pelas tabelas padrão de licenças de app (`AdditionalApps`) pode bater em um limite rígido ou fazer o jogo travar ao iniciar. Jogos com catálogos enormes de cosméticos ou músicas (como *The Sims 4*, *Dead or Alive*, *Payday 2*, *Rocksmith* ou *Train Simulator*) passam desse limite facilmente.
 
-To solve this, SLSsteam provides a dedicated **`DlcData`** section in `config.yaml`.
+Para resolver isso, o SLSsteam oferece uma seção dedicada **`DlcData`** no `config.yaml`.
 
-### What `DlcData` Does
-Instead of exposing dozens or hundreds of DLC AppIDs globally in Steam's general app list, `DlcData` scopes the DLCs directly under the parent game's AppID:
+### O que o `DlcData` faz
+Em vez de expor dezenas ou centenas de AppIDs de DLC globalmente na lista geral de apps do Steam, o `DlcData` vincula as DLCs diretamente ao AppID do jogo pai:
 
 ```yaml
 DlcData:
@@ -57,75 +57,75 @@ DlcData:
     # ... hundreds of DLCs bypass the limit safely
 ```
 
-SLSsteam hooks the Steamworks API calls (e.g. `BIsSubscribedApp` and `GetDLCDataByIndex`) to directly report every entry in `DlcData` as owned and installed for that game.
+O SLSsteam intercepta as chamadas da API do Steamworks (por exemplo `BIsSubscribedApp` e `GetDLCDataByIndex`) para informar diretamente que toda entrada do `DlcData` é sua e está instalada para aquele jogo.
 
-### How ASSella Handles the 64 DLC Threshold
-ASSella automates this routing seamlessly:
-- **Fewer than 64 DLCs (< 64)**: Written to `AdditionalApps`.
-- **64 or More DLCs (≥ 64)**: Automatically routed to `DlcData` to bypass Steam's limit.
+### Como o ASSella lida com o limite de 64 DLCs
+O ASSella automatiza esse roteamento sem esforço:
+- **Menos de 64 DLCs (< 64)**: gravadas em `AdditionalApps`.
+- **64 ou mais DLCs (≥ 64)**: roteadas automaticamente para o `DlcData` para contornar o limite do Steam.
 
-#### The High DLC Prompt Dialog
-When ASSella detects an owned game with 64 or more depot-less DLCs, it displays the **High DLC Count Detected** prompt with two options:
+#### O diálogo de alerta de muitas DLCs
+Quando o ASSella detecta um jogo seu com 64 ou mais DLCs sem depot, ele exibe o aviso **Grande quantidade de DLCs detectada** com duas opções:
 
-1. **Add All to DlcData (Recommended)**: Automatically writes all DLCs into `DlcData` in a single click, instantly unlocking them without hitting Steam's 64 DLC ceiling.
-2. **Manual Selection**: Opens a searchable checklist where you can cherry-pick specific DLCs. A dynamic status badge shows whether your current selection will be saved under `AdditionalApps` (< 64) or `DlcData` (≥ 64).
+1. **Adicionar tudo ao DlcData (Recomendado)**: grava todas as DLCs no `DlcData` com um clique, desbloqueando tudo na hora sem bater no teto de 64 DLCs do Steam.
+2. **Seleção manual**: abre uma lista pesquisável onde você escolhe DLCs específicas. Um selo de status dinâmico mostra se a seleção atual será salva em `AdditionalApps` (< 64) ou em `DlcData` (≥ 64).
 
-#### Manual Utility in Game Details
-If an individual game fails to recognize unlocked DLCs or you want to manually adjust the storage mode, go to **[Game Details](/game-details) → Tools tab → Experimental DLC Tools**:
-- Click **Move DLC to DlcData (Advanced)** to scan all discovered DLCs and store them under `DlcData`.
-- Click **Revert DLC from DlcData (Advanced)** to clear them if no longer needed.
-
----
-
-## How to Use DLC-Only Mode in AT0-M (Steam Native)
-
-1. **Search for the game** in ASSella's search bar, or select your owned game from the **Library** tab.
-2. If prompted, select **Steam (AT0-M)** as the download method.
-3. Depending on the DLC types found:
-   - **If depot-backed DLCs exist**: The **AT0-M DLC Setup** dialog opens. Base game depots and already-owned DLCs are greyed out. Unowned DLC depots are pre-selected. Verify your selection and click **Save**.
-   - **If only depot-less DLCs exist**: ASSella informs you that no file download is required. If the game has ≥ 64 DLCs, the High DLC prompt lets you choose **Add All to DlcData** or **Manual Selection**.
-4. ASSella writes the DLC AppIDs and keys into `config.yaml` and updates the internal database.
-5. If Steam was running, restart Steam or launch the game directly. For depot-backed DLCs, Steam downloads the content files; for depot-less DLCs, the content is unlocked immediately in-game.
+#### Ferramenta manual em Detalhes do jogo
+Se as DLCs desbloqueadas não aparecerem em um jogo específico ou se você quiser ajustar o modo de armazenamento na mão, vá em **[Detalhes do jogo](/game-details) → aba Ferramentas → Ferramentas experimentais de DLC**:
+- Clique em **Mover DLC para o DlcData (Avançado)** para escanear todas as DLCs encontradas e guardá-las em `DlcData`.
+- Clique em **Reverter DLC do DlcData (Avançado)** para limpá-las, se não precisar mais.
 
 ---
 
-## How to Use DLC-Only Mode in ASSella (Built-in Downloader)
+## Como usar o Modo somente DLC no AT0-M (Steam nativo)
 
-1. Find the game in ASSella and choose **ASSella** in the Download Method dialog.
-2. The **Depot Selection** dialog opens with DLC-only mode active:
-   - Main game files and engine depots are hidden/locked.
-   - Only downloadable DLC content depots are listed.
-3. Tick the DLCs and language depots you want to install.
-4. Choose the Steam library folder where your base game is installed.
-5. Click **Download**. ASSella downloads the files directly into your game's directory without touching Steam's base game `.acf` manifest.
-
----
-
-## Invariants & Safety Under the Hood
-
-To prevent corrupting your legitimate Steam library or breaking Steam's native functionality, ASSella enforces strict safety invariants in DLC-only mode:
-
-1. **Base AppID is NEVER in `AdditionalApps` or `AdditionalDepots`**:
-   Because you already own the base game on Steam, adding the base AppID to SLSsteam's emulation tables would interfere with your legitimate cloud saves, playtime tracking, and family sharing. ASSella strictly strips the parent AppID from these sections in DLC-only mode.
-2. **No Base `.acf` Overwriting**:
-   ASSella never replaces or deletes Steam's `.acf` manifest for the base game.
-3. **Safe Uninstall**:
-   Uninstalling a DLC-only game from ASSella only removes the injected DLC files and config entries—it will **never** delete your base game installation or save files.
+1. **Procure o jogo** na barra de pesquisa do ASSella ou selecione o jogo que você possui na aba **Biblioteca**.
+2. Se for solicitado, selecione **Steam (AT0-M)** como método de download.
+3. Conforme os tipos de DLC encontrados:
+   - **Se existirem DLCs com depot**: abre o diálogo **Configuração de DLC do AT0-M**. Os depots do jogo base e as DLCs já suas ficam acinzentados. Os depots de DLCs que você não tem vêm pré-selecionados. Confira a seleção e clique em **Salvar**.
+   - **Se existirem só DLCs sem depot**: o ASSella informa que nenhum download de arquivo é necessário. Se o jogo tiver ≥ 64 DLCs, o alerta de muitas DLCs deixa você escolher **Adicionar tudo ao DlcData** ou **Seleção manual**.
+4. O ASSella grava os AppIDs e as chaves das DLCs no `config.yaml` e atualiza o banco de dados interno.
+5. Se o Steam estiver aberto, reinicie-o ou inicie o jogo direto. Nas DLCs com depot, o Steam baixa os arquivos de conteúdo; nas DLCs sem depot, o conteúdo é desbloqueado imediatamente no jogo.
 
 ---
 
-## Troubleshooting
+## Como usar o Modo somente DLC no ASSella (download interno)
 
-::: details Unlocked DLCs do not appear in-game
-1. **Restart Steam**: Steam only re-reads plugin tickets and game entitlements when the game launches.
-2. **Check for the 64 DLC limit**: If the game has dozens of DLCs, open **[Game Details](/game-details) → Tools** and click **Move DLC to DlcData (Advanced)**.
-3. **Check AT0-M Plugins**: Ensure **SpaceBunny** and **Styx** are installed and up to date in **Settings → at0-m → Manage plugins**.
+1. Encontre o jogo no ASSella e escolha **ASSella** no diálogo de método de download.
+2. Abre o diálogo de **Seleção de depots** com o modo somente DLC ativo:
+   - Os arquivos do jogo base e os depots do motor ficam ocultos/bloqueados.
+   - Só os depots de conteúdo de DLC baixáveis são listados.
+3. Marque as DLCs e os depots de idioma que você quer instalar.
+4. Escolha a pasta da biblioteca do Steam onde o jogo base está instalado.
+5. Clique em **Baixar**. O ASSella baixa os arquivos direto para o diretório do jogo sem tocar no manifesto `.acf` do jogo base no Steam.
+
+---
+
+## Invariantes e segurança por trás
+
+Para não corromper sua biblioteca legítima do Steam nem quebrar o funcionamento nativo dele, o ASSella aplica invariantes rígidos no modo somente DLC:
+
+1. **O AppID base NUNCA entra em `AdditionalApps` ou `AdditionalDepots`**:
+   Como você já possui o jogo base no Steam, colocar o AppID base nas tabelas de emulação do SLSsteam atrapalharia seus saves na nuvem, a contagem de horas e o compartilhamento familiar. O ASSella retira rigorosamente o AppID pai dessas seções no modo somente DLC.
+2. **Sem sobrescrever o `.acf` do jogo base**:
+   O ASSella nunca substitui nem apaga o manifesto `.acf` do jogo base no Steam.
+3. **Desinstalação segura**:
+   Desinstalar um jogo em modo somente DLC pelo ASSella remove apenas os arquivos de DLC injetados e as entradas de configuração — **nunca** apaga sua instalação do jogo base nem seus arquivos de save.
+
+---
+
+## Solução de problemas
+
+::: details As DLCs desbloqueadas não aparecem no jogo
+1. **Reinicie o Steam**: o Steam só relê os tickets de plugin e os direitos dos jogos quando o jogo inicia.
+2. **Verifique o limite de 64 DLCs**: se o jogo tem dezenas de DLCs, abra **[Detalhes do jogo](/game-details) → Ferramentas** e clique em **Mover DLC para o DlcData (Avançado)**.
+3. **Verifique os plugins do AT0-M**: confirme que **SpaceBunny** e **Styx** estão instalados e atualizados em **Configurações → at0-m → Gerenciar plugins**.
 :::
 
-::: details Steam shows "Update Queued" or "Depot Without Key"
-This happens if a depot was registered without a valid AES decryption key. Open **[Game Details](/game-details) → Depots tab** and click **Refetch keys** to pull the latest keys from Hubcap, or uncheck the unkeyed depot under the **Edit** mode.
+::: details O Steam mostra "Atualização na fila" ou "Depot sem chave"
+Isso acontece quando um depot foi registrado sem uma chave de descriptografia AES válida. Abra **[Detalhes do jogo](/game-details) → aba Depots** e clique em **Obter chaves novamente** para puxar as chaves mais recentes do Hubcap, ou desmarque o depot sem chave no modo **Editar**.
 :::
 
-::: details Switching between ASSella and AT0-M for DLCs
-On the game's **[Game Details](/game-details) → Info tab**, use **Move to AT0-M** or **Move to ASSella**. ASSella will perform a preflight review and safely adjust the configuration without harming your base game files.
+::: details Alternar entre ASSella e AT0-M nas DLCs
+Nos **[Detalhes do jogo](/game-details) → aba Info** do jogo, use **Mover para o AT0-M** ou **Mover para o ASSella**. O ASSella faz uma revisão prévia e ajusta a configuração com segurança sem prejudicar os arquivos do jogo base.
 :::

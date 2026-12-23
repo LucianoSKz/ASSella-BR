@@ -31,14 +31,14 @@ const CACHE_MAX = 500
 const MAX_FLIPPED = 2
 
 const ACCENTS = [
-  { name: 'cobalt', hex: '#0050EF' },
-  { name: 'teal', hex: '#008299' },
-  { name: 'emerald', hex: '#008A00' },
+  { name: 'cobalto', hex: '#0050EF' },
+  { name: 'verde-água', hex: '#008299' },
+  { name: 'esmeralda', hex: '#008A00' },
   { name: 'magenta', hex: '#D80073' },
-  { name: 'amber', hex: '#F0A30A' },
-  { name: 'crimson', hex: '#A20025' },
-  { name: 'violet', hex: '#AA00FF' },
-  { name: 'steel', hex: '#647687' }
+  { name: 'âmbar', hex: '#F0A30A' },
+  { name: 'carmesim', hex: '#A20025' },
+  { name: 'violeta', hex: '#AA00FF' },
+  { name: 'aço', hex: '#647687' }
 ]
 
 const ACCENT_CYCLE = ['#1BA1E2', '#60A917', '#E3C800', '#FA6800', '#0050EF', '#A20025', '#00ABA9', '#AA00FF']
@@ -60,52 +60,52 @@ const DEMO_GAMES = [
   {
     id: 'elden', title: 'Elden Ring', developer: 'FromSoftware', year: 2022,
     appId: '1245620', buildId: '18456314', status: 'installed', installed: true, owned: false, featured: true, tile: 't2x2',
-    accent: '#C23B22', glyph: 'ring', updated: '2 h ago',
-    tags: ['souls-like', 'open world', 'dark fantasy'],
+    accent: '#C23B22', glyph: 'ring', updated: '2 h atrás',
+    tags: ['souls-like', 'mundo aberto', 'fantasia sombria'],
     depots: [
       { id: '1245621', name: 'Elden Ring — base', size: 63.9, key: '0baf5626b33478965691a969199f18aa40f58e1743735ca62ca3056943cd6792', gid: '7680684986696390415' },
-      { id: '1245622', name: 'Elden Ring — DLC data', size: 4.6, key: 'acacd5cf0fb8e235d94382797f2dfb797c07e6a5df792836a7bf034ecc8a1d80', gid: '2054183504709005948' }
+      { id: '1245622', name: 'Elden Ring — dados da DLC', size: 4.6, key: 'acacd5cf0fb8e235d94382797f2dfb797c07e6a5df792836a7bf034ecc8a1d80', gid: '2054183504709005948' }
     ],
     dlc: [{ appId: '1259760', name: 'Shadow of the Erdtree' }]
   },
   {
     id: 'bg3', title: "Baldur's Gate 3", developer: 'Larian Studios', year: 2023,
     appId: '1086940', buildId: '17932104', status: 'ready', installed: false, owned: false, featured: true, tile: 't2x1',
-    accent: '#8C0095', glyph: 'prism', updated: '4 h ago',
-    tags: ['rpg', 'turn-based', 'co-op'],
+    accent: '#8C0095', glyph: 'prism', updated: '4 h atrás',
+    tags: ['rpg', 'por turnos', 'co-op'],
     depots: [
       { id: '1086941', name: "Baldur's Gate 3 — base", size: 142.1, key: '0e5dd8b43415e6b5fad0be29c67a420d39dab654b270d01cc2ed86aeaf009897', gid: '2488721615174967870' },
-      { id: '1086942', name: 'Language pack', size: 2.7, key: '6b3469834fc6d42ace327f602ca7bb3308689e39f5ae475cf21ef7b4969d8935', gid: '3797821284027531825' }
+      { id: '1086942', name: 'Pacote de idioma', size: 2.7, key: '6b3469834fc6d42ace327f602ca7bb3308689e39f5ae475cf21ef7b4969d8935', gid: '3797821284027531825' }
     ],
     dlc: []
   },
   {
     id: 'hades2', title: 'Hades II', developer: 'Supergiant Games', year: 2024,
     appId: '1145350', buildId: '17304882', status: 'needs-key', installed: false, owned: false, featured: true, tile: 't1x2',
-    accent: '#008A00', glyph: 'shard', updated: '6 h ago',
-    tags: ['action roguelike', 'mythology', 'indie'],
+    accent: '#008A00', glyph: 'shard', updated: '6 h atrás',
+    tags: ['roguelike de ação', 'mitologia', 'indie'],
     depots: [
       { id: '1145351', name: 'Hades II — base', size: 9.8, key: 'bf766a60b308341fc401ca47449e39e1eb64dfb140081d404d6c87791751d9e8', gid: '8110277814307777462' },
-      { id: '1145352', name: 'Bonus soundtrack', size: 0.4, key: null, gid: '8993667808327121564' }
+      { id: '1145352', name: 'Trilha sonora bônus', size: 0.4, key: null, gid: '8993667808327121564' }
     ],
     dlc: []
   },
   {
     id: 'cyberpunk', title: 'Cyberpunk 2077', developer: 'CD PROJEKT RED', year: 2020,
     appId: '1091500', buildId: '17640033', status: 'ready', installed: false, owned: false, featured: true, tile: 't2x1',
-    accent: '#D80073', glyph: 'grid', updated: '9 h ago',
-    tags: ['cyberpunk', 'open world', 'fps'],
+    accent: '#D80073', glyph: 'grid', updated: '9 h atrás',
+    tags: ['cyberpunk', 'mundo aberto', 'fps'],
     depots: [
       { id: '1091501', name: 'Cyberpunk 2077 — base', size: 78.9, key: '7fef4143cc4444f376c230e5723d34d11627b017687115afd709e3334aa49624', gid: '3774370779412272289' },
-      { id: '1091502', name: 'REDmod tools', size: 7.5, key: '964890e8f9b966ea2a7cb49b739fba992c4a246defbdc15029497ee80b9a36b5', gid: '8959477508082534538' }
+      { id: '1091502', name: 'Ferramentas REDmod', size: 7.5, key: '964890e8f9b966ea2a7cb49b739fba992c4a246defbdc15029497ee80b9a36b5', gid: '8959477508082534538' }
     ],
     dlc: [{ appId: '2138330', name: 'Phantom Liberty' }]
   },
   {
     id: 'ror2', title: 'Risk of Rain 2', developer: 'Hopoo Games', year: 2020,
     appId: '632360', buildId: '16123980', status: 'installed', installed: true, owned: true, featured: false, tile: 't1x1',
-    accent: '#008299', glyph: 'helix', updated: 'yesterday',
-    tags: ['roguelike', 'co-op', 'shooter'],
+    accent: '#008299', glyph: 'helix', updated: 'ontem',
+    tags: ['roguelike', 'co-op', 'tiro'],
     depots: [
       { id: '632361', name: 'Risk of Rain 2 — base', size: 4.2, key: '4356534c90e96bddbe204082378f5bfbd72edeaec88266920527ede2df9dd71c', gid: '5859347729115854006' }
     ],
@@ -114,7 +114,7 @@ const DEMO_GAMES = [
   {
     id: 'drg', title: 'Deep Rock Galactic', developer: 'Ghost Ship Games', year: 2020,
     appId: '548430', buildId: '15983112', status: 'ready', installed: false, owned: false, featured: false, tile: 't2x1',
-    accent: '#FA6800', glyph: 'cube', updated: 'yesterday',
+    accent: '#FA6800', glyph: 'cube', updated: 'ontem',
     tags: ['co-op', 'fps', 'procedural'],
     depots: [
       { id: '548431', name: 'Deep Rock Galactic — base', size: 3.4, key: 'e63dc7c0e0a2d63e9d0df820f30bae68adc9be183fa0bdc7c43a7bf80dc4e224', gid: '5863080139693169371' }
@@ -124,8 +124,8 @@ const DEMO_GAMES = [
   {
     id: 'stardew', title: 'Stardew Valley', developer: 'ConcernedApe', year: 2016,
     appId: '413150', buildId: '17234018', status: 'registered', installed: false, owned: false, featured: false, tile: 't1x1',
-    accent: '#60A917', glyph: 'grid', updated: '2 days ago',
-    tags: ['farming sim', 'pixel', 'relaxing'],
+    accent: '#60A917', glyph: 'grid', updated: '2 dias atrás',
+    tags: ['sim de fazenda', 'pixel', 'relaxante'],
     depots: [
       { id: '413151', name: 'Stardew Valley — base', size: 1.2, key: '36c34b51ad68019e905f5fe9b6ee2460461839bb4ea814deeb27c0f5870da09a', gid: '6563760767147878054' }
     ],
@@ -134,8 +134,8 @@ const DEMO_GAMES = [
   {
     id: 'factorio', title: 'Factorio', developer: 'Wube Software', year: 2020,
     appId: '427520', buildId: '18005216', status: 'no-build', installed: false, owned: false, featured: false, tile: 't1x1',
-    accent: '#E3C800', glyph: 'hex', updated: '3 days ago',
-    tags: ['automation', 'base building', 'strategy'],
+    accent: '#E3C800', glyph: 'hex', updated: '3 dias atrás',
+    tags: ['automação', 'construção de base', 'estratégia'],
     depots: [
       { id: '427521', name: 'Factorio — base', size: 4.8, key: '82b9963ed4a4607cd19bb59c2dcda3dc2e3048c5f0096d29413e34fb65c7e214', gid: null }
     ],
@@ -144,8 +144,8 @@ const DEMO_GAMES = [
   {
     id: 'hollow', title: 'Hollow Knight', developer: 'Team Cherry', year: 2017,
     appId: '367520', buildId: '15278912', status: 'installed', installed: true, owned: true, featured: false, tile: 't1x2',
-    accent: '#1BA1E2', glyph: 'shard', updated: '3 days ago',
-    tags: ['metroidvania', 'platformer', '2d'],
+    accent: '#1BA1E2', glyph: 'shard', updated: '3 dias atrás',
+    tags: ['metroidvania', 'plataforma', '2d'],
     depots: [
       { id: '367521', name: 'Hollow Knight — base', size: 7.5, key: 'af1f0e3dc6ca1fff420613930cb0d67a5855150ef20a805d3630e99a3ea1d571', gid: '1378972138293554776' }
     ],
@@ -154,8 +154,8 @@ const DEMO_GAMES = [
   {
     id: 'portal2', title: 'Portal 2', developer: 'Valve', year: 2011,
     appId: '620', buildId: '14981123', status: 'ready', installed: false, owned: true, featured: false, tile: 't1x1',
-    accent: '#00ABA9', glyph: 'ring', updated: '4 days ago',
-    tags: ['puzzle', 'co-op', 'first-person'],
+    accent: '#00ABA9', glyph: 'ring', updated: '4 dias atrás',
+    tags: ['quebra-cabeça', 'co-op', 'primeira pessoa'],
     depots: [
       { id: '621', name: 'Portal 2 — base', size: 11.4, key: '2699e885090db9b07d604e0ad00bf2a0e9c27f91038800e253c74677403164a0', gid: '2974777751465872247' }
     ],
@@ -164,19 +164,19 @@ const DEMO_GAMES = [
   {
     id: 'disco', title: 'Disco Elysium', developer: 'ZA/UM', year: 2019,
     appId: '632470', buildId: '15702338', status: 'needs-key', installed: false, owned: false, featured: false, tile: 't1x1',
-    accent: '#A20025', glyph: 'disc', updated: '5 days ago',
-    tags: ['detective', 'story rich', 'crpg'],
+    accent: '#A20025', glyph: 'disc', updated: '5 dias atrás',
+    tags: ['detetive', 'história rica', 'crpg'],
     depots: [
       { id: '632471', name: 'Disco Elysium — base', size: 9.1, key: 'a7dd6cba6bee74f689a968740861db50f1c0f041ba570582338545201b2a8a20', gid: '6897590123573679404' },
-      { id: '632472', name: 'Language pack', size: 0.6, key: null, gid: '4849317888440063947' }
+      { id: '632472', name: 'Pacote de idioma', size: 0.6, key: null, gid: '4849317888440063947' }
     ],
     dlc: []
   },
   {
     id: 'celeste', title: 'Celeste', developer: 'Maddy Makes Games', year: 2018,
     appId: '504230', buildId: '14450192', status: 'ready', installed: false, owned: false, featured: false, tile: 't1x1',
-    accent: '#AA00FF', glyph: 'wave', updated: '1 week ago',
-    tags: ['platformer', 'indie', 'soundtrack'],
+    accent: '#AA00FF', glyph: 'wave', updated: '1 semana atrás',
+    tags: ['plataforma', 'indie', 'trilha sonora'],
     depots: [
       { id: '504231', name: 'Celeste — base', size: 1.2, key: '852f6801394115277df7e7298fbc6573c257f29ea41d26d8c31cd506091c370e', gid: '2690539352691467569' }
     ],
@@ -185,8 +185,8 @@ const DEMO_GAMES = [
   {
     id: 'tabletop', title: 'Tabletop Simulator', developer: 'Berserk Games', year: 2015,
     appId: '286160', buildId: '15118840', status: 'installed', installed: true, owned: true, featured: false, tile: 't2x1',
-    accent: '#0050EF', glyph: 'grid', updated: '1 week ago',
-    tags: ['board game', 'sandbox', 'physics'],
+    accent: '#0050EF', glyph: 'grid', updated: '1 semana atrás',
+    tags: ['jogo de tabuleiro', 'sandbox', 'física'],
     depots: [
       { id: '286161', name: 'Tabletop Simulator — base', size: 3.9, key: '0e72752950792fb8c80b0268fb623b66503c88d2e2ccede57c8422dfb159336e', gid: '2362897436156866247' }
     ],
@@ -195,8 +195,8 @@ const DEMO_GAMES = [
   {
     id: 'ftk', title: 'For The King', developer: 'IronOak Games', year: 2018,
     appId: '527230', buildId: '14330622', status: 'no-build', installed: false, owned: false, featured: false, tile: 't1x1',
-    accent: '#647687', glyph: 'cube', updated: '2 weeks ago',
-    tags: ['turn-based', 'roguelike', 'co-op'],
+    accent: '#647687', glyph: 'cube', updated: '2 semanas atrás',
+    tags: ['por turnos', 'roguelike', 'co-op'],
     depots: [
       { id: '527231', name: 'For The King — base', size: 3.1, key: '827bd6b2eeecff5c88bffabb05c3d87d2726928b95ca5c524fe7c174535989b4', gid: null }
     ],
@@ -205,23 +205,23 @@ const DEMO_GAMES = [
 ]
 
 const PIVOTS = [
-  { id: 'catalog', label: 'all' },
-  { id: 'installed', label: 'installed' },
-  { id: 'registered', label: 'registered' },
-  { id: 'ready', label: 'ready' },
-  { id: 'needs-key', label: 'needs key' },
-  { id: 'pairing', label: 'pairing' }
+  { id: 'catalog', label: 'todos' },
+  { id: 'installed', label: 'instalados' },
+  { id: 'registered', label: 'registrados' },
+  { id: 'ready', label: 'prontos' },
+  { id: 'needs-key', label: 'sem chave' },
+  { id: 'pairing', label: 'pareamento' }
 ]
 
 const STATUS_LABEL = {
-  installed: 'installed',
-  registered: 'registered',
-  owned: 'owned',
-  ready: 'ready',
-  'needs-key': 'needs key',
-  'no-build': 'no build',
-  available: 'not added',
-  installing: 'downloading'
+  installed: 'instalado',
+  registered: 'registrado',
+  owned: 'no Steam',
+  ready: 'pronto',
+  'needs-key': 'sem chave',
+  'no-build': 'sem build',
+  available: 'não adicionado',
+  installing: 'baixando'
 }
 
 /* ------------------------------- state ------------------------------- */
@@ -431,27 +431,27 @@ const sections = computed(() => {
       const other = baseFiltered.value.filter((g) => !(g.installed || g.status === 'registered'))
       const out = []
       if (query.value.trim() && owned.length) {
-        out.push({ id: 'owned', label: 'in your library', games: owned })
-        if (other.length) out.push({ id: 'results', label: 'catalog matches', games: other })
+        out.push({ id: 'owned', label: 'na sua biblioteca', games: owned })
+        if (other.length) out.push({ id: 'results', label: 'resultados no catálogo', games: other })
         return out
       }
-      return [{ id: 'results', label: 'results', games: baseFiltered.value }]
+      return [{ id: 'results', label: 'resultados', games: baseFiltered.value }]
     }
     const featured = baseFiltered.value.filter((g) => g.featured)
     const rest = baseFiltered.value.filter((g) => !g.featured)
     const out = []
-    if (featured.length) out.push({ id: 'featured', label: 'featured & installed', games: featured })
-    if (rest.length) out.push({ id: 'catalog', label: 'catalog', games: rest })
+    if (featured.length) out.push({ id: 'featured', label: 'destaques e instalados', games: featured })
+    if (rest.length) out.push({ id: 'catalog', label: 'catálogo', games: rest })
     return out
   }
 
   if (searchMode.value) {
     const out = []
     if (matchedLibrary.value.length) {
-      out.push({ id: 'owned', label: 'registered in your library', games: matchedLibrary.value })
+      out.push({ id: 'owned', label: 'registrados na sua biblioteca', games: matchedLibrary.value })
     }
     if (storeHits.value.length) {
-      out.push({ id: 'results', label: 'steam store', games: storeHits.value })
+      out.push({ id: 'results', label: 'Loja do Steam', games: storeHits.value })
     }
     return out
   }
@@ -460,7 +460,7 @@ const sections = computed(() => {
   return [
     {
       id: 'library',
-      label: paired.value ? 'your library' : 'cached library',
+      label: paired.value ? 'sua biblioteca' : 'biblioteca em cache',
       games: baseFiltered.value
     }
   ]
@@ -645,7 +645,7 @@ function toggleSettingsPopover() {
 
 function pickAccent(hex) {
   accent.value = hex
-  toast('accent updated', hex)
+  toast('cor de destaque atualizada', hex)
 }
 
 function selectPivot(id) {
@@ -659,7 +659,7 @@ function selectPivot(id) {
 function applyKey() {
   const value = keyDraft.value.trim()
   if (value.length < 8) {
-    toast('key too short', 'Hubcap keys are longer than that.')
+    toast('chave muito curta', 'As chaves do Hubcap são mais longas que isso.')
     return
   }
   hubcapKey.value = value
@@ -669,7 +669,7 @@ function applyKey() {
   } catch {
     /* private mode */
   }
-  toast('hubcap key saved', 'Stored in this browser only.')
+  toast('chave do Hubcap salva', 'Guardada somente neste navegador.')
 }
 
 function forgetKey() {
@@ -680,7 +680,7 @@ function forgetKey() {
   } catch {
     /* ignore */
   }
-  toast('key removed from this browser')
+  toast('chave removida deste navegador')
 }
 
 async function probeBridge({ silent = false } = {}) {
@@ -707,18 +707,18 @@ async function probeBridge({ silent = false } = {}) {
 
     if (paired.value) {
       const count = body.library_count ?? 0
-      const slsNote = body.sls_active === false ? ' · SLSsteam inactive' : ''
-      toast('console paired', `epsilon ${bridgeVersion.value} · ${count} ${count === 1 ? 'game' : 'games'}${slsNote}`)
+      const slsNote = body.sls_active === false ? ' · SLSsteam inativo' : ''
+      toast('console pareado', `epsilon ${bridgeVersion.value} · ${count} ${count === 1 ? 'jogo' : 'jogos'}${slsNote}`)
       await Promise.all([loadLibrary(), loadHubcap(), loadSettings(), loadStore(), loadPairedDevices()])
     } else if (res.status === 401) {
-      toast('bridge found', 'Paste the console token from ASSella → Companions → Epsilon.')
+      toast('ponte encontrada', 'Cole o token do console de ASSella → Companheiros → Epsilon.')
     } else if (res.status === 429) {
       const retry = res.headers.get('Retry-After') || '60'
-      toast('rate limited', `Too many failed token attempts — retry in ${retry}s.`)
+      toast('limite de tentativas', `Muitas tentativas de token inválidas — tente de novo em ${retry}s.`)
     } else if (res.status === 404) {
-      toast('epsilon needs an update', 'This build has no console API yet — update or restart it.')
+      toast('o epsilon precisa de atualização', 'Esta build ainda não tem a API do console — atualize ou reinicie-o.')
     } else {
-      toast('bridge refused', `Epsilon replied ${res.status}. Restart it so it accepts this page.`)
+      toast('ponte recusou', `O Epsilon respondeu ${res.status}. Reinicie-o para que aceite esta página.`)
     }
   } catch (err) {
     bridge.value = false
@@ -727,11 +727,11 @@ async function probeBridge({ silent = false } = {}) {
     bridgeVersion.value = ''
     if (!silent) {
       if (err && err.name === 'AbortError') {
-        toast('bridge timed out', 'Epsilon took too long to wake up on 127.0.0.1:1952 — try again.')
+        toast('ponte demorou demais', 'O Epsilon demorou muito para acordar em 127.0.0.1:1952 — tente de novo.')
       } else {
         toast(
-          'bridge not reachable',
-          'Epsilon is not running on 127.0.0.1:1952 (or browser Shields / Private Network Access blocked localhost).'
+          'ponte inacessível',
+          'O Epsilon não está rodando em 127.0.0.1:1952 (ou o Shields do navegador / Private Network Access bloqueou o localhost).'
         )
       }
     }
@@ -773,7 +773,7 @@ function unpairBridge() {
   } catch {
     /* ignore */
   }
-  toast('unpaired', 'Console token cleared from this browser.')
+  toast('despareado', 'Token do console limpo deste navegador.')
 }
 
 function resetToLocalhost() {
@@ -794,10 +794,10 @@ async function toggleCefSentinel() {
       method: 'POST',
       body: JSON.stringify({ enabled: want })
     })
-    toast('CEF debugging', res.message || (want ? 'Enabled' : 'Disabled'))
+    toast('depuração CEF', res.message || (want ? 'Ativada' : 'Desativada'))
     await loadStore()
   } catch (error) {
-    toast('CEF toggle failed', error.message)
+    toast('falha ao alternar o CEF', error.message)
   }
 }
 
@@ -818,9 +818,9 @@ async function startPhonePairing() {
     const res = await bridgeFetch('/v1/pair/start', { method: 'POST', body: '{}' })
     pairInvite.value = res
     form.value.lanAccess = true
-    toast('pairing QR ready', 'Scan on your phone, choose a name, and tap Proceed.')
+    toast('QR de pareamento pronto', 'Escaneie no celular, escolha um nome e toque em Continuar.')
   } catch (error) {
-    toast('pairing failed', error.message)
+    toast('falha no pareamento', error.message)
   } finally {
     pairingBusy.value = false
   }
@@ -828,13 +828,13 @@ async function startPhonePairing() {
 
 async function revokeDevice(id, name) {
   if (!paired.value || !id) return
-  if (!window.confirm(`Remove '${name}' and revoke its access?`)) return
+  if (!window.confirm(`Remover '${name}' e revogar o acesso dele?`)) return
   try {
     await bridgeFetch('/v1/pair/revoke', { method: 'POST', body: JSON.stringify({ id }) })
-    toast('device revoked', `${name} can no longer access Epsilon.`)
+    toast('dispositivo revogado', `${name} não pode mais acessar o Epsilon.`)
     await loadPairedDevices()
   } catch (error) {
-    toast('revoke failed', error.message)
+    toast('falha ao revogar', error.message)
   }
 }
 
@@ -845,11 +845,11 @@ async function checkUpdates() {
     const updates = res.updates || res.results || {}
     const count = Object.values(updates).filter((u) => u && u.update_available).length
     toast(
-      count ? `${count} update${count === 1 ? '' : 's'} available` : 'all games up to date',
-      count ? 'Open a game and press re-register / refresh keys.' : 'Checked via Epsilon AT0-M.'
+      count ? `${count} atualização${count === 1 ? '' : 'ões'} disponível${count === 1 ? '' : 'eis'}` : 'todos os jogos atualizados',
+      count ? 'Abra um jogo e clique em re-registrar / atualizar chaves.' : 'Verificado via Epsilon AT0-M.'
     )
   } catch (error) {
-    toast('update check failed', error.message)
+    toast('falha na verificação de atualizações', error.message)
   }
 }
 
@@ -858,9 +858,9 @@ async function checkUpdates() {
 function relTime(seconds) {
   if (!seconds) return ''
   const diff = Date.now() / 1000 - seconds
-  if (diff < 3600) return `${Math.max(1, Math.round(diff / 60))} min ago`
-  if (diff < 86400) return `${Math.round(diff / 3600)} h ago`
-  return `${Math.round(diff / 86400)} d ago`
+  if (diff < 3600) return `${Math.max(1, Math.round(diff / 60))} min atrás`
+  if (diff < 86400) return `${Math.round(diff / 3600)} h atrás`
+  return `${Math.round(diff / 86400)} d atrás`
 }
 
 function toGame(entry, index = 0) {
@@ -878,8 +878,8 @@ function toGame(entry, index = 0) {
   else status = 'ready'
 
   const tags = []
-  if (installed) tags.push('installed')
-  if (owned) tags.push('steam owned')
+  if (installed) tags.push('instalado')
+  if (owned) tags.push('no Steam')
   else if (registered) tags.push('at0-m')
 
   return {
@@ -936,7 +936,7 @@ function toHit(row, index = 0) {
     accent: accentFor(row.app_id),
     glyph: 'cube',
     updated: '',
-    tags: owned ? ['steam owned'] : ['store'],
+    tags: owned ? ['no Steam'] : ['loja'],
     customArt: row.art || row.thumb || '',
     customHero: row.hero || '',
     live: true,
@@ -967,7 +967,7 @@ async function bridgeFetch(path, options = {}) {
     cache: 'no-store'
   })
   if (!res.ok) {
-    let message = `Epsilon replied ${res.status}`
+    let message = `O Epsilon respondeu ${res.status}`
     try {
       const body = await res.json()
       if (body.error) message = body.error
@@ -1113,10 +1113,10 @@ async function loadStore() {
 
 function storeCefLabel() {
   const cef = store.value?.cef
-  if (!cef) return 'unknown'
-  if (!cef.available) return cef.sentinel ? 'sentinel set · restart Steam' : 'CEF debugging disabled'
-  if (!cef.store_tab) return `port ${cef.port} · open the store page`
-  return `port ${cef.port} · store page detected`
+  if (!cef) return 'desconhecido'
+  if (!cef.available) return cef.sentinel ? 'sentinela definida · reinicie o Steam' : 'depuração CEF desativada'
+  if (!cef.store_tab) return `porta ${cef.port} · abra a página da loja`
+  return `porta ${cef.port} · página da loja detectada`
 }
 
 async function loadSettings() {
@@ -1145,9 +1145,9 @@ async function saveSetting(key, value) {
     if (res && res.settings && res.settings.lan_url) {
       form.value.lanUrl = res.settings.lan_url
     }
-    toast('setting saved', `${key.replace(/_/g, ' ')} → ${value}`)
+    toast('configuração salva', `${key.replace(/_/g, ' ')} → ${value}`)
   } catch (error) {
-    toast('setting rejected', error.message)
+    toast('configuração rejeitada', error.message)
     await loadSettings()
   }
 }
@@ -1274,7 +1274,7 @@ function luaFor(games) {
   for (const g of games) {
     const depots = includedDepots(g)
     lines.push(`-- ${g.title} (AppID ${g.appId}) — build ${g.buildId}`)
-    lines.push('-- exported from the at0m web console')
+    lines.push('-- exportado do console web do at0m')
     lines.push(`addappid(${g.appId})`)
     for (const d of depots) {
       if (d.key) lines.push(`addappid(${d.id}, 1, "${d.key}")`)
@@ -1301,7 +1301,7 @@ function yamlFor(games) {
   }
   return [
     '# AT0-M — SLSsteam config.yaml',
-    '# Paste into ~/.config/SLSsteam/config.yaml, then let Steam pick it up.',
+    '# Cole em ~/.config/SLSsteam/config.yaml e deixe o Steam carregar.',
     '',
     'AdditionalApps:',
     ...apps,
@@ -1331,21 +1331,21 @@ function exportLua(games) {
   const list = games && games.length ? games : activeGame.value ? [activeGame.value] : []
   if (!list.length) return
   if (!demo.value) {
-    toast('keys stay on this machine', 'Registering is the supported path; nothing is exported.')
+    toast('as chaves ficam nesta máquina', 'Registrar é o caminho suportado; nada é exportado.')
     return
   }
   const name = list.length === 1 ? `${list[0].appId}.lua` : `at0m-bundle-${list.length}.lua`
   download(name, luaFor(list), 'text/x-lua')
   toast(
-    list.length === 1 ? `exported ${name}` : `exported ${list.length} titles`,
-    'Import with ASSella → Library → Scan for LUA, or drag it in.'
+    list.length === 1 ? `exportado ${name}` : `${list.length} títulos exportados`,
+    'Importe com ASSella → Biblioteca → Procurar LUA, ou arraste o arquivo.'
   )
 }
 
 async function copyText(text, label) {
   try {
     await navigator.clipboard.writeText(text)
-    toast('copied', label)
+    toast('copiado', label)
     return
   } catch {
     /* clipboard blocked — fall through */
@@ -1358,28 +1358,28 @@ async function copyText(text, label) {
   ta.select()
   try {
     document.execCommand('copy')
-    toast('copied', label)
+    toast('copiado', label)
   } catch {
-    toast('copy failed', 'Select the text manually.')
+    toast('falha ao copiar', 'Selecione o texto manualmente.')
   }
   ta.remove()
 }
 
 function copyYaml(games) {
   if (!demo.value) {
-    toast('keys stay on this machine', 'Use Register so Epsilon writes config.yaml directly.')
+    toast('as chaves ficam nesta máquina', 'Use Registrar para que o Epsilon grave o config.yaml diretamente.')
     return
   }
   const list = games && games.length ? games : activeGame.value ? [activeGame.value] : []
   if (!list.length) return
-  copyText(yamlFor(list), 'config.yaml snippet')
+  copyText(yamlFor(list), 'trecho de config.yaml')
 }
 
 function copyLua(games) {
   if (!demo.value) return
   const list = games && games.length ? games : activeGame.value ? [activeGame.value] : []
   if (!list.length) return
-  copyText(luaFor(list), '.lua contents')
+  copyText(luaFor(list), 'conteúdo do .lua')
 }
 
 async function register(games) {
@@ -1387,12 +1387,12 @@ async function register(games) {
   if (!list.length || registering.value) return
 
   if (demo.value) {
-    toast('demo catalog', 'These tiles are sample data — exporting the recipe instead.')
+    toast('catálogo de demonstração', 'Estes blocos são dados de exemplo — exportando a receita no lugar.')
     exportLua(list)
     return
   }
   if (!paired.value) {
-    toast('not paired', 'Paste the console token from ASSella → Companions → Epsilon.')
+    toast('sem pareamento', 'Cole o token do console de ASSella → Companheiros → Epsilon.')
     return
   }
 
@@ -1417,10 +1417,10 @@ async function register(games) {
 
   if (added) {
     toast(
-      `registered ${added} ${added === 1 ? 'title' : 'titles'}`,
+      `${added} ${added === 1 ? 'título registrado' : 'títulos registrados'}`,
       fetching
-        ? 'Resolving Hubcap manifests & keys in the background…'
-        : 'Epsilon resolved keys and updated config.yaml — Steam picks it up on the next scan.'
+        ? 'Resolvendo manifestos e chaves do Hubcap em segundo plano…'
+        : 'O Epsilon resolveu as chaves e atualizou o config.yaml — o Steam pega na próxima verificação.'
     )
     query.value = ''
     clearSelection()
@@ -1448,13 +1448,13 @@ async function register(games) {
       const missing = fresh.depots.filter((d) => !d.hasKey).length
       if (missing) {
         toast(
-          `${missing} depot${missing === 1 ? '' : 's'} without a key`,
-          'Hubcap has no bundle for them yet — press refresh keys later.'
+          `${missing} depot${missing === 1 ? '' : 's'} sem chave`,
+          'O Hubcap ainda não tem pacote para eles — use atualizar chaves depois.'
         )
       }
     }
   }
-  if (failure) toast('registration failed', failure)
+  if (failure) toast('falha ao registrar', failure)
 }
 
 // Registered games do not need /v1/register again — it would answer
@@ -1466,9 +1466,9 @@ async function refetch() {
   registering.value = true
   try {
     await bridgeFetch('/v1/refetch', { method: 'POST', body: JSON.stringify({ appid: game.appId }) })
-    toast('keys refreshed', `${game.title} was re-projected from a fresh Hubcap bundle.`)
+    toast('chaves atualizadas', `${game.title} foi reprojetado a partir de um pacote novo do Hubcap.`)
   } catch (error) {
-    toast('refetch failed', error.message)
+    toast('falha ao atualizar chaves', error.message)
   } finally {
     registering.value = false
     game.detailLoaded = false
@@ -1483,9 +1483,9 @@ async function installInSteam() {
   registering.value = true
   try {
     await bridgeFetch('/v1/steam/install', { method: 'POST', body: JSON.stringify({ appid: game.appId }) })
-    toast('sent to Steam', `Requested Steam install/verify for ${game.title}.`)
+    toast('enviado ao Steam', `Solicitada a instalação/verificação no Steam de ${game.title}.`)
   } catch (error) {
-    toast('Steam install failed', error.message)
+    toast('falha na instalação pelo Steam', error.message)
   } finally {
     registering.value = false
   }
@@ -1494,15 +1494,15 @@ async function installInSteam() {
 async function unregisterGame() {
   const game = activeGame.value
   if (!game || !paired.value || registering.value) return
-  if (!window.confirm(`Unregister ${game.title} from AT0-M? (Game files on disk are kept.)`)) return
+  if (!window.confirm(`Remover o registro de ${game.title} do AT0-M? (Os arquivos do jogo no disco são mantidos.)`)) return
   registering.value = true
   try {
     await bridgeFetch('/v1/unregister', { method: 'POST', body: JSON.stringify({ appid: game.appId }) })
-    toast('unregistered', `${game.title} removed from AT0-M library.`)
+    toast('registro removido', `${game.title} removido da biblioteca do AT0-M.`)
     activeId.value = null
     await loadLibrary()
   } catch (error) {
-    toast('unregister failed', error.message)
+    toast('falha ao remover o registro', error.message)
   } finally {
     registering.value = false
   }
@@ -1511,15 +1511,15 @@ async function unregisterGame() {
 async function uninstallGame() {
   const game = activeGame.value
   if (!game || !paired.value || registering.value) return
-  if (!window.confirm(`Uninstall ${game.title}? This sends SLSsteam uninstall|${game.appId} and deletes game files/ACF.`)) return
+  if (!window.confirm(`Desinstalar ${game.title}? Isso envia SLSsteam uninstall|${game.appId} e apaga os arquivos do jogo e o ACF.`)) return
   registering.value = true
   try {
     await bridgeFetch('/v1/uninstall', { method: 'POST', body: JSON.stringify({ appid: game.appId }) })
-    toast('uninstalled', `${game.title} uninstalled via SLSsteam & AT0-M.`)
+    toast('desinstalado', `${game.title} desinstalado via SLSsteam e AT0-M.`)
     activeId.value = null
     await loadLibrary()
   } catch (error) {
-    toast('uninstall failed', error.message)
+    toast('falha ao desinstalar', error.message)
   } finally {
     registering.value = false
   }
@@ -1636,7 +1636,7 @@ onMounted(() => {
       /* storage unavailable */
     }
     window.history.replaceState(null, '', window.location.pathname + window.location.search)
-    toast('pairing token stored', 'Checking the local bridge…')
+    toast('token de pareamento salvo', 'Verificando a ponte local…')
     probeBridge()
   } else if (bridgeToken.value) {
     probeBridge({ silent: true })
@@ -1693,11 +1693,11 @@ watch(query, (value) => {
       <div class="hd-left">
         <div class="super">
           <span class="sq" />
-          <span>at0-m // web console</span>
-          <span class="chip">{{ demo ? 'demo' : paired ? 'live' : live ? 'cached' : 'offline' }}</span>
+          <span>at0-m // console web</span>
+          <span class="chip">{{ demo ? 'demo' : paired ? 'ao vivo' : live ? 'em cache' : 'offline' }}</span>
         </div>
         <h1>at0m</h1>
-        <nav class="pivots" aria-label="catalog pivots">
+        <nav class="pivots" aria-label="filtros do catálogo">
           <button
             v-for="p in PIVOTS"
             :key="p.id"
@@ -1718,15 +1718,15 @@ watch(query, (value) => {
       <div class="hd-right">
         <div class="stats" role="status">
           <div class="stat">
-            <span class="stat-k">showing</span>
+            <span class="stat-k">exibindo</span>
             <span class="stat-v">{{ visibleGames.length }}</span>
           </div>
           <div class="stat">
-            <span class="stat-k">installed</span>
+            <span class="stat-k">instalados</span>
             <span class="stat-v">{{ installedCount }}</span>
           </div>
           <div class="stat">
-            <span class="stat-k">selected</span>
+            <span class="stat-k">selecionados</span>
             <span class="stat-v accent">{{ selected.size }}</span>
           </div>
         </div>
@@ -1737,22 +1737,22 @@ watch(query, (value) => {
             v-model="query"
             type="search"
             class="search-input"
-            placeholder="search library & steam…"
+            placeholder="buscar na biblioteca e no Steam…"
             autocomplete="off"
             spellcheck="false"
-            aria-label="Search library and Steam"
+            aria-label="Buscar na biblioteca e no Steam"
           />
           <button
             v-if="query"
             type="button"
             class="search-clear"
-            title="Clear (Esc)"
-            aria-label="Clear search"
+            title="Limpar (Esc)"
+            aria-label="Limpar busca"
             @click="query = ''"
           >
             ✕
           </button>
-          <button type="submit" class="search-go" title="Search Steam" aria-label="Search Steam">
+          <button type="submit" class="search-go" title="Buscar no Steam" aria-label="Buscar no Steam">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="6.5" />
               <path d="M16 16l4.5 4.5" />
@@ -1770,47 +1770,47 @@ watch(query, (value) => {
               @click.stop="toggleBridgePopover"
             >
               <span class="dot" />
-              <span>bridge · {{ paired ? 'paired' : !probed ? 'check' : bridge ? 'online' : 'offline' }}</span>
+              <span>ponte · {{ paired ? 'pareada' : !probed ? 'verificar' : bridge ? 'online' : 'offline' }}</span>
             </button>
 
             <div v-if="bridgeOpen" class="popover bridge-pop" @click.stop>
-              <div class="pop-k">epsilon bridge</div>
+              <div class="pop-k">ponte do epsilon</div>
               <p class="pop-p">
-                The page previews metadata publicly and only hands AppIDs to Epsilon when you
-                register into <code>config.yaml</code>.
+                A página mostra prévias de metadados publicamente e só entrega AppIDs ao Epsilon quando
+                você registra no <code>config.yaml</code>.
               </p>
               <dl class="bridge-dl">
-                <dt>endpoint</dt>
+                <dt>endereço</dt>
                 <dd>{{ bridgeBase.replace(/^https?:\/\//, '') }}</dd>
-                <dt>state</dt>
+                <dt>estado</dt>
                 <dd>
                   {{
                     probing
-                      ? 'checking…'
+                      ? 'verificando…'
                       : !probed
-                        ? 'not checked'
+                        ? 'não verificado'
                         : paired
-                          ? `paired · ${bridgeVersion}`
+                          ? `pareada · ${bridgeVersion}`
                           : bridge
-                            ? `running, not paired${bridgeVersion ? ` · ${bridgeVersion}` : ''}`
-                            : 'not running'
+                            ? `em execução, sem pareamento${bridgeVersion ? ` · ${bridgeVersion}` : ''}`
+                            : 'não está em execução'
                   }}
                 </dd>
               </dl>
               <div v-if="bridge" class="bridge-token">
-                <label for="bridge-token">console token</label>
+                <label for="bridge-token">token do console</label>
                 <input
                   id="bridge-token"
                   v-model="bridgeToken"
                   type="password"
-                  placeholder="paste from ASSella → Companions → Epsilon"
+                  placeholder="cole de ASSella → Companheiros → Epsilon"
                   @keydown.enter.prevent="saveBridgeToken"
                 />
-                <button type="button" class="btn" @click="saveBridgeToken">pair</button>
+                <button type="button" class="btn" @click="saveBridgeToken">parear</button>
               </div>
               <div class="pop-actions">
                 <button type="button" class="btn" :disabled="probing" @click="probeBridge()">
-                  {{ probing ? 'checking…' : probed ? 'check again' : 'check for epsilon' }}
+                  {{ probing ? 'verificando…' : probed ? 'verificar de novo' : 'procurar o epsilon' }}
                 </button>
                 <button
                   v-if="bridgeBase !== DEFAULT_BRIDGE_BASE"
@@ -1826,9 +1826,9 @@ watch(query, (value) => {
                   class="btn tiny danger"
                   @click="unpairBridge"
                 >
-                  unpair
+                  desparear
                 </button>
-                <button type="button" class="btn ghost" @click="bridgeOpen = false">close</button>
+                <button type="button" class="btn ghost" @click="bridgeOpen = false">fechar</button>
               </div>
             </div>
           </div>
@@ -1842,7 +1842,7 @@ watch(query, (value) => {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
             </svg>
-            <span>{{ selected.size ? 'clear' : 'select' }}</span>
+            <span>{{ selected.size ? 'limpar' : 'selecionar' }}</span>
           </button>
 
           <div class="popover-anchor">
@@ -1857,13 +1857,13 @@ watch(query, (value) => {
                 <circle cx="12" cy="12" r="3.2" />
                 <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
               </svg>
-              <span>settings</span>
+              <span>configurações</span>
             </button>
 
             <div v-if="settingsOpen" class="popover set-pop" @click.stop>
-              <div class="pop-k">settings</div>
+              <div class="pop-k">configurações</div>
               <div class="set-row">
-                <span class="set-k">accent</span>
+                <span class="set-k">destaque</span>
                 <div class="swatches">
                   <button
                     v-for="a in ACCENTS"
@@ -1880,23 +1880,23 @@ watch(query, (value) => {
               </div>
               <template v-if="paired">
                 <div class="set-row">
-                  <span class="set-k">hubcap key</span>
-                  <span class="set-v">{{ hubcap?.ok ? hubcap.masked : 'none on this machine' }}</span>
+                  <span class="set-k">chave do Hubcap</span>
+                  <span class="set-v">{{ hubcap?.ok ? hubcap.masked : 'nenhuma nesta máquina' }}</span>
                 </div>
                 <div class="set-row">
-                  <label class="set-k" for="set-gateway">gateway</label>
+                  <label class="set-k" for="set-gateway">rota do Hubcap</label>
                   <select
                     id="set-gateway"
                     v-model="form.gateway"
                     @change="saveSetting('hubcap_gateway', form.gateway)"
                   >
-                    <option value="auto">auto</option>
-                    <option value="direct">direct</option>
+                    <option value="auto">automático</option>
+                    <option value="direct">direto</option>
                     <option value="proxy">proxy</option>
                   </select>
                 </div>
                 <div class="set-row">
-                  <label class="set-k" for="set-dlcs">fetch dlcs on inject</label>
+                  <label class="set-k" for="set-dlcs">buscar DLCs ao injetar</label>
                   <input
                     id="set-dlcs"
                     v-model="form.fetchDlcs"
@@ -1905,7 +1905,7 @@ watch(query, (value) => {
                   />
                 </div>
                 <div class="set-row">
-                  <label class="set-k" for="set-delisted">add delisted dlcs</label>
+                  <label class="set-k" for="set-delisted">adicionar DLCs removidas da loja</label>
                   <input
                     id="set-delisted"
                     v-model="form.addDelisted"
@@ -1914,20 +1914,20 @@ watch(query, (value) => {
                   />
                 </div>
                 <div class="set-row">
-                  <label class="set-k" for="set-notify">notifications</label>
+                  <label class="set-k" for="set-notify">notificações</label>
                   <select
                     id="set-notify"
                     v-model="form.notifications"
                     @change="saveSetting('notification_mode', form.notifications)"
                   >
-                    <option value="auto">auto</option>
-                    <option value="steam">steam</option>
-                    <option value="desktop">desktop</option>
-                    <option value="none">none</option>
+                    <option value="auto">automático</option>
+                    <option value="steam">Steam</option>
+                    <option value="desktop">área de trabalho</option>
+                    <option value="none">nenhuma</option>
                   </select>
                 </div>
                 <div class="set-row">
-                  <label class="set-k" for="set-store">steam store button</label>
+                  <label class="set-k" for="set-store">botão da Loja do Steam</label>
                   <input
                     id="set-store"
                     v-model="form.storePatch"
@@ -1936,7 +1936,7 @@ watch(query, (value) => {
                   />
                 </div>
                 <div class="set-row">
-                  <label class="set-k" for="set-lan">phone / lan access</label>
+                  <label class="set-k" for="set-lan">acesso por celular / LAN</label>
                   <input
                     id="set-lan"
                     v-model="form.lanAccess"
@@ -1945,33 +1945,33 @@ watch(query, (value) => {
                   />
                 </div>
                 <p v-if="form.lanAccess && form.lanUrl" class="pop-note">
-                  Phone URL (same Wi-Fi): <code>{{ form.lanUrl }}</code> — works even when ASSella is closed.
+                  URL para o celular (mesmo Wi-Fi): <code>{{ form.lanUrl }}</code> — funciona mesmo com o ASSella fechado.
                 </p>
                 <div class="set-row">
-                  <span class="set-k">cef debugging</span>
+                  <span class="set-k">depuração CEF</span>
                   <span class="set-v" :class="{ off: !store?.cef?.available }">{{ storeCefLabel() }}</span>
                 </div>
                 <div class="pop-actions" style="margin-top: 0.35rem; margin-bottom: 0.35rem;">
                   <button type="button" class="btn tiny" @click="toggleCefSentinel">
-                    {{ store?.cef?.sentinel ? 'disable cef' : 'enable cef' }}
+                    {{ store?.cef?.sentinel ? 'desativar CEF' : 'ativar CEF' }}
                   </button>
                   <button type="button" class="btn tiny" @click="checkUpdates">
-                    check updates
+                    verificar atualizações
                   </button>
                 </div>
                 <p class="pop-note">
-                  Shared with Uran and ASSella. Uses Steam's <code>.cef-enable-remote-debugging</code> file
-                  (restart Steam after toggling).
+                  Compartilhado com o Uran e o ASSella. Usa o arquivo <code>.cef-enable-remote-debugging</code> do Steam
+                  (reinicie o Steam depois de alternar).
                 </p>
               </template>
               <p v-else class="pop-note">
-                Pair the bridge first — these live in Epsilon, not in this page.
+                Pareie a ponte primeiro — estas opções ficam no Epsilon, não nesta página.
               </p>
               <div class="pop-actions">
                 <button type="button" class="btn tiny" :disabled="probing" @click="probeBridge()">
-                  refresh
+                  atualizar
                 </button>
-                <button type="button" class="btn tiny ghost" @click="settingsOpen = false">close</button>
+                <button type="button" class="btn tiny ghost" @click="settingsOpen = false">fechar</button>
               </div>
             </div>
           </div>
@@ -1984,10 +1984,10 @@ watch(query, (value) => {
       <section v-if="pivot === 'pairing' && !searchMode" class="pairing-panel">
         <div class="pairing-hd">
           <div>
-            <h2>phone &amp; device pairing</h2>
+            <h2>pareamento de celular e dispositivos</h2>
             <p class="muted">
-              Scan a QR code on your phone, name the instance, and tap Proceed. Paired phones talk directly to
-              Epsilon on your Wi-Fi even when ASSella is closed.
+              Escaneie um QR code no celular, dê um nome à instância e toque em Continuar. Celulares pareados falam
+              direto com o Epsilon no seu Wi-Fi mesmo com o ASSella fechado.
             </p>
           </div>
           <div class="pairing-actions">
@@ -1997,7 +1997,7 @@ watch(query, (value) => {
               :disabled="!paired || pairingBusy"
               @click="startPhonePairing"
             >
-              {{ pairingBusy ? 'creating QR…' : 'pair phone' }}
+              {{ pairingBusy ? 'gerando QR…' : 'parear celular' }}
             </button>
             <label v-if="paired" class="pairing-lan-chk">
               <input
@@ -2005,39 +2005,39 @@ watch(query, (value) => {
                 type="checkbox"
                 @change="saveSetting('epsilon_console_lan', form.lanAccess)"
               />
-              <span>LAN access</span>
+              <span>acesso por LAN</span>
             </label>
           </div>
         </div>
 
         <p v-if="!paired" class="muted">
-          Pair this desktop console with Epsilon first (click <strong>bridge</strong> above) to create phone QR codes.
+          Pareie primeiro este console do desktop com o Epsilon (clique em <strong>ponte</strong> acima) para gerar QR codes para o celular.
         </p>
 
         <div v-if="pairInvite && pairInvite.url" class="pairing-qr-box">
           <div v-if="pairInvite.qr_svg" class="pairing-qr-svg" v-html="pairInvite.qr_svg" />
           <div class="pairing-qr-meta">
-            <div class="muted">Scan with your phone camera, type a name for the device, and tap Proceed (expires in 10 min):</div>
+            <div class="muted">Escaneie com a câmera do celular, digite um nome para o dispositivo e toque em Continuar (expira em 10 min):</div>
             <code class="pairing-url">{{ pairInvite.url }}</code>
           </div>
         </div>
 
         <div v-if="paired" class="pairing-list-wrap">
-          <h3>paired phones ({{ pairedDevices.length }})</h3>
-          <p v-if="!pairedDevices.length" class="muted">No phones paired yet.</p>
+          <h3>celulares pareados ({{ pairedDevices.length }})</h3>
+          <p v-if="!pairedDevices.length" class="muted">Nenhum celular pareado ainda.</p>
           <div v-else class="pairing-list">
             <div v-for="dev in pairedDevices" :key="dev.id" class="pairing-item">
               <div>
                 <strong>{{ dev.name }}</strong>
-                <span v-if="dev.created_at" class="muted"> · paired {{ new Date(dev.created_at * 1000).toLocaleString() }}</span>
+                <span v-if="dev.created_at" class="muted"> · pareado em {{ new Date(dev.created_at * 1000).toLocaleString() }}</span>
               </div>
               <button
                 type="button"
                 class="btn tiny danger"
-                :title="`Revoke access for ${dev.name}`"
+                :title="`Revogar acesso de ${dev.name}`"
                 @click="revokeDevice(dev.id, dev.name)"
               >
-                🗑 revoke
+                🗑 revogar
               </button>
             </div>
           </div>
@@ -2046,60 +2046,60 @@ watch(query, (value) => {
 
       <div v-else-if="isSearching || searchMode" class="filter-bar">
         <div>
-          showing <strong>{{ visibleGames.length }}</strong> matching title{{ visibleGames.length === 1 ? '' : 's' }}
+          exibindo <strong>{{ visibleGames.length }}</strong> título{{ visibleGames.length === 1 ? '' : 's' }}
           <span v-if="query" class="filter-q">“{{ query.trim() }}”</span>
-          <span v-if="searchMode && searching" class="filter-q">· searching steam…</span>
+          <span v-if="searchMode && searching" class="filter-q">· buscando no Steam…</span>
         </div>
-        <button type="button" class="btn tiny" @click="query = ''; pivot = 'catalog'">reset view</button>
+        <button type="button" class="btn tiny" @click="query = ''; pivot = 'catalog'">limpar filtro</button>
       </div>
 
       <div v-if="pivot !== 'pairing' && !visibleGames.length" class="empty">
         <template v-if="searchMode && searching">
-          <div class="empty-title">searching the store…</div>
-          <p>Valve's catalogue can take a second.</p>
+          <div class="empty-title">buscando na loja…</div>
+          <p>O catálogo da Valve pode levar um segundo.</p>
         </template>
         <template v-else-if="searchError">
-          <div class="empty-title">the bridge said no</div>
+          <div class="empty-title">a ponte recusou</div>
           <p>{{ searchError }}</p>
-          <button type="button" class="btn" @click="probeBridge()">check the bridge</button>
+          <button type="button" class="btn" @click="probeBridge()">verificar a ponte</button>
         </template>
         <template v-else-if="searchMode">
-          <div class="empty-title">no matches</div>
-          <p>Nothing in your library or on Steam matched “{{ query.trim() }}”. Try a shorter term or the AppID.</p>
-          <button type="button" class="btn" @click="query = ''">back to your library</button>
+          <div class="empty-title">nenhum resultado</div>
+          <p>Nada na sua biblioteca nem no Steam corresponde a “{{ query.trim() }}”. Tente um termo mais curto ou o AppID.</p>
+          <button type="button" class="btn" @click="query = ''">voltar para sua biblioteca</button>
         </template>
         <template v-else-if="demo">
-          <div class="empty-title">nothing matched</div>
+          <div class="empty-title">nada encontrado</div>
           <p>Try another title, an AppID, or a tag like <em>roguelike</em> or <em>co-op</em>.</p>
-          <button type="button" class="btn primary" @click="query = ''; pivot = 'catalog'">show everything</button>
+          <button type="button" class="btn primary" @click="query = ''; pivot = 'catalog'">mostrar tudo</button>
         </template>
         <template v-else-if="!paired && !library.length">
-          <div class="empty-title">no bridge, no catalogue</div>
+          <div class="empty-title">sem ponte, sem catálogo</div>
           <p>
-            The console reads your library and the store through Epsilon on
-            <code>127.0.0.1:1952</code>. Nothing is fetched from this site — so with the
-            bridge off, there is nothing to show.
+            O console lê a sua biblioteca e a loja através do Epsilon em
+            <code>127.0.0.1:1952</code>. Nada é buscado deste site — então, sem a
+            ponte, não há nada para mostrar.
           </p>
           <div class="empty-actions">
             <button type="button" class="btn primary" @click="probeBridge()">
-              connect epsilon
+              conectar ao Epsilon
             </button>
-            <button type="button" class="btn" @click="demo = true">look at the demo</button>
+            <button type="button" class="btn" @click="demo = true">ver a demonstração</button>
           </div>
         </template>
         <template v-else-if="loading">
-          <div class="empty-title">reading your library…</div>
-          <p>Epsilon is scanning config.yaml and local Steam manifests.</p>
+          <div class="empty-title">lendo sua biblioteca…</div>
+          <p>O Epsilon está escaneando o config.yaml e os manifestos locais do Steam.</p>
         </template>
         <template v-else-if="pivot !== 'catalog'">
-          <div class="empty-title">nothing in “{{ PIVOTS.find((p) => p.id === pivot)?.label }}”</div>
-          <p>Switch back to all titles or search Steam to add more.</p>
-          <button type="button" class="btn primary" @click="pivot = 'catalog'">show all</button>
+          <div class="empty-title">nada em “{{ PIVOTS.find((p) => p.id === pivot)?.label }}”</div>
+          <p>Volte para todos os títulos ou busque no Steam para adicionar mais.</p>
+          <button type="button" class="btn primary" @click="pivot = 'catalog'">mostrar todos</button>
         </template>
         <template v-else>
-          <div class="empty-title">nothing registered yet</div>
-          <p>Search a title above and press <strong>register</strong> to write it to config.yaml.</p>
-          <button type="button" class="btn primary" @click="focusSearch">search the store</button>
+          <div class="empty-title">nada registrado ainda</div>
+          <p>Busque um título acima e clique em <strong>registrar</strong> para gravar no config.yaml.</p>
+          <button type="button" class="btn primary" @click="focusSearch">buscar na loja</button>
         </template>
       </div>
 
@@ -2110,10 +2110,10 @@ watch(query, (value) => {
             <span class="hint">
               {{
                 section.id === 'owned'
-                  ? 'already on your machine or in config.yaml'
+                  ? 'já está na sua máquina ou no config.yaml'
                   : section.id === 'results'
-                    ? 'click to preview via steamcmd · register grabs keys'
-                    : 'click to inspect · right-click to select'
+                    ? 'clique para ver a prévia via steamcmd · registrar busca as chaves'
+                    : 'clique para inspecionar · clique com o botão direito para selecionar'
               }}
             </span>
           </div>
@@ -2143,7 +2143,7 @@ watch(query, (value) => {
               @keydown.space.prevent="onTile(g)"
               @contextmenu.prevent="toggleSelect(g.id)"
             >
-              <span class="corner" title="Select" @click.stop="toggleSelect(g.id)">
+              <span class="corner" title="Selecionar" @click.stop="toggleSelect(g.id)">
                 <span class="corner-tri" />
                 <svg class="corner-tick" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg>
               </span>
@@ -2191,14 +2191,14 @@ watch(query, (value) => {
 
                 <div class="face face-2">
                   <div class="face-top">
-                    <span class="face-k">{{ g.inLibrary ? 'library' : 'preview' }}</span>
+                    <span class="face-k">{{ g.inLibrary ? 'biblioteca' : 'prévia' }}</span>
                     <span class="appid">{{ g.updated || `#${g.appId}` }}</span>
                   </div>
                   <dl class="facts">
                     <div v-if="g.buildId"><dt>build</dt><dd>{{ g.buildId }}</dd></div>
-                    <div><dt>state</dt><dd>{{ g.installed ? 'on disk' : g.owned ? 'steam owned' : STATUS_LABEL[g.status] }}</dd></div>
+                    <div><dt>estado</dt><dd>{{ g.installed ? 'em disco' : g.owned ? 'no Steam' : STATUS_LABEL[g.status] }}</dd></div>
                     <div v-if="g.depots.length"><dt>depots</dt><dd>{{ includedDepots(g).length }} / {{ g.depots.length }}</dd></div>
-                    <div v-if="g.inLibrary"><dt>keys</dt><dd>{{ keyCountOf(g) }}<template v-if="g.depots.length"> / {{ g.depots.length }}</template></dd></div>
+                    <div v-if="g.inLibrary"><dt>chaves</dt><dd>{{ keyCountOf(g) }}<template v-if="g.depots.length"> / {{ g.depots.length }}</template></dd></div>
                     <div v-if="g.tile === 't2x2' && g.dlc.length"><dt>dlc</dt><dd>{{ g.dlc.length }}</dd></div>
                   </dl>
                   <div class="face-bottom">
@@ -2216,11 +2216,11 @@ watch(query, (value) => {
     <!-- ==================== inspector ==================== -->
     <div v-if="activeGame" class="flyout-scrim" @click="closeFlyout" />
 
-    <aside class="flyout" :class="{ open: !!activeGame }" aria-label="title inspector">
+    <aside class="flyout" :class="{ open: !!activeGame }" aria-label="inspetor do título">
       <template v-if="activeGame">
         <div class="fo-hd">
-          <div class="super"><span class="sq" />title inspector</div>
-          <button type="button" class="icon-btn" title="Close (Esc)" aria-label="Close inspector" @click="closeFlyout">✕</button>
+          <div class="super"><span class="sq" />inspetor do título</div>
+          <button type="button" class="icon-btn" title="Fechar (Esc)" aria-label="Fechar inspetor" @click="closeFlyout">✕</button>
         </div>
 
         <div
@@ -2253,12 +2253,12 @@ watch(query, (value) => {
             {{
               activeGame.developer ||
               (activeGame.installed
-                ? 'installed on this machine'
+                ? 'instalado nesta máquina'
                 : activeGame.owned
-                  ? 'owned on steam'
+                  ? 'seu no Steam'
                   : activeGame.inLibrary
-                    ? 'registered in at0-m'
-                    : 'steam store preview')
+                    ? 'registrado no at0-m'
+                    : 'prévia da Loja do Steam')
             }}
           </p>
           <div v-if="!bannerThumb(activeGame)" class="fo-emblem">
@@ -2271,7 +2271,7 @@ watch(query, (value) => {
             <div><dt>appid</dt><dd>{{ activeGame.appId }}</dd></div>
             <div><dt>build</dt><dd>{{ activeGame.buildId || '—' }}</dd></div>
             <div><dt>depots</dt><dd>{{ activeGame.depots.length ? `${activeDepots.length} / ${activeGame.depots.length}` : '—' }}</dd></div>
-            <div><dt>size</dt><dd>{{ sizeLabel(activeGame) }}</dd></div>
+            <div><dt>tamanho</dt><dd>{{ sizeLabel(activeGame) }}</dd></div>
           </dl>
 
           <section v-if="activeGame.depots.length || activeGame.detailState === 'loading'" class="fo-sec">
@@ -2283,15 +2283,15 @@ watch(query, (value) => {
                 class="link"
                 @click="toggleAllDepots(activeGame)"
               >
-                {{ activeGame.depots.every((d) => depotOn(activeGame, d)) ? 'deselect all' : 'select all' }}
+                {{ activeGame.depots.every((d) => depotOn(activeGame, d)) ? 'desmarcar todos' : 'selecionar todos' }}
               </button>
               <span v-else class="fo-note">
-                {{ activeGame.inLibrary ? 'from local config + steamcmd' : 'public steamcmd info' }}
+                {{ activeGame.inLibrary ? 'da config local + steamcmd' : 'informações públicas do steamcmd' }}
               </span>
             </div>
 
             <div v-if="!activeGame.depots.length && activeGame.detailState === 'loading'" class="fo-loading">
-              fetching public depot list…
+              buscando a lista pública de depots…
             </div>
 
             <ul v-else class="depots">
@@ -2305,7 +2305,7 @@ watch(query, (value) => {
                   <input
                     type="checkbox"
                     :checked="depotOn(activeGame, d)"
-                    :aria-label="`include depot ${d.id}`"
+                    :aria-label="`incluir depot ${d.id}`"
                     @change="toggleDepot(activeGame, d)"
                   />
                   <span />
@@ -2319,18 +2319,18 @@ watch(query, (value) => {
                   </div>
                   <div class="depot-line sub">
                     <template v-if="activeGame.live">
-                      <span v-if="d.hasKey" class="key on-device">key on this machine</span>
-                      <span v-else-if="activeGame.inLibrary" class="key missing">no local key</span>
-                      <span v-else class="key neutral">fetched on register</span>
+                      <span v-if="d.hasKey" class="key on-device">chave nesta máquina</span>
+                      <span v-else-if="activeGame.inLibrary" class="key missing">sem chave local</span>
+                      <span v-else class="key neutral">buscada ao registrar</span>
                       <span class="gid">
                         {{
                           activeGame.inLibrary
                             ? d.enabled
-                              ? 'in config.yaml'
-                              : 'not in config'
+                              ? 'no config.yaml'
+                              : 'não está na config'
                             : d.gid
                               ? `gid ${d.gid}`
-                              : 'public manifest'
+                              : 'manifesto público'
                         }}
                       </span>
                     </template>
@@ -2339,13 +2339,13 @@ watch(query, (value) => {
                         v-if="d.key"
                         type="button"
                         class="key"
-                        :title="revealed.has(d.id) ? 'hide key' : 'reveal key'"
+                        :title="revealed.has(d.id) ? 'ocultar chave' : 'mostrar chave'"
                         @click="toggleReveal(d.id)"
                       >
                         {{ revealed.has(d.id) ? d.key : maskKey(d.key) }}
                       </button>
-                      <span v-else class="key missing">no key available</span>
-                      <span class="gid">{{ d.gid ? `gid ${d.gid}` : 'no manifest' }}</span>
+                      <span v-else class="key missing">nenhuma chave disponível</span>
+                      <span class="gid">{{ d.gid ? `gid ${d.gid}` : 'sem manifesto' }}</span>
                     </template>
                   </div>
                 </div>
@@ -2356,7 +2356,7 @@ watch(query, (value) => {
           <section v-if="activeGame.dlc.length" class="fo-sec">
             <div class="fo-sec-hd">
               <h4>dlc</h4>
-              <span class="fo-note">{{ activeGame.dlc.length }} listed</span>
+              <span class="fo-note">{{ activeGame.dlc.length }} listadas</span>
             </div>
             <div class="chips">
               <span v-for="dlc in activeGame.dlc" :key="dlc.appId" class="chip-dlc">
@@ -2369,54 +2369,54 @@ watch(query, (value) => {
             <div class="fo-sec-hd">
               <h4>hubcap</h4>
               <span class="fo-note">
-                {{ !paired ? 'pair to read' : hubcap?.ok ? 'ready on register' : 'no key on this machine' }}
+                {{ !paired ? 'pareie para ler' : hubcap?.ok ? 'pronto ao registrar' : 'sem chave nesta máquina' }}
               </span>
             </div>
             <div v-if="paired && hubcap?.ok" class="key-saved">
               <code>{{ hubcap.masked }}</code>
-              <span class="gid">{{ hubcap.is_override ? 'override' : 'from settings' }}</span>
+              <span class="gid">{{ hubcap.is_override ? 'substituição' : 'das configurações' }}</span>
             </div>
             <p v-else-if="paired" class="fo-fine">
-              Epsilon has no Hubcap key, so registering cannot resolve missing keys yet. Add one in
-              ASSella → Settings → Companions.
+              O Epsilon não tem chave do Hubcap, então registrar ainda não consegue resolver chaves ausentes. Adicione uma em
+              ASSella → Configurações → Companheiros.
             </p>
             <p v-else class="fo-fine">
-              This is cached library state. Pair the bridge to register titles or refresh local status.
+              Este é o estado em cache da biblioteca. Pareie a ponte para registrar títulos ou atualizar o status local.
             </p>
             <p class="fo-fine">
-              Preview metadata comes from public SteamCMD info. Hubcap is only queried by Epsilon when
-              you click register.
+              Os metadados da prévia vêm das informações públicas do SteamCMD. O Hubcap só é consultado pelo Epsilon quando
+              você clica em registrar.
             </p>
           </section>
 
           <section v-else class="fo-sec">
             <div class="fo-sec-hd">
-              <h4>hubcap api key</h4>
-              <span class="fo-note">{{ hasKey ? 'saved in this browser' : 'required for manifest fetch' }}</span>
+              <h4>chave de API do Hubcap</h4>
+              <span class="fo-note">{{ hasKey ? 'salva neste navegador' : 'necessária para buscar o manifesto' }}</span>
             </div>
             <div v-if="hasKey" class="key-saved">
               <code>{{ keyVisible ? hubcapKey : maskKey(hubcapKey) }}</code>
-              <button type="button" class="link" @click="keyVisible = !keyVisible">{{ keyVisible ? 'hide' : 'show' }}</button>
-              <button type="button" class="link danger" @click="forgetKey">forget</button>
+              <button type="button" class="link" @click="keyVisible = !keyVisible">{{ keyVisible ? 'ocultar' : 'mostrar' }}</button>
+              <button type="button" class="link danger" @click="forgetKey">esquecer</button>
             </div>
             <form v-else class="key-form" @submit.prevent="applyKey">
               <input
                 v-model="keyDraft"
                 type="password"
-                placeholder="paste hubcap key"
+                placeholder="cole a chave do Hubcap"
                 autocomplete="off"
                 spellcheck="false"
-                aria-label="Hubcap API key"
+                aria-label="Chave de API do Hubcap"
               />
-              <button type="submit" class="btn">save</button>
+              <button type="submit" class="btn">salvar</button>
             </form>
             <p class="fo-fine">
-              Stored in <code>localStorage</code> on this origin.
+              Guardada em <code>localStorage</code> neste origin.
             </p>
           </section>
 
           <section class="fo-sec">
-            <div class="fo-sec-hd"><h4>apply</h4></div>
+            <div class="fo-sec-hd"><h4>aplicar</h4></div>
 
             <template v-if="!demo">
               <button
@@ -2427,46 +2427,46 @@ watch(query, (value) => {
               >
                 {{
                   registering
-                    ? 'registering…'
+                    ? 'registrando…'
                     : activeGame.inLibrary
-                      ? 're-register / refresh keys'
-                      : 'register to at0-m'
+                      ? 're-registrar / atualizar chaves'
+                      : 'registrar no at0-m'
                 }}
               </button>
               <div v-if="activeGame.inLibrary" class="fo-actions-row">
                 <button type="button" class="btn" :disabled="registering || !paired" @click="installInSteam">
-                  install in Steam
+                  instalar no Steam
                 </button>
                 <button type="button" class="btn" :disabled="registering || !paired" @click="unregisterGame">
-                  unregister
+                  remover registro
                 </button>
                 <button type="button" class="btn danger" :disabled="registering || !paired" @click="uninstallGame">
-                  uninstall
+                  desinstalar
                 </button>
               </div>
               <p class="fo-fine">
                 <template v-if="!paired">
-                  Pair with Epsilon first — the console never touches
-                  <span class="mono">config.yaml</span> on its own.
+                  Pareie primeiro com o Epsilon — o console nunca mexe no
+                  <span class="mono">config.yaml</span> sozinho.
                 </template>
                 <template v-else>
-                  Epsilon fetches keys via Hubcap on demand, writes
-                  <span class="mono">config.yaml</span>, and Steam starts the download.
+                  O Epsilon busca as chaves no Hubcap sob demanda, grava o
+                  <span class="mono">config.yaml</span> e o Steam inicia o download.
                 </template>
               </p>
             </template>
 
             <template v-else>
               <button type="button" class="btn primary wide" @click="exportLua()">
-                download .lua
+                baixar .lua
               </button>
               <div class="btn-row">
-                <button type="button" class="btn" @click="copyYaml()">copy yaml</button>
-                <button type="button" class="btn" @click="copyLua()">copy lua</button>
+                <button type="button" class="btn" @click="copyYaml()">copiar yaml</button>
+                <button type="button" class="btn" @click="copyLua()">copiar lua</button>
               </div>
               <p class="fo-fine">
-                Demo catalog — export the recipe and import it in ASSella
-                (<span class="mono">Library → Scan for LUA</span>).
+                Catálogo de demonstração — exporte a receita e importe no ASSella
+                (<span class="mono">Biblioteca → Procurar LUA</span>).
               </p>
             </template>
 
@@ -2475,22 +2475,22 @@ watch(query, (value) => {
               class="steam-link"
               :href="activeGame.installed ? `steam://rungameid/${activeGame.appId}` : `steam://install/${activeGame.appId}`"
             >
-              {{ activeGame.installed ? `launch steam://rungameid/${activeGame.appId}` : `open steam://install/${activeGame.appId}` }}
+              {{ activeGame.installed ? `iniciar steam://rungameid/${activeGame.appId}` : `abrir steam://install/${activeGame.appId}` }}
             </a>
           </section>
         </div>
 
         <div class="fo-ft">
-          <span v-if="demo">demo catalog · sample data</span>
-          <span v-else-if="activeGame.detailState === 'loading'">loading metadata…</span>
+          <span v-if="demo">catálogo de demonstração · dados de exemplo</span>
+          <span v-else-if="activeGame.detailState === 'loading'">carregando metadados…</span>
           <span v-else-if="activeGame.detailState === 'error'">
-            metadata unavailable ·
-            <button type="button" class="link" @click="loadDetail(activeGame, true)">retry</button>
+            metadados indisponíveis ·
+            <button type="button" class="link" @click="loadDetail(activeGame, true)">tentar novamente</button>
           </span>
-          <span v-else-if="!paired">cached {{ cachedAt ? new Date(cachedAt).toLocaleDateString() : '' }} · pair to refresh</span>
-          <span v-else>{{ activeGame.installed ? 'installed' : activeGame.inLibrary ? 'in library' : 'store preview' }} · keys stay local</span>
+          <span v-else-if="!paired">em cache {{ cachedAt ? new Date(cachedAt).toLocaleDateString() : '' }} · pareie para atualizar</span>
+          <span v-else>{{ activeGame.installed ? 'instalado' : activeGame.inLibrary ? 'na biblioteca' : 'prévia da loja' }} · as chaves ficam locais</span>
           <button type="button" class="link" @click="toggleSelect(activeGame.id)">
-            {{ selected.has(activeGame.id) ? 'deselect' : 'select' }}
+            {{ selected.has(activeGame.id) ? 'desmarcar' : 'selecionar' }}
           </button>
         </div>
       </template>
@@ -2502,10 +2502,10 @@ watch(query, (value) => {
         <div class="appbar-count">
           <span class="count-box">{{ selected.size }}</span>
           <div>
-            <div class="count-label">{{ selected.size }} item{{ selected.size === 1 ? '' : 's' }} selected</div>
+            <div class="count-label">{{ selected.size }} item{{ selected.size === 1 ? '' : 's' }} selecionado{{ selected.size === 1 ? '' : 's' }}</div>
             <div class="count-sub">
               <template v-if="selectedSize > 0">{{ fmtGB(selectedSize) }} · </template>
-              {{ selectedGames.length }} title{{ selectedGames.length === 1 ? '' : 's' }}
+              {{ selectedGames.length }} título{{ selectedGames.length === 1 ? '' : 's' }}
             </div>
           </div>
         </div>
@@ -2519,25 +2519,25 @@ watch(query, (value) => {
             <span class="ab-ring">
               <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
             </span>
-            <span>{{ registering ? 'working…' : 'register' }}</span>
+            <span>{{ registering ? 'trabalhando…' : 'registrar' }}</span>
           </button>
           <template v-if="demo">
             <button type="button" class="ab-item" @click="exportLua(selectedGames)">
               <span class="ab-ring"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M5 21h14" /></svg></span>
-              <span>export .lua</span>
+              <span>exportar .lua</span>
             </button>
             <button type="button" class="ab-item" @click="copyYaml(selectedGames)">
               <span class="ab-ring"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></svg></span>
-              <span>copy yaml</span>
+              <span>copiar yaml</span>
             </button>
           </template>
           <button type="button" class="ab-item" @click="toggleAllVisible">
             <span class="ab-ring"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg></span>
-            <span>select all</span>
+            <span>selecionar todos</span>
           </button>
           <button type="button" class="ab-item" @click="clearSelection">
             <span class="ab-ring"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></span>
-            <span>clear</span>
+            <span>limpar</span>
           </button>
         </div>
       </div>

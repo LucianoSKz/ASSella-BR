@@ -1,31 +1,31 @@
-# Library
+# Biblioteca
 
-Open **Library** from ASSella's main screen to see every game ASSella knows about. Click a game to open its [Game Details](/game-details).
+Abra **Biblioteca** na tela principal do ASSella para ver todos os jogos que o ASSella conhece. Clique em um jogo para abrir os [Detalhes do jogo](/game-details).
 
-## The round button (bottom right)
+## O botão redondo (canto inferior direito)
 
-The round **⋯ button** in the bottom-right corner opens the library's options:
+O **botão ⋯** redondo no canto inferior direito abre as opções da biblioteca:
 
-| Option | What it does |
+| Opção | O que faz |
 | :--- | :--- |
-| **Multi-Select** | Lets you tick several games and act on all of them at once (see below). |
-| **Scan for LUA** | Finds `.lua` files you put in the `cached_luas` folder and offers to import them. See [Bring Your Own .lua](/guides/import-lua). |
-| **Scan Steam Libraries** | Looks through your Steam library folders again for installed games. Use it if a game you installed is missing from the list. |
+| **Seleção múltipla** | Permite marcar vários jogos e agir em todos de uma vez (veja abaixo). |
+| **Procurar LUA** | Encontra arquivos `.lua` que você colocou na pasta `cached_luas` e oferece importá-los. Veja [Traga seu próprio .lua](/guides/import-lua). |
+| **Escanear bibliotecas do Steam** | Procura novamente nas suas pastas de biblioteca do Steam por jogos instalados. Use se algum jogo que você instalou estiver faltando na lista. |
 
-## Multi-Select
+## Seleção múltipla
 
-1. Round button → **Multi-Select**. Each game now has a tick box.
-2. Tick the games you want, or use **Select All**.
-3. Press the round button again for the batch actions:
+1. Botão redondo → **Seleção múltipla**. Agora cada jogo ganha uma caixa de marcação.
+2. Marque os jogos desejados ou use **Selecionar tudo**.
+3. Clique no botão redondo novamente para as ações em lote:
 
-| Action | What it does |
+| Ação | O que faz |
 | :--- | :--- |
-| **Move to AT0-M** | Hands all selected ASSella games to Steam ([AT0-M](/at0m-guide)). Pinned games are skipped, so they keep their version. |
-| **Update Selected** | Updates just these games. |
-| **Uninstall Selected** | Uninstalls them all in one go, using the [Standard uninstall](/guides/uninstall). ASSella lists the games and asks before deleting anything. |
-| **Clear Selection** | Unticks everything. |
-| **Exit Multi-Select** | Back to the normal library. |
+| **Mover para o AT0-M** | Entrega todos os jogos selecionados do ASSella ao Steam ([AT0-M](/at0m-guide)). Jogos fixados são ignorados, então eles mantêm a versão atual. |
+| **Atualizar selecionados** | Atualiza só esses jogos. |
+| **Desinstalar selecionados** | Desinstala todos de uma vez, usando a [desinstalação padrão](/guides/uninstall). O ASSella lista os jogos e pergunta antes de apagar qualquer coisa. |
+| **Limpar seleção** | Desmarca tudo. |
+| **Sair da seleção múltipla** | Volta para a biblioteca normal. |
 
-::: tip Update All
-On the main screen, **Update All** updates every game that has an update, except games you excluded or [pinned](/guides/pin-build).
+::: tip Atualizar tudo
+Na tela principal, **Atualizar tudo** atualiza todos os jogos que têm atualização, exceto os jogos que você excluiu ou [fixou](/guides/pin-build).
 :::
