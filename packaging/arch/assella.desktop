@@ -5,7 +5,8 @@ Name=ASSella
 Comment=Steam Game & Depot Management Suite
 # Named assella.desktop to match setDesktopFileName() in src/main.py.
 Exec=/usr/bin/assella %U
-Icon=assella
+# Absolute icon path avoids stale icon theme caches in desktop menus.
+Icon=/usr/share/icons/hicolor/256x256/apps/assella.png
 Terminal=false
 Categories=Utility;Game;
 # Must match QApplication::applicationName() in src/main.py for correct
