@@ -25,10 +25,10 @@ hero:
 
 ## Quick Install
 
-To install ASSella directly on Steam Deck or Linux terminal:
+To install ASSella-BR directly on Steam Deck or Linux terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/niwia/ASSella/beta/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install.sh | bash
 ```
 
 Read the full step-by-step setup in the [Installation Guide](/install).
