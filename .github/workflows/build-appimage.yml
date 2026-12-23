@@ -619,14 +619,16 @@ jobs:
 
   build-arch:
     name: Build Arch Linux Package (x86_64)
-    needs: [meta, build]
+    needs: [meta]
     runs-on: ubuntu-24.04
     container:
       image: archlinux:latest
     steps:
       - name: Install Pacman Packaging Tools
         run: |
-          pacman -Syu --noconfirm --needed base-devel git zstd desktop-file-utils
+          pacman -Syu --noconfirm --needed base-devel git curl zstd desktop-file-utils \
+            hicolor-icon-theme fontconfig freetype2 dbus libnotify libglvnd \
+            libxkbcommon libxkbcommon-x11 xcb-util-cursor xcb-util-wm xcb-util-keysyms wayland
           id builder >/dev/null 2>&1 || useradd -m builder
           echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
           chmod 0440 /etc/sudoers.d/builder
@@ -634,21 +636,18 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Download x86_64 Build Artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: build-artifacts-x86_64
-          path: ./dist
+      - name: Build Native Runtime Tree
+        run: |
+          set -euo pipefail
+          mkdir -p packaging/arch-build
+          bash packaging/arch/build-runtime.sh packaging/arch-build/assella-runtime.tar.zst
 
       - name: Prepare Arch Package Recipe & Metadata
         run: |
           set -euo pipefail
           BUILD_DIR="packaging/arch-build"
-          rm -rf "$BUILD_DIR"
-          mkdir -p "$BUILD_DIR"
+          test -s "$BUILD_DIR/assella-runtime.tar.zst" || { echo "::error::Missing native runtime archive"; exit 1; }
 
-          cp dist/ASSella.AppImage "$BUILD_DIR/ASSella.AppImage"
-          chmod +x "$BUILD_DIR/ASSella.AppImage"
           cp src/res/logo/icon.png "$BUILD_DIR/assella.png"
           cp src/res/logo/icon.svg "$BUILD_DIR/assella.svg"
           cp packaging/arch/assella.desktop "$BUILD_DIR/assella.desktop"
@@ -664,15 +663,13 @@ jobs:
             exit 1
           fi
 
-          APPIMAGE_SHA=$(sha256sum "$BUILD_DIR/ASSella.AppImage" | awk '{print $1}')
+          RUNTIME_SHA=$(sha256sum "$BUILD_DIR/assella-runtime.tar.zst" | awk '{print $1}')
           ICON_PNG_SHA=$(sha256sum "$BUILD_DIR/assella.png" | awk '{print $1}')
           ICON_SVG_SHA=$(sha256sum "$BUILD_DIR/assella.svg" | awk '{print $1}')
           DESKTOP_SHA=$(sha256sum "$BUILD_DIR/assella.desktop" | awk '{print $1}')
-          RELEASE_URL="https://github.com/${{ github.repository }}/releases/download/${RAW_TAG}/ASSella.AppImage"
 
           sed -e "s|@VERSION@|${CLEAN_VER}|g" \
-              -e "s|@RELEASE_URL@|${RELEASE_URL}|g" \
-              -e "s|@SHA256@|${APPIMAGE_SHA}|g" \
+              -e "s|@RUNTIME_SHA256@|${RUNTIME_SHA}|g" \
               -e "s|@ICON_PNG_SHA256@|${ICON_PNG_SHA}|g" \
               -e "s|@ICON_SVG_SHA256@|${ICON_SVG_SHA}|g" \
               -e "s|@DESKTOP_SHA256@|${DESKTOP_SHA}|g" \
@@ -701,16 +698,27 @@ jobs:
           PKG_LIST=$(bsdtar -tf "$PKG_FILE")
           for expected in \
             "usr/bin/assella" \
-            "usr/lib/assella/ASSella.AppImage" \
+            "usr/lib/assella/.venv/bin/python3" \
+            "usr/lib/assella/src/main.py" \
             "usr/share/applications/assella.desktop" \
             "usr/share/icons/hicolor/256x256/apps/assella.png" \
             "usr/share/icons/hicolor/scalable/apps/assella.svg" \
             "usr/share/pixmaps/assella.png"; do
-            if ! printf '%s\n' "$PKG_LIST" | grep -qxF "$expected"; then
+            if ! grep -qxF "$expected" <<< "$PKG_LIST"; then
               echo "::error::Built Arch package missing expected path: $expected"
               exit 1
             fi
           done
+
+          if grep -qi 'appimage' <<< "$PKG_LIST"; then
+            echo "::error::Native Arch package must not contain AppImage files"
+            exit 1
+          fi
+
+          rm -rf /tmp/assella-pkg-smoke && mkdir -p /tmp/assella-pkg-smoke
+          bsdtar -xf "$PKG_FILE" -C /tmp/assella-pkg-smoke
+          test -x /tmp/assella-pkg-smoke/usr/bin/assella || { echo "::error::/usr/bin/assella wrapper is not executable"; exit 1; }
+          QT_QPA_PLATFORM=offscreen /tmp/assella-pkg-smoke/usr/lib/assella/.venv/bin/python3 -c "import PyQt6.QtCore, PyQt6.QtGui, PyQt6.QtWidgets, PyQt6.QtSvg, PyQt6.QtNetwork, requests, yaml, cryptography, Cryptodome, rich, vdf, steam, steam.client, zstandard, curl_cffi; app = PyQt6.QtWidgets.QApplication(['app', '-platform', 'offscreen']); print('Arch package runtime verification: all critical dependencies imported and QApplication created successfully!')"
 
           PKG_NAME=$(basename "$PKG_FILE")
           (cd packaging/arch-build && sha256sum "$PKG_NAME" > "${PKG_NAME}.sha256")

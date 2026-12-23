@@ -229,9 +229,9 @@ Baixe o `assella-<versão>-1-x86_64.pkg.tar.zst` na [página de releases](https:
 sudo pacman -U assella-<versão>-1-x86_64.pkg.tar.zst
 ```
 
-O pacote Arch instala:
+O pacote Arch instala (pacote nativo, sem AppImage/FUSE):
 
-- `/usr/lib/assella/ASSella.AppImage` — o aplicativo
+- `/usr/lib/assella/.venv` e `/usr/lib/assella/src` — runtime Python 3.13 e o aplicativo
 - `/usr/bin/assella` — comando `assella`
 - `/usr/share/icons/hicolor/256x256/apps/assella.png` e `/usr/share/icons/hicolor/scalable/apps/assella.svg` — ícones
 - `/usr/share/applications/assella.desktop` — atalho no menu do sistema
