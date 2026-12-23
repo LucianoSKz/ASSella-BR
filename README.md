@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="https://github.com/LucianoSKz/ASSella-BR/releases">Releases</a> &middot;
-  <a href="https://assella.pages.dev/install">Guia de instalação (upstream)</a> &middot;
+  <a href="docs/install.md">Guia de instalação (ASSella-BR)</a> &middot;
   <a href="https://github.com/niwia/ASSella">ASSella original</a>
 </p>
 

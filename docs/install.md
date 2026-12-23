@@ -177,14 +177,14 @@ Let the installation finish. You can now proceed to Step 5 to install ASSella.
 
 ---
 
-## 5. Install ASSella
+## 5. Install ASSella-BR
 
-Official releases: **[ASSella GitHub Releases](https://github.com/niwia/ASSella/releases)**
+Official fork releases: **[ASSella-BR GitHub Releases](https://github.com/LucianoSKz/ASSella-BR/releases)**
 
 ::: code-group
 
 ```bash [Option A (Recommended) — One-Line Installer]
-curl -fsSL https://raw.githubusercontent.com/niwia/ASSella/beta/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install.sh | bash
 ```
 
 ```bash [Option B — Manual AppImage]
