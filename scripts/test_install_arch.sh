@@ -355,8 +355,11 @@ PY
 
     run_pty() {
         local spec="$1"
+        # Cores desligadas: o status strip intercala escapes ANSI entre os
+        # campos (ver_color), o que quebraria os greps de texto contíguo.
         HOME="$PTY_HOME" \
         TERM=xterm-256color \
+        NO_COLOR=1 \
         ASSELLA_PACMAN_CONF="$PTY_CONF" \
         ASSELLA_RELEASES_API_URL="file://$RELEASES_JSON" \
         ASSELLA_RETRY_DELAY=0 \
