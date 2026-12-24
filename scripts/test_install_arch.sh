@@ -182,6 +182,128 @@ if command -v python3 >/dev/null 2>&1 && command -v script >/dev/null 2>&1; then
 ]
 EOF
 
+    # Hermetic vercmp: the CI runner (Ubuntu) has no pacman/vercmp, and the
+    # installer's downgrade detection depends on it. This is a faithful port of
+    # pacman 7.x rpmvercmp (validated against the real vercmp).
+    cat >"$FAKE_BIN/vercmp" <<'PY'
+#!/usr/bin/env python3
+import sys
+
+
+def is_delim(c):
+    return not c.isalnum()
+
+
+def segments(version):
+    chars = list(version)
+    i = 0
+    n = len(chars)
+    in_segment = False
+    out = []
+    while True:
+        delim_count = 0
+        while i < n and is_delim(chars[i]):
+            delim_count += 1
+            in_segment = False
+            i += 1
+        if i >= n:
+            if delim_count:
+                out.append(("segment", "", delim_count))
+            return out
+        first = chars[i]
+        first_index = i
+        if first.isdigit():
+            while i < n and chars[i].isdigit():
+                i += 1
+        else:
+            while i < n and chars[i].isalpha():
+                i += 1
+        text = version[first_index:i]
+        if not in_segment:
+            out.append(("segment", text, delim_count))
+            in_segment = True
+        else:
+            out.append(("sub", text))
+        if i >= n:
+            return out
+
+
+def cmp(a, b):
+    if a == b:
+        return 0
+    sa, sb = segments(a), segments(b)
+    ia = ib = 0
+    while True:
+        self_seg = sa[ia] if ia < len(sa) else None
+        other_seg = sb[ib] if ib < len(sb) else None
+        if self_seg is None and other_seg is None:
+            return 0
+        if self_seg is not None and other_seg is None:
+            if self_seg[0] == "segment":
+                return 1
+            text = self_seg[1]
+            if text and all(c.isalpha() for c in text):
+                return -1
+            return 1
+        if self_seg is None and other_seg is not None:
+            if other_seg[0] == "segment":
+                return -1
+            text = other_seg[1]
+            if text and all(c.isalpha() for c in text):
+                return 1
+            return -1
+        skind, stext = self_seg[0], self_seg[1]
+        sdelim = self_seg[2] if len(self_seg) > 2 else 0
+        okind, otext = other_seg[0], other_seg[1]
+        odelim = other_seg[2] if len(other_seg) > 2 else 0
+        if stext == "" and otext == "":
+            return 0
+        if stext == "":
+            if all(c.isalpha() for c in otext):
+                return 1
+            return -1
+        if otext == "":
+            if all(c.isalpha() for c in stext):
+                return -1
+            return 1
+        if skind == "segment" and okind == "segment":
+            if sdelim != odelim:
+                return 1 if sdelim > odelim else -1
+        elif skind == "segment":
+            return 1
+        elif okind == "segment":
+            return -1
+        snum = bool(stext) and all(c.isdigit() for c in stext)
+        onum = bool(otext) and all(c.isdigit() for c in otext)
+        if snum and not onum:
+            return 1
+        if not snum and onum:
+            return -1
+        if snum and onum:
+            sv, ov = int(stext), int(otext)
+            if sv < ov:
+                return -1
+            if sv > ov:
+                return 1
+            ia += 1
+            ib += 1
+            continue
+        if stext < otext:
+            return -1
+        if stext > otext:
+            return 1
+        ia += 1
+        ib += 1
+
+
+args = [a for a in sys.argv[1:] if not a.startswith("-")]
+if len(args) != 2:
+    sys.stderr.write("vercmp: expected two version arguments\n")
+    sys.exit(2)
+sys.stdout.write("%d\n" % cmp(args[0], args[1]))
+PY
+    chmod +x "$FAKE_BIN/vercmp"
+
     cat >"$PTY_DRIVER" <<'PY'
 import os
 import pty
