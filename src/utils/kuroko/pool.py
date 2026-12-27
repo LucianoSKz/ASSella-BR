@@ -1434,3 +1434,29 @@ __all__ = [
     "stealth_http_request",
     "warmup_stealth_proxy_async",
 ]
+# >>> rust-anything: kuroko-pool-rs is on. `rust-anything disable ../../../rust/kuroko-pool-rs/python` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_kuroko_pool_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_KUROKO_POOL") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../rust/kuroko-pool-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("kuroko_pool_rs")
+        missing = [name for name in ['is_network_or_proxy_error', '_normalize_proxy_url'] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ['is_network_or_proxy_error', '_normalize_proxy_url']})
+
+
+_rust_anything_kuroko_pool_rs()
+del _rust_anything_kuroko_pool_rs
+# <<< rust-anything: kuroko-pool-rs
