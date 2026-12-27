@@ -18,7 +18,7 @@ export default defineConfig({
     logo: '/logo.png',
     siteTitle: 'ASSella-BR',
     nav: [
-      { text: 'Guia de instalação', link: '/install' },
+      { text: 'Installation Guide', link: '/install' },
       { text: 'Uran', link: '/uran' },
       { text: 'Epsilon', link: '/epsilon' },
       {
@@ -138,8 +138,8 @@ export default defineConfig({
       linkLabel: 'ir para a página inicial'
     },
     footer: {
-      message: 'O Assella é um projeto pessoal feito por paixão, construído em cima do projeto Lain. Foi desenvolvido ao longo de vários meses por um enxame de agentes de IA e testado por um pequeno grupo de voluntários humanos.',
-      copyright: 'Agentes de IA envolvidos: Google Gemini (Hydrogen, Neon, 3.8, 3.5, 2.5) · Anthropic Claude (Sonnet 5.5, 4.6) · DeepSeek 4.1 · Kimi 2.5 · MiniMax M3.1 · GLM 5.3 · Codex GPT (6.2 Astra, 6.1 Sol, 6 Luna)'
+      message: 'Assella is a personal passion project, built on top of the Lain project. It was developed over several months by a swarm of AI agents, and tested by a small group of human volunteers.',
+      copyright: 'AI agents involved: Google Gemini (Hydrogen, Neon, 3.8, 3.5, 2.5) · Anthropic Claude (Sonnet 5.5, 4.6) · DeepSeek 4.1 · Kimi 2.5 · MiniMax M3.1 · GLM 5.3 · Codex GPT (6.2 Astra, 6.1 Sol, 6 Luna)'
     }
   }
 })

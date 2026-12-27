@@ -109,9 +109,25 @@ def create_stealth_subtab(dialog) -> QWidget:
 
     accent_color = getattr(dialog, "accent_color", "#89B4FA")
 
+    # Surface polarity for the white-tint literals below (same alphas on
+    # dark themes, dark ink/tints on light ones).
+    from utils.color_utils import get_best_foreground_color, surface_overlay_rgb
+
+    _bg = str(dialog.settings.value("background_color", "#141416"))
+    _ov = surface_overlay_rgb(_bg)
+    _ink = get_best_foreground_color(_bg, dark_color="#121214", light_color="#FFFFFF")
+
     # Task runner for non-blocking network verification
     if not hasattr(dialog, "_stealth_task_runner") or dialog._stealth_task_runner is None:
         dialog._stealth_task_runner = TaskRunner(dialog)
+
+    def _download_active() -> bool:
+        """True while a download job owns the task manager (benchmarks would compete)."""
+        mw = getattr(dialog, "main_window", None)
+        if not mw and hasattr(dialog, "parent") and callable(dialog.parent):
+            mw = dialog.parent()
+        tm = getattr(mw, "task_manager", None) if mw else None
+        return bool(tm is not None and getattr(tm, "is_processing", False))
 
     def _trigger_visor_refresh():
         try:
@@ -181,6 +197,54 @@ def create_stealth_subtab(dialog) -> QWidget:
     )
     card_sub_options_layout.addWidget(dialog.stealth_rotation_checkbox)
 
+    # Stealth masking scope: which destinations Stealth masks while the
+    # master switch above is ON. Defaults mirror
+    # utils.kuroko.categories.CATEGORY_SETTINGS exactly.
+    mask_scope_title = QLabel("Stealth masking scope")
+    mask_scope_title.setStyleSheet(f"font-size: 8.5pt; font-weight: bold; color: {accent_color}; border: none; background: transparent;")
+    card_sub_options_layout.addWidget(mask_scope_title)
+
+    dialog.stealth_mask_cdn_checkbox = create_checkbox_setting(
+        "Route required CDN fetches through Stealth (fail closed)",
+        "stealth_mask_cdn",
+        True,
+        dialog,
+        "CDN fetches and downloads run direct (legacy) when off.",
+    )
+    card_sub_options_layout.addWidget(dialog.stealth_mask_cdn_checkbox)
+
+    dialog.stealth_mask_live_api_checkbox = create_checkbox_setting(
+        "Skip live Steam API (PICS) lookups while Stealth is on",
+        "stealth_mask_live_api",
+        False,
+        dialog,
+        "Live Steam API (PICS) lookups are skipped while Stealth is on.",
+    )
+    card_sub_options_layout.addWidget(dialog.stealth_mask_live_api_checkbox)
+
+    dialog.stealth_mask_third_party_checkbox = create_checkbox_setting(
+        "Skip third-party lookups (SteamDB, Hubcap, Store, SteamGridDB) while Stealth is on",
+        "stealth_mask_third_party",
+        False,
+        dialog,
+        "Third-party lookups (SteamDB, Hubcap, Store, SteamGridDB) are skipped while Stealth is on.",
+    )
+    card_sub_options_layout.addWidget(dialog.stealth_mask_third_party_checkbox)
+
+    def _save_mask_scope(key, checked):
+        dialog.settings.setValue(key, checked)
+        dialog.settings.sync()
+
+    dialog.stealth_mask_cdn_checkbox.toggled.connect(
+        lambda checked: _save_mask_scope("stealth_mask_cdn", checked)
+    )
+    dialog.stealth_mask_live_api_checkbox.toggled.connect(
+        lambda checked: _save_mask_scope("stealth_mask_live_api", checked)
+    )
+    dialog.stealth_mask_third_party_checkbox.toggled.connect(
+        lambda checked: _save_mask_scope("stealth_mask_third_party", checked)
+    )
+
     # Benchmark All Container (visible when Rotation is ON)
     benchmark_container = QWidget()
     benchmark_layout = QVBoxLayout(benchmark_container)
@@ -196,11 +260,11 @@ def create_stealth_subtab(dialog) -> QWidget:
     benchmark_all_btn.setToolTip(tr("Sequentially measures ping & 5 MB burst throughput across all active candidates"))
     benchmark_all_btn.setStyleSheet(f"""
         QPushButton {{
-            background-color: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 5px;
+            background-color: rgba({_ov}, 0.08);
+            border: 1px solid rgba({_ov}, 0.2);
+            border-radius: 8px;
             padding: 0 12px;
-            color: #FFFFFF;
+            color: {_ink};
             font-size: 8pt;
             font-weight: 600;
             height: 26px;
@@ -208,13 +272,20 @@ def create_stealth_subtab(dialog) -> QWidget:
             max-height: 26px;
         }}
         QPushButton:hover {{
-            background-color: rgba(255, 255, 255, 0.16);
+            background-color: rgba({_ov}, 0.16);
             border-color: {accent_color};
         }}
+        QPushButton:pressed {{
+            background-color: rgba({_ov}, 0.22);
+            border-color: {accent_color};
+        }}
+        QPushButton:focus {{
+            border: 2px solid {accent_color};
+        }}
         QPushButton:disabled {{
-            background-color: rgba(255, 255, 255, 0.04);
-            color: rgba(255, 255, 255, 0.35);
-            border-color: rgba(255, 255, 255, 0.08);
+            background-color: rgba({_ov}, 0.04);
+            color: rgba({_ov}, 0.35);
+            border-color: rgba({_ov}, 0.08);
         }}
     """)
     benchmark_btn_row.addWidget(benchmark_all_btn)
@@ -261,6 +332,21 @@ def create_stealth_subtab(dialog) -> QWidget:
         dialog.settings.sync()
         _sync_master_enabled(enabled)
         _trigger_visor_refresh()
+        # Actually start/stop tunnels with the toggle: previously enabling
+        # stealth mid-session left the first requests to fall back direct
+        # while a build kicked off lazily, and disabling left wireproxy
+        # processes running until app exit.
+        try:
+            if enabled:
+                from utils.kuroko import warmup_stealth_proxy_async
+
+                warmup_stealth_proxy_async(on_state_changed=_trigger_visor_refresh)
+            else:
+                from utils.kuroko import stop_stealth_tunnels
+
+                dialog._stealth_task_runner.run(stop_stealth_tunnels)
+        except Exception as e:
+            logger.debug(f"[StealthTab] Tunnel toggle action failed: {e}")
 
     dialog.enable_stealth_proxy_checkbox.toggled.connect(_on_master_toggle)
 
@@ -279,13 +365,13 @@ def create_stealth_subtab(dialog) -> QWidget:
     ):
         if state == "testing":
             btn.setEnabled(False)
-            btn.setText(tr('Testing...'))
-            btn.setToolTip(tr("Benchmarking latency and 5 MB burst throughput..."))
-            btn.setStyleSheet("""
-                QPushButton {
+            btn.setText("Testing...")
+            btn.setToolTip("Benchmarking latency and 5 MB burst throughput...")
+            btn.setStyleSheet(f"""
+                QPushButton {{
                     background-color: #3b4261;
                     border: 1px solid #e0af68;
-                    border-radius: 5px;
+                    border-radius: 8px;
                     padding: 0 6px;
                     color: #e0af68;
                     font-size: 8pt;
@@ -293,12 +379,12 @@ def create_stealth_subtab(dialog) -> QWidget:
                     height: 26px;
                     min-height: 26px;
                     max-height: 26px;
-                }
-                QPushButton:disabled {
-                    background-color: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    color: rgba(255, 255, 255, 0.35);
-                }
+                }}
+                QPushButton:disabled {{
+                    background-color: rgba({_ov}, 0.04);
+                    border: 1px solid rgba({_ov}, 0.08);
+                    color: rgba({_ov}, 0.35);
+                }}
             """)
             if ip_lbl:
                 ip_lbl.setText(tr('Testing...'))
@@ -316,11 +402,11 @@ def create_stealth_subtab(dialog) -> QWidget:
                 tt_lines.append(f"Throughput: {speed_mbps:.1f} Mbps")
             tt_lines.append("\n(Click to re-test)")
             btn.setToolTip("\n".join(tt_lines))
-            btn.setStyleSheet("""
-                QPushButton {
+            btn.setStyleSheet(f"""
+                QPushButton {{
                     background-color: #1b5e20;
                     border: 1px solid #4caf50;
-                    border-radius: 5px;
+                    border-radius: 8px;
                     padding: 0 6px;
                     color: #a5d6a7;
                     font-size: 8pt;
@@ -328,15 +414,18 @@ def create_stealth_subtab(dialog) -> QWidget:
                     height: 26px;
                     min-height: 26px;
                     max-height: 26px;
-                }
-                QPushButton:hover {
+                }}
+                QPushButton:hover {{
                     background-color: #2e7d32;
-                }
-                QPushButton:disabled {
-                    background-color: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    color: rgba(255, 255, 255, 0.35);
-                }
+                }}
+                QPushButton:focus {{
+                    border: 2px solid #4caf50;
+                }}
+                QPushButton:disabled {{
+                    background-color: rgba({_ov}, 0.04);
+                    border: 1px solid rgba({_ov}, 0.08);
+                    color: rgba({_ov}, 0.35);
+                }}
             """)
             if ip_lbl:
                 ip_summary = _extract_ip_summary(exit_label)
@@ -347,12 +436,12 @@ def create_stealth_subtab(dialog) -> QWidget:
             btn.setEnabled(True)
             btn.setText(tr("Failed"))
             err = err_msg or "Connection verification failed"
-            btn.setToolTip(tr('{0}\n\n(Click to retry)').format(err,))
-            btn.setStyleSheet("""
-                QPushButton {
+            btn.setToolTip(f"{err}\n\n(Click to retry)")
+            btn.setStyleSheet(f"""
+                QPushButton {{
                     background-color: #5c1d1d;
                     border: 1px solid #e53935;
-                    border-radius: 5px;
+                    border-radius: 8px;
                     padding: 0 6px;
                     color: #ef9a9a;
                     font-size: 8pt;
@@ -360,15 +449,18 @@ def create_stealth_subtab(dialog) -> QWidget:
                     height: 26px;
                     min-height: 26px;
                     max-height: 26px;
-                }
-                QPushButton:hover {
+                }}
+                QPushButton:hover {{
                     background-color: #7f2626;
-                }
-                QPushButton:disabled {
-                    background-color: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    color: rgba(255, 255, 255, 0.35);
-                }
+                }}
+                QPushButton:focus {{
+                    border: 2px solid #e53935;
+                }}
+                QPushButton:disabled {{
+                    background-color: rgba({_ov}, 0.04);
+                    border: 1px solid rgba({_ov}, 0.08);
+                    color: rgba({_ov}, 0.35);
+                }}
             """)
             if ip_lbl:
                 ip_lbl.setText("")
@@ -378,11 +470,11 @@ def create_stealth_subtab(dialog) -> QWidget:
             btn.setToolTip(tr("Test connection and benchmark speed"))
             btn.setStyleSheet(f"""
                 QPushButton {{
-                    background-color: rgba(255, 255, 255, 0.08);
-                    border: 1px solid rgba(255, 255, 255, 0.18);
-                    border-radius: 5px;
+                    background-color: rgba({_ov}, 0.08);
+                    border: 1px solid rgba({_ov}, 0.18);
+                    border-radius: 8px;
                     padding: 0 6px;
-                    color: #FFFFFF;
+                    color: {_ink};
                     font-size: 8pt;
                     font-weight: 500;
                     height: 26px;
@@ -390,13 +482,20 @@ def create_stealth_subtab(dialog) -> QWidget:
                     max-height: 26px;
                 }}
                 QPushButton:hover {{
-                    background-color: rgba(255, 255, 255, 0.16);
+                    background-color: rgba({_ov}, 0.16);
                     border-color: {accent_color};
                 }}
+                QPushButton:pressed {{
+                    background-color: rgba({_ov}, 0.22);
+                    border-color: {accent_color};
+                }}
+                QPushButton:focus {{
+                    border: 2px solid {accent_color};
+                }}
                 QPushButton:disabled {{
-                    background-color: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    color: rgba(255, 255, 255, 0.35);
+                    background-color: rgba({_ov}, 0.04);
+                    border: 1px solid rgba({_ov}, 0.08);
+                    color: rgba({_ov}, 0.35);
                 }}
             """)
             if ip_lbl:
@@ -412,6 +511,13 @@ def create_stealth_subtab(dialog) -> QWidget:
 
     # Generic Unified Test Handler
     def _run_unified_test(mode: str, wg_path: str, custom_url: str, test_btn: QPushButton, ip_lbl: Optional[QLabel] = None):
+        if _download_active():
+            # Benchmarks spawn ephemeral tunnels and burst 5 MB; running one
+            # beside a depot download skews both and can starve chunk workers.
+            _update_test_button_state(
+                test_btn, "error", err_msg="Download in progress — test skipped", ip_lbl=ip_lbl
+            )
+            return
         _update_test_button_state(test_btn, "testing", ip_lbl=ip_lbl)
 
         def _done(result):
@@ -440,27 +546,27 @@ def create_stealth_subtab(dialog) -> QWidget:
 
     warp_radio = QRadioButton(tr("Cloudflare WARP (Automatic Userspace VPN)"))
     warp_radio.setCursor(Qt.CursorShape.PointingHandCursor)
-    warp_radio.setStyleSheet("font-size: 9.5pt; font-weight: bold; color: #FFFFFF;")
+    warp_radio.setStyleSheet(f"font-size: 9.5pt; font-weight: bold; color: {_ink};")
     single_mode_group.addButton(warp_radio)
     warp_hdr.addWidget(warp_radio)
 
     warp_check = QCheckBox(tr("Cloudflare WARP (Automatic Userspace VPN)"))
     warp_check.setCursor(Qt.CursorShape.PointingHandCursor)
-    warp_check.setStyleSheet("font-size: 9.5pt; font-weight: bold; color: #FFFFFF;")
+    warp_check.setStyleSheet(f"font-size: 9.5pt; font-weight: bold; color: {_ink};")
     warp_check.setChecked(dialog.settings.value("stealth_pool_warp", True, type=bool))
     warp_check.toggled.connect(lambda c: (dialog.settings.setValue("stealth_pool_warp", c), _trigger_visor_refresh()))
     warp_hdr.addWidget(warp_check)
 
     warp_hdr.addStretch()
 
-    warp_badge = QLabel(tr('Built-in'))
-    warp_badge.setStyleSheet("background-color: rgba(129, 199, 132, 0.15); border: 1px solid rgba(129, 199, 132, 0.4); border-radius: 4px; padding: 2px 6px; font-size: 7.5pt; font-weight: bold; color: #81C784;")
+    warp_badge = QLabel("Built-in")
+    warp_badge.setStyleSheet("background-color: rgba(129, 199, 132, 0.15); border: 1px solid rgba(129, 199, 132, 0.4); border-radius: 8px; padding: 2px 8px; font-size: 7.5pt; font-weight: bold; color: #81C784;")
     warp_hdr.addWidget(warp_badge)
     card_warp_layout.addLayout(warp_hdr)
 
     warp_desc = QLabel(tr("Routes through free Cloudflare WARP servers."))
     warp_desc.setWordWrap(True)
-    warp_desc.setStyleSheet("color: #AAAAAA; font-size: 8.5pt;")
+    warp_desc.setStyleSheet(f"color: rgba({_ov}, 0.62); font-size: 8.5pt;")
     card_warp_layout.addWidget(warp_desc)
 
     warp_act_row = QHBoxLayout()
@@ -477,11 +583,11 @@ def create_stealth_subtab(dialog) -> QWidget:
     reset_warp_btn.setToolTip(tr("Re-registers a fresh Cloudflare WARP identity if connection stalls or gets rate-limited"))
     reset_warp_btn.setStyleSheet(f"""
         QPushButton {{
-            background-color: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 5px;
+            background-color: rgba({_ov}, 0.05);
+            border: 1px solid rgba({_ov}, 0.15);
+            border-radius: 8px;
             padding: 0 8px;
-            color: #CCCCCC;
+            color: rgba({_ov}, 0.8);
             font-size: 8pt;
             font-weight: 500;
             height: 26px;
@@ -489,31 +595,39 @@ def create_stealth_subtab(dialog) -> QWidget:
             max-height: 26px;
         }}
         QPushButton:hover {{
-            background-color: rgba(255, 255, 255, 0.12);
+            background-color: rgba({_ov}, 0.12);
             border-color: {accent_color};
-            color: #FFFFFF;
+            color: {_ink};
+        }}
+        QPushButton:pressed {{
+            background-color: rgba({_ov}, 0.18);
+            border-color: {accent_color};
+            color: {_ink};
+        }}
+        QPushButton:focus {{
+            border: 2px solid {accent_color};
         }}
         QPushButton:disabled {{
-            background-color: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: rgba(255, 255, 255, 0.35);
+            background-color: rgba({_ov}, 0.04);
+            border: 1px solid rgba({_ov}, 0.08);
+            color: rgba({_ov}, 0.35);
         }}
     """)
 
     warp_ip_lbl = QLabel("")
     warp_ip_lbl.setFixedHeight(26)
     warp_ip_lbl.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
-    warp_ip_lbl.setStyleSheet("""
-        QLabel {
+    warp_ip_lbl.setStyleSheet(f"""
+        QLabel {{
             color: #81C784;
             font-size: 8pt;
             font-weight: 500;
             border: none;
             background: transparent;
-        }
-        QLabel:disabled {
-            color: rgba(255, 255, 255, 0.35);
-        }
+        }}
+        QLabel:disabled {{
+            color: rgba({_ov}, 0.35);
+        }}
     """)
 
     _apply_cached_score(warp_test_btn, warp_ip_lbl, init_scores.get("warp"))
@@ -566,7 +680,7 @@ def create_stealth_subtab(dialog) -> QWidget:
 
     wg_desc = QLabel(tr("Import your VPN/proxy/SOCKS5 config files."))
     wg_desc.setWordWrap(True)
-    wg_desc.setStyleSheet("color: #AAAAAA; font-size: 8.5pt;")
+    wg_desc.setStyleSheet(f"color: rgba({_ov}, 0.62); font-size: 8.5pt;")
     card_wg_layout.addWidget(wg_desc)
 
     # Container for dynamic profiles list
@@ -671,8 +785,8 @@ def create_stealth_subtab(dialog) -> QWidget:
         is_rot = dialog.stealth_rotation_checkbox.isChecked()
 
         if not profiles:
-            empty_lbl = QLabel(tr("No WireGuard profiles imported yet."))
-            empty_lbl.setStyleSheet("color: rgba(255, 255, 255, 0.4); font-size: 8.5pt; font-style: italic; padding: 4px 6px;")
+            empty_lbl = QLabel("No WireGuard profiles imported yet.")
+            empty_lbl.setStyleSheet(f"color: rgba({_ov}, 0.4); font-size: 8.5pt; font-style: italic; padding: 4px 6px;")
             profiles_layout.addWidget(empty_lbl)
         else:
             for p in profiles:
@@ -681,12 +795,12 @@ def create_stealth_subtab(dialog) -> QWidget:
 
                 row_frame = QFrame()
                 row_frame.setObjectName("profile_row_frame")
-                row_frame.setStyleSheet("""
-                    QFrame#profile_row_frame {
-                        background-color: rgba(255, 255, 255, 0.025);
-                        border: 1px solid rgba(255, 255, 255, 0.07);
-                        border-radius: 6px;
-                    }
+                row_frame.setStyleSheet(f"""
+                    QFrame#profile_row_frame {{
+                        background-color: rgba({_ov}, 0.025);
+                        border: 1px solid rgba({_ov}, 0.07);
+                        border-radius: 8px;
+                    }}
                 """)
                 r_lay = QHBoxLayout(row_frame)
                 r_lay.setContentsMargins(8, 4, 8, 4)
@@ -696,7 +810,7 @@ def create_stealth_subtab(dialog) -> QWidget:
                 # Single mode Radio
                 p_radio = QRadioButton()
                 p_radio.setCursor(Qt.CursorShape.PointingHandCursor)
-                p_radio.setStyleSheet("font-size: 8.5pt; font-weight: 500; color: #FFFFFF;")
+                p_radio.setStyleSheet(f"font-size: 8.5pt; font-weight: 500; color: {_ink};")
                 p_radio.setVisible(not is_rot)
                 single_mode_group.addButton(p_radio)
                 if fname == saved_active and dialog.settings.value("stealth_proxy_mode", "warp", type=str) == "wireguard":
@@ -705,7 +819,7 @@ def create_stealth_subtab(dialog) -> QWidget:
                 # Rotation mode Checkbox
                 p_check = QCheckBox()
                 p_check.setCursor(Qt.CursorShape.PointingHandCursor)
-                p_check.setStyleSheet("font-size: 8.5pt; font-weight: 500; color: #FFFFFF;")
+                p_check.setStyleSheet(f"font-size: 8.5pt; font-weight: 500; color: {_ink};")
                 p_check.setVisible(is_rot)
                 p_check.setChecked(fname in pool_wg_set)
 
@@ -729,17 +843,17 @@ def create_stealth_subtab(dialog) -> QWidget:
                 p_ip_lbl = QLabel("")
                 p_ip_lbl.setFixedHeight(26)
                 p_ip_lbl.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
-                p_ip_lbl.setStyleSheet("""
-                    QLabel {
+                p_ip_lbl.setStyleSheet(f"""
+                    QLabel {{
                         color: #81C784;
                         font-size: 8pt;
                         font-weight: 500;
                         border: none;
                         background: transparent;
-                    }
-                    QLabel:disabled {
-                        color: rgba(255, 255, 255, 0.35);
-                    }
+                    }}
+                    QLabel:disabled {{
+                        color: rgba({_ov}, 0.35);
+                    }}
                 """)
                 _apply_cached_score(p_test_btn, p_ip_lbl, scores.get(f"wg:{fname}"))
 
@@ -760,7 +874,7 @@ def create_stealth_subtab(dialog) -> QWidget:
                     QPushButton {
                         background-color: transparent;
                         border: 1px solid rgba(229, 115, 115, 0.35);
-                        border-radius: 4px;
+                        border-radius: 8px;
                         padding: 0;
                         height: 26px;
                         min-height: 26px;
@@ -822,11 +936,11 @@ def create_stealth_subtab(dialog) -> QWidget:
         add_conf_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         add_conf_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: rgba(255, 255, 255, 0.08);
-                border: 1px solid rgba(255, 255, 255, 0.18);
-                border-radius: 5px;
+                background-color: rgba({_ov}, 0.08);
+                border: 1px solid rgba({_ov}, 0.18);
+                border-radius: 8px;
                 padding: 0 8px;
-                color: #FFFFFF;
+                color: {_ink};
                 font-size: 8pt;
                 font-weight: 500;
                 height: 26px;
@@ -834,13 +948,20 @@ def create_stealth_subtab(dialog) -> QWidget:
                 max-height: 26px;
             }}
             QPushButton:hover {{
-                background-color: rgba(255, 255, 255, 0.16);
+                background-color: rgba({_ov}, 0.16);
                 border-color: {accent_color};
             }}
+            QPushButton:pressed {{
+                background-color: rgba({_ov}, 0.22);
+                border-color: {accent_color};
+            }}
+            QPushButton:focus {{
+                border: 2px solid {accent_color};
+            }}
             QPushButton:disabled {{
-                background-color: rgba(255, 255, 255, 0.04);
-                border: 1px solid rgba(255, 255, 255, 0.08);
-                color: rgba(255, 255, 255, 0.35);
+                background-color: rgba({_ov}, 0.04);
+                border: 1px solid rgba({_ov}, 0.08);
+                color: rgba({_ov}, 0.35);
             }}
         """)
         add_conf_btn.clicked.connect(_on_add_conf)
@@ -851,11 +972,11 @@ def create_stealth_subtab(dialog) -> QWidget:
         import_folder_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         import_folder_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: rgba(255, 255, 255, 0.08);
-                border: 1px solid rgba(255, 255, 255, 0.18);
-                border-radius: 5px;
+                background-color: rgba({_ov}, 0.08);
+                border: 1px solid rgba({_ov}, 0.18);
+                border-radius: 8px;
                 padding: 0 8px;
-                color: #FFFFFF;
+                color: {_ink};
                 font-size: 8pt;
                 font-weight: 500;
                 height: 26px;
@@ -863,13 +984,20 @@ def create_stealth_subtab(dialog) -> QWidget:
                 max-height: 26px;
             }}
             QPushButton:hover {{
-                background-color: rgba(255, 255, 255, 0.16);
+                background-color: rgba({_ov}, 0.16);
                 border-color: {accent_color};
             }}
+            QPushButton:pressed {{
+                background-color: rgba({_ov}, 0.22);
+                border-color: {accent_color};
+            }}
+            QPushButton:focus {{
+                border: 2px solid {accent_color};
+            }}
             QPushButton:disabled {{
-                background-color: rgba(255, 255, 255, 0.04);
-                border: 1px solid rgba(255, 255, 255, 0.08);
-                color: rgba(255, 255, 255, 0.35);
+                background-color: rgba({_ov}, 0.04);
+                border: 1px solid rgba({_ov}, 0.08);
+                color: rgba({_ov}, 0.35);
             }}
         """)
         import_folder_btn.clicked.connect(_on_import_folder)
@@ -908,13 +1036,13 @@ def create_stealth_subtab(dialog) -> QWidget:
 
     custom_radio = QRadioButton(tr("Custom Proxy"))
     custom_radio.setCursor(Qt.CursorShape.PointingHandCursor)
-    custom_radio.setStyleSheet("font-size: 9.5pt; font-weight: bold; color: #FFFFFF;")
+    custom_radio.setStyleSheet(f"font-size: 9.5pt; font-weight: bold; color: {_ink};")
     single_mode_group.addButton(custom_radio)
     custom_hdr.addWidget(custom_radio)
 
     custom_check = QCheckBox(tr("Custom Proxy"))
     custom_check.setCursor(Qt.CursorShape.PointingHandCursor)
-    custom_check.setStyleSheet("font-size: 9.5pt; font-weight: bold; color: #FFFFFF;")
+    custom_check.setStyleSheet(f"font-size: 9.5pt; font-weight: bold; color: {_ink};")
     custom_check.setChecked(dialog.settings.value("stealth_pool_custom", False, type=bool))
     custom_check.toggled.connect(lambda c: (dialog.settings.setValue("stealth_pool_custom", c), dialog.settings.sync(), _trigger_visor_refresh()))
     custom_hdr.addWidget(custom_check)
@@ -924,16 +1052,16 @@ def create_stealth_subtab(dialog) -> QWidget:
 
     custom_desc = QLabel(tr("Remote SOCKS5 / HTTP (Tor and SSH)"))
     custom_desc.setWordWrap(True)
-    custom_desc.setStyleSheet("color: #AAAAAA; font-size: 8.5pt;")
+    custom_desc.setStyleSheet(f"color: rgba({_ov}, 0.62); font-size: 8.5pt;")
     card_custom_layout.addWidget(custom_desc)
 
     # Left-aligned URL input row
     url_row = QHBoxLayout()
     url_row.setSpacing(8)
 
-    url_lbl = QLabel(tr("Proxy URL:"))
-    url_lbl.setMinimumWidth(70)
-    url_lbl.setStyleSheet("color: #FFFFFF; font-size: 8.5pt; font-weight: 500;")
+    url_lbl = QLabel("Proxy URL:")
+    url_lbl.setFixedWidth(70)
+    url_lbl.setStyleSheet(f"color: {_ink}; font-size: 8.5pt; font-weight: 500;")
     url_row.addWidget(url_lbl)
 
     dialog.stealth_proxy_custom_edit = QLineEdit()
@@ -942,16 +1070,16 @@ def create_stealth_subtab(dialog) -> QWidget:
     dialog.stealth_proxy_custom_edit.setText(custom_saved_url)
     dialog.stealth_proxy_custom_edit.setStyleSheet(f"""
         QLineEdit {{
-            background-color: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 5px;
+            background-color: rgba({_ov}, 0.05);
+            border: 1px solid rgba({_ov}, 0.15);
+            border-radius: 8px;
             padding: 4px 8px;
-            color: #FFFFFF;
+            color: {_ink};
             font-size: 8.5pt;
         }}
         QLineEdit:focus {{
             border-color: {accent_color};
-            background-color: rgba(255, 255, 255, 0.08);
+            background-color: rgba({_ov}, 0.08);
         }}
     """)
     url_row.addWidget(dialog.stealth_proxy_custom_edit, 1)
@@ -968,17 +1096,17 @@ def create_stealth_subtab(dialog) -> QWidget:
     custom_ip_lbl = QLabel("")
     custom_ip_lbl.setFixedHeight(26)
     custom_ip_lbl.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
-    custom_ip_lbl.setStyleSheet("""
-        QLabel {
+    custom_ip_lbl.setStyleSheet(f"""
+        QLabel {{
             color: #81C784;
             font-size: 8pt;
             font-weight: 500;
             border: none;
             background: transparent;
-        }
-        QLabel:disabled {
-            color: rgba(255, 255, 255, 0.35);
-        }
+        }}
+        QLabel:disabled {{
+            color: rgba({_ov}, 0.35);
+        }}
     """)
     _apply_cached_score(custom_test_btn, custom_ip_lbl, init_scores.get("custom"))
 
@@ -1001,7 +1129,7 @@ def create_stealth_subtab(dialog) -> QWidget:
         QPushButton {
             background-color: transparent;
             border: 1px solid rgba(229, 115, 115, 0.35);
-            border-radius: 4px;
+            border-radius: 8px;
             padding: 0;
             height: 26px;
             min-height: 26px;
@@ -1112,6 +1240,11 @@ def create_stealth_subtab(dialog) -> QWidget:
 
     # Benchmark All Handler
     def _on_benchmark_all():
+        if _download_active():
+            benchmark_summary_lbl.setVisible(True)
+            benchmark_summary_lbl.setText("Download in progress — benchmark skipped to avoid competing for bandwidth.")
+            benchmark_summary_lbl.setStyleSheet("color: #E57373; font-size: 8.5pt; font-weight: bold;")
+            return
         benchmark_all_btn.setEnabled(False)
         benchmark_summary_lbl.setVisible(True)
         benchmark_summary_lbl.setText(tr("Testing candidates sequentially (5 MB burst)..."))
@@ -1127,7 +1260,7 @@ def create_stealth_subtab(dialog) -> QWidget:
                     QPushButton {
                         background-color: rgba(255, 255, 255, 0.04);
                         border: 1px solid rgba(255, 255, 255, 0.1);
-                        border-radius: 5px;
+                        border-radius: 8px;
                         padding: 0 6px;
                         color: #B0BEC5;
                         font-size: 8pt;

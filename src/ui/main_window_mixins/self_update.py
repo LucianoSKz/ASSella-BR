@@ -49,6 +49,11 @@ class MainWindowSelfUpdateMixin:
             remote_source = ""
             remote_channel = target_channel
             try:
+                from utils.network_status import is_hard_offline
+
+                if is_hard_offline(force=force):
+                    logger.debug("Tool update check skipped: hard offline.")
+                    return
                 res = check_for_updates(
                     configured_channel=configured_channel,
                     current_version=app_version,

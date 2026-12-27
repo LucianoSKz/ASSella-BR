@@ -1,6 +1,11 @@
+import json
 import os
 import re
+import signal
 import subprocess
+import tempfile
+import threading
+import time
 import logging
 from pathlib import Path
 from typing import Optional, List
@@ -24,6 +29,13 @@ from ui.dialogs.themed_file_dialog import ThemedFileDialog
 from ui.dialogs.themed_message_box import ThemedMessageBox
 from ui.dialogs.themed_progress_dialog import ThemedProgressDialog
 from ui.dialogs.themed_dialog import install_themed_frame
+from core.download_engine import (
+    format_speed_label,
+    get_fixed_max_downloads,
+    process_group_alive,
+    redact_proxy_text,
+    shutdown_process,
+)
 from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
@@ -36,53 +48,305 @@ class DirectDownloadThread(QThread):
     progress_signal = pyqtSignal(str, float)
     finished_signal = pyqtSignal(bool, str)
 
-    def __init__(self, cmd, parent=None):
+    def __init__(self, cmd, parent=None, filelist_path=None):
         super().__init__(parent)
         self.cmd = cmd
         self.process = None
         self._is_cancelled = False
+        # Cancel/process synchronization: cancel() sets the event first,
+        # then (under the lock) reads the published process. run()
+        # publishes under the same lock after re-checking the event, so a
+        # cancel landing during proxy resolve/probe can never spawn, and a
+        # cancel landing after publication always finds the process.
+        self._cancel_event = threading.Event()
+        self._process_lock = threading.Lock()
+        # Independent lifecycle watcher (started at publication): owns
+        # SIGKILL escalation after cancel so a silent child ignoring
+        # SIGTERM can never strand the reader/QThread. Joined bounded in
+        # run()'s finally on every path.
+        self._watcher_thread = None
+        self._watcher_stop = threading.Event()
+        self._owned_pgid = None
+        # Worker-owned selective filelist (private per-attempt temp file):
+        # deleted in run()'s finally on every exit path.
+        self._filelist_path = filelist_path
         self._proxy_mgr = None
+        # Effective display cap/region, seeded from argv, refined by
+        # worker telemetry (requested_cell_id 0 clears the preset).
+        self._effective_speed_limit_bps = 0
+        self._effective_cell_id = 0
+
+    def _cancel_requested(self) -> bool:
+        return self._is_cancelled or self._cancel_event.is_set()
+
+    def _emit_progress(self, msg, pct):
+        # ALL worker-controlled text crosses this boundary redacted.
+        self.progress_signal.emit(redact_proxy_text(msg), pct)
+
+    def _lifecycle_watcher(self, proc):
+        # Lifetime is the OWNED GROUP, not the parent pid: a parent that
+        # exits promptly on SIGTERM must not end the watcher while a
+        # TERM-ignoring descendant still holds inherited stdout (the
+        # reader would block forever). On cancel, delegate exactly once
+        # to the shared bounded group-aware shutdown (no custom signals,
+        # no GUI-thread waits); exit naturally only when parent AND group
+        # are gone, or run()'s finally sets the stop flag.
+        while not self._watcher_stop.is_set():
+            if self._cancel_requested():
+                try:
+                    shutdown_process(
+                        proc,
+                        grace_timeout=2.0,
+                        kill_timeout=2.0,
+                        owned_pgid=getattr(self, "_owned_pgid", None),
+                    )
+                except Exception as shutdown_err:
+                    logger.debug(f"[FileSelection] Watcher shared shutdown failed: {shutdown_err}")
+                return
+            try:
+                parent_done = proc.poll() is not None
+            except Exception:
+                parent_done = False
+            if parent_done and not process_group_alive(getattr(self, "_owned_pgid", None)):
+                return
+            time.sleep(0.05)
+
+    def _note_worker_telemetry(self, ev):
+        if not isinstance(ev, dict):
+            return
+        if "speed_limit_bps" in ev:
+            try:
+                self._effective_speed_limit_bps = max(0, int(ev.get("speed_limit_bps") or 0))
+            except (TypeError, ValueError) as field_err:
+                logger.debug(f"[FileSelection] Ignoring invalid speed_limit_bps telemetry: {field_err}")
+        if ev.get("type") == "job_started" and "requested_cell_id" in ev:
+            try:
+                self._effective_cell_id = max(0, int(ev.get("requested_cell_id") or 0))
+            except (TypeError, ValueError) as field_err:
+                logger.debug(f"[FileSelection] Ignoring invalid requested_cell_id telemetry: {field_err}")
+
+    def _status_suffix(self) -> tuple:
+        return (self._effective_speed_limit_bps, self._effective_cell_id)
 
     def run(self):
+        proc = None
+        _emitted = False
+
+        def _emit_finished(ok, err_text):
+            nonlocal _emitted
+            if _emitted:
+                return
+            _emitted = True
+            self.finished_signal.emit(ok, redact_proxy_text(err_text) if err_text else err_text)
+
         try:
+            if self._cancel_requested():
+                _emit_finished(False, "Download cancelled by user.")
+                return
             cmd = list(self.cmd)
+            # Display seed from the launched argv (telemetry may refine).
+            if "-speed-limit" in cmd:
+                try:
+                    _sp_idx = cmd.index("-speed-limit")
+                    self._effective_speed_limit_bps = max(
+                        0, int(cmd[_sp_idx + 1])
+                    )
+                except (ValueError, IndexError) as seed_err:
+                    logger.debug(f"[FileSelection] Ignoring invalid -speed-limit seed: {seed_err}")
+            if "-cellid" in cmd:
+                try:
+                    _cid_idx = cmd.index("-cellid")
+                    self._effective_cell_id = max(0, int(cmd[_cid_idx + 1]))
+                except (ValueError, IndexError) as seed_err:
+                    logger.debug(f"[FileSelection] Ignoring invalid -cellid seed: {seed_err}")
             from utils.kuroko import resolve_stealth_proxy_url
+            # Fail-closed: when stealth is enabled and resolution fails this
+            # raises before any launch (the except below reports it) — a
+            # selective download never silently goes direct/local behind a
+            # failed proxy setup.
             proxy_url, self._proxy_mgr = resolve_stealth_proxy_url()
+            if self._cancel_requested():
+                _emit_finished(False, "Download cancelled by user.")
+                return
             if proxy_url:
+                # No local (LAN-cache) discovery behind a proxy.
+                while "-use-lancache" in cmd:
+                    cmd.remove("-use-lancache")
                 cmd.extend(["-proxy", proxy_url])
+            if "-speed-limit" in cmd:
+                # Old-worker gate: a worker without -speed-limit would run
+                # silently unlimited; fail actionable instead of launching.
+                from core.download_engine import (
+                    omega_worker_capability_error,
+                    omega_worker_missing_capabilities,
+                )
+
+                _missing = omega_worker_missing_capabilities(cmd[0], cmd)
+                if _missing:
+                    raise RuntimeError(omega_worker_capability_error(cmd[0], _missing))
+            if self._cancel_requested():
+                _emit_finished(False, "Download cancelled by user.")
+                return
 
             from utils.helpers import get_dotnet_env
             env = get_dotnet_env()
-            self.process = subprocess.Popen(
-                cmd,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                bufsize=1,
-                env=env,
+            is_machine = "--machine" in cmd
+            # Publish under the lock with a final cancel re-check: cancel()
+            # either lands before this (event set -> no spawn) or after
+            # publication (it finds and terminates the process).
+            with self._process_lock:
+                if not self._cancel_requested():
+                    _session_kw = (
+                        {"start_new_session": True} if os.name == "posix" else {}
+                    )
+                    proc = subprocess.Popen(
+                        cmd,
+                        stdin=subprocess.PIPE if is_machine else None,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.STDOUT,
+                        text=True,
+                        bufsize=1,
+                        env=env,
+                        **_session_kw,
+                    )
+                    self.process = proc
+                    self._owned_pgid = proc.pid if os.name == "posix" else None
+            if proc is None:
+                _emit_finished(False, "Download cancelled by user.")
+                return
+            self._watcher_thread = threading.Thread(
+                target=self._lifecycle_watcher,
+                args=(proc,),
+                name="selective-lifecycle-watcher",
+                daemon=True,
             )
-            for line in iter(self.process.stdout.readline, ""):
-                if self._is_cancelled:
+            self._watcher_thread.start()
+            omega_failed_msg = ""
+            omega_job_ok = None
+            totals = {}
+            completed_by_depot = {}
+            for line in iter(proc.stdout.readline, ""):
+                if self._cancel_requested():
                     break
                 line = line.strip()
                 if not line:
                     continue
-                pct_match = re.search(r"(\d+(?:\.\d+)?)%", line)
-                pct = float(pct_match.group(1)) if pct_match else -1.0
-                self.progress_signal.emit(line, pct)
+                if line.startswith("{"):
+                    try:
+                        ev = json.loads(line)
+                    except ValueError as err:
+                        logger.debug(f"[FileSelection] Ignoring non-JSON worker line: {err}")
+                        continue
+                    self._note_worker_telemetry(ev)
+                    etype = ev.get("type", "")
+                    if etype == "job_started":
+                        _cap_v, _cell_v = self._status_suffix()
+                        self._emit_progress(
+                            format_speed_label(
+                                phase_text="Downloading...",
+                                speed_limit_bps=_cap_v,
+                                cell_id=_cell_v,
+                            ),
+                            -1.0,
+                        )
+                    elif etype == "phase":
+                        _phase_detail = f"{ev.get('phase', '')} {ev.get('filename', '')}".strip()
+                        if _phase_detail:
+                            _phase_detail = _phase_detail[0].upper() + _phase_detail[1:]
+                            _cap_v, _cell_v = self._status_suffix()
+                            self._emit_progress(
+                                format_speed_label(
+                                    phase_text=f"{_phase_detail}...",
+                                    speed_limit_bps=_cap_v,
+                                    cell_id=_cell_v,
+                                ),
+                                -1.0,
+                            )
+                    elif etype == "depot_started":
+                        did = ev.get("depot_id")
+                        totals[did] = ev.get("total_bytes", 0) or 0
+                        completed_by_depot.setdefault(did, 0)
+                    elif etype == "progress":
+                        did = ev.get("depot_id")
+                        comp = ev.get("completed_bytes", 0) or 0
+                        tot = ev.get("total_bytes", 0) or totals.get(did, 0)
+                        if did is not None:
+                            if tot > 0 and not totals.get(did):
+                                totals[did] = tot
+                            completed_by_depot[did] = max(completed_by_depot.get(did, 0), comp)
+                        agg_tot = sum(totals.values()) or tot
+                        agg_comp = sum(completed_by_depot.values()) if completed_by_depot else comp
+                        pct = (agg_comp * 100.0 / agg_tot) if agg_tot > 0 else -1.0
+                        _main = f"Downloading... {int(pct)}%" if pct >= 0 else "Downloading..."
+                        _cap_v, _cell_v = self._status_suffix()
+                        msg = format_speed_label(
+                            phase_text=_main,
+                            speed_limit_bps=_cap_v,
+                            cell_id=_cell_v,
+                        )
+                        self._emit_progress(msg, pct)
+                    elif etype == "file_completed":
+                        self._emit_progress(f"Completed: {ev.get('filename', '')}", -1.0)
+                    elif etype in ("depot_failed", "chunk_failed"):
+                        omega_failed_msg = str(ev.get("message", ""))
+                    elif etype == "job_finished":
+                        omega_job_ok = bool(ev.get("success"))
+                else:
+                    pct_match = re.search(r"(\d+(?:\.\d+)?)%", line)
+                    pct = float(pct_match.group(1)) if pct_match else -1.0
+                    self._emit_progress(line, pct)
 
-            self.process.stdout.close()
-            self.process.wait()
-
-            if self._is_cancelled:
-                self.finished_signal.emit(False, tr("Download cancelled by user."))
-            elif self.process.returncode == 0:
-                self.finished_signal.emit(True, "")
+            if self._cancel_requested():
+                _emit_finished(False, "Download cancelled by user.")
             else:
-                self.finished_signal.emit(False, tr('Download failed with exit code {0}').format(self.process.returncode))
+                # Bounded reap before judging the exit code: natural exit
+                # first (child may have closed stdout and still be
+                # finishing — never SIGTERM a healthy completion), then
+                # escalate. The finally reaps again idempotently.
+                shutdown_process(
+                    proc,
+                    grace_timeout=2.0,
+                    kill_timeout=2.0,
+                    wait_first_timeout=3.0,
+                    owned_pgid=getattr(self, "_owned_pgid", None),
+                )
+                if proc.returncode == 0 and omega_job_ok is not False:
+                    _emit_finished(True, "")
+                else:
+                    err_txt = omega_failed_msg or f"Download failed with exit code {proc.returncode}"
+                    _emit_finished(False, err_txt)
         except Exception as ex:
-            self.finished_signal.emit(False, str(ex))
+            _emit_finished(False, str(ex))
         finally:
+            # Reap/close whatever exists (reader exceptions included),
+            # delete the worker-owned filelist, stop the proxy manager —
+            # exactly once each, on every exit path incl. cancel during
+            # resolve/probe and dialog-destroyed cancellation.
+            if proc is not None:
+                shutdown_process(
+                    proc,
+                    grace_timeout=3.0,
+                    kill_timeout=2.0,
+                    owned_pgid=getattr(self, "_owned_pgid", None),
+                )
+                with self._process_lock:
+                    if self.process is proc:
+                        self.process = None
+                        self._owned_pgid = None
+            # Join the lifecycle watcher bounded: it exits on natural
+            # death, on its own kill escalation, or on stop — never a leak.
+            self._watcher_stop.set()
+            _watcher = self._watcher_thread
+            if _watcher is not None and _watcher is not threading.current_thread():
+                _watcher.join(timeout=5.0)
+                if _watcher.is_alive():
+                    logger.warning("[FileSelection] Lifecycle watcher still alive after bounded join")
+            if self._filelist_path:
+                try:
+                    os.unlink(self._filelist_path)
+                except OSError as fl_err:
+                    logger.debug(f"[FileSelection] Filelist cleanup skipped: {fl_err}")
+                self._filelist_path = None
             mgr, self._proxy_mgr = self._proxy_mgr, None
             if mgr is not None:
                 try:
@@ -91,18 +355,25 @@ class DirectDownloadThread(QThread):
                     logger.debug(tr('[FileSelection] Error stopping stealth proxy manager: {0}').format(e))
 
     def cancel(self):
+        # Signal-only from the caller's thread (GUI-safe): set the event,
+        # then terminate the published process if any (no waiting here —
+        # run()'s finally bounded-reaps). The proxy manager is owned by
+        # run()'s finally, including when cancel lands mid-resolve.
         self._is_cancelled = True
-        if self.process and self.process.poll() is None:
+        self._cancel_event.set()
+        with self._process_lock:
+            proc = self.process
+        if proc is not None and proc.poll() is None:
+            if proc.stdin is not None:
+                try:
+                    proc.stdin.write('{"cmd":"cancel"}\n')
+                    proc.stdin.flush()
+                except (BrokenPipeError, OSError, ValueError) as cancel_err:
+                    logger.debug(f"[FileSelection] Stdin cancel skipped: {cancel_err}")
             try:
-                self.process.terminate()
-            except Exception:
-                pass
-        mgr, self._proxy_mgr = self._proxy_mgr, None
-        if mgr is not None:
-            try:
-                mgr.stop()
-            except Exception as e:
-                logger.debug(tr('[FileSelection] Error stopping stealth proxy manager on cancel: {0}').format(e))
+                proc.terminate()
+            except OSError as term_err:
+                logger.debug(f"[FileSelection] Process terminate skipped: {term_err}")
 
 
 _DIR_ROLE = Qt.ItemDataRole.UserRole + 2
@@ -372,12 +643,18 @@ class FileSelectionDialog(QDialog):
                         chunks = int(parts[1])
                         flags = parts[3]
                         name = parts[4]
-                        # Directory if flag is 40 or size/chunks are 0
-                        is_dir = (flags == "40" or (size == 0 and chunks == 0))
+                        # Flags are decimal bitflags (DIRECTORY=0x40,
+                        # SYMLINK=0x200). The old test also classed 0-byte
+                        # files and symlinks as folders.
+                        try:
+                            flags_int = int(flags)
+                        except ValueError:
+                            flags_int = 0
                         self.all_files.append({
                             "size": size,
                             "name": name,
-                            "is_dir": is_dir
+                            "is_dir": bool(flags_int & 0x40),
+                            "is_symlink": bool(flags_int & 0x200),
                         })
                     except ValueError:
                         pass
@@ -664,33 +941,104 @@ class FileSelectionDialog(QDialog):
             ThemedMessageBox.critical(self, tr("Error"), tr('Could not find depot decryption keys file in {0}.').format(temp_dir,))
             return
 
-        # Write selective filelist
-        fl_path = os.path.join(temp_dir, f"direct_filelist_{self.depot_id}.txt")
+        # Write selective filelist: private per-attempt temp file, owned
+        # (and finally-deleted) by the download worker thread from here
+        # on — the dialog only deletes it on paths that never launch.
+        fl_path = None
+        from utils.manifest_resolver import normalize_filelist_line
+
         try:
-            with open(fl_path, "w", encoding="utf-8") as fl:
-                for fp in selected:
-                    fl.write(fp.replace("\\", "/") + "\n")
-        except OSError as e:
-            ThemedMessageBox.critical(self, tr("Error"), tr('Failed to write filelist: {0}').format(e,))
+            normalized_lines = []
+            for fp in selected:
+                norm_line = normalize_filelist_line(str(fp))
+                if norm_line is not None:
+                    normalized_lines.append(norm_line)
+            if selected and not normalized_lines:
+                raise ValueError("selective filelist contains no valid entries")
+            fd, fl_path = tempfile.mkstemp(
+                prefix=f"direct_filelist_{self.depot_id}_",
+                suffix=".txt",
+                dir=tempfile.gettempdir(),
+            )
+            with os.fdopen(fd, "w", encoding="utf-8") as fl:
+                for line in normalized_lines:
+                    fl.write(line + "\n")
+        except (OSError, ValueError) as e:
+            if fl_path:
+                try:
+                    os.unlink(fl_path)
+                except OSError as rm_err:
+                    logger.debug(f"[FileSelection] Failed filelist cleanup skipped: {rm_err}")
+            ThemedMessageBox.critical(self, "Error", f"Failed to write filelist: {e}")
             return
 
-        from utils.helpers import get_dotnet_path, resource_path
-        dotnet_path = get_dotnet_path()
-        dll_path = resource_path(os.path.join("deps", "DepotDownloader.dll"))
+        from core.download_engine import (
+            OmegaLaunchPolicy,
+            capped_omega_fallback_error,
+            resolve_active_omega_binary,
+        )
+        from utils.settings import get_download_cell_id, get_settings
 
-        cmd = [
-            dotnet_path,
-            dll_path,
-            "-app", str(self.app_id),
-            "-depot", str(self.depot_id),
-            "-manifest", str(manifest_id),
-            "-manifestfile", str(manifest_file),
-            "-depotkeys", str(keys_path),
-            "-filelist", fl_path,
-            "-dir", dest_folder,
-            "-validate",
-            "-max-downloads", "8"
-        ]
+        _fs_settings = get_settings()
+        omega_bin = resolve_active_omega_binary(_fs_settings)
+        if not omega_bin:
+            # Capped Omega selection with no worker must never silently
+            # fall back to unlimited DDM (cap 0 / explicit DDM unaffected).
+            _fallback_err = capped_omega_fallback_error(_fs_settings, omega_available=False)
+            if _fallback_err:
+                # No worker will ever own the filelist on this path.
+                try:
+                    os.unlink(fl_path)
+                except OSError as rm_err:
+                    logger.debug(f"[FileSelection] Rejected-launch filelist cleanup skipped: {rm_err}")
+                ThemedMessageBox.critical(self, "Error", _fallback_err)
+                return
+        if omega_bin:
+            # Shared Omega launch policy, snapshot at launch: internal AIMD
+            # defaults (no hardcoded -max-downloads) + explicit speed cap.
+            _policy = OmegaLaunchPolicy.snapshot(
+                _fs_settings, cell_id=get_download_cell_id(_fs_settings)
+            )
+            cmd = [
+                omega_bin,
+                "--machine",
+                "--ignore-stdin-eof",
+                "-app", str(self.app_id),
+                "-depot", str(self.depot_id),
+                "-manifest", str(manifest_id),
+                "-manifestfile", str(manifest_file),
+                "-depotkeys", str(keys_path),
+                "-filelist", fl_path,
+                "-dir", dest_folder,
+                "-validate",
+            ] + _policy.auto_downloads_args() + _policy.speed_limit_args()
+            if _policy.cell_id > 0:
+                cmd.extend(["-cellid", str(_policy.cell_id)])
+            # Parity with OmegaDownloadTask: opportunistic LAN cache
+            # (omega falls back to the public directory when none is
+            # detected). DirectDownloadThread strips this again whenever a
+            # stealth proxy is resolved, so no local discovery runs behind
+            # a proxy.
+            if _fs_settings.value("use_lancache", True, type=bool):
+                cmd.append("-use-lancache")
+        else:
+            from utils.helpers import get_dotnet_path, resource_path
+            dotnet_path = get_dotnet_path()
+            dll_path = resource_path(os.path.join("deps", "DepotDownloader.dll"))
+
+            cmd = [
+                dotnet_path,
+                dll_path,
+                "-app", str(self.app_id),
+                "-depot", str(self.depot_id),
+                "-manifest", str(manifest_id),
+                "-manifestfile", str(manifest_file),
+                "-depotkeys", str(keys_path),
+                "-filelist", fl_path,
+                "-dir", dest_folder,
+                "-validate",
+                "-max-downloads", str(get_fixed_max_downloads(_fs_settings))
+            ]
 
         progress_dialog = ThemedProgressDialog(tr('Downloading {0} file(s)...').format(len(selected),), tr("Cancel"), 0, 100, self)
         progress_dialog.setWindowTitle(tr("Downloading Selected Files"))
@@ -701,7 +1049,7 @@ class FileSelectionDialog(QDialog):
 
         # Detach parent so closing this dialog cannot destroy a running QThread (SIGABRT);
         # closing the dialog cancels the download and UI callbacks check sip.isdeleted.
-        thread = DirectDownloadThread(cmd, None)
+        thread = DirectDownloadThread(cmd, None, filelist_path=fl_path)
         _LIVE_THREADS.add(thread)
 
         def _dl_release(t=thread):
@@ -709,7 +1057,7 @@ class FileSelectionDialog(QDialog):
             try:
                 t.deleteLater()
             except RuntimeError as rel_err:
-                logger.debug(tr('DirectDownloadThread release skipped: {0}').format(rel_err))
+                logger.debug(f"DirectDownloadThread release skipped: {rel_err}")
 
         thread.finished.connect(_dl_release)
         self.destroyed.connect(thread.cancel)
@@ -721,12 +1069,8 @@ class FileSelectionDialog(QDialog):
 
         def on_finished(success, err):
             progress_dialog.close()
-            if os.path.exists(fl_path):
-                try:
-                    os.remove(fl_path)
-                except OSError:
-                    pass
-
+            # The filelist is worker-owned: DirectDownloadThread's finally
+            # already deleted it (also when this dialog was destroyed).
             if success:
                 action = ThemedMessageBox.choices(
                     self,

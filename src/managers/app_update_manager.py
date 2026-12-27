@@ -475,7 +475,14 @@ def _extract_release_assets(release_data: Dict[str, Any]) -> Tuple[str, Optional
 
 
 def _resolve_sha256_sidecar(release_data: Dict[str, Any], download_url: str) -> Tuple[Optional[str], bool]:
-    """Return ``(sidecar_url, advertised)`` strictly for the selected release AppImage asset."""
+    """Return ``(sidecar_url, advertised)`` for the selected release AppImage asset.
+
+    A ``.sha256`` asset that the release API lists wins. Otherwise fall back to
+    the conventional ``<asset URL>.sha256`` beside the download, which is where
+    the release job publishes the checksum even when the API does not list it.
+    ``advertised`` stays False for the derived URL, so a 404 is tolerated unless
+    ``ASSELLA_REQUIRE_SHA256`` is set.
+    """
     if not download_url:
         return None, False
     dl_basename = download_url.rstrip("/").rsplit("/", 1)[-1].lower()
@@ -489,7 +496,9 @@ def _resolve_sha256_sidecar(release_data: Dict[str, Any], download_url: str) -> 
             continue
         if name == preferred:
             return url, True
-    return None, False
+    if dl_basename.endswith((".sha256", ".zsync")):
+        return None, False
+    return f"{download_url}.sha256", False
 
 
 def _fetch_github_release_data(tag: str, channel: Optional[str] = None) -> Dict[str, Any]:
@@ -636,7 +645,12 @@ def _verify_sha256_file(
 ) -> None:
     """Verify ``file_path`` against manifest SHA-256 or a remote ``.sha256`` sidecar."""
     expected = (expected_hex or "").strip().lower() or None
-    strict = bool(require_checksum or (os.environ.get("ASSELLA_REQUIRE_SHA256") == "1"))
+    # Checksums are required by default: an unverified AppImage must not be
+    # installed. Opt out explicitly with ASSELLA_ALLOW_UNVERIFIED=1 (insecure,
+    # for locally-built / legacy releases with no sidecar) or require via
+    # ASSELLA_REQUIRE_SHA256=1 (same as default, kept for compatibility).
+    allow_unverified = os.environ.get("ASSELLA_ALLOW_UNVERIFIED") == "1"
+    strict = bool(require_checksum or not allow_unverified)
 
     if not expected and sidecar_url:
         try:

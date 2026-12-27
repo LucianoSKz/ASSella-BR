@@ -10,6 +10,12 @@ Este guia explica como cada componente online funciona, como ativá-los na inter
 - **Compatibilidade com servidores oficiais:** para jogos jogáveis em servidores oficiais, veja a [Lista de servidores oficiais do Online-Fix.me](https://online-fix.me/games/officialservers/). Embora essa lista seja mantida pelo Online-Fix.me, o ASSella usa o mesmo método base para jogar, então títulos dessa lista podem funcionar com o ASSella também.
 :::
 
+::: warning Important Limitations & Compatibility
+- **Unsupported with SLS Bypass (at the time of writing):** Games from **Ubisoft**, games with **custom servers** (such as *Phasmophobia*, etc.), and some **Xbox games** (such as *Grounded 1*, *Grounded 2*, etc.) will **not** work with the SLS bypass alone — you will need an **Online-Fix.me** fix for these titles.
+- **Mod-Based Multiplayer:** Games that require a separate mod to make multiplayer work need additional setup beyond ASSella's built-in toggles.
+- **Official Servers Compatibility:** For games playable on official servers, see the [Online-Fix.me Official Servers List](https://online-fix.me/games/officialservers/). Although this list is maintained by Online-Fix.me, ASSella uses the same underlying method of playing games, meaning titles on this list can work with ASSella as well.
+:::
+
 ---
 
 ## Visão geral: os 3 pilares do modo online
@@ -38,15 +44,15 @@ O SLSsteam cuida disso no nível do hook do cliente, pela diretiva de configura�
 
 ### Como ativar o SLSonline no ASSella
 
-1. Abra sua **Biblioteca do Steam** no ASSella e clique no jogo para abrir **Detalhes do jogo**.
-2. Na aba **Info**, role até a seção de baixo.
-3. Clique no bloco **SLSonline**:
-   - O bloco fica destacado na cor do seu tema e mostra **Ativo**.
-   - Aparece um campo **FID** (Fake AppID) ao lado do bloco, preenchido com `480` (Spacewar).
-4. *(Opcional)* **Jogar com usuários do Online-Fix.me e AppIDs personalizados:**
-   - Jogos com o SLSonline ativado funcionam direto com amigos que usam correções do **Online-Fix.me**, pois ambos usam **Spacewar (`480`)** por padrão.
-   - Se o jogo **não** usar o Spacewar (`480`), peça ao seu parceiro para verificar o `FakeAppId=xxx` no arquivo `OnlineFix.ini` dele e digite exatamente esse AppID `xxx` no campo **FID** do ASSella.
-5. Feche o diálogo ou inicie o jogo pelo Steam.
+1. Open your **Steam Library** in ASSella and click on the game to open **Game Details**.
+2. On the **Info** tab, scroll to the bottom section.
+3. Click the **SLSonline** material tile:
+   - The tile will highlight in your theme accent color and display **Active**.
+   - An **FID** (Fake AppID) input box appears next to the tile, pre-filled with `480` (Spacewar).
+4. *(Optional)* **Playing with Online-Fix.me Users & Custom AppIDs:**
+   - Games enabled with SLSonline are playable directly with friends using **Online-Fix.me** fixes, as both default to **Spacewar (`480`)**.
+   - If a game does **not** use Spacewar (`480`), ask your partner to check their `OnlineFix.ini` file for the `FakeAppId=xxx` entry, and enter that exact `xxx` AppID into the **FID** box in ASSella.
+5. Close the dialog or launch the game through Steam.
 
 ::: tip SLSonline global
 Se quiser que **todos** os seus jogos instalados apareçam como Spacewar automaticamente, sem ativar um por um, vá em **Configurações → SLS** e defina o FakeAppId globalmente (`0: 480`).
@@ -163,10 +169,10 @@ Para abrir e editar sua configuração:
 - No ASSella: vá em **Configurações → Ferramentas → Abrir configuração** para abrir o `config.yaml` direto no editor de texto padrão do sistema.
 - Ou abra `~/.config/SLSsteam/config.yaml` em qualquer editor de texto que você tenha (Kate, Gedit, VS Code, nano etc.), faça suas edições e salve.
 
-::: danger Se você encontrar erros de configuração
-Se você cometer um erro de formatação, tiver erros de sintaxe YAML ou o SLSsteam se comportar de forma estranha:
-1. Abra **ASSella → Configurações → Ferramentas** e rode o **Corretor de configuração** para reparar automaticamente a estrutura, a indentação e as seções ausentes.
-2. Você também pode voltar a um backup automático com data e hora a qualquer momento em **Configurações → Saúde → Restaurar backup de configuração**.
+::: danger If You Encounter Config Errors
+If you make a formatting mistake, experience YAML syntax errors, or SLSsteam acts unexpectedly:
+1. Open **ASSella → Settings → Tools** and run the **Config Fixer** to automatically repair structure, indentation, and missing sections.
+2. You can also revert to an automatic timestamped backup at any time via **Settings → Health → Restore Config Backup**.
 :::
 
 ### Estrutura do arquivo de configuração
@@ -224,8 +230,8 @@ LaunchOptions:
 
 ## 7. Solução de problemas e perguntas frequentes
 
-### "Failed to connect to lobby" ou "No games found"
-- **Compatibilidade de AppID / Online-Fix.me**: jogos com o SLSonline ativado no ASSella funcionam com jogadores usando correções do **Online-Fix.me**, porque os dois usam **Spacewar (`480`)** por padrão. Se o seu jogo não usar o Spacewar, peça ao seu parceiro para abrir o `OnlineFix.ini` dele e verificar `FakeAppId=xxx` — e digite exatamente esse valor `xxx` no campo **FID** do ASSella, para que os dois caiam no mesmo lobby de matchmaking.
+### "Failed to connect to lobby" or "No games found"
+- **AppID / Online-Fix.me Compatibility**: Games enabled with ASSella's SLSonline are playable with players using **Online-Fix.me** fixes because both use **Spacewar (`480`)** by default. If your game does not use Spacewar, ask your partner to open their `OnlineFix.ini` file and check `FakeAppId=xxx` — then enter that exact `xxx` value in your **FID** field in ASSella so you both land in the same matchmaking lobby.
 
 ### O jogo fecha na hora ao iniciar com o Netsock ativo
 - O jogo provavelmente tem anti-cheat (EAC, BattlEye ou verificações de integridade próprias) que bloqueia `LD_AUDIT`.

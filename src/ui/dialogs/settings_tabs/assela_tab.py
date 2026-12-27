@@ -47,6 +47,15 @@ def create_assela_tab(dialog) -> QWidget:
     layout.setContentsMargins(12, 10, 12, 10)
     layout.setSpacing(8)
 
+    # Surface polarity for the row labels below (white ink vanished on
+    # light backgrounds; same alphas as before on dark ones).
+    from utils.color_utils import get_best_foreground_color, surface_overlay_rgb
+
+    _settings = getattr(dialog, "settings", None)
+    _bg = str(_settings.value("background_color", "#141416")) if _settings else "#141416"
+    _ov = surface_overlay_rgb(_bg)
+    _ink = get_best_foreground_color(_bg, dark_color="#121214", light_color="#FFFFFF")
+
     # Section 1 Card: ASSella Settings
     assella_card, assella_lay = dialog._create_card_frame(tr('ASSella Settings'))
     if dialog.settings.value("smart_depot_selection") is None:
@@ -65,9 +74,9 @@ def create_assela_tab(dialog) -> QWidget:
     # 1b. Update Channel Selector
     channel_row = QHBoxLayout()
     channel_row.setContentsMargins(0, 2, 0, 2)
-    channel_lbl = QLabel(tr("Update Channel:"))
-    channel_lbl.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
-    channel_lbl.setToolTip(tr("Select the ASSella release channel: Stable (official releases), Beta (preview channel), or Canary (experimental)."))
+    channel_lbl = QLabel("Update Channel:")
+    channel_lbl.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
+    channel_lbl.setToolTip("Select the ASSella release channel: Stable (official releases), Beta (preview channel), or Canary (experimental).")
     channel_row.addWidget(channel_lbl)
     channel_row.addStretch()
 
@@ -113,8 +122,8 @@ def create_assela_tab(dialog) -> QWidget:
     # 1c. Update Server Selector
     server_row = QHBoxLayout()
     server_row.setContentsMargins(0, 2, 0, 2)
-    server_lbl = QLabel(tr("Update Server:"))
-    server_lbl.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
+    server_lbl = QLabel("Update Server:")
+    server_lbl.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     server_lbl.setToolTip(
         tr("Choose where ASSella checks for and downloads app updates: Auto (GitHub first, R2 fallback on errors), GitHub only, or R2 only.")
     )
@@ -202,27 +211,27 @@ def create_assela_tab(dialog) -> QWidget:
     # 4. Download Animation (Test/Halloween styles)
     anim_row = QHBoxLayout()
     anim_row.setContentsMargins(0, 2, 0, 2)
-    anim_lbl = QLabel(tr("Download Animation:"))
-    anim_lbl.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
-    anim_lbl.setToolTip(tr("Choose the animation style rendered on the download progress bar (Standard, Candy Corn, Jack-o'-Lantern, or Fluttering Bat)."))
+    anim_lbl = QLabel("Download Animation:")
+    anim_lbl.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
+    anim_lbl.setToolTip("Choose the animation style rendered on the download progress bar (Standard, Candy Corn, Jack-o'-Lantern, or Fluttering Bat).")
     anim_row.addWidget(anim_lbl)
     anim_row.addStretch()
 
     dialog.download_animation_combo = ModernComboBox()
-    dialog.download_animation_combo.addItem(tr("Standard"), 'standard')
-    dialog.download_animation_combo.addItem(tr("Retro Ghost & Fog"), 'ghost')
-    dialog.download_animation_combo.addItem(tr("Pac-Man & Dots"), 'pacman')
-    dialog.download_animation_combo.addItem(tr("Flying Witch & Stardust"), 'witch')
-    dialog.download_animation_combo.addItem(tr("Goku (Kamehameha)"), 'goku')
-    dialog.download_animation_combo.addItem(tr("Sonic (Green Hill)"), 'sonic')
-    dialog.download_animation_combo.addItem(tr("Super Mario (Coins)"), 'mario')
-    dialog.download_animation_combo.addItem(tr("Shinobi Duel (Ninja Clash)"), 'shinobi')
-    dialog.download_animation_combo.addItem(tr("Nyan Cat (Rainbow)"), 'nyancat')
-    dialog.download_animation_combo.addItem(tr("Mega Man (Buster)"), 'megaman')
-    dialog.download_animation_combo.addItem(tr("Pokémon (Pokéball)"), 'pokemon')
-    dialog.download_animation_combo.addItem(tr("City Drive (Retro Car)"), 'car')
-    dialog.download_animation_combo.addItem(tr("Jack-o'-Lantern"), 'lantern')
-    dialog.download_animation_combo.addItem(tr("Christmas Express"), 'santa')
+    dialog.download_animation_combo.addItem("Standard", "standard")
+    dialog.download_animation_combo.addItem("Retro Ghost & Fog", "ghost")
+    dialog.download_animation_combo.addItem("Pac-Man & Dots", "pacman")
+    dialog.download_animation_combo.addItem("Flying Witch & Stardust", "witch")
+    dialog.download_animation_combo.addItem("Goku (Kamehameha)", "goku")
+    dialog.download_animation_combo.addItem("Sonic (Green Hill)", "sonic")
+    dialog.download_animation_combo.addItem("Super Mario (Coins)", "mario")
+    dialog.download_animation_combo.addItem("Shinobi Duel (Ninja Clash)", "shinobi")
+    dialog.download_animation_combo.addItem("Nyan Cat (Rainbow)", "nyancat")
+    dialog.download_animation_combo.addItem("Mega Man (Buster)", "megaman")
+    dialog.download_animation_combo.addItem("Pokémon (Pokéball)", "pokemon")
+    dialog.download_animation_combo.addItem("City Drive (Retro Car)", "car")
+    dialog.download_animation_combo.addItem("Jack-o'-Lantern", "lantern")
+    dialog.download_animation_combo.addItem("Christmas Express", "santa")
     dialog.download_animation_combo.setFixedWidth(220)
 
     saved_anim = dialog.settings.value("download_animation", "standard", type=str)
@@ -238,9 +247,9 @@ def create_assela_tab(dialog) -> QWidget:
     # 4. Update Check Interval Slider
     slider_layout = QHBoxLayout()
     slider_layout.setContentsMargins(0, 6, 0, 6)
-    slider_label = QLabel(tr("Update Check Interval:"))
-    slider_label.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
-    slider_label.setToolTip(tr("Set how often to check for game updates. Move to the leftmost position (0) to disable."))
+    slider_label = QLabel("Update Check Interval:")
+    slider_label.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
+    slider_label.setToolTip("Set how often to check for game updates. Move to the leftmost position (0) to disable.")
 
     dialog.update_interval_slider = QSlider(Qt.Orientation.Horizontal)
     dialog.update_interval_slider.setRange(0, 20)
@@ -253,7 +262,7 @@ def create_assela_tab(dialog) -> QWidget:
         QSlider::groove:horizontal {
             border: none;
             height: 6px;
-            background: rgba(255, 255, 255, 0.1);
+            background: %s;
             border-radius: 3px;
         }
         QSlider::sub-page:horizontal {
@@ -271,10 +280,10 @@ def create_assela_tab(dialog) -> QWidget:
         QSlider::handle:horizontal:hover {
             background: white;
         }
-    """ % (dialog.accent_color, dialog.accent_color))
+    """ % (f"rgba({_ov}, 0.14)", dialog.accent_color, dialog.accent_color))
 
-    dialog.update_interval_value_label = QLabel(tr("Disabled"))
-    dialog.update_interval_value_label.setStyleSheet("color: rgba(255, 255, 255, 0.8); font-size: 9pt; font-weight: bold; border: none; background: transparent;")
+    dialog.update_interval_value_label = QLabel("Disabled")
+    dialog.update_interval_value_label.setStyleSheet(f"color: rgba({_ov}, 0.8); font-size: 9pt; font-weight: bold; border: none; background: transparent;")
     dialog.update_interval_value_label.setFixedWidth(75)
 
     current_minutes = dialog.settings.value("update_check_interval_minutes", 0, type=int)
@@ -298,8 +307,8 @@ def create_assela_tab(dialog) -> QWidget:
     # SteamAPI provider selector
     provider_layout = QHBoxLayout()
     provider_layout.setSpacing(12)
-    provider_label = QLabel(tr("SteamAPI Provider:"))
-    provider_label.setStyleSheet("color: #FFFFFF; font-size: 9pt; font-weight: 500; border: none; background: transparent;")
+    provider_label = QLabel("SteamAPI Provider:")
+    provider_label.setStyleSheet(f"color: {_ink}; font-size: 9pt; font-weight: 500; border: none; background: transparent;")
     provider_label.setToolTip(
         tr("Select which API service is prioritized for library game update checks.\n\n"
         "• SteamPICS: Queries Valve servers directly. Authoritative, live data with zero stale caching.\n"
@@ -346,13 +355,6 @@ def create_assela_tab(dialog) -> QWidget:
 
     dialog.tab_widget.addTab(tab, tr("ASSella"))
     return tab
-
-
-from ui.dialogs.settings_tabs.morrenus_tab import (
-    on_isp_gateway_changed,
-    test_single_gateway,
-    handle_gateway_test_done,
-)
 
 
 def uninstall_assela(dialog) -> None:

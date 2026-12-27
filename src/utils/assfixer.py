@@ -293,6 +293,10 @@ def fetch_template(url: str = TEMPLATE_SOURCE_URL) -> str:
     cache_path = _template_cache_path()
 
     try:
+        from utils.network_status import is_internet_available
+
+        if not is_internet_available():
+            raise ConnectionError("offline (no internet connectivity)")
         raw = _fetch_url(url, min(TEMPLATE_TIMEOUT, 8))
         tmpl = extract_template_yaml(raw)
         if tmpl and len(tmpl) > 200:
@@ -1526,7 +1530,7 @@ def check_config_status(config_path: Optional[Path] = None, online: bool = True)
 
     details = []
     if new_keys:
-        details.append(tr("Missing {0} upstream default setting(s): {1}").format(len(new_keys), ', '.join(sorted(new_keys))))
+        details.append(f"Missing {len(new_keys)} upstream default setting(s): {', '.join(sorted(new_keys))}")
     unreported_removed = [
         k for k in sorted(removed_keys)
         if not any(f"'{k}'" in iss for iss in issues)
@@ -1534,9 +1538,9 @@ def check_config_status(config_path: Optional[Path] = None, online: bool = True)
     if unreported_removed:
         still_mentioned = any(k in template_yaml for k in unreported_removed)
         label = (
-            tr("No longer in upstream key list")
+            "No longer in upstream key list"
             if still_mentioned
-            else tr("Removed/deprecated upstream setting(s) still present")
+            else "Removed/deprecated upstream setting(s) still present"
         )
         details.append(f"{label} ({len(unreported_removed)}): {', '.join(unreported_removed)}")
     if issues:
@@ -1544,15 +1548,15 @@ def check_config_status(config_path: Optional[Path] = None, online: bool = True)
 
     elapsed = time.time() - t0
     if details:
-        summary = tr("Issues detected ({0} items)" if len(details) != 1 else "Issues detected ({0} item)").format(len(details))
+        summary = f"Issues detected ({len(details)} item{'s' if len(details) != 1 else ''})"
         if (new_keys or removed_keys) and not issues:
             if new_keys and removed_keys:
-                summary = tr("{0} new, {1} removed upstream setting(s)").format(len(new_keys), len(removed_keys))
+                summary = f"{len(new_keys)} new, {len(removed_keys)} removed upstream setting(s)"
             elif new_keys:
-                summary = tr("{0} new upstream settings available" if len(new_keys) != 1 else "{0} new upstream setting available").format(len(new_keys))
+                summary = f"{len(new_keys)} new upstream setting{'s' if len(new_keys) != 1 else ''} available"
             else:
-                summary = tr("{0} removed upstream settings detected" if len(removed_keys) != 1 else "{0} removed upstream setting detected").format(len(removed_keys))
-        logger.info(tr('Config check completed in {0:.2f}s: {1} ({2})').format(elapsed, summary, details))
+                summary = f"{len(removed_keys)} removed upstream setting{'s' if len(removed_keys) != 1 else ''} detected"
+        logger.info(f"Config check completed in {elapsed:.2f}s: {summary} ({details})")
         return True, summary, details
     else:
         logger.info(tr('Config check completed in {0:.2f}s: Config is up to date and healthy.').format(elapsed))
@@ -1659,9 +1663,9 @@ def repair_and_sync_config(
 
         msg = tr("Successfully repaired and synchronized config.yaml.")
         if new_keys:
-            msg += tr(" Added {0} new key(s).").format(len(new_keys))
+            msg += f" Added {len(new_keys)} new key(s)."
         if removed_keys:
-            msg += tr(" Removed {0} obsolete key(s): {1}.").format(len(removed_keys), ', '.join(sorted(removed_keys)))
+            msg += f" Removed {len(removed_keys)} obsolete key(s): {', '.join(sorted(removed_keys))}."
         if issues:
             msg += tr(" Fixed {0} issue(s).").format(len(issues))
 

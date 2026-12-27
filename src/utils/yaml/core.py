@@ -67,6 +67,11 @@ _BACKED_UP_THIS_SESSION: set = set()
 # entries (measured: 12 of 20 concurrent entries dropped).
 _CONFIG_LOCKS: Dict[str, threading.RLock] = {}
 _CONFIG_LOCKS_GUARD = threading.Lock()
+# flock re-entrancy depth per (thread, config): the RLock allows a writer
+# inside a writer on the same thread, but a second flock on a new fd would
+# deadlock (flock conflicts even within one process), so only the
+# outermost acquisition on a thread takes the flock.
+_FLOCK_DEPTH: Dict[tuple[int, str], int] = {}
 
 # How long a batch edit waits for the lock before giving up rather than
 # freezing the UI thread behind a stuck writer.
@@ -82,18 +87,21 @@ def _config_lock_key(config_path: Path) -> str:
 
 @contextmanager
 def config_write_lock(config_path: Path) -> Iterator[None]:
-    """Serialise read-modify-write cycles on one config file across threads.
+    """Serialise read-modify-write cycles on one config file.
 
-    Re-entrant, so a writer called from inside another writer on the same file
-    still works. This is a *process-local* lock: it orders the GUI thread and
-    worker threads in this process (plugin DB sync, DLC sync, background
-    tasks). A separate process (headless helper, external update checker)
-    cannot take it, so it is not a cross-process file lock.
+    Two layers, both bounded at ``_CONFIG_LOCK_TIMEOUT``:
+      1. process-local ``RLock`` — orders GUI and worker threads in this
+         process (re-entrant within one thread).
+      2. cross-process ``flock`` on a sidecar ``.lock`` file — orders the
+         GUI, headless helper and CLI, which are separate processes and
+         could otherwise last-writer-wins the same ``config.yaml``.
+         Outermost acquisition per thread only (a nested flock on a new fd
+         would deadlock even in-process); waited with ``LOCK_NB`` + retry
+         so a stuck peer fails with ``TimeoutError`` like layer 1 instead
+         of freezing the UI thread forever.
 
-    A lock is only held for one short read-modify-write. If it cannot be
-    acquired within the timeout, another writer is stuck or deadlocked;
-    proceeding unlocked would let both writers overwrite each other's entries,
-    so fail instead of silently losing data.
+    Best-effort on platforms without ``fcntl``; failures fall back to
+    layer 1 alone.
     """
     key = _config_lock_key(config_path)
     with _CONFIG_LOCKS_GUARD:
@@ -105,9 +113,52 @@ def config_write_lock(config_path: Path) -> Iterator[None]:
             f"Timed out after {_CONFIG_LOCK_TIMEOUT:.0f}s waiting for the config "
             f"write lock on {config_path}; another writer is still holding it"
         )
+    _flock_fd = None
+    _flock_key = (threading.get_ident(), key)
     try:
+        depth = _FLOCK_DEPTH.get(_flock_key, 0)
+        _FLOCK_DEPTH[_flock_key] = depth + 1
+        if depth == 0:
+            try:
+                import fcntl
+
+                sidecar = config_path.with_suffix(".lock")
+                sidecar.parent.mkdir(parents=True, exist_ok=True)
+                _flock_fd = os.open(str(sidecar), os.O_CREAT | os.O_RDWR, 0o600)
+                deadline = time.monotonic() + _CONFIG_LOCK_TIMEOUT
+                while True:
+                    try:
+                        fcntl.flock(_flock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        break
+                    except BlockingIOError:
+                        if time.monotonic() >= deadline:
+                            raise TimeoutError(
+                                f"Timed out after {_CONFIG_LOCK_TIMEOUT:.0f}s waiting "
+                                f"for the cross-process config lock on {config_path}"
+                            ) from None
+                        time.sleep(0.02)
+            except TimeoutError:
+                raise
+            except (ImportError, OSError) as _flock_err:
+                # A filesystem that cannot do flock (ENOLCK/EOPNOTSUPP) must
+                # fall back to the process-local lock, not retry until the
+                # deadline and fail the write. Keep the fd: the finally block
+                # closes it, and LOCK_UN on an unlocked fd is harmless.
+                logger.debug(f"Cross-process config flock unavailable: {_flock_err}")
         yield
     finally:
+        if _FLOCK_DEPTH.get(_flock_key, 0) <= 1:
+            _FLOCK_DEPTH.pop(_flock_key, None)
+        else:
+            _FLOCK_DEPTH[_flock_key] -= 1
+        if _flock_fd is not None:
+            try:
+                import fcntl
+
+                fcntl.flock(_flock_fd, fcntl.LOCK_UN)
+            except OSError as _unlock_err:
+                logger.debug(f"Could not release config flock: {_unlock_err}")
+            os.close(_flock_fd)
         lock.release()
 
 
@@ -520,19 +571,20 @@ def _remove_entry_from_section(
 ) -> bool:
     """Remove matching lines only within a specific top-level YAML section."""
     try:
-        content = _read_config_content(config_path)
-        if content is None:
-            return False
+        with config_write_lock(config_path):
+            content = _read_config_content(config_path)
+            if content is None:
+                return False
 
-        new_content, removed = _remove_entry_in_memory(content, section_name, pattern)
-        if not removed:
-            return False
+            new_content, removed = _remove_entry_in_memory(content, section_name, pattern)
+            if not removed:
+                return False
 
-        if not _atomic_write(config_path, new_content):
-            return False
+            if not _atomic_write(config_path, new_content):
+                return False
 
-        logger.info(success_message)
-        return True
+            logger.info(success_message)
+            return True
     except OSError as e:
         logger.error(error_message.format(e=e), exc_info=True)
         return False
@@ -729,7 +781,7 @@ def is_depot_shared_with_other_games(
 
     # 1. Known redistributables / shared runtime depots
     try:
-        from ui.assets import DEPOT_BLACKLIST
+        from core.depot_blacklist import DEPOT_BLACKLIST
         shared_known = {str(d) for d in DEPOT_BLACKLIST} | SHARED_REDISTS
     except Exception:
         shared_known = SHARED_REDISTS
@@ -1355,6 +1407,33 @@ class BatchConfigEditor:
         return False
 
     add_app_token = add_token
+
+    def add_manifest_id(
+        self,
+        depot_id: Union[str, int],
+        manifest_id: Union[str, int],
+        comment: str = "",
+    ) -> bool:
+        """Add or update a ManifestIds entry (depot id -> manifest GID).
+
+        Only positive numeric ids are written: a 0 GID (the "unknown" value an
+        adopted ACF carries) would pin Steam to a manifest that does not exist.
+        """
+        depot_str = _sanitize_id(depot_id)
+        manifest_str = str(manifest_id).strip()
+        if not depot_str or not depot_str.isdigit() or not manifest_str.isdigit():
+            return False
+        if int(depot_str) <= 0 or int(manifest_str) <= 0:
+            return False
+        comment_clean = _sanitize_comment(comment)
+        new_content, changed = _add_map_item_in_memory(
+            self.content, "ManifestIds", depot_str, manifest_str, comment_clean
+        )
+        if changed:
+            self.content = new_content
+            self.has_changes = True
+            return True
+        return False
 
     def remove_app_token(self, app_id: Union[str, int]) -> bool:
         app_id_str = _sanitize_id(app_id)

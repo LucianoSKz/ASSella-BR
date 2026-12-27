@@ -5,8 +5,9 @@ import os
 import sys
 import logging
 import tempfile
+from typing import Dict, Optional, Tuple
 
-from ui.assets import DEPOT_BLACKLIST
+from core.depot_blacklist import DEPOT_BLACKLIST
 from core.ini_parser import parse_depots_ini
 from utils.helpers import get_base_path
 from utils.lua_parsing import (
@@ -15,6 +16,7 @@ from utils.lua_parsing import (
     extract_token,
     is_placeholder_key,
     iter_live_matches,
+    select_lua_app,
 )
 from utils.yaml_config_manager import (
     get_user_config_path,
@@ -32,10 +34,43 @@ except Exception:
 logger = logging.getLogger(__name__)
 
 
+def _positive_int_size(value) -> Optional[int]:
+    """int > 0 for a size candidate, else None ("0"/malformed are missing)."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        parsed = int(str(value).strip())
+    except (TypeError, ValueError) as exc:
+        logger.debug("[ProcessZipTask] Unparseable size value %r (%s); treating as missing.", value, exc)
+        return None
+    return parsed if parsed > 0 else None
+
+
+def build_available_depots(filtered_depots, manifests) -> Dict[str, str]:
+    """Depot baseline handed to check_hubcap_vs_steam_depots.
+
+    A depot counts as "already available" only when the bundle actually knows
+    its manifest GID. Lua-only bundles carry those GIDs without shipping
+    .manifest files, so keying the baseline on file presence produced a false
+    "missing" verdict for every depot and re-downloaded manifests the bundle
+    already described. Depots with no GID must stay out of the map:
+    check_hubcap_vs_steam_depots treats any present key (even None) as
+    "we have it" and would stop reporting them as missing at all.
+    """
+    if not isinstance(manifests, dict):
+        return {}
+    out: Dict[str, str] = {}
+    for did in filtered_depots:
+        gid = manifests.get(str(did))
+        if gid:
+            out[str(did)] = str(gid)
+    return out
+
+
 class ProcessZipTask:
     @staticmethod
-    def _parse_lua(content, game_data):
-        logger.debug(tr("Starting LUA content parsing..."))
+    def _parse_lua(content, game_data, expected_appid=None):
+        logger.debug("Starting LUA content parsing...")
         game_data.setdefault("manifest_sizes", {})
 
         try:
@@ -43,13 +78,7 @@ class ProcessZipTask:
             # depots it cannot serve (MISSING_KEY / empty depots). They must never be
             # parsed, otherwise disabled depots leak into game_data["depots"] with a
             # fake key or into game_data["dlcs"] as bogus DLC AppIDs.
-            all_app_matches = list(
-                iter_live_matches(content, r"addappid\((.*?)\)(.*)", re.IGNORECASE)
-            )
-            if not all_app_matches:
-                raise ValueError("LUA file is invalid; no 'addappid' entries found.")
-
-            first_app_match = all_app_matches.pop(0)
+            first_app_match, all_app_matches = select_lua_app(content, expected_appid)
             first_app_args = first_app_match.group(1).strip()
 
             # Explicitly break down operation to help static analysis
@@ -210,12 +239,86 @@ class ProcessZipTask:
             logger.error(tr('Failed to extract/configure app token: {0}').format(e), exc_info=True)
             return None
 
-    def run(self, zip_path, metadata=None):
-        logger.info(tr('Starting zip processing task for: {0}').format(zip_path))
+    def run(self, zip_path, metadata=None, *, progress=None, proxy_url=None, require_proxy=False):
+        """Parse a bundle zip, optionally under a required stealth route.
+
+        Route policy (one immutable logical-job snapshot for the whole
+        parse): effective-require is the explicit ``require_proxy`` arg OR
+        the job flag in metadata (``_require_proxy=True``, stamped by Smart
+        Update submission — a bool only; a credentialed URL must never be
+        persisted into game_data/job intent/DB/history); neither source can
+        weaken the other. An explicit URL is normalized (e.g. socks5 ->
+        socks5h) BEFORE any parsing/mutation. Explicit
+        ``require_proxy=True`` with no URL fails closed with zero network
+        access; metadata-required with no URL reacquires a lease here, on
+        this worker thread, via ``acquire_preparation_proxy(True)``. No
+        requirement from either source preserves legacy behaviour exactly.
+        """
+        metadata = metadata or {}
+        job_required = bool(metadata.get("_require_proxy"))
+        if proxy_url is not None and not str(proxy_url).strip():
+            proxy_url = None
+        if require_proxy and not proxy_url:
+            raise RuntimeError(
+                "Refusing to process zip under a required stealth route "
+                "with no proxy_url supplied; no network access attempted."
+            )
+        if proxy_url:
+            from utils.kuroko.redact import normalize_proxy_route, redact_proxy_text
+
+            effective_require = bool(require_proxy or job_required)
+            try:
+                proxy_url = normalize_proxy_route(
+                    proxy_url, require_proxy=effective_require, what="zip processing"
+                )
+            except Exception as e:
+                raise RuntimeError(redact_proxy_text(e, proxy_url=proxy_url)) from None
+            return self._run_inner(
+                zip_path, metadata, progress=progress,
+                proxy_url=proxy_url, require_proxy=effective_require,
+            )
+        if job_required:
+            from core.tasks.smart_update_task import (
+                acquire_preparation_proxy,
+                release_preparation_proxy,
+            )
+
+            proxy_url, _route_mgr, acquired_require = acquire_preparation_proxy(True)
+            try:
+                if not acquired_require:
+                    # Defensive: a required acquire either returns a route
+                    # or raises; never parse unrouted under a job snapshot.
+                    raise RuntimeError(
+                        "This job was prepared under a required stealth route "
+                        "but no route could be acquired; refusing unrouted "
+                        "zip processing. Retry the update to regenerate the route."
+                    )
+                return self._run_inner(
+                    zip_path, metadata, progress=progress,
+                    proxy_url=proxy_url, require_proxy=True,
+                )
+            finally:
+                release_preparation_proxy(_route_mgr)
+        return self._run_inner(
+            zip_path, metadata, progress=progress,
+            proxy_url=None, require_proxy=False,
+        )
+
+    def _run_inner(self, zip_path, metadata=None, *, progress=None, proxy_url=None, require_proxy=False):
+        logger.info(f"Starting zip processing task for: {zip_path}")
         metadata = metadata or {}
 
         # Imported lazily (not at module import) to keep startup light.
         from core.steam_api import get_depot_info_from_api
+        from utils.kuroko.redact import redact_proxy_text
+
+        # Forward the route snapshot only when one is active: with no route
+        # every leg below keeps its exact legacy call shape (and defaults).
+        _route_kw = (
+            {"proxy_url": proxy_url, "require_proxy": require_proxy}
+            if (proxy_url or require_proxy)
+            else {}
+        )
 
 
         try:
@@ -229,6 +332,13 @@ class ProcessZipTask:
 
         game_data = {}
         fn = os.path.basename(zip_path)
+        expected_appid = metadata.get("appid")
+        if expected_appid is not None and coerce_depot_id(expected_appid) is None:
+            raise ValueError(f"Invalid expected AppID: {expected_appid!r}")
+        if expected_appid is None:
+            zip_app = re.fullmatch(r"(?:accela_fetch_)?([0-9]{1,12})(?:_branch_[a-zA-Z0-9_-]+|_build_[0-9]+)?\.zip", fn)
+            if zip_app:
+                expected_appid = zip_app.group(1)
         b_match = re.search(r"_branch_([a-zA-Z0-9_-]+)\.zip$", fn)
         if b_match:
             game_data["branch"] = b_match.group(1)
@@ -243,6 +353,15 @@ class ProcessZipTask:
                 # is no Lua at all.
                 demo_mode = get_settings().value("demo_mode", False, type=bool)
                 if lua_files:
+                    # Prefer the requested app's script in multi-Lua bundles.
+                    if expected_appid is not None:
+                        expected_appid = str(expected_appid).strip()
+                        lua_files.sort(key=lambda name: os.path.basename(name.replace("\\", "/")) != f"{expected_appid}.lua")
+                    else:
+                        lua_name = os.path.basename(lua_files[0].replace("\\", "/"))
+                        lua_app = re.fullmatch(r"(?:accela_)?([0-9]{1,12})\.lua", lua_name)
+                        if lua_app:
+                            expected_appid = lua_app.group(1)
                     try:
                         lua_info = zip_ref.getinfo(lua_files[0])
                         dt = lua_info.date_time
@@ -253,7 +372,7 @@ class ProcessZipTask:
                     from utils.steam_manifest import tolerant_read_zip_member
                     lua_content = tolerant_read_zip_member(zip_ref, lua_files[0], zip_path=zip_path).decode("utf-8", errors="ignore")
                     if lua_content:
-                        ProcessZipTask._parse_lua(lua_content, game_data)
+                        ProcessZipTask._parse_lua(lua_content, game_data, expected_appid=expected_appid)
                         token = ProcessZipTask._extract_app_token(lua_content, game_data.get("appid"))
                         if token:
                             game_data["app_token"] = token
@@ -284,7 +403,7 @@ class ProcessZipTask:
                                         if merged_lua and merged_lua != lua_content:
                                             lua_content = merged_lua
                                             # Re-parse game_data with merged Lua content so newly restored keys take effect
-                                            ProcessZipTask._parse_lua(lua_content, game_data)
+                                            ProcessZipTask._parse_lua(lua_content, game_data, expected_appid=expected_appid)
                                             token = ProcessZipTask._extract_app_token(lua_content, game_data.get("appid"))
                                             if token:
                                                 game_data["app_token"] = token
@@ -300,17 +419,33 @@ class ProcessZipTask:
                         except Exception as _lua_arch_err:
                             logger.debug(tr('Failed to archive LUA backup: {0}').format(_lua_arch_err))
 
+                from utils.manifest_resolver import sanitize_manifest_bytes, validate_manifest_identity
+
                 manifest_files = {}
                 for f in zip_ref.namelist():
                     if f.endswith(".manifest"):
                         from utils.steam_manifest import tolerant_read_zip_member
                         mf_data = tolerant_read_zip_member(zip_ref, f, zip_path=zip_path)
+                        base_name = os.path.basename(f)
                         try:
-                            from utils.manifest_resolver import sanitize_manifest_bytes
                             mf_data = sanitize_manifest_bytes(mf_data)
                         except Exception as e:
-                            logger.warning(tr('[ProcessZipTask] manifest {0} could not be sanitised: {1}').format(os.path.basename(f), e))
-                        manifest_files[os.path.basename(f)] = mf_data
+                            logger.warning(f"[ProcessZipTask] manifest {base_name} could not be sanitised: {e}")
+                        parts = base_name[:-len(".manifest")].split("_")
+                        exp_did = parts[0] if len(parts) == 2 and parts[0].isdigit() else None
+                        exp_gid = parts[1] if len(parts) == 2 and parts[1].isdigit() else None
+                        id_res = validate_manifest_identity(
+                            mf_data,
+                            expected_depot_id=exp_did,
+                            expected_manifest_id=exp_gid,
+                            allow_zip=True,
+                        )
+                        if not id_res.valid:
+                            logger.warning(
+                                f"[ProcessZipTask] Ignoring invalid manifest {base_name} from ZIP: {id_res.reason}"
+                            )
+                            continue
+                        manifest_files[base_name] = mf_data
 
                 for depot_id_manifest in manifest_files:
                     # Validate both halves: these become depotcache filenames
@@ -342,10 +477,25 @@ class ProcessZipTask:
                         if game_data.get("app_key") and _appid_for_cache:
                             _keys_to_save[str(_appid_for_cache)] = game_data["app_key"]
                         if _keys_to_save:
-                            _dkm.save_depot_keys(_appid_for_cache, _keys_to_save, timestamp=lua_timestamp)
-                            logger.info(
-                                tr('[DepotKeyCache] Persisted {0} depot key(s) for AppID {1} to depot_keys.db').format(len(_keys_to_save), _appid_for_cache)
+                            _persist_ok = _dkm.save_depot_keys(_appid_for_cache, _keys_to_save, timestamp=lua_timestamp)
+                            _depot_key_count = sum(
+                                1 for _did in _keys_to_save
+                                if str(_did) != str(_appid_for_cache)
                             )
+                            _has_app_key = any(
+                                str(_did) == str(_appid_for_cache) for _did in _keys_to_save
+                            )
+                            if _persist_ok:
+                                logger.info(
+                                    f"[DepotKeyCache] Persisted {_depot_key_count} depot key(s)"
+                                    f"{' and app key' if _has_app_key else ''} "
+                                    f"for AppID {_appid_for_cache} to depot_keys.db"
+                                )
+                            else:
+                                logger.warning(
+                                    f"[DepotKeyCache] Failed to persist {_depot_key_count} depot key(s) "
+                                    f"for AppID {_appid_for_cache} to depot_keys.db"
+                                )
                         if token:
                             _dkm.save_app_token(_appid_for_cache, token, timestamp=lua_timestamp)
                             logger.info(
@@ -382,12 +532,23 @@ class ProcessZipTask:
                                         game_data.setdefault("manifests", {})[did] = mid
                                     if mf_file.name not in manifest_files:
                                         try:
+                                            from utils.manifest_resolver import sanitize_manifest_bytes, validate_manifest_identity
                                             raw_bytes = mf_file.read_bytes()
                                             try:
-                                                from utils.manifest_resolver import sanitize_manifest_bytes
                                                 raw_bytes = sanitize_manifest_bytes(raw_bytes)
                                             except Exception as e:
-                                                logger.warning(tr('[ProcessZipTask] manifest {0} could not be sanitised: {1}').format(mf_file.name, e))
+                                                logger.warning(f"[ProcessZipTask] manifest {mf_file.name} could not be sanitised: {e}")
+                                            id_res = validate_manifest_identity(
+                                                raw_bytes,
+                                                expected_depot_id=did,
+                                                expected_manifest_id=mid,
+                                                allow_zip=True,
+                                            )
+                                            if not id_res.valid:
+                                                logger.warning(
+                                                    f"[ProcessZipTask] Ignoring invalid cached manifest {mf_file}: {id_res.reason}"
+                                                )
+                                                continue
                                             manifest_files[mf_file.name] = raw_bytes
                                         except Exception as e:
                                             logger.debug(tr('[ProcessZipTask] could not read {0}: {1}').format(mf_file, e))
@@ -412,13 +573,15 @@ class ProcessZipTask:
                         try:
                             from utils.manifest_resolver import resolve_appid_from_depot
                             first_did = next(iter(game_data["manifests"].keys()))
-                            resolved_aid, resolved_name = resolve_appid_from_depot(first_did)
+                            resolved_aid, resolved_name = resolve_appid_from_depot(
+                                first_did, **_route_kw
+                            )
                             if resolved_aid:
                                 inferred_appid = resolved_aid
                                 if resolved_name and not game_data.get("game_name"):
                                     game_data["game_name"] = resolved_name
                         except Exception as _res_err:
-                            logger.debug(tr('[ProcessZipTask] Depot resolution failed: {0}').format(_res_err))
+                            logger.debug(f"[ProcessZipTask] Depot resolution failed: {redact_proxy_text(_res_err, proxy_url=proxy_url)}")
 
                     if inferred_appid and inferred_appid not in ("0", "unknown"):
                         game_data["appid"] = inferred_appid
@@ -431,11 +594,14 @@ class ProcessZipTask:
                         try:
                             from utils.manifest_resolver import ensure_depot_keys_for_app
                             first_did = next(iter(game_data.get("manifests", {}).keys())) if game_data.get("manifests") else None
-                            d_keys, d_token, latest_mfs = ensure_depot_keys_for_app(inferred_appid, first_did)
+                            d_keys, d_token, latest_mfs = ensure_depot_keys_for_app(
+                                inferred_appid, first_did,
+                                **_route_kw,
+                            )
                             if d_token and not game_data.get("app_token"):
                                 game_data["app_token"] = d_token
                         except Exception as _k_err:
-                            logger.debug(tr('[ProcessZipTask] Failed to ensure depot keys: {0}').format(_k_err))
+                            logger.debug(f"[ProcessZipTask] Failed to ensure depot keys: {redact_proxy_text(_k_err, proxy_url=proxy_url)}")
 
                         # Check user build preference: Latest Live Build vs Dropped Manifest Build
                         if metadata and metadata.get("use_latest_build") and latest_mfs:
@@ -496,6 +662,10 @@ class ProcessZipTask:
                     if metadata.get("register_at0m") or metadata.get("is_atom"):
                         game_data["register_at0m"] = bool(metadata.get("register_at0m"))
                         game_data["is_atom"] = bool(metadata.get("is_atom"))
+                    if metadata.get("_live_gids"):
+                        game_data["_live_gids"] = dict(metadata["_live_gids"])
+                    if metadata.get("_smart_update"):
+                        game_data["_smart_update"] = True
 
                 unfiltered_depots = game_data.get("depots", {})
 
@@ -558,11 +728,18 @@ class ProcessZipTask:
                     else:
                         api_data = (
                             get_depot_info_from_api(
-                                game_data["appid"], game_data.get("app_token")
+                                game_data["appid"], game_data.get("app_token"),
+                                **_route_kw,
                             )
                             if game_data.get("appid")
                             else {}
                         )
+
+                        # Enrichment records resolved below for depots the API
+                        # payload does not know (see placeholder resolution);
+                        # merged into the DB enrichments when final depot
+                        # descriptions are built further down.
+                        resolved_enrichments = {}
 
                         # If cached API info has unexpanded DLCs, or came from local DB and is missing depots from zip,
                         # refresh Steam API with DLC expansion. (Avoid redundant refreshes if already fresh from network)
@@ -572,10 +749,79 @@ class ProcessZipTask:
                                 did for did in filtered_depots
                                 if str(did) not in api_d and str(did) != str(game_data.get("appid"))
                             ]
+
+                            _placeholder_re = re.compile(
+                                r"(?:\[.*?\]\s*)?(?:Depot|DLC)\s+\d+", re.IGNORECASE
+                            )
+
+                            def _real_name(value) -> bool:
+                                _name = str(value or "").strip()
+                                return bool(_name) and not _placeholder_re.fullmatch(_name)
+
+                            try:
+                                from managers.db_manager import DatabaseManager
+                                _db_enr = DatabaseManager().get_depot_enrichments(
+                                    str(game_data.get("appid", ""))
+                                ) or {}
+                            except Exception as e:
+                                logger.debug(f"[ProcessZipTask] depot enrichment lookup unavailable: {e}")
+                                _db_enr = {}
+
+                            def _depot_has_real_name(did) -> bool:
+                                # A depot counts as named when any source
+                                # already consulted says more than
+                                # "Depot <n>": a resolved enrichment, the DB
+                                # enrichment cache, the API payload, or the
+                                # bundle description.
+                                if _real_name((resolved_enrichments.get(str(did)) or {}).get("name")):
+                                    return True
+                                if _real_name((_db_enr.get(str(did)) or {}).get("name")):
+                                    return True
+                                if _real_name((api_d.get(str(did)) or {}).get("name")):
+                                    return True
+                                _desc = str((filtered_depots.get(did) or {}).get("desc") or "")
+                                return _real_name(_desc)
+
+                            # Placeholders the Store child-app resolver should
+                            # try to name. Keyed on the placeholder itself,
+                            # not on absence from the API payload: a cached
+                            # payload can carry these depots with generic
+                            # names and no manifests. Depots the API lists
+                            # with manifests are known content depots whose
+                            # naming fallbacks below already apply (this
+                            # excludes the common unnamed base depot, so the
+                            # resolver does not fire for every game).
+                            placeholder_depots = []
+                            for did in filtered_depots:
+                                if str(did) == str(game_data.get("appid")):
+                                    continue
+                                _entry = api_d.get(str(did)) or {}
+                                if _entry.get("manifests") or _entry.get("manifest_id"):
+                                    continue
+                                if not _depot_has_real_name(did):
+                                    placeholder_depots.append(did)
+
+                            if placeholder_depots:
+                                try:
+                                    from core.steam_api import resolve_unresolved_depot_names
+                                    resolved_enrichments = resolve_unresolved_depot_names(
+                                        game_data.get("appid"), placeholder_depots,
+                                        **_route_kw,
+                                    ) or {}
+                                except Exception as e:
+                                    logger.debug(
+                                        f"[ProcessZipTask] placeholder depot resolution failed "
+                                        f"for {game_data.get('appid')}: {redact_proxy_text(e, proxy_url=proxy_url)}"
+                                    )
+
+                            unresolved_missing = [
+                                did for did in missing_from_api if not _depot_has_real_name(did)
+                            ]
+
                             should_refresh = False
                             if api_data.get("hasdepotsindlc") and not api_data.get("dlcs_expanded"):
                                 should_refresh = True
-                            elif missing_from_api and api_data.get("source") == "database":
+                            elif unresolved_missing and api_data.get("source") == "database":
                                 should_refresh = True
 
                             if should_refresh:
@@ -583,7 +829,8 @@ class ProcessZipTask:
                                     tr('[ProcessZipTask] Cached API info missing depots found in zip or unexpanded DLCs (missing={0}). Refreshing Steam API with DLC expansion...').format(missing_from_api[:3])
                                 )
                                 fresh_api = get_depot_info_from_api(
-                                    game_data["appid"], game_data.get("app_token"), force_refresh=True
+                                    game_data["appid"], game_data.get("app_token"), force_refresh=True,
+                                    **_route_kw,
                                 )
                                 if fresh_api and fresh_api.get("depots"):
                                     api_data = fresh_api
@@ -669,7 +916,14 @@ class ProcessZipTask:
                                     best_branch = None
                                     best_score = -1
                                     best_match_ratio = 0.0
-                                    for branch, (matches, total) in branch_scores.items():
+                                    # Deterministic order: "public" first, then
+                                    # lexical. Strict ">" below keeps the earliest
+                                    # branch on a full tie, so public wins GID ties
+                                    # and non-public ties go to the smallest name.
+                                    for branch, (matches, total) in sorted(
+                                        branch_scores.items(),
+                                        key=lambda item: (item[0] != "public", str(item[0])),
+                                    ):
                                         ratio = matches / total if total > 0 else 0.0
                                         # Prefer higher matches; tie-break on ratio
                                         if matches > best_score or (matches == best_score and ratio > best_match_ratio):
@@ -685,19 +939,29 @@ class ProcessZipTask:
                                 except Exception as _smart_err:
                                     logger.debug(tr('Smart branch manifest matching failed: {0}').format(_smart_err))
 
-                            # Check if caller/user requested a specific non-public branch
+                            # An explicit caller-requested branch (metadata) wins
+                            # outright, including "public". Without one, a
+                            # non-public UI/installed selection is preserved;
+                            # otherwise the ZIP GID autodetect above applies.
                             from core.morrenus_api import get_selected_branch
-                            user_requested_branch = (
-                                (metadata.get("branch") if metadata else None)
-                                or get_selected_branch(game_data["appid"])
-                            )
-                            if user_requested_branch and user_requested_branch != "public":
-                                game_data["branch"] = user_requested_branch
+                            explicit_branch = str((metadata or {}).get("branch") or "").strip() or None
+                            if explicit_branch is not None:
+                                requested_branch = explicit_branch
+                            else:
+                                _selected_branch = get_selected_branch(game_data["appid"])
+                                requested_branch = (
+                                    _selected_branch
+                                    if _selected_branch and _selected_branch != "public"
+                                    else None
+                                )
+                            if requested_branch is not None:
+                                game_data["branch"] = requested_branch
                                 logger.info(
-                                    tr("[ProcessZipTask] Preserving requested non-public branch: '{0}' (overriding ZIP matched branch '{1}')").format(user_requested_branch, matched_branch or 'public')
+                                    f"[ProcessZipTask] Preserving requested branch: '{requested_branch}' "
+                                    f"(overriding ZIP matched branch '{matched_branch or 'public'}')"
                                 )
                                 # Update buildid from branch info if available
-                                b_info = api_data.get("branches", {}).get(user_requested_branch)
+                                b_info = api_data.get("branches", {}).get(requested_branch)
                                 if isinstance(b_info, dict) and b_info.get("buildid"):
                                     game_data["buildid"] = str(b_info["buildid"])
                                     logger.info(tr('[ProcessZipTask] Updated buildid to branch build: {0}').format(game_data['buildid']))
@@ -707,12 +971,15 @@ class ProcessZipTask:
                                 # 2. Fallback to Steam PICS buildid matching
                                 try:
                                     from core.steam_api import find_branch_for_buildid
-                                    pics_branch = find_branch_for_buildid(game_data["appid"], game_data["buildid"])
+                                    pics_branch = find_branch_for_buildid(
+                                        game_data["appid"], game_data["buildid"],
+                                        **_route_kw,
+                                    )
                                     if pics_branch:
                                         game_data["branch"] = pics_branch
                                         logger.info(tr("[ProcessZipTask] Steam PICS matched buildid {0} -> branch '{1}'").format(game_data['buildid'], pics_branch))
                                 except Exception as _pb_err:
-                                    logger.debug(tr('PICS branch match failed: {0}').format(_pb_err))
+                                    logger.debug(f"PICS branch match failed: {redact_proxy_text(_pb_err, proxy_url=proxy_url)}")
 
                             # If still no branch resolved, fall back to what the user currently has selected in the UI, else "public"
                             if not game_data.get("branch"):
@@ -762,8 +1029,10 @@ class ProcessZipTask:
                         # from the manifest bundle by design, so they must never
                         # be reported as missing content.
                         _base_languages = api_data.get("baselanguages") or {}
+                        # Counts only: raw depot payloads can carry decryption
+                        # keys, so never log api_details itself.
                         logger.debug(
-                            tr('Received API details for processing: {0}').format(api_details)
+                            f"Received API details for {len(api_details or {})} depot(s) for processing"
                         )
 
                         game_data.setdefault("is_bundle_stale", False)
@@ -775,11 +1044,9 @@ class ProcessZipTask:
                             )
                         else:
                             from utils.depot_utils import check_hubcap_vs_steam_depots
-                            available_depots = {
-                                str(did): game_data.get("manifests", {}).get(str(did))
-                                for did in filtered_depots
-                                if any(f.startswith(f"{did}_") for f in manifest_files)
-                            }
+                            available_depots = build_available_depots(
+                                filtered_depots, game_data.get("manifests")
+                            )
                             depot_comp = check_hubcap_vs_steam_depots(
                                 available_depots,
                                 api_details,
@@ -831,14 +1098,19 @@ class ProcessZipTask:
 
                             # Discover any missing depots that already have a manifest on disk, or fetch via at0-m
                             refetched_depots = list(game_data.get("refetched_depots") or [])
-                            for m_did, m_mid, m_name in depot_comp.get("missing_for_fetch", []):
+                            missing_list = list(depot_comp.get("missing_for_fetch", []))
+                            resolved_from_disk: Dict[str, Tuple[Optional[str], bytes]] = {}
+                            to_fetch: list = []
+
+                            for m_did, m_mid, m_name in missing_list:
                                 found_manifest = None
                                 actual_mid = str(m_mid) if m_mid else None
 
-                                # Check if already on disk (0ms)
+                                # Check if already on disk (durable cache first, legacy temp last).
+                                from utils.manifest_resolver import validate_manifest_identity
                                 for s_dir in [
-                                    Path(tempfile.gettempdir()) / "mistwalker_manifests",
                                     Path(get_base_path()) / "manifests",
+                                    Path(tempfile.gettempdir()) / "mistwalker_manifests",
                                 ]:
                                     if not s_dir.exists():
                                         continue
@@ -846,55 +1118,175 @@ class ProcessZipTask:
                                         cand = s_dir / f"{m_did}_{actual_mid}.manifest"
                                         if cand.exists():
                                             try:
-                                                found_manifest = cand.read_bytes()
-                                                break
+                                                cand_bytes = cand.read_bytes()
+                                                id_res = validate_manifest_identity(
+                                                    cand_bytes,
+                                                    expected_depot_id=m_did,
+                                                    expected_manifest_id=actual_mid,
+                                                    allow_zip=True,
+                                                )
+                                                if id_res.valid:
+                                                    found_manifest = cand_bytes
+                                                    break
+                                                logger.warning(
+                                                    f"[ProcessZipTask] Ignoring invalid cached manifest {cand}: {id_res.reason}"
+                                                )
                                             except Exception as e:
-                                                logger.debug(tr('[ProcessZipTask] could not read {0}: {1}').format(cand, e))
-                                    # Fallback: scan for any manifest matching this depot ID
-                                    for mf in s_dir.glob(f"{m_did}_*.manifest"):
+                                                logger.debug(f"[ProcessZipTask] could not read {cand}: {e}")
+                                        continue
+                                    # Fallback only when manifest GID was not yet known
+                                    for mf in sorted(s_dir.glob(f"{m_did}_*.manifest")):
                                         parts = mf.stem.split("_")
                                         if len(parts) == 2 and parts[1].isdigit():
                                             try:
-                                                found_manifest = mf.read_bytes()
-                                                actual_mid = parts[1]
+                                                cand_bytes = mf.read_bytes()
+                                                id_res = validate_manifest_identity(
+                                                    cand_bytes,
+                                                    expected_depot_id=m_did,
+                                                    allow_zip=True,
+                                                )
+                                                if not id_res.valid:
+                                                    logger.warning(
+                                                        f"[ProcessZipTask] Ignoring invalid cached manifest {mf}: {id_res.reason}"
+                                                    )
+                                                    continue
+                                                found_manifest = cand_bytes
+                                                actual_mid = (
+                                                    str(id_res.manifest_id)
+                                                    if id_res.manifest_id is not None
+                                                    else parts[1]
+                                                )
                                                 break
                                             except Exception as e:
                                                 logger.debug(tr('[ProcessZipTask] could not read {0}: {1}').format(mf, e))
                                     if found_manifest:
                                         break
 
-                                # Immediate at0-m fallback if not cached locally
-                                if not found_manifest and actual_mid:
+                                if found_manifest and actual_mid:
+                                    resolved_from_disk[str(m_did)] = (actual_mid, found_manifest)
+                                elif actual_mid:
+                                    depot_key = (game_data.get("depots", {}).get(str(m_did)) or {}).get("key")
+                                    to_fetch.append((m_did, actual_mid, m_name, depot_key))
+                                else:
+                                    resolved_from_disk[str(m_did)] = (None, b"")
+
+                            # Map/reduce bounded parallel fetch for genuinely missing depots
+                            fetched_results: Dict[str, Tuple[Optional[str], Optional[bytes], Optional[str]]] = {}
+                            if to_fetch:
+                                import concurrent.futures
+                                import threading
+                                from core import morrenus_api
+
+                                total_to_fetch = len(to_fetch)
+                                done_count = 0
+                                net_fail_count = 0
+                                ok_count = 0
+                                count_lock = threading.Lock()
+                                stop_ev = threading.Event()
+
+                                if callable(progress):
                                     try:
-                                        from core import morrenus_api
-                                        depot_key = (game_data.get("depots", {}).get(str(m_did)) or {}).get("key")
+                                        progress(0, total_to_fetch)
+                                    except Exception as e:
+                                        logger.debug(f"[ProcessZipTask] progress callback error: {e}")
+
+                                def _fetch_one(item):
+                                    f_did, f_mid, f_name, f_key = item
+                                    if stop_ev.is_set():
+                                        return f_did, f_mid, None, "Aborted due to network/provider unavailability"
+                                    try:
                                         logger.info(
-                                            tr('[ProcessZipTask] Depot {0} ({1}) missing from Hubcap bundle. Attempting immediate at0-m fallback (Steam CDN)...').format(m_did, m_name)
+                                            f"[ProcessZipTask] Depot {f_did} ({f_name}) missing from bundle. "
+                                            "Attempting at0-m fetch..."
                                         )
                                         raw_bytes, g_err = morrenus_api.generate_single_manifest(
-                                            m_did, actual_mid, depot_key=depot_key
+                                            f_did, f_mid, depot_key=f_key,
+                                            **_route_kw,
                                         )
-                                        if raw_bytes and not g_err:
-                                            found_manifest = raw_bytes
-                                            for s_dir in [
-                                                Path(tempfile.gettempdir()) / "mistwalker_manifests",
-                                                Path(get_base_path()) / "manifests",
-                                            ]:
-                                                try:
-                                                    s_dir.mkdir(parents=True, exist_ok=True)
-                                                    (s_dir / f"{m_did}_{actual_mid}.manifest").write_bytes(raw_bytes)
-                                                except Exception as e:
-                                                    logger.debug(tr('[ProcessZipTask] could not cache the manifest in {0}: {1}').format(s_dir, e))
+                                        return f_did, f_mid, raw_bytes, g_err
+                                    except Exception as _v_err:
+                                        return f_did, f_mid, None, redact_proxy_text(_v_err, proxy_url=proxy_url)
+
+                                max_workers = min(4, total_to_fetch)
+                                with concurrent.futures.ThreadPoolExecutor(
+                                    max_workers=max_workers, thread_name_prefix="pzip-fetch"
+                                ) as pool:
+                                    futs = [pool.submit(_fetch_one, it) for it in to_fetch]
+                                    for fut in concurrent.futures.as_completed(futs):
+                                        f_did, f_mid, raw_bytes, g_err = fut.result()
+                                        fetched_results[str(f_did)] = (f_mid, raw_bytes, g_err)
+                                        with count_lock:
+                                            done_count += 1
+                                            if raw_bytes and not g_err:
+                                                ok_count += 1
+                                            elif g_err and any(
+                                                tok in str(g_err).lower()
+                                                for tok in ("timeout", "timed out", "connection", "unreachable", "429", "offline")
+                                            ):
+                                                net_fail_count += 1
+                                                if ok_count == 0 and net_fail_count >= 3:
+                                                    stop_ev.set()
+                                            cur_done = done_count
+                                        if callable(progress):
+                                            try:
+                                                progress(cur_done, total_to_fetch)
+                                            except Exception as e:
+                                                logger.debug(f"[ProcessZipTask] progress callback error: {e}")
+
+                            for m_did, m_mid, m_name in missing_list:
+                                found_manifest = None
+                                actual_mid = str(m_mid) if m_mid else None
+
+                                if str(m_did) in resolved_from_disk:
+                                    actual_mid, disk_bytes = resolved_from_disk[str(m_did)]
+                                    found_manifest = disk_bytes if disk_bytes else None
+                                elif str(m_did) in fetched_results:
+                                    actual_mid, raw_bytes, g_err = fetched_results[str(m_did)]
+                                    if raw_bytes and not g_err:
+                                        from utils.manifest_resolver import write_validated_manifest_bytes, sanitize_manifest_bytes
+                                        try:
+                                            clean_bytes = sanitize_manifest_bytes(raw_bytes)
+                                        except Exception as san_err:
+                                            logger.warning(f"[ProcessZipTask] manifest {m_did}_{actual_mid} could not be sanitised: {san_err}")
+                                            clean_bytes = raw_bytes
+                                        # Durable cache only: the fixed shared temp
+                                        # dir is never written (per-run dir below
+                                        # carries this copy to downstream tasks).
+                                        saved_ok = False
+                                        v_reason = ""
+                                        for s_dir in [
+                                            Path(get_base_path()) / "manifests",
+                                        ]:
+                                            try:
+                                                ok, v_reason, validated_bytes = write_validated_manifest_bytes(
+                                                    s_dir / f"{m_did}_{actual_mid}.manifest",
+                                                    clean_bytes,
+                                                    expected_depot_id=m_did,
+                                                    expected_manifest_id=actual_mid,
+                                                    allow_zip=True,
+                                                )
+                                                if ok and validated_bytes is not None:
+                                                    found_manifest = validated_bytes
+                                                    saved_ok = True
+                                                else:
+                                                    logger.warning(
+                                                        f"[ProcessZipTask] Rejected invalid fetched manifest for depot {m_did} ({actual_mid}): {v_reason}"
+                                                    )
+                                            except Exception as e:
+                                                logger.debug(f"[ProcessZipTask] could not cache the manifest in {s_dir}: {e}")
+                                        if saved_ok:
                                             logger.info(
                                                 tr('[ProcessZipTask] at0-m successfully fetched missing manifest {0}_{1}').format(m_did, actual_mid)
                                             )
-                                        else:
-                                            logger.warning(
-                                                tr('[ProcessZipTask] at0-m fallback failed for depot {0}: {1}').format(m_did, g_err)
-                                            )
-                                    except Exception as _v_err:
+                                    elif g_err and "aborted" in str(g_err).lower():
+                                        # Not a depot-specific failure: the breaker fired
+                                        # because the network was already gone.
+                                        logger.info(
+                                            f"[ProcessZipTask] depot {m_did} skipped after the fetch breaker opened"
+                                        )
+                                    else:
                                         logger.warning(
-                                            tr('[ProcessZipTask] Error during at0-m fallback for depot {0}: {1}').format(m_did, _v_err)
+                                            f"[ProcessZipTask] at0-m fallback failed for depot {m_did}: {g_err}"
                                         )
 
                                 if found_manifest and actual_mid:
@@ -992,7 +1384,13 @@ class ProcessZipTask:
                             from managers.db_manager import DatabaseManager
                             db_enrichments = DatabaseManager().get_depot_enrichments(str(game_data.get("appid", "")))
                         except Exception as e:
-                            logger.debug(tr('[ProcessZipTask] depot enrichments unavailable: {0}').format(e))
+                            logger.debug(f"[ProcessZipTask] depot enrichments unavailable: {e}")
+                        # Placeholder depots resolved through Store child
+                        # apps above take precedence (they were persisted to
+                        # the same cache, but merge anyway in case the save
+                        # was unavailable).
+                        if resolved_enrichments:
+                            db_enrichments = {**db_enrichments, **resolved_enrichments}
 
                         for depot_id, lua_data in filtered_depots.items():
                             final_depot_data = {"key": lua_data["key"]}
@@ -1053,7 +1451,68 @@ class ProcessZipTask:
                                 if ini_desc:
                                     base_description = ini_desc
                                 elif not base_description:
-                                    base_description = f"Depot {depot_id}"
+                                    # The base app's own primary depot carries
+                                    # no name in PICS/SteamCMD/SteamDB (name is
+                                    # None everywhere), so label it with the
+                                    # game name instead of "Depot <n>". Only
+                                    # for depots the base app itself lists
+                                    # with manifests and no DLC/language
+                                    # attribution - shared redistributables
+                                    # and language depots keep the generic
+                                    # label rather than the game title.
+                                    _game_name = str(game_data.get("game_name") or "").strip()
+                                    _is_base_primary = bool(
+                                        details
+                                        and (details.get("manifests") or details.get("manifest_id"))
+                                        and not details.get("dlcappid")
+                                        and not details.get("is_dlc")
+                                        and not details.get("language")
+                                    )
+                                    base_description = (
+                                        _game_name if (_game_name and _is_base_primary)
+                                        else f"Depot {depot_id}"
+                                    )
+
+                            # Normalized sizes first: "0" from the API is a
+                            # placeholder (empty manifest), not a real size,
+                            # and must not shadow a positive LUA/bundle size.
+                            _api_size = None
+                            if details:
+                                _size_candidates = [details.get("size")]
+                                _d_manifests = details.get("manifests")
+                                if isinstance(_d_manifests, dict) and _d_manifests:
+                                    _branch_entry = _d_manifests.get(
+                                        game_data.get("branch", "public")
+                                    ) or _d_manifests.get("public")
+                                    if isinstance(_branch_entry, dict):
+                                        _size_candidates.append(
+                                            _branch_entry.get("download")
+                                        )
+                                        _size_candidates.append(
+                                            _branch_entry.get("size")
+                                        )
+                                _size_candidates.append(details.get("maxsize"))
+                                for _candidate in _size_candidates:
+                                    _api_size = _positive_int_size(_candidate)
+                                    if _api_size is not None:
+                                        break
+                            _manifest_sizes = game_data.get("manifest_sizes") or {}
+                            _lua_size = _positive_int_size(
+                                _manifest_sizes.get(depot_id)
+                                if isinstance(_manifest_sizes, dict)
+                                else None
+                            )
+                            if _lua_size is None and isinstance(
+                                _manifest_sizes, dict
+                            ):
+                                _lua_size = _positive_int_size(
+                                    _manifest_sizes.get(str(depot_id))
+                                )
+                            _skip_api_manifest = bool(
+                                details
+                                and _api_size is None
+                                and _lua_size is not None
+                            )
 
                             if details:
                                 tags = []
@@ -1076,18 +1535,45 @@ class ProcessZipTask:
                                 final_depot_data["oslist"] = details.get("oslist")
                                 if details.get("osarch"):
                                     final_depot_data["osarch"] = details.get("osarch")
-                                final_depot_data["language"] = details.get("language")
-                                if details.get("manifests"):
-                                    final_depot_data["manifests"] = details["manifests"]
-                                if details.get("manifest_id"):
-                                    final_depot_data["manifest_id"] = str(details["manifest_id"])
+                                final_depot_data["language"] = details.get("language") or (
+                                    (e_info or {}).get("language")
+                                )
+                                if not _skip_api_manifest:
+                                    if details.get("manifests"):
+                                        final_depot_data["manifests"] = details["manifests"]
+                                    if details.get("manifest_id"):
+                                        final_depot_data["manifest_id"] = str(details["manifest_id"])
+                                else:
+                                    logger.warning(
+                                        f"[ProcessZipTask] Depot {depot_id}: skipping API manifest/GID "
+                                        f"(size 0/missing but LUA size {_lua_size} > 0); "
+                                        "keeping bundle manifest identity."
+                                    )
+                                    _bundle_manifests = game_data.get("manifests") or {}
+                                    _bundle_gid = None
+                                    if isinstance(_bundle_manifests, dict):
+                                        _bundle_gid = _bundle_manifests.get(
+                                            depot_id
+                                        ) or _bundle_manifests.get(str(depot_id))
+                                    if _bundle_gid:
+                                        final_depot_data["manifest_id"] = str(
+                                            _bundle_gid
+                                        )
                                 dlcappid_val = str(details.get("dlcappid") or "").strip()
+                                if not dlcappid_val:
+                                    # Enrichment-only attribution (e.g. a
+                                    # Store child-app resolver record): keep
+                                    # the owning app id for classification.
+                                    dlcappid_val = str((e_info or {}).get("dlcappid") or "").strip()
                                 if dlcappid_val:
                                     final_depot_data["dlcappid"] = dlcappid_val
                                 is_dlc_flag = bool(details.get("is_dlc"))
                                 if (dlcappid_val and dlcappid_val != base_appid) or (is_dlc_flag and str(depot_id) != base_appid and dlcappid_val != base_appid):
                                     final_depot_data["is_dlc"] = True
-                                if details.get("name"):
+                                _details_name = str(details.get("name") or "").strip()
+                                if _details_name and not re.fullmatch(
+                                    r"(?:\[.*?\]\s*)?Depot\s+\d+", _details_name, re.IGNORECASE
+                                ):
                                     final_depot_data["name"] = details["name"]
                                 elif base_description:
                                     final_depot_data["name"] = base_description
@@ -1095,6 +1581,15 @@ class ProcessZipTask:
                                 final_description = base_description
                                 if base_description:
                                     final_depot_data["name"] = base_description
+                                # No API details for this depot (e.g. resolved
+                                # via Store child apps): carry the enrichment's
+                                # classification fields through so the depot
+                                # selector's DLC/language detection sees them.
+                                if e_info:
+                                    if e_info.get("dlcappid"):
+                                        final_depot_data["dlcappid"] = str(e_info["dlcappid"])
+                                    if e_info.get("language"):
+                                        final_depot_data["language"] = e_info["language"]
 
                             if filter_soundtracks:
                                 lower_desc = final_description.lower()
@@ -1106,29 +1601,16 @@ class ProcessZipTask:
                                     )
                                     continue
 
-                            api_size = None
-                            if details:
-                                api_size = details.get("size")
-                                if not api_size and details.get("manifests"):
-                                    branch_entry = details["manifests"].get(game_data.get("branch", "public")) or details["manifests"].get("public")
-                                    if isinstance(branch_entry, dict):
-                                        api_size = branch_entry.get("download") or branch_entry.get("size")
-                                if not api_size:
-                                    api_size = details.get("maxsize")
-
-                            if api_size:
-                                final_depot_data["size"] = str(api_size)
+                            if _api_size is not None:
+                                final_depot_data["size"] = str(_api_size)
                                 logger.debug(
-                                    tr('Using API size for depot {0}: {1}').format(depot_id, api_size)
+                                    f"Using API size for depot {depot_id}: {_api_size}"
                                 )
                             else:
-                                lua_size = game_data.get("manifest_sizes", {}).get(
-                                    depot_id
-                                )
-                                if lua_size:
-                                    final_depot_data["size"] = str(lua_size)
+                                if _lua_size is not None:
+                                    final_depot_data["size"] = str(_lua_size)
                                     logger.debug(
-                                        tr('Using LUA fallback size for depot {0}: {1}').format(depot_id, lua_size)
+                                        f"Using LUA fallback size for depot {depot_id}: {_lua_size}"
                                     )
                                 else:
                                     logger.debug(
@@ -1150,21 +1632,46 @@ class ProcessZipTask:
                         tr('Could not determine game name from Lua or API. Fallback to {0}').format(_fallback_name)
                     )
 
-                manifest_dir = os.path.join(
-                    tempfile.gettempdir(), "mistwalker_manifests"
-                )
-                os.makedirs(manifest_dir, exist_ok=True)
-                for name, content in manifest_files.items():
-                    try:
-                        from utils.manifest_resolver import sanitize_manifest_bytes
-                        content = sanitize_manifest_bytes(content)
-                    except Exception as e:
-                        logger.warning(tr('[ProcessZipTask] manifest {0} could not be sanitised: {1}').format(name, e))
-                    with open(os.path.join(manifest_dir, name), "wb") as f:
-                        f.write(content)
+                if manifest_files:
+                    # Per-run private dir: the fixed shared mistwalker_manifests
+                    # dir is a read-only legacy fallback for other consumers,
+                    # never written here (concurrent jobs must not collide).
+                    from utils.manifest_resolver import write_validated_manifest_bytes
+                    manifest_dir = tempfile.mkdtemp(prefix="mistwalker_manifests_")
+                    for name, content in manifest_files.items():
+                        parts = name.replace(".manifest", "").split("_")
+                        exp_did = parts[0] if len(parts) == 2 and parts[0].isdigit() else None
+                        exp_gid = parts[1] if len(parts) == 2 and parts[1].isdigit() else None
+                        ok, reason, _ = write_validated_manifest_bytes(
+                            os.path.join(manifest_dir, name),
+                            content,
+                            expected_depot_id=exp_did,
+                            expected_manifest_id=exp_gid,
+                            allow_zip=True,
+                            sanitize=True,
+                        )
+                        if not ok:
+                            logger.warning(
+                                f"[ProcessZipTask] Skipping invalid manifest {name} during per-run staging: {reason}"
+                            )
+                    game_data["_manifest_dir"] = manifest_dir
 
-            logger.info(tr("Zip processing task completed successfully."))
+            if require_proxy:
+                # Retain the boolean job policy (never the URL) so ANY
+                # queued reparse of this result reacquires its own lease
+                # instead of going direct.
+                game_data["_require_proxy"] = True
+            logger.info("Zip processing task completed successfully.")
             return game_data
         except Exception as e:
-            logger.error(tr('Zip processing failed: {0}').format(e), exc_info=True)
+            if require_proxy:
+                # Sanitized boundary: log only the redacted message and
+                # raise a NEW exception carrying it. Re-raising the original
+                # would let TaskRunner/caller tracebacks (exc_info,
+                # format_exc) print a credentialed proxy URL from the
+                # original exception/context chain.
+                msg = redact_proxy_text(e, proxy_url=proxy_url)
+                logger.error(f"Zip processing failed: {msg}")
+                raise RuntimeError(msg) from None
+            logger.error(f"Zip processing failed: {e}", exc_info=True)
             raise

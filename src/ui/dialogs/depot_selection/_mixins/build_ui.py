@@ -109,7 +109,7 @@ class BuildUIMixin:
                 selection-color: #FFFFFF;
             }}
             QTableWidget::item {{
-                padding: 6px 10px;
+                padding: 7px 10px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.03);
             }}
             QTableWidget::item:disabled {{
@@ -133,7 +133,7 @@ class BuildUIMixin:
             QHeaderView::section {{
                 background-color: #1b1e26;
                 color: rgba(255, 255, 255, 0.78);
-                padding: 6px 10px;
+                padding: 7px 10px;
                 border: none;
                 font-size: 8.5pt;
                 font-weight: bold;
@@ -143,8 +143,8 @@ class BuildUIMixin:
                 padding-left: 34px;
             }}
             QTableWidget::indicator {{
-                width: 14px;
-                height: 14px;
+                width: 16px;
+                height: 16px;
                 background: transparent;
                 border: 1px solid rgba(255, 255, 255, 0.35);
                 border-radius: 3px;
@@ -167,8 +167,8 @@ class BuildUIMixin:
         """Build the thumbnail banner, game title, branch/build badges, install path, and filter pills bar."""
         # Top Header Banner
         header_layout = QHBoxLayout()
-        header_layout.setContentsMargins(14, 10, 14, 4)
-        header_layout.setSpacing(14)
+        header_layout.setContentsMargins(16, 12, 16, 8)
+        header_layout.setSpacing(16)
 
         # 1. Thumbnail / Capsule Image (184x86 in DLC mode, classic 120x56 otherwise)
         dlc_mode = bool(getattr(self, "_dlc_only_mode", False))
@@ -191,7 +191,7 @@ class BuildUIMixin:
 
         # 2. Metadata Info Layout
         title_layout = QVBoxLayout()
-        title_layout.setSpacing(4)
+        title_layout.setSpacing(6)
         title_layout.setAlignment(Qt.AlignmentFlag.AlignVCenter)
 
         title_hlayout = QHBoxLayout()
@@ -274,7 +274,7 @@ class BuildUIMixin:
             badges_row.addWidget(branch_lbl)
 
             self.branch_combo = ModernComboBox()
-            self.branch_combo.setFixedHeight(24)
+            self.branch_combo.setFixedHeight(28)
             self.branch_combo.setMinimumWidth(110)
             self.branch_combo.addItems(branch_list)
             self.branch_combo.currentTextChanged.connect(self._on_branch_changed)
@@ -283,8 +283,8 @@ class BuildUIMixin:
             badges_row.addWidget(self.branch_combo)
         else:
             self.branch_combo = None
-            self.branch_btn = QPushButton(tr('Branch: {0}').format(self.branch or 'public',))
-            self.branch_btn.setFixedHeight(24)
+            self.branch_btn = QPushButton(f"Branch: {self.branch or 'public'}")
+            self.branch_btn.setFixedHeight(28)
             self.branch_btn.setMinimumWidth(100)
             self.branch_btn.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
             self.branch_btn.setEnabled(False)
@@ -315,7 +315,7 @@ class BuildUIMixin:
 
         self.builds_btn = QPushButton(btn_text)
         self.builds_btn.setToolTip(tip)
-        self.builds_btn.setFixedHeight(24)
+        self.builds_btn.setFixedHeight(28)
         self.builds_btn.setMinimumWidth(100)
         self.builds_btn.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
         self.builds_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -334,28 +334,37 @@ class BuildUIMixin:
         title_layout.addLayout(badges_row)
 
         # Storage / Install Path row (the storage picker sits in the bottom bar
-        # for classic installs, and in the header for DLC-only mode).
-        if self.show_storage and dlc_mode:
+        # for classic/unlocked installs, and as a locked label in the header
+        # for locked DLC-only mode).
+        if self.show_storage and dlc_mode and bool(getattr(self, "lock_storage", False)):
+            from core.steam_helpers import is_path_in_steam_library
+            from ui.dialogs.storage_lock import resolve_locked_target
+
+            locked_target = resolve_locked_target(
+                self.parent(),
+                getattr(self, "app_id", ""),
+                self.preferred_library_path,
+                None,
+                True,
+            )
             storage_row = QHBoxLayout()
             storage_row.setSpacing(8)
             storage_lbl = QLabel(tr("Install Location:"))
             storage_lbl.setStyleSheet("font-size: 8.5pt; font-weight: 600; color: rgba(255, 255, 255, 0.7);")
             storage_row.addWidget(storage_lbl)
 
-            disp_path = self.preferred_library_path or ""
-            if not disp_path:
-                try:
-                    from core.steam_helpers import get_steam_libraries
-                    libs = get_steam_libraries()
-                    if libs:
-                        disp_path = libs[0]
-                except Exception:
-                    pass
-            if not disp_path:
-                disp_path = "Steam default directory"
+            if locked_target:
+                self.selected_storage_path = locked_target
+                self.selected_is_standalone = not is_path_in_steam_library(locked_target)
+                disp_path = locked_target
+                path_color = "rgba(255, 255, 255, 0.85)"
+            else:
+                self.selected_storage_path = None
+                disp_path = "Install location unavailable"
+                path_color = "rgba(255, 183, 77, 0.9)"
 
             path_text = QLabel(disp_path)
-            path_text.setStyleSheet("font-size: 8.5pt; color: rgba(255, 255, 255, 0.85); font-weight: 500;")
+            path_text.setStyleSheet(f"font-size: 8.5pt; color: {path_color}; font-weight: 500;")
             storage_row.addWidget(path_text)
             storage_row.addStretch()
             title_layout.addLayout(storage_row)
@@ -373,13 +382,24 @@ class BuildUIMixin:
         if self.missing_hubcap_depots:
             self._resolve_missing_depots_info()
             self._check_missing_contents_async()
+            if not getattr(self, "_require_proxy", False):
+                from core.manifest_provider import active_provider_supports, Capability
+                from utils.kuroko.categories import Category, is_category_masked
+
+                if (not is_category_masked(Category.THIRD_PARTY, settings=getattr(self, "_settings", None))
+                        and not active_provider_supports(Capability.CONTENTS)
+                        and active_provider_supports(Capability.LUA_SCRIPT)):
+                    self.refresh_keys_btn = QPushButton("Check missing keys")
+                    self.refresh_keys_btn.setToolTip("Ask the configured provider once for missing depot keys.")
+                    self.refresh_keys_btn.clicked.connect(self._refresh_missing_keys_async)
+                    layout.addWidget(self.refresh_keys_btn)
 
         self._fetch_header_image(self.app_id)
 
     def _build_filter_chips_bar(self) -> QHBoxLayout:
         bar = QHBoxLayout()
-        bar.setContentsMargins(14, 2, 14, 6)
-        bar.setSpacing(6)
+        bar.setContentsMargins(16, 4, 16, 8)
+        bar.setSpacing(8)
 
         self.filter_chips = {}
         # In DLC mode the owned rows cannot be picked, so open on what is missing.
@@ -398,7 +418,7 @@ class BuildUIMixin:
             self._chip_colors[key] = (fg_hex, bg_hex, border_hex)
             btn = QPushButton(self)
             btn.setCheckable(True)
-            btn.setFixedHeight(26)
+            btn.setFixedHeight(28)
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.setProperty("filter_key", key)
             btn.clicked.connect(lambda checked, k=key: self._on_filter_chip_clicked(k))
@@ -471,7 +491,7 @@ class BuildUIMixin:
                 QPushButton {{
                     background-color: rgba(255, 255, 255, 0.07);
                     border: 1px solid rgba(255, 255, 255, 0.18);
-                    border-radius: 6px;
+                    border-radius: 8px;
                     color: #FFFFFF;
                     font-size: 8.5pt;
                     font-weight: 600;
@@ -485,10 +505,18 @@ class BuildUIMixin:
                 QPushButton:pressed {{
                     background-color: rgba(255, 255, 255, 0.20);
                 }}
+                QPushButton:focus {{
+                    border: 2px solid {self.accent_color};
+                }}
+                QPushButton:disabled {{
+                    background-color: rgba(255, 255, 255, 0.04);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    color: rgba(255, 255, 255, 0.35);
+                }}
             """
 
-            self.edition_button = QPushButton(tr("Edition ▾"))
-            self.edition_button.setFixedHeight(28)
+            self.edition_button = QPushButton("Edition ▾")
+            self.edition_button.setFixedHeight(30)
             self.edition_button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             self.edition_button.setCursor(Qt.CursorShape.PointingHandCursor)
             self.edition_button.setStyleSheet(btn_style)
@@ -498,8 +526,8 @@ class BuildUIMixin:
 
             self._dlc_only_btn = None
 
-            browse_files_button = QPushButton(tr("Browse Files..."))
-            browse_files_button.setFixedHeight(28)
+            browse_files_button = QPushButton("Browse Files...")
+            browse_files_button.setFixedHeight(30)
             browse_files_button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             browse_files_button.setCursor(Qt.CursorShape.PointingHandCursor)
             browse_files_button.setStyleSheet(btn_style)
@@ -527,17 +555,17 @@ class BuildUIMixin:
         """Build the 3 action buttons: Inject DLC Data Only, Close, Download Selected."""
         dlc_mode = bool(getattr(self, "_dlc_only_mode", False))
 
-        # Classic installs pick a drive above the buttons, the way the selector
-        # always did; DLC-only mode keeps it in the header next to the badges.
-        if self.show_storage and not dlc_mode:
+        # Classic installs (and unlocked DLC-only mode) pick a drive above the
+        # buttons; locked DLC-only keeps the resolved install location in the header.
+        if self.show_storage and (not dlc_mode or not bool(getattr(self, "lock_storage", False))):
             classic_storage_row = QHBoxLayout()
             classic_storage_row.setSpacing(8)
             self._setup_storage_buttons(classic_storage_row)
             content_widget.addLayout(classic_storage_row)
 
         bottom_bar = QHBoxLayout()
-        bottom_bar.setContentsMargins(0, 6, 0, 0)
-        bottom_bar.setSpacing(8)
+        bottom_bar.setContentsMargins(0, 10, 0, 0)
+        bottom_bar.setSpacing(10)
 
         # Selection summary is not shown in bottom left (status cleaned up)
         self.status_summary_label = None
@@ -545,7 +573,7 @@ class BuildUIMixin:
         bottom_bar.addStretch(1)
 
         # [ Inject DLC Data Only ]  [ Move to AT0-M ]  [ Download ]
-        btn_h = 32
+        btn_h = 30
         btn_min_w = 110
 
         self.inject_btn = QPushButton(tr("Inject DLC Data Only"))
@@ -556,7 +584,7 @@ class BuildUIMixin:
             QPushButton {
                 background-color: rgba(22, 166, 199, 0.16);
                 border: 1px solid #16a6c7;
-                border-radius: 5px;
+                border-radius: 8px;
                 color: #ffffff;
                 font-size: 8.5pt;
                 font-weight: 600;
@@ -584,7 +612,7 @@ class BuildUIMixin:
             QPushButton {
                 background-color: rgba(206, 147, 216, 0.16);
                 border: 1px solid #CE93D8;
-                border-radius: 5px;
+                border-radius: 8px;
                 color: #CE93D8;
                 font-size: 8.5pt;
                 font-weight: 600;
@@ -602,9 +630,10 @@ class BuildUIMixin:
             }
         """)
         is_atom = bool(getattr(self, "_is_atom_mode", False))
+        lock_dlc = bool(getattr(self, "lock_dlc_only", False))
         if hasattr(self, "_handle_move_to_atom_clicked"):
             self.move_to_atom_btn.clicked.connect(self._handle_move_to_atom_clicked)
-        self.move_to_atom_btn.setVisible(dlc_mode and not is_atom)
+        self.move_to_atom_btn.setVisible(dlc_mode and not is_atom and not lock_dlc)
 
         # Close button in bottom buttons removed per UX requirement (dialog relies on window titlebar close button)
         self.cancel_btn = None
@@ -612,25 +641,36 @@ class BuildUIMixin:
         from utils.color_utils import get_best_foreground_color
         text_hex = get_best_foreground_color(self.accent_color, dark_color="#111318", light_color="#FFFFFF")
 
-        btn_text = tr("Register to AT0-M") if is_atom else tr("Download")
+        btn_text = "Register to AT0-M" if is_atom else getattr(self, "_operation_label", "Download")
+        # Button display text only: escape '&' so it renders literally.
+        btn_text = btn_text.replace("&", "&&")
         self.download_btn = QPushButton(btn_text)
         self.download_btn.setObjectName("ok_button")
         self.download_btn.setFixedHeight(btn_h)
-        self.download_btn.setMinimumWidth(125)
+        self.download_btn.setMinimumWidth(max(125, self.download_btn.fontMetrics().horizontalAdvance(btn_text) + 32))
         self.download_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.download_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: {self.accent_color};
                 color: {text_hex};
                 border: none;
-                border-radius: 5px;
+                border-radius: 8px;
                 font-weight: bold;
                 font-size: 8.5pt;
                 padding: 0 14px;
             }}
             QPushButton:hover {{
-                background-color: #FFFFFF;
-                color: #111318;
+                background-color: {self.accent_color};
+                color: {text_hex};
+                border: 1px solid {text_hex};
+            }}
+            QPushButton:pressed {{
+                background-color: {self.accent_color};
+                color: {text_hex};
+                border: 1px solid {text_hex};
+            }}
+            QPushButton:focus {{
+                border: 2px solid {text_hex};
             }}
             QPushButton:disabled {{
                 background-color: rgba(255, 255, 255, 0.04) !important;
@@ -668,6 +708,10 @@ class BuildUIMixin:
             if getattr(self, "_dlc_only_mode", False):
                 remove_additional_app(config_path, self.app_id)
                 get_settings().setValue(f"dlc_only_mode/{self.app_id}", True)
+                get_settings().setValue(
+                    f"dlc_mode_source/{self.app_id}",
+                    "native" if getattr(self, "_is_atom_mode", False) else "assella",
+                )
 
             self._injection_only = True
             self._config_written = True
@@ -708,14 +752,18 @@ class BuildUIMixin:
                     background-color: {self.accent_color};
                     color: {text_hex};
                     border: none;
-                    border-radius: 5px;
+                    border-radius: 8px;
                     font-weight: bold;
                     font-size: 8.5pt;
                     padding: 0 14px;
                 }}
                 QPushButton:hover {{
-                    background-color: #FFFFFF;
-                    color: #111318;
+                    background-color: {self.accent_color};
+                    color: {text_hex};
+                    border: 1px solid {text_hex};
+                }}
+                QPushButton:focus {{
+                    border: 2px solid {text_hex};
                 }}
                 QPushButton:disabled {{
                     background-color: rgba(255, 255, 255, 0.04) !important;
@@ -770,5 +818,12 @@ class BuildUIMixin:
                 btn.setStyleSheet(btn_style)
             if hasattr(self, "_custom_storage_btn") and self._custom_storage_btn:
                 self._custom_storage_btn.setStyleSheet(btn_style)
+
+        # Headless overlay: keep the controls-only titlebar panel (and its
+        # stacking over the hero) intact across accent/theme rebuilds.
+        if getattr(self, "title_bar", None) is not None:
+            from ui.dialogs.depot_selection.dialog import apply_titlebar_overlay
+
+            apply_titlebar_overlay(self)
 
         self.update()

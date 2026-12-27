@@ -287,7 +287,8 @@ class DatabaseManager:
 
     def _connect_db(self) -> Optional[sqlite3.Connection]:
         try:
-            conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+            conn = sqlite3.connect(str(self.db_path), check_same_thread=False, timeout=10)
+            conn.execute("PRAGMA journal_mode=WAL")
             conn.row_factory = sqlite3.Row
             return conn
         except sqlite3.Error as e:
@@ -427,8 +428,15 @@ class DatabaseManager:
             logger.error(tr('Decompression error for {0}: {1}').format(appid, e))
             return {}
 
-    def upsert_app_info(self, appid: str, data: Dict[str, Any]) -> None:
+    def upsert_app_info(self, appid: str, data: Dict[str, Any], prune_depots=None, strict: bool = False) -> None:
+        """Upsert app info. ``strict=True`` re-raises write failures (and
+        raises when no connection is available) so required finalize
+        writes can fail the job instead of publishing false success;
+        the default keeps the historical log-and-continue behavior for
+        best-effort callers."""
         if not self.conn or not self.cctx:
+            if strict:
+                raise RuntimeError("app-info database unavailable (no connection)")
             return
 
         try:
@@ -446,10 +454,12 @@ class DatabaseManager:
                     if self._try_partial_update(cur, appid, header_path, now):
                         return
 
-                self._perform_full_upsert(cur, appid, data, header_path, now)
+                self._perform_full_upsert(cur, appid, data, header_path, now, prune_depots=prune_depots)
 
         except Exception as e:
-            logger.error(tr('DB Write Error {0}: {1}').format(appid, e))
+            logger.error(f"DB Write Error {appid}: {e}")
+            if strict:
+                raise
 
     def _try_partial_update(self, cur, appid, header_path, now) -> bool:
         cur.execute("SELECT appid FROM apps WHERE appid = ?", (appid,))
@@ -465,7 +475,7 @@ class DatabaseManager:
         self.conn.commit()
         return True
 
-    def _perform_full_upsert(self, cur, appid, data, header_path, now):
+    def _perform_full_upsert(self, cur, appid, data, header_path, now, prune_depots=None):
         cur.execute(
             "SELECT name, header_path, installdir, depots_json FROM apps WHERE appid = ?",
             (appid,),
@@ -498,6 +508,13 @@ class DatabaseManager:
         name = data.get("name") or existing_name or f"App {appid}"
         installdir = data.get("installdir") or existing_installdir
         final_header = header_path or existing_header
+
+        # Explicitly pruned depots (e.g. an omega resume finalizing to a
+        # full intent that deselected them) are dropped from the record;
+        # a plain merge would keep them forever.
+        if prune_depots:
+            for _did in prune_depots:
+                existing_depots.pop(str(_did), None)
 
         # Merge depots (only include digit keys in depots)
         incoming_depots = data.get("depots")
@@ -1026,9 +1043,16 @@ class DatabaseManager:
         install_path: str,
         buildid: str = "",
         size: int = 0,
+        strict: bool = False,
     ) -> None:
-        """Persists or updates a standalone custom folder game record."""
+        """Persists or updates a standalone custom folder game record.
+
+        ``strict=True`` re-raises write failures so the standalone
+        finalize step can fail the job instead of reporting success.
+        """
         if not self.conn or not appid:
+            if strict:
+                raise RuntimeError("app-info database unavailable (no connection)")
             return
         try:
             with self._conn_lock:
@@ -1051,7 +1075,9 @@ class DatabaseManager:
                 self.conn.commit()
                 logger.info(tr("[DBManager] Saved standalone game '{0}' ({1}) at {2}").format(game_name, appid, install_path))
         except Exception as e:
-            logger.error(tr('[DBManager] Failed to save standalone game {0}: {1}').format(appid, e))
+            logger.error(f"[DBManager] Failed to save standalone game {appid}: {e}")
+            if strict:
+                raise
 
     def get_standalone_games(self) -> Dict[str, dict]:
         """Return all registered standalone games keyed by str(appid)."""

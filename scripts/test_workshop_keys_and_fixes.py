@@ -4,11 +4,27 @@ Test suite for Steam Workshop AppKey indicators, complications, depot extractor,
 and Cached Tab CPU fix.
 """
 
+import atexit
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
+
+_WORKSHOP_TEST_ROOT = tempfile.mkdtemp(prefix="workshop-keys-env-")
+atexit.register(lambda: shutil.rmtree(_WORKSHOP_TEST_ROOT, ignore_errors=True))
+_WORKSHOP_HOME = Path(_WORKSHOP_TEST_ROOT) / "home"
+(_WORKSHOP_HOME / ".local" / "share").mkdir(parents=True, exist_ok=True)
+(_WORKSHOP_HOME / ".config").mkdir(parents=True, exist_ok=True)
+(_WORKSHOP_HOME / ".cache").mkdir(parents=True, exist_ok=True)
+os.environ["HOME"] = str(_WORKSHOP_HOME)
+os.environ["XDG_DATA_HOME"] = str(_WORKSHOP_HOME / ".local" / "share")
+os.environ["XDG_CONFIG_HOME"] = str(_WORKSHOP_HOME / ".config")
+os.environ["XDG_CACHE_HOME"] = str(_WORKSHOP_HOME / ".cache")
+os.environ.setdefault("XDG_RUNTIME_DIR", tempfile.gettempdir())
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 # Ensure src/ is on sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
@@ -216,20 +232,20 @@ class TestLibraryWidgetsBadges(unittest.TestCase):
             "depots": {"workshopdepot": "555555"},
         }
         w_pending = GameItemWidget(gd_pending_ws, "10 GB", "#a1c9fd", "#121214")
-        self.assertEqual(w_pending.status_label.text(), "AT0-M: Awaiting Hubcap Key")
+        self.assertEqual(w_pending.status_label.text(), "AT0-M: Missing Key")
         self.assertFalse(w_pending.workshop_badge.isHidden())
         self.assertEqual(w_pending.workshop_badge.text(), "No workshop key")
         self.assertIn("#FFB74D", w_pending.workshop_badge.styleSheet())
 
         # Case C: Tile Widget layout structure
         tile = GameTileWidget(gd_pending_ws, "10 GB", "#a1c9fd", "#121214")
-        self.assertEqual(tile.status_label.text(), "AT0-M: Awaiting Hubcap Key")
+        self.assertEqual(tile.status_label.text(), "AT0-M: Missing Key")
         self.assertFalse(tile.workshop_badge.isHidden())
         self.assertEqual(tile.workshop_badge.text(), "No workshop key")
 
         # Case D: Compact Widget layout structure
         compact = GameCompactWidget(gd_pending_ws, "10 GB", "#a1c9fd", "#121214")
-        self.assertEqual(compact.status_label.text(), "AT0-M: Awaiting Hubcap Key")
+        self.assertEqual(compact.status_label.text(), "AT0-M: Missing Key")
         self.assertFalse(compact.workshop_badge.isHidden())
         self.assertEqual(compact.workshop_badge.text(), "No workshop key")
 
@@ -304,57 +320,6 @@ class TestDatabaseManagerAndCachedTab(unittest.TestCase):
         self.assertFalse(tab._cancel_token.is_set())
 
 
-class TestAt0mManifestPinningConfigFirst(unittest.TestCase):
-    def test_normalize_manifest_overrides(self):
-        from core.native_steam.steam_manifest_pinning import normalize_manifest_overrides
-
-        self.assertEqual(normalize_manifest_overrides(None), {})
-        self.assertEqual(normalize_manifest_overrides({"1": "0"}), {})
-        self.assertEqual(normalize_manifest_overrides({"1": 0}), {})
-        self.assertEqual(
-            normalize_manifest_overrides(
-                {
-                    " 1 ": " 22 ",
-                    "2": {"manifest_id": "33"},
-                    "3": {"gid": 44},
-                    "4": "abc",
-                    "x": "1",
-                }
-            ),
-            {"1": "22", "2": "33", "3": "44"},
-        )
-
-    def test_explicit_overrides_are_authoritative(self):
-        import tempfile
-        from core.native_steam import steam_manifest_pinning as mp
-
-        with tempfile.TemporaryDirectory() as td:
-            acf = Path(td) / "appmanifest_99.acf"
-            acf.write_text('"AppState" {}\n', encoding="utf-8")
-            with patch.object(mp, "get_settings") as gs,                  patch.object(mp, "get_manifest_ids", return_value={}),                  patch("utils.steam_acf.find_appmanifest_path", return_value=str(acf)),                  patch("utils.steam_acf.parse_acf_file", return_value={"AppState": {"InstalledDepots": {"111": {"manifest": "999"}, "222": {"manifest": "777"}}}}),                  patch("utils.plugin_games.get_plugin_game", return_value=None),                  patch("utils.helpers.get_base_path", return_value=td):
-                gs.return_value.value.return_value = False
-                res = mp.resolve_pinned_manifests(
-                    {"pin_build": True, "manifest_overrides": {"111": "222"}}, "99"
-                )
-        self.assertEqual(res, {"111": "222"})
-
-    def test_config_pins_are_detected_and_seeded(self):
-        import tempfile
-        from core.native_steam import steam_manifest_pinning as mp
-
-        with tempfile.TemporaryDirectory() as td:
-            cfg = Path(td) / "config.yaml"
-            cfg.write_text("Plugins: yes\n", encoding="utf-8")
-            self.assertTrue(mp.set_manifest_ids(cfg, {"111": "222"}, comment="Pinned"))
-            with patch.object(mp, "get_settings") as gs,                  patch("utils.yaml_config_manager.get_user_config_path", return_value=cfg),                  patch("utils.plugin_games.get_plugin_game", return_value={"depots": ["111"]}),                  patch("utils.steam_acf.find_appmanifest_path", return_value=None),                  patch("utils.helpers.get_base_path", return_value=td):
-                gs.return_value.value.return_value = False
-                pinned = mp.is_atom_game_pinned_in_config("42", game_data={"depots": {"111": {}}})
-                res = mp.resolve_pinned_manifests({}, "42")
-        self.assertTrue(pinned)
-        self.assertEqual(res, {"111": "222"})
-        gs.return_value.setValue.assert_not_called()
-
-
 class TestDuplicateInstallDetection(unittest.TestCase):
     """Two folders, one AppID: Steam's folder is the one that answers.
 
@@ -382,7 +347,7 @@ class TestDuplicateInstallDetection(unittest.TestCase):
 
     def test_installdir_parsing(self):
         import tempfile
-        from utils.steam_install_paths import read_acf_installdir
+        from utils.steam_acf import read_acf_installdir
 
         with tempfile.TemporaryDirectory() as td:
             acf = Path(td) / "a.acf"
@@ -399,7 +364,7 @@ class TestDuplicateInstallDetection(unittest.TestCase):
 
     def test_tracked_install_is_the_acf_folder_not_the_scan_order(self):
         import tempfile
-        from utils.steam_install_paths import is_install_tracked_by_steam
+        from utils.steam_acf import is_install_tracked_by_steam
 
         with tempfile.TemporaryDirectory() as td:
             lib = self._make_library(td, "Restory", ["Restory", "ReStory Chill Electronics Repairs"])
@@ -465,7 +430,7 @@ class TestDuplicateInstallDetection(unittest.TestCase):
 
         calls = []
 
-        def fake_sync(config_path, appid, name, game_data=None):
+        def fake_sync(config_path, appid, name, game_data=None, **kwargs):
             calls.append((appid, name))
             return True
 
@@ -623,7 +588,7 @@ class TestDuplicateInstallDetection(unittest.TestCase):
 
         calls = []
 
-        def fake_sync(config_path, appid, name, game_data=None):
+        def fake_sync(config_path, appid, name, game_data=None, **kwargs):
             calls.append((appid, name, (game_data or {}).get("install_path")))
             return True
 
@@ -638,6 +603,79 @@ class TestDuplicateInstallDetection(unittest.TestCase):
             calls,
             [(self.APPID, "ReStory: Chill Electronics Repairs", "/lib/steamapps/common/Restory")],
         )
+
+
+class TestAt0mManifestPinningConfigFirst(unittest.TestCase):
+    def test_normalize_manifest_overrides(self):
+        from core.native_steam.steam_manifest_pinning import normalize_manifest_overrides
+
+        self.assertEqual(normalize_manifest_overrides(None), {})
+        self.assertEqual(normalize_manifest_overrides({"1": "0"}), {})
+        self.assertEqual(normalize_manifest_overrides({"1": 0}), {})
+        self.assertEqual(
+            normalize_manifest_overrides(
+                {
+                    " 1 ": " 22 ",
+                    "2": {"manifest_id": "33"},
+                    "3": {"gid": 44},
+                    "4": "abc",
+                    "x": "1",
+                }
+            ),
+            {"1": "22", "2": "33", "3": "44"},
+        )
+
+    def test_explicit_overrides_are_authoritative(self):
+        import tempfile
+        from core.native_steam import steam_manifest_pinning as mp
+
+        with tempfile.TemporaryDirectory() as td:
+            acf = Path(td) / "appmanifest_99.acf"
+            acf.write_text('"AppState" {}\n', encoding="utf-8")
+            with patch.object(mp, "get_settings") as gs,                  patch.object(mp, "get_manifest_ids", return_value={}),                  patch("utils.steam_acf.find_appmanifest_path", return_value=str(acf)),                  patch("utils.steam_acf.parse_acf_file", return_value={"AppState": {"InstalledDepots": {"111": {"manifest": "999"}, "222": {"manifest": "777"}}}}),                  patch("utils.plugin_games.get_plugin_game", return_value=None),                  patch("utils.helpers.get_base_path", return_value=td):
+                gs.return_value.value.return_value = False
+                res = mp.resolve_pinned_manifests(
+                    {"pin_build": True, "manifest_overrides": {"111": "222"}}, "99"
+                )
+        self.assertEqual(res, {"111": "222"})
+
+    def test_config_pins_are_detected_and_seeded(self):
+        import tempfile
+        from core.native_steam import steam_manifest_pinning as mp
+
+        with tempfile.TemporaryDirectory() as td:
+            cfg = Path(td) / "config.yaml"
+            cfg.write_text("Plugins: yes\n", encoding="utf-8")
+            self.assertTrue(mp.set_manifest_ids(cfg, {"111": "222"}, comment="Pinned"))
+            with patch.object(mp, "get_settings") as gs,                  patch("utils.yaml_config_manager.get_user_config_path", return_value=cfg),                  patch("utils.plugin_games.get_plugin_game", return_value={"depots": ["111"]}),                  patch("utils.steam_acf.find_appmanifest_path", return_value=None),                  patch("utils.helpers.get_base_path", return_value=td):
+                gs.return_value.value.return_value = False
+                pinned = mp.is_atom_game_pinned_in_config("42", game_data={"depots": {"111": {}}})
+                res = mp.resolve_pinned_manifests({}, "42")
+        self.assertTrue(pinned)
+        self.assertEqual(res, {"111": "222"})
+        gs.return_value.setValue.assert_not_called()
+
+
+    def test_latest_choice_ignores_stored_config_pins_and_overrides(self):
+        import tempfile
+        from core.native_steam import steam_manifest_pinning as mp
+
+        with tempfile.TemporaryDirectory() as td:
+            cfg = Path(td) / "config.yaml"
+            cfg.write_text("Plugins: yes\n", encoding="utf-8")
+            self.assertTrue(mp.set_manifest_ids(cfg, {"111": "222"}, comment="Pinned"))
+            with patch.object(mp, "get_settings") as gs:
+                with patch("utils.yaml_config_manager.get_user_config_path", return_value=cfg):
+                    with patch("utils.plugin_games.get_plugin_game", return_value={"depots": ["111"]}):
+                        with patch("utils.steam_acf.find_appmanifest_path", return_value=None):
+                            # QSettings still claims the game is pinned; an explicit
+                            # "latest" choice must win over every stored source.
+                            gs.return_value.value.return_value = True
+                            res = mp.resolve_pinned_manifests(
+                                {"_pin_mode": "latest", "manifest_overrides": {"111": "999"}},
+                                "42",
+                            )
+        self.assertEqual(res, {})
 
 
 if __name__ == "__main__":

@@ -3,11 +3,25 @@
 
     QT_QPA_PLATFORM=offscreen python3 scripts/test_top_bar_search.py
 """
+import atexit
 import os
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
+_TOPBAR_ROOT = tempfile.mkdtemp(prefix="top-bar-search-env-")
+atexit.register(lambda: shutil.rmtree(_TOPBAR_ROOT, ignore_errors=True))
+_TOPBAR_HOME = Path(_TOPBAR_ROOT) / "home"
+(_TOPBAR_HOME / ".local" / "share").mkdir(parents=True, exist_ok=True)
+(_TOPBAR_HOME / ".config").mkdir(parents=True, exist_ok=True)
+(_TOPBAR_HOME / ".cache").mkdir(parents=True, exist_ok=True)
+os.environ["HOME"] = str(_TOPBAR_HOME)
+os.environ["XDG_DATA_HOME"] = str(_TOPBAR_HOME / ".local" / "share")
+os.environ["XDG_CONFIG_HOME"] = str(_TOPBAR_HOME / ".config")
+os.environ["XDG_CACHE_HOME"] = str(_TOPBAR_HOME / ".cache")
+os.environ.setdefault("XDG_RUNTIME_DIR", tempfile.gettempdir())
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PyQt6.QtCore import Qt
@@ -45,7 +59,7 @@ def main():
     window.fetch_requests = []
     window.open_fetch_dialog = lambda initial_query="": window.fetch_requests.append(initial_query)
     titlebar = BottomTitleBar(window)
-    titlebar.setGeometry(0, 0, 900, 32)
+    titlebar.setGeometry(0, 0, 900, 42)
     search = titlebar.search_controller
 
     print("=== search field and dropdown belong to the main window ===")
@@ -56,7 +70,7 @@ def main():
     check(search.panel.width() == search.input.width(), "results panel width strictly matches the search bar width")
 
     print("=== results panel stays inside a bottom-docked title bar ===")
-    titlebar.setGeometry(0, window.height() - 32, window.width(), 32)
+    titlebar.setGeometry(0, window.height() - 42, window.width(), 42)
     app.processEvents()
     field_top = search.input.mapTo(window, search.input.rect().topLeft()).y()
     search._position_panel()
@@ -68,7 +82,7 @@ def main():
         search.panel.y() + search.panel.height() <= field_top,
         "results panel opens upwards above the field when there is no room below",
     )
-    titlebar.setGeometry(0, 0, 900, 32)
+    titlebar.setGeometry(0, 0, 900, 42)
     app.processEvents()
 
     print("=== API and local library entries share the existing ranking policy ===")
@@ -97,6 +111,94 @@ def main():
     item.setData(Qt.ItemDataRole.UserRole, ("10", "Local Game"))
     search._on_item_clicked(item)
     check(window.fetch_requests == ["10"], "selected AppID starts the existing fetch path")
+
+    print("=== search widgets show type pill / OS logos only from meta ===")
+    from ui.widgets.search_item_widget import SearchItemWidget, SearchTileWidget, SearchCompactWidget
+
+    base_game = SearchItemWidget(
+        "Cool Game", "10", False,
+        meta={"type": "game", "app_type": "game", "is_dlc": False, "is_demo": False},
+        parent=window,
+    )
+    check(base_game.type_lbl.text() == "" and base_game.type_lbl.isHidden(), "base game has no content-type pill")
+    check(not base_game.platform_chips, "platforms absent -> no OS logos guessed")
+    check(base_game.controller_lbl is None, "no controller chip without controller_support")
+
+    dlc_game = SearchItemWidget(
+        "Cool Game DLC Pack", "20", False,
+        meta={
+            "type": "dlc", "platforms": {"windows": True, "linux": True, "mac": False},
+            "controller_support": "full", "header_image": "h.jpg", "is_dlc": True,
+        },
+        parent=window,
+    )
+    check(dlc_game.type_lbl.text() == "DLC" and not dlc_game.type_lbl.isHidden(), "dlc meta shows the DLC pill")
+    check(set(dlc_game.platform_chips) == {"Linux", "Windows"}, "OS logos shown only for supported platforms")
+    check(dlc_game.platform_chips["Linux"].toolTip() == "Linux"
+          and dlc_game.platform_chips["Linux"].accessibleName() == "Linux", "Linux logo tooltip/accessible name")
+    check(dlc_game.platform_chips["Windows"].toolTip() == "Windows"
+          and dlc_game.platform_chips["Windows"].accessibleName() == "Windows", "Windows logo tooltip/accessible name")
+    check(all(not w.text() and w.pixmap() is not None and not w.pixmap().isNull()
+              for w in dlc_game.platform_chips.values()),
+          "platform logos are icons, not text chips")
+    check("76,175,80" in dlc_game.platform_chips["Linux"].parentWidget().styleSheet(),
+          "Linux logo sits on the green highlight pill")
+    check(dlc_game.controller_lbl is None and not hasattr(dlc_game, "controller_chip"),
+          "no Controller chip even with full controller_support")
+
+    soundtrack = SearchItemWidget("Cool Game Soundtrack", "30", False, parent=window)
+    check(soundtrack.type_lbl.text() == "Soundtrack", "title marker shows the Soundtrack pill without meta")
+
+    tile = SearchTileWidget(
+        "Cool Game Demo", "40", False,
+        meta={"type": "demo", "platforms": ["linux"], "is_demo": True},
+        parent=window,
+    )
+    check(tile.type_lbl.text() == "Demo", "tile shows the Demo pill from meta type")
+    check(set(tile.platform_chips) == {"Linux"}, "tile shows the Linux logo from meta platforms")
+    check(tile.platform_chips["Linux"].toolTip() == "Linux"
+          and not tile.platform_chips["Linux"].text(), "tile Linux logo is an icon with a tooltip")
+
+    compact_row = SearchCompactWidget(
+        "Cool Game Demo", "50", False,
+        meta={"type": "demo", "platforms": {"linux": True}, "controller_support": "full"},
+        parent=window,
+    )
+    check(compact_row.type_lbl.text() == "Demo" and not compact_row.type_lbl.isHidden(),
+          "compact widget shows a tiny type tag")
+    check(set(compact_row.platform_chips) == {"Linux"}
+          and compact_row.platform_chips["Linux"].toolTip() == "Linux"
+          and not compact_row.platform_chips["Linux"].text(),
+          "compact widget shows the tiny Linux logo (no text chip)")
+    check(compact_row.controller_lbl is None, "compact widget shows no controller chip")
+    plain_row = SearchCompactWidget("Cool Game", "10", False, parent=window)
+    check(plain_row.type_lbl.text() == "" and plain_row.type_lbl.isHidden(), "compact base game has no type tag")
+    check(not plain_row.platform_chips, "compact widget without platforms shows no OS logo")
+
+    print("=== top-bar results forward meta to the widget ===")
+    fetched = []
+    original_fetch = search._fetch_image
+    search._fetch_image = lambda widget, app_id, generation: fetched.append((widget, app_id))
+    try:
+        search._add_result(
+            {
+                "game_id": "60", "game_name": "Cool Game DLC Pack", "type": "dlc",
+                "platforms": {"linux": True}, "header_image": "https://example.test/h.jpg",
+            },
+            search.generation, 0,
+        )
+    finally:
+        search._fetch_image = original_fetch
+    top_widget = search.results.itemWidget(search.results.item(search.results.count() - 1))
+    check(top_widget is not None and top_widget.meta.get("header_image") == "https://example.test/h.jpg",
+          "top-bar widget receives the result header_image in meta")
+    check(top_widget is not None and top_widget.meta.get("type") == "dlc" and top_widget.type_lbl.text() == "DLC",
+          "top-bar widget receives type meta and shows the pill")
+    check(top_widget is not None and set(top_widget.platform_chips) == {"Linux"}
+          and top_widget.platform_chips["Linux"].toolTip() == "Linux",
+          "top-bar widget receives platform meta and shows the tiny Linux logo")
+    for w in (base_game, dlc_game, soundtrack, tile, compact_row, plain_row):
+        w.deleteLater()
 
     from utils.settings import get_settings
     settings = get_settings()

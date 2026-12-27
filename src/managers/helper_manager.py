@@ -12,6 +12,7 @@ from typing import List, Dict, Any, Optional
 from core.morrenus_api import download_manifest, get_selected_branch
 from core.tasks.process_zip_task import ProcessZipTask
 from core.tasks.download_depots_task import DownloadDepotsTask
+from core.tasks.omega_download_task import select_depot_download_task
 from managers.cli_manager import CLITaskManager
 from core.steam_helpers import get_steam_libraries
 from utils.settings import get_settings
@@ -179,8 +180,15 @@ def run_headless_helper(app_id: int, logger: logging.Logger):
     game_data["selected_depots_list"] = selected_depots
 
     # 4. Download depots
-    logger.info(tr("Initializing download task..."))
-    download_task = DownloadDepotsTask()
+    logger.info("Initializing download task...")
+    try:
+        download_task = select_depot_download_task(get_settings())
+    except RuntimeError as selection_err:
+        # Capped Omega selection with no worker (see core.download_engine):
+        # fail with the actionable remedy instead of crashing or silently
+        # falling back to unlimited DDM. No post-processing runs after this.
+        logger.error(f"Download engine selection failed: {selection_err}")
+        sys.exit(1)
     
     # Direct download logs to logger
     download_task.progress.connect(logger.info)

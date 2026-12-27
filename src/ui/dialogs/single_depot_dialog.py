@@ -15,7 +15,6 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QCheckBox,
     QFrame,
-    QButtonGroup,
     QApplication,
     QSizePolicy,
     QWidget,
@@ -31,6 +30,7 @@ from ui.dialogs.depot_selection.manifest_dump import (
     discard_keys_file,
     prepare_manifest_dump,
 )
+from ui.dialogs.depot_selection.operations import operation_label
 from utils.image_fetcher import ImageFetcher
 from utils.logger import logger
 from utils.i18n import tr
@@ -63,12 +63,18 @@ class SingleDepotSelectionDialog(QDialog):
         branches=None,
         current_build_id="",
         lock_storage=False,
+        require_proxy: bool = False,
+        manifest_targets=None,
+        operation=None,
         **kwargs,
     ):
         super().__init__(parent)
         self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Dialog)
         self._depots_enriched_signal.connect(self._on_depots_enriched)
-        self.setWindowTitle(tr("Select Depots to Download"))
+        # Contextual operation resolved before any UI is built (default Download).
+        self._operation = operation if operation is not None else kwargs.get("operation")
+        self._operation_label = operation_label(self._operation)
+        self.setWindowTitle(f"Select Depots to {self._operation_label}")
 
         self.app_id = str(app_id)
         self.game_name = game_name or "Unknown Game"
@@ -79,9 +85,24 @@ class SingleDepotSelectionDialog(QDialog):
         self.is_single_depot = True
         self.preferred_library_path = library_path
         self.lock_storage = lock_storage or kwargs.get("lock_storage", False)
+        # Immutable job policy (bool only, never a URL), established before
+        # any builder/network start below.
+        self._require_proxy = bool(require_proxy or kwargs.get("require_proxy", False))
+        from ui.dialogs.depot_selection._mixins.branch_build import (
+            _normalize_manifest_targets,
+        )
+
+        self._manifest_targets = _normalize_manifest_targets(
+            manifest_targets or kwargs.get("manifest_targets"), branch
+        )
+        # Canonical snapshot require joins the ctor flag (OR, never weaken).
+        self._require_proxy = bool(
+            self._require_proxy or (self._manifest_targets or {}).get("require_proxy")
+        )
+        self._accepted_selection = None
+        self._pending_accepted_selection = None
         self.refetched_depots = [str(d) for d in (refetched_depots or []) if str(d).strip()]
         self.selected_storage_path: Optional[str] = None
-        self._storage_overflow_combo = None
 
         if isinstance(missing_hubcap_depots, dict):
             if not missing_depots_info:
@@ -127,15 +148,30 @@ class SingleDepotSelectionDialog(QDialog):
             self.single_depot_id = self.app_id
             self.single_depot_data = {}
 
+        from ui.dialogs.depot_selection._mixins.branch_build import (
+            _capture_public_baseline,
+        )
+
+        self._baseline_public_targets = _capture_public_baseline(
+            self.depots
+            if getattr(self, "depots", None)
+            else {str(self.single_depot_id): self.single_depot_data},
+            self.app_id,
+        )
         self.branch = str(branch or "public")
         self.branches = dict(branches or {"public": {}})
+        self.branches.setdefault(self.branch, {})
         self.current_build_id = str(current_build_id or self.single_depot_data.get("buildid") or "").strip()
-        if not self.current_build_id and not self.is_bundle_stale:
+        if not self.current_build_id and not self.is_bundle_stale and not (
+            getattr(self, "_require_proxy", False)
+            and getattr(self, "_manifest_targets", None) is not None
+            and not self._manifest_targets.get("build_id")
+        ):
             self.current_build_id = self._resolve_local_buildid()
         self._selected_build_id = self.current_build_id
         if self.is_bundle_stale and not self.current_build_id:
             self._try_resolve_historical_buildid_async()
-        self._is_build_pinned = False
+        self._is_build_pinned = bool((getattr(self, "_manifest_targets", None) or {}).get("pinned"))
         self._manifest_overrides: Dict[str, str] = {}
 
         # Determine pre-checked state
@@ -189,7 +225,7 @@ class SingleDepotSelectionDialog(QDialog):
         from ui.dialog_titlebar import DialogTitleBar
         self.title_bar = DialogTitleBar(
             self,
-            title=tr("Select Depots to Download"),
+            title=f"Select Depots to {self._operation_label}",
             can_minimize=True,
             can_maximize=False,
             use_power_close=True,
@@ -449,7 +485,7 @@ class SingleDepotSelectionDialog(QDialog):
                 background-color: rgba(255, 255, 255, 0.04);
                 color: rgba(255, 255, 255, 0.85);
                 border: 1px solid rgba(255, 255, 255, 0.12);
-                border-radius: 4px;
+                border-radius: 8px;
                 padding: 4px 12px;
                 font-size: 8.5pt;
                 font-weight: 500;
@@ -458,6 +494,19 @@ class SingleDepotSelectionDialog(QDialog):
                 background-color: rgba(255, 255, 255, 0.08);
                 border-color: {self.accent_color};
                 color: #FFFFFF;
+            }}
+            QPushButton:pressed {{
+                background-color: rgba(255, 255, 255, 0.14);
+                border-color: {self.accent_color};
+                color: #FFFFFF;
+            }}
+            QPushButton:focus {{
+                border: 2px solid {self.accent_color};
+            }}
+            QPushButton:disabled {{
+                background-color: rgba(255, 255, 255, 0.03);
+                color: rgba(255, 255, 255, 0.35);
+                border: 1px solid rgba(255, 255, 255, 0.08);
             }}
         """)
         file_sel_layout.addWidget(self.select_files_button, 1)
@@ -477,30 +526,47 @@ class SingleDepotSelectionDialog(QDialog):
         from utils.color_utils import get_best_foreground_color
         btn_text_color = get_best_foreground_color(self.accent_color, dark_color="#111318", light_color="#FFFFFF")
 
-        self.ok_btn = QPushButton(tr("OK"))
+        # Button display text only: escape '&' so it renders literally
+        # (window/title-bar text above keeps the single '&').
+        _ok_text = self._operation_label.replace("&", "&&")
+        self.ok_btn = QPushButton(_ok_text)
         self.ok_btn.setObjectName("ok_button")
-        self.ok_btn.setFixedHeight(28)
-        self.ok_btn.setMinimumWidth(80)
+        self.ok_btn.setFixedHeight(30)
+        self.ok_btn.setMinimumWidth(max(80, self.ok_btn.fontMetrics().horizontalAdvance(_ok_text) + 32))
         self.ok_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.ok_btn.clicked.connect(self._on_ok_clicked)
         self.ok_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: {self.accent_color};
                 color: {btn_text_color};
-                border: none;
-                border-radius: 4px;
+                border: 1px solid {self.accent_color};
+                border-radius: 8px;
                 font-weight: bold;
-                padding: 4px 14px;
+                padding: 6px 16px;
             }}
             QPushButton:hover {{
-                background-color: #FFFFFF;
-                color: #111318;
+                background-color: {self.accent_color};
+                color: {btn_text_color};
+                border: 1px solid {btn_text_color};
+            }}
+            QPushButton:pressed {{
+                background-color: {self.accent_color};
+                color: {btn_text_color};
+                border: 1px solid {btn_text_color};
+            }}
+            QPushButton:focus {{
+                border: 2px solid {btn_text_color};
+            }}
+            QPushButton:disabled {{
+                background-color: rgba(255, 255, 255, 0.04);
+                color: rgba(255, 255, 255, 0.35);
+                border: 1px solid rgba(255, 255, 255, 0.08);
             }}
         """)
 
         cancel_btn = QPushButton(tr("Cancel"))
         cancel_btn.setObjectName("cancel_button")
-        cancel_btn.setFixedHeight(28)
+        cancel_btn.setFixedHeight(30)
         cancel_btn.setMinimumWidth(80)
         cancel_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         cancel_btn.clicked.connect(self.reject)
@@ -509,12 +575,24 @@ class SingleDepotSelectionDialog(QDialog):
                 background-color: rgba(255, 255, 255, 0.05);
                 color: rgba(255, 255, 255, 0.8);
                 border: 1px solid rgba(255, 255, 255, 0.15);
-                border-radius: 4px;
-                padding: 4px 14px;
+                border-radius: 8px;
+                padding: 6px 16px;
             }}
             QPushButton:hover {{
                 background-color: rgba(255, 255, 255, 0.1);
                 color: #FFFFFF;
+            }}
+            QPushButton:pressed {{
+                background-color: rgba(255, 255, 255, 0.16);
+                color: #FFFFFF;
+            }}
+            QPushButton:focus {{
+                border: 2px solid rgba(255, 255, 255, 0.5);
+            }}
+            QPushButton:disabled {{
+                background-color: rgba(255, 255, 255, 0.03);
+                color: rgba(255, 255, 255, 0.35);
+                border: 1px solid rgba(255, 255, 255, 0.08);
             }}
         """)
 
@@ -560,8 +638,6 @@ class SingleDepotSelectionDialog(QDialog):
         )
 
         self._storage_paths = storage_paths or []
-        self._storage_btn_group = QButtonGroup(self)
-        self._storage_btn_group.setExclusive(True)
         self._custom_storage_path = None
 
         # Locked storage display (verify / update / DLC flows over installed
@@ -588,226 +664,150 @@ class SingleDepotSelectionDialog(QDialog):
             self.selected_storage_path = _locked_target
             return
 
-        from utils.color_utils import get_best_foreground_color
-        text_hex = get_best_foreground_color(self.accent_color, dark_color="#111318", light_color="#FFFFFF")
-        btn_style = f"""
-            QPushButton {{
-                background-color: transparent;
-                color: rgba(255, 255, 255, 0.7);
-                border: 1px solid rgba(255, 255, 255, 0.15);
-                border-radius: 4px;
-                padding: 4px 8px;
-                font-size: 8.5pt;
-                font-weight: 500;
-            }}
-            QPushButton:hover {{
-                border-color: {self.accent_color};
-                color: {self.accent_color};
-            }}
-            QPushButton:checked {{
-                background-color: {self.accent_color} !important;
-                color: {text_hex} !important;
-                border: 1px solid {self.accent_color} !important;
-                font-weight: bold;
-            }}
-        """
-
-        total_storages = len(storage_paths)
-        if total_storages <= 3:
-            direct_paths = storage_paths
-            overflow_paths = []
-        else:
-            direct_paths = storage_paths[:3]
-            overflow_paths = storage_paths[3:]
-
-        # Direct expanding storage buttons
-        for i, spath in enumerate(direct_paths):
-            target = storage_targets.describe(spath)
-            # When 1 or 2 storages, display free space on button; when 3+, display clean label with info in tooltip
-            btn_text = f"{target.label} ({target.free})" if (total_storages <= 2 and target.free) else target.label
-            btn = QPushButton(btn_text)
-            btn.setFixedHeight(28)
-            btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-            btn.setCheckable(True)
-            btn.setToolTip(target.tooltip)
-            btn.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn.setStyleSheet(btn_style)
-
-            def _make_handler(target_path):
-                def _handler():
-                    self.selected_storage_path = target_path
-                    if hasattr(self, "_custom_storage_btn") and self._custom_storage_btn:
-                        self._custom_storage_btn.setChecked(False)
-                    if self._storage_overflow_combo:
-                        self._storage_overflow_combo.blockSignals(True)
-                        self._storage_overflow_combo.setCurrentIndex(0)
-                        self._storage_overflow_combo.blockSignals(False)
-                        self._set_overflow_combo_active(False)
-                    logger.info(tr('[SingleDepot] Storage library selected: {0}').format(target_path))
-                return _handler
-
-            btn.clicked.connect(_make_handler(spath))
-            self._storage_btn_group.addButton(btn, i)
+        if self.lock_storage:
+            btn = QPushButton("Install location unavailable")
+            btn.setEnabled(False)
             layout.addWidget(btn, 1)
+            return
 
-        # Dropdown combo box for 4+ storages
-        if overflow_paths:
-            combo = ModernComboBox()
-            combo.setFixedHeight(28)
-            combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-            combo.setCursor(Qt.CursorShape.PointingHandCursor)
-            combo.addItem(tr('More...'), None)
+        from ui.widgets.modern_dropdown import ModernComboBox
+        from core.steam_helpers import is_path_in_steam_library
 
-            for spath in overflow_paths:
-                target = storage_targets.describe(spath)
-                item_text = f"{target.label} ({target.free})" if target.free else target.label
-                combo.addItem(item_text, spath)
+        combo = ModernComboBox()
+        combo.setFixedHeight(30)
+        combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        combo.setCursor(Qt.CursorShape.PointingHandCursor)
 
-            def _on_overflow_selected(index):
-                if index <= 0:
-                    return
-                target_path = combo.itemData(index)
-                if target_path:
-                    self.selected_storage_path = target_path
-                    if hasattr(self, "_custom_storage_btn") and self._custom_storage_btn:
-                        self._custom_storage_btn.setChecked(False)
-                    self._storage_btn_group.setExclusive(False)
-                    for b in self._storage_btn_group.buttons():
-                        b.setChecked(False)
-                    self._storage_btn_group.setExclusive(True)
-                    self._set_overflow_combo_active(True)
-                    logger.info(tr('[SingleDepot] Storage library selected via dropdown: {0}').format(target_path))
+        for spath in storage_paths:
+            target = storage_targets.describe(spath)
+            label = target.label or str(spath)
+            sub = f"{target.free} free · {spath}" if target.free else str(spath)
+            combo.add_item(label, spath, subtitle=sub)
+            combo.setItemData(combo.count() - 1, target.tooltip or sub, Qt.ItemDataRole.ToolTipRole)
 
-            combo.currentIndexChanged.connect(_on_overflow_selected)
-            self._storage_overflow_combo = combo
-            layout.addWidget(combo, 1)
-
-        # Custom directory selection button
-        self._custom_storage_btn = QPushButton(tr('Custom...'))
-        self._custom_storage_btn.setCheckable(True)
-        self._custom_storage_btn.setFixedHeight(28)
-        self._custom_storage_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self._custom_storage_btn.setToolTip(tr("Select a custom directory or external drive"))
-        self._custom_storage_btn.setStyleSheet(btn_style)
-        self.selected_is_standalone = False
-
-        def _on_custom_clicked():
-            from ui.dialogs.themed_file_dialog import ThemedFileDialog
-            from ui.dialogs.themed_message_box import ThemedMessageBox
-            from utils.paths import is_valid_download_directory
-            from core.steam_helpers import is_path_in_steam_library
-
-            chosen_dir = ThemedFileDialog.getExistingDirectory(self, tr("Select Installation Directory / Steam Library"))
-            if not chosen_dir:
-                if self._custom_storage_path and self.selected_storage_path == self._custom_storage_path:
-                    self._custom_storage_btn.setChecked(True)
-                else:
-                    self._custom_storage_btn.setChecked(False)
-                    if self.selected_storage_path in direct_paths:
-                        idx = direct_paths.index(self.selected_storage_path)
-                        b = self._storage_btn_group.button(idx)
-                        if b:
-                            b.setChecked(True)
-                return
-
-            real_p = os.path.realpath(os.path.expanduser(chosen_dir))
-            if not is_valid_download_directory(real_p):
-                ThemedMessageBox.warning(
-                    self,
-                    tr("Invalid Location"),
-                    tr("System temporary directories (/tmp, AppImage mounts, etc.) cannot be used as a download location."),
-                )
-                self._custom_storage_btn.setChecked(bool(self._custom_storage_path and self.selected_storage_path == self._custom_storage_path))
-                return
-
-            self._custom_storage_path = real_p
-            self.selected_storage_path = real_p
-            is_in_steam = is_path_in_steam_library(real_p)
-            self.selected_is_standalone = not is_in_steam
-
-            if is_in_steam:
-                target = storage_targets.describe(real_p)
-                btn_text = f"{target.label} ({target.free})" if target.free else target.label
-                self._custom_storage_btn.setToolTip(target.tooltip)
-            else:
-                folder_name = os.path.basename(real_p) or "Folder"
-                btn_text = f"{folder_name} (Standalone)"
-                self._custom_storage_btn.setToolTip(tr('Standalone custom folder: {0}').format(real_p,))
-
-            self._custom_storage_btn.setText(btn_text)
-            self._custom_storage_btn.setChecked(True)
-
-            self._storage_btn_group.setExclusive(False)
-            for b in self._storage_btn_group.buttons():
-                b.setChecked(False)
-            self._storage_btn_group.setExclusive(True)
-
-            if self._storage_overflow_combo:
-                self._storage_overflow_combo.blockSignals(True)
-                self._storage_overflow_combo.setCurrentIndex(0)
-                self._storage_overflow_combo.blockSignals(False)
-                self._set_overflow_combo_active(False)
-
-            logger.info(tr('[SingleDepot] Custom storage library selected: {0}').format(real_p))
-
-        self._custom_storage_btn.clicked.connect(_on_custom_clicked)
-        layout.addWidget(self._custom_storage_btn, 1)
-
-        self.remember_storage_chk = QCheckBox(tr("Remember choice"))
-        self.remember_storage_chk.setChecked(False)
-        self.remember_storage_chk.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.remember_storage_chk.setToolTip(tr("Use this library from now on without asking.\nChange it in Settings -> Downloads."))
-        self.remember_storage_chk.setStyleSheet("""
-            QCheckBox {
-                font-size: 8pt;
-                color: rgba(255, 255, 255, 0.7);
-                spacing: 5px;
-                border: none;
-                background: transparent;
-            }
-            QCheckBox:focus {
-                border: none;
-                outline: none;
-            }
-        """)
-        layout.addWidget(self.remember_storage_chk)
-
-        # Pre-select priority: preferred -> default -> first
         default_target = storage_targets.preselect(
             storage_paths, self.preferred_library_path, def_dir
         )
-
         self.selected_storage_path = default_target
-        if default_target in direct_paths:
-            idx = direct_paths.index(default_target)
-            btn = self._storage_btn_group.button(idx)
-            if btn:
-                btn.setChecked(True)
-            if self._storage_overflow_combo:
-                self._set_overflow_combo_active(False)
-        elif self._storage_overflow_combo and default_target in overflow_paths:
-            c_idx = self._storage_overflow_combo.findData(default_target)
-            if c_idx > 0:
-                self._storage_overflow_combo.blockSignals(True)
-                self._storage_overflow_combo.setCurrentIndex(c_idx)
-                self._storage_overflow_combo.blockSignals(False)
-                self._set_overflow_combo_active(True)
-        elif default_target and getattr(self, "_custom_storage_btn", None):
-            self._custom_storage_path = default_target
-            target = storage_targets.describe(default_target)
-            btn_text = f"{target.label} ({target.free})" if target.free else target.label
-            self._custom_storage_btn.setText(btn_text)
-            self._custom_storage_btn.setToolTip(target.tooltip)
-            self._custom_storage_btn.setChecked(True)
 
-    def _set_overflow_combo_active(self, active: bool) -> None:
-        if not self._storage_overflow_combo:
-            return
-        self._storage_overflow_combo.setProperty("active", "true" if active else "false")
-        self._storage_overflow_combo.style().unpolish(self._storage_overflow_combo)
-        self._storage_overflow_combo.style().polish(self._storage_overflow_combo)
+        if default_target and default_target not in storage_paths:
+            self._custom_storage_path = default_target
+            is_in_steam = is_path_in_steam_library(default_target)
+            self.selected_is_standalone = not is_in_steam
+            if is_in_steam:
+                target = storage_targets.describe(default_target)
+                c_label = target.label or str(default_target)
+                c_sub = f"{target.free} free · {default_target}" if target.free else str(default_target)
+            else:
+                c_label = f"{os.path.basename(default_target) or 'Folder'} (Standalone)"
+                c_sub = str(default_target)
+            combo.add_item(c_label, default_target, subtitle=c_sub)
+            combo.setItemData(combo.count() - 1, c_sub, Qt.ItemDataRole.ToolTipRole)
+        else:
+            self.selected_is_standalone = bool(
+                default_target and not is_path_in_steam_library(default_target)
+            )
+
+        combo.add_item(
+            "Custom folder...",
+            "__custom__",
+            subtitle="Select a custom directory or external drive",
+        )
+
+        sel_idx = combo.findData(default_target) if default_target else 0
+        if sel_idx < 0:
+            sel_idx = 0
+        combo.setCurrentIndex(sel_idx)
+        self._prev_storage_idx = sel_idx
+        self._storage_combo = combo
+
+        def _on_storage_changed(index: int) -> None:
+            data = combo.itemData(index)
+            if data == "__custom__":
+                from ui.dialogs.themed_file_dialog import ThemedFileDialog
+                from ui.dialogs.themed_message_box import ThemedMessageBox
+                from utils.paths import is_valid_download_directory
+
+                chosen_dir = ThemedFileDialog.getExistingDirectory(
+                    self, "Select Installation Directory / Steam Library"
+                )
+                if not chosen_dir:
+                    combo.blockSignals(True)
+                    combo.setCurrentIndex(self._prev_storage_idx)
+                    combo.blockSignals(False)
+                    return
+
+                real_p = os.path.realpath(os.path.expanduser(chosen_dir))
+                if not is_valid_download_directory(real_p):
+                    ThemedMessageBox.warning(
+                        self,
+                        "Invalid Location",
+                        "System temporary directories (/tmp, AppImage mounts, etc.) cannot be used as a download location.",
+                    )
+                    combo.blockSignals(True)
+                    combo.setCurrentIndex(self._prev_storage_idx)
+                    combo.blockSignals(False)
+                    return
+
+                self._custom_storage_path = real_p
+                self.selected_storage_path = real_p
+                is_in_steam = is_path_in_steam_library(real_p)
+                self.selected_is_standalone = not is_in_steam
+
+                if is_in_steam:
+                    target = storage_targets.describe(real_p)
+                    c_label = target.label or str(real_p)
+                    c_sub = f"{target.free} free · {real_p}" if target.free else str(real_p)
+                    c_tip = target.tooltip or c_sub
+                else:
+                    folder_name = os.path.basename(real_p) or "Folder"
+                    c_label = f"{folder_name} (Standalone)"
+                    c_sub = real_p
+                    c_tip = f"Standalone custom folder: {real_p}"
+
+                combo.blockSignals(True)
+                existing_idx = combo.findData(real_p)
+                if existing_idx >= 0:
+                    combo.setCurrentIndex(existing_idx)
+                    self._prev_storage_idx = existing_idx
+                else:
+                    custom_sentinel_idx = combo.findData("__custom__")
+                    insert_at = custom_sentinel_idx if custom_sentinel_idx >= 0 else combo.count()
+                    combo.insertItem(insert_at, c_label, real_p)
+                    combo.setItemSubtitle(insert_at, c_sub)
+                    combo.setItemData(insert_at, c_tip, Qt.ItemDataRole.ToolTipRole)
+                    combo.setCurrentIndex(insert_at)
+                    self._prev_storage_idx = insert_at
+                combo.blockSignals(False)
+                logger.info(f"[SingleDepot] Custom storage library selected: {real_p}")
+                return
+
+            if data:
+                self.selected_storage_path = data
+                self.selected_is_standalone = not is_path_in_steam_library(data)
+                self._prev_storage_idx = index
+                logger.info(f"[SingleDepot] Storage library selected: {data}")
+
+        combo.currentIndexChanged.connect(_on_storage_changed)
+        layout.addWidget(combo, 1)
 
     def _fetch_header_image(self, app_id):
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if getattr(self, "_require_proxy", False) or is_category_masked(
+            Category.THIRD_PARTY, settings=getattr(self, "_settings", None)
+        ):
+            self.fetcher = None
+            self._current_app_id = app_id
+            try:
+                cached = ImageFetcher.get_cached_image_bytes(app_id)
+            except Exception:
+                cached = None
+            if cached:
+                self._on_image_fetched(cached)
+            else:
+                self._show_no_image()
+            return
         self._current_app_id = app_id
         url = ImageFetcher.get_header_image_url(app_id)
         self.fetcher = ImageFetcher(url, ephemeral=True)
@@ -846,6 +846,19 @@ class SingleDepotSelectionDialog(QDialog):
             pass
 
     def _on_select_files_clicked(self):
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if getattr(self, "_require_proxy", False) or is_category_masked(
+            Category.CDN, settings=getattr(self, "_settings", None)
+        ):
+            ThemedMessageBox.warning(
+                self,
+                "Browse Files Unavailable",
+                "Browsing depot files requires a network manifest listing, "
+                "which is unavailable under this job's required Stealth "
+                "route. Continue without custom file selection.",
+            )
+            return
         if not self.depot_checkbox.isChecked():
             ThemedMessageBox.warning(self, tr("Warning"), tr("Please check the depot first before selecting files."))
             return
@@ -896,6 +909,16 @@ class SingleDepotSelectionDialog(QDialog):
     def _start_enrichment_async(self):
         from utils.task_runner import TaskRunner
         from core.steam_api import get_depot_info_from_api
+        from utils.kuroko.categories import Category, is_category_masked
+
+        # Snapshot category masks on the main thread before the worker
+        # starts; each network leg below is guarded by its snapshot bool.
+        _mask_live_api = is_category_masked(
+            Category.LIVE_API, settings=getattr(self, "_settings", None)
+        )
+        _mask_third_party = is_category_masked(
+            Category.THIRD_PARTY, settings=getattr(self, "_settings", None)
+        )
 
         try:
             app_id_int = int(self.app_id)
@@ -916,23 +939,28 @@ class SingleDepotSelectionDialog(QDialog):
             except Exception:
                 pass
 
+            if _mask_live_api and _mask_third_party:
+                return {}
+
             # 2. Query via steam_api (PICS / SteamCMD)
-            try:
-                info = get_depot_info_from_api(app_id_int)
-                if info and isinstance(info, dict) and info.get("depots"):
-                    return info["depots"]
-            except Exception as e:
-                logger.debug(tr('[SingleDepot] API enrichment error: {0}').format(e))
+            if not _mask_live_api:
+                try:
+                    info = get_depot_info_from_api(app_id_int)
+                    if info and isinstance(info, dict) and info.get("depots"):
+                        return info["depots"]
+                except Exception as e:
+                    logger.debug(f"[SingleDepot] API enrichment error: {e}")
 
             # 3. Fallback to SteamDB scraper (via Fast-Path race or Byparr)
-            try:
-                from core.steamdb_scraper import SteamDBScraper
-                scraper = SteamDBScraper()
-                depots_info = scraper.get_app_depots(str(self.app_id))
-                if depots_info:
-                    return depots_info
-            except Exception:
-                pass
+            if not _mask_third_party:
+                try:
+                    from core.steamdb_scraper import SteamDBScraper
+                    scraper = SteamDBScraper()
+                    depots_info = scraper.get_app_depots(str(self.app_id))
+                    if depots_info:
+                        return depots_info
+                except Exception:
+                    pass
             return {}
 
         def _on_done(enriched):
@@ -972,8 +1000,61 @@ class SingleDepotSelectionDialog(QDialog):
         if not self.depot_checkbox.isChecked():
             ThemedMessageBox.warning(self, tr("No Depots Selected"), tr("Please select the depot to proceed with download."))
             return
+        if getattr(self, "_require_proxy", False):
+            from ui.dialogs.depot_selection._mixins.branch_build import (
+                _validated_final_targets,
+            )
+
+            _source = self.depots if getattr(self, "depots", None) else {
+                str(getattr(self, "single_depot_id", "")): getattr(self, "single_depot_data", {})
+            }
+            _branch_now = getattr(self, "branch", "public") or "public"
+            _job = getattr(self, "_manifest_targets", None) or {}
+            _final, _invalid = _validated_final_targets(
+                _source, _branch_now, self.app_id, self.get_selected_depots(),
+                job_targets=_job.get("targets"), job_branch=_job.get("branch"),
+                existing_overrides=getattr(self, "_manifest_overrides", None),
+                recovered=getattr(self, "_recovered_depots_map", None),
+                baseline_public=getattr(self, "_baseline_public_targets", None),
+                job_build_id=_job.get("build_id"),
+                accepted_build_id=self.get_selected_build(),
+                authoritative=getattr(self, "_manifest_targets", None) is not None,
+            )
+            if _invalid:
+                ThemedMessageBox.warning(
+                    self,
+                    "Branch Manifests Unavailable",
+                    f"Depot(s) {', '.join(_invalid)} have no usable manifest "
+                    f"for branch '{_branch_now}' under this job's required "
+                    "Stealth route. Deselect them to continue.",
+                )
+                return
+            try:
+                from utils.download_selection import freeze_accepted_selection
+
+                self._pending_accepted_selection = freeze_accepted_selection(
+                    branch=_branch_now,
+                    targets=_final,
+                    build_id=self.get_selected_build(),
+                    pinned=self.is_build_pinned(),
+                    require_proxy=True,
+                )
+            except ValueError:
+                ThemedMessageBox.warning(
+                    self,
+                    "Build Identity Unavailable",
+                    "The build ID for the selected branch is not known "
+                    "locally, so this selection cannot be stamped under "
+                    "the required Stealth route. Choose a branch with a "
+                    "known build ID.",
+                )
+                return
+            self._manifest_overrides = dict(_final)
         if self.show_storage and not self.selected_storage_path:
-            ThemedMessageBox.warning(self, tr("No Storage Selected"), tr("Please select a storage location before proceeding."))
+            if self.lock_storage:
+                ThemedMessageBox.warning(self, "Install Location Unavailable", "Could not determine the existing install location. Refresh the library and try again.")
+            else:
+                ThemedMessageBox.warning(self, "No Storage Selected", "Please select a storage location before proceeding.")
             return
         if self.selected_storage_path:
             try:
@@ -988,12 +1069,15 @@ class SingleDepotSelectionDialog(QDialog):
                 from utils.library_choice import remember_library
 
                 remember_library(chosen, self._settings)
-                logger.info(tr('[SingleDepot] Remembered default storage library: {0}').format(chosen))
+                logger.info(f"[SingleDepot] Remembered default storage library: {chosen}")
+        _pending = getattr(self, "_pending_accepted_selection", None)
+        if isinstance(_pending, dict):
+            self._accepted_selection = {**_pending, "targets": dict(_pending.get("targets") or {})}
         self.accept()
 
     def should_remember_storage(self) -> bool:
-        """Whether the user checked the 'Remember choice' toggle for storage."""
-        return bool(getattr(self, "remember_storage_chk", None) and self.remember_storage_chk.isChecked())
+        """Legacy hook kept for callers; storage choice is configured in Settings -> Downloads."""
+        return False
 
     def is_standalone_storage_selected(self) -> bool:
         """Whether the user selected a standalone custom folder."""
@@ -1031,29 +1115,12 @@ class SingleDepotSelectionDialog(QDialog):
         if not aid or aid in ("0", "N/A", "unknown"):
             return ""
         try:
-            from core.steam_helpers import get_steam_libraries
-            from pathlib import Path
-            import re
-            for lib in get_steam_libraries():
-                acf_path = Path(lib) / "steamapps" / f"appmanifest_{aid}.acf"
-                if acf_path.is_file():
-                    with open(acf_path, "r", encoding="utf-8", errors="ignore") as f:
-                        content = f.read()
-                    m = re.search(r'"buildid"\s+"([^"]+)"', content)
-                    if m and m.group(1).strip() and m.group(1).strip() != "0":
-                        return m.group(1).strip()
-        except Exception:
-            pass
-
-        try:
+            from utils.build_identity import resolve_installed_build
             from utils.settings import get_settings
-            s = get_settings()
-            stored = str(s.value(f"installed_buildid/{aid}", "")).strip()
-            if stored and stored.isdigit() and stored != "0":
-                return stored
+
+            return resolve_installed_build(aid, prefer="acf", settings=get_settings()).build_id
         except Exception:
-            pass
-        return ""
+            return ""
 
     def _try_resolve_historical_buildid_async(self):
         """If bundle is stale and build ID is unknown, check SteamDB cache in background."""
@@ -1110,6 +1177,12 @@ class SingleDepotSelectionDialog(QDialog):
     def get_selected_build(self) -> Optional[str]:
         return getattr(self, "_selected_build_id", None) or self.current_build_id
 
+    def get_accepted_selection(self):
+        snap = getattr(self, "_accepted_selection", None)
+        if not isinstance(snap, dict):
+            return None
+        return {**snap, "targets": dict(snap.get("targets") or {})}
+
     def is_build_pinned(self) -> bool:
         return getattr(self, "_is_build_pinned", False)
 
@@ -1119,16 +1192,74 @@ class SingleDepotSelectionDialog(QDialog):
     def _on_branch_changed(self, new_branch: str):
         if not new_branch:
             return
+        _validated_targets = None
+        if getattr(self, "_require_proxy", False):
+            from ui.dialogs.depot_selection._mixins.branch_build import (
+                _usable_uint64,
+                _validated_branch_targets,
+            )
+
+            _local_source = self.depots if getattr(self, "depots", None) else {
+                str(getattr(self, "single_depot_id", "")): getattr(self, "single_depot_data", {})
+            }
+            try:
+                _checked_now = self.get_selected_depots()
+            except Exception:
+                _checked_now = list(_local_source.keys())
+            # All-available validated map (legacy loop semantics): checked
+            # depots must be covered; the map itself is applied below.
+            _validated_targets, _all_invalid = _validated_branch_targets(
+                _local_source, new_branch, self.app_id, None,
+                baseline_public=getattr(self, "_baseline_public_targets", None),
+            )
+            _invalid_targets = [
+                str(d) for d in _checked_now if str(d) not in _validated_targets
+            ]
+            _branch_info = (getattr(self, "branches", {}) or {}).get(new_branch)
+            _known_bid = _branch_info.get("buildid") if isinstance(_branch_info, dict) else None
+            _snap_now = getattr(self, "_manifest_targets", None) or {}
+            if _snap_now.get("branch") == new_branch and _usable_uint64(_snap_now.get("build_id")):
+                _known_bid = _snap_now.get("build_id")
+            _bid_known = _usable_uint64(_known_bid)
+            if _invalid_targets or not _bid_known:
+                if hasattr(self, "branch_combo") and self.branch_combo is not None:
+                    _prev_branch = getattr(self, "branch", "public") or "public"
+                    self.branch_combo.blockSignals(True)
+                    try:
+                        _idx = self.branch_combo.findText(_prev_branch)
+                        if _idx >= 0:
+                            self.branch_combo.setCurrentIndex(_idx)
+                    finally:
+                        self.branch_combo.blockSignals(False)
+                if _invalid_targets:
+                    _refusal_text = (
+                        f"Depot(s) {', '.join(_invalid_targets)} have no usable "
+                        f"manifest for branch '{new_branch}', and the live lookup "
+                        "is unavailable under this job's required Stealth route. "
+                        f"Staying on branch '{getattr(self, 'branch', 'public')}'."
+                    )
+                else:
+                    _refusal_text = (
+                        f"The build ID for branch '{new_branch}' is not known "
+                        "locally, so it cannot be presented as that branch's "
+                        "build under this job's required Stealth route. "
+                        f"Staying on branch '{getattr(self, 'branch', 'public')}'."
+                    )
+                ThemedMessageBox.warning(self, "Branch Change Unavailable", _refusal_text)
+                return
         self.branch = new_branch
         b_info = self.branches.get(new_branch)
         new_bid = ""
         if isinstance(b_info, dict) and b_info.get("buildid"):
             new_bid = str(b_info["buildid"]).strip()
-            if new_bid:
-                self.current_build_id = new_bid
-                self._selected_build_id = new_bid
-                if hasattr(self, "builds_btn") and self.builds_btn is not None:
-                    self.builds_btn.setText(tr('Build: {0}').format(new_bid,))
+        _snap_now = getattr(self, "_manifest_targets", None) or {}
+        if _snap_now.get("branch") == new_branch and _usable_uint64(_snap_now.get("build_id")):
+            new_bid = str(_snap_now.get("build_id"))
+        if new_bid:
+            self.current_build_id = new_bid
+            self._selected_build_id = new_bid
+            if hasattr(self, "builds_btn") and self.builds_btn is not None:
+                self.builds_btn.setText(f"Build: {new_bid}")
 
         self._is_build_pinned = (new_branch != "public")
         if hasattr(self, "builds_btn") and self.builds_btn is not None:
@@ -1142,7 +1273,16 @@ class SingleDepotSelectionDialog(QDialog):
         has_branch_manifests = any(
             isinstance(d, dict) and "manifests" in d for d in depots_source.values()
         )
-        if not has_branch_manifests and self.app_id:
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if (
+            not has_branch_manifests
+            and self.app_id
+            and not getattr(self, "_require_proxy", False)
+            and not is_category_masked(
+                Category.LIVE_API, settings=getattr(self, "_settings", None)
+            )
+        ):
             try:
                 from core.steam_api import get_depot_info_from_api
                 pics_info = get_depot_info_from_api(self.app_id)
@@ -1153,7 +1293,15 @@ class SingleDepotSelectionDialog(QDialog):
             except Exception as e:
                 logger.debug(tr('[SingleDepot] Could not fetch PICS depot info for branch manifests: {0}').format(e))
 
-        if new_branch != "public":
+        if _validated_targets is not None:
+            for did, gid in _validated_targets.items():
+                self._manifest_overrides[str(did)] = gid
+                if str(did) == str(self.single_depot_id):
+                    self.single_depot_data["manifest_id"] = gid
+                if str(did) in self.depots and isinstance(self.depots[str(did)], dict):
+                    self.depots[str(did)]["manifest_id"] = gid
+            logger.info(f"[SingleDepot] Branch '{new_branch}' (Build {new_bid}) manifest overrides: {self._manifest_overrides}")
+        elif new_branch != "public":
             for did, d_info in depots_source.items():
                 if str(did) == str(self.app_id) and len(depots_source) > 1:
                     continue
@@ -1251,6 +1399,19 @@ class SingleDepotSelectionDialog(QDialog):
                         logger.info(tr('[SingleDepot] Overrode depot {0} manifest to {1} for build {2}').format(did, mid, selected_bid))
 
     def _on_builds_clicked(self):
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if is_category_masked(
+            Category.THIRD_PARTY, settings=getattr(self, "_settings", None)
+        ):
+            ThemedMessageBox.warning(
+                self,
+                "Browse Builds Unavailable",
+                "Browsing historical builds requires network lookups that "
+                "cannot honor this job's required Stealth route. Staying on "
+                "the current build.",
+            )
+            return
         active_bid = getattr(self, "_selected_build_id", None) or self.current_build_id
 
         from ui.dialogs.build_selection_dialog import BuildSelectionDialog
@@ -1285,14 +1446,18 @@ class SingleDepotSelectionDialog(QDialog):
                 QPushButton {{
                     background-color: {self.accent_color};
                     color: {btn_text_color};
-                    border: none;
-                    border-radius: 4px;
+                    border: 1px solid {self.accent_color};
+                    border-radius: 8px;
                     font-weight: bold;
-                    padding: 4px 14px;
+                    padding: 6px 16px;
                 }}
                 QPushButton:hover {{
-                    background-color: #FFFFFF;
-                    color: #111318;
+                    background-color: {self.accent_color};
+                    color: {btn_text_color};
+                    border: 1px solid {btn_text_color};
+                }}
+                QPushButton:focus {{
+                    border: 2px solid {btn_text_color};
                 }}
             """)
 
@@ -1311,7 +1476,7 @@ class SingleDepotSelectionDialog(QDialog):
                     background-color: rgba(255, 255, 255, 0.04);
                     color: rgba(255, 255, 255, 0.85);
                     border: 1px solid rgba({ar}, {ag}, {ab}, 0.30);
-                    border-radius: 4px;
+                    border-radius: 8px;
                     padding: 4px 12px;
                     font-size: 8.5pt;
                     font-weight: 500;
@@ -1338,34 +1503,6 @@ class SingleDepotSelectionDialog(QDialog):
         if hasattr(self, "_locked_storage_btn") and self._locked_storage_btn:
             from ui.dialogs.storage_lock import style_locked_storage_button
             style_locked_storage_button(self._locked_storage_btn, self.accent_color)
-        elif hasattr(self, "_storage_btn_group") and self._storage_btn_group:
-            from utils.color_utils import get_best_foreground_color
-            text_hex = get_best_foreground_color(self.accent_color, dark_color="#111318", light_color="#FFFFFF")
-            btn_style = f"""
-                QPushButton {{
-                    background-color: transparent;
-                    color: rgba(255, 255, 255, 0.7);
-                    border: 1px solid rgba(255, 255, 255, 0.15);
-                    border-radius: 4px;
-                    padding: 4px 8px;
-                    font-size: 8.5pt;
-                    font-weight: 500;
-                }}
-                QPushButton:hover {{
-                    border-color: {self.accent_color};
-                    color: {self.accent_color};
-                }}
-                QPushButton:checked {{
-                    background-color: {self.accent_color} !important;
-                    color: {text_hex} !important;
-                    border: 1px solid {self.accent_color} !important;
-                    font-weight: bold;
-                }}
-            """
-            for btn in self._storage_btn_group.buttons():
-                btn.setStyleSheet(btn_style)
-            if hasattr(self, "_custom_storage_btn") and self._custom_storage_btn:
-                self._custom_storage_btn.setStyleSheet(btn_style)
 
         self.update()
 

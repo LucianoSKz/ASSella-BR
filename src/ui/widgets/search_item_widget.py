@@ -1,7 +1,7 @@
 import logging
 
 from PyQt6.QtCore import Qt, QSize
-from PyQt6.QtGui import QPixmap
+from PyQt6.QtGui import QColor, QPixmap
 from PyQt6.QtWidgets import (
     QWidget,
     QHBoxLayout,
@@ -13,16 +13,183 @@ from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 
+_TYPE_PILL_COLORS = {
+    "DLC": ("#E1BEE7", "rgba(156, 39, 176, 0.28)", "rgba(225, 190, 231, 0.45)"),
+    "Demo": ("#A5D6A7", "rgba(76, 175, 80, 0.22)", "rgba(165, 214, 167, 0.40)"),
+    "Soundtrack": ("#FFE082", "rgba(255, 193, 7, 0.18)", "rgba(255, 224, 130, 0.38)"),
+    "Tool": ("#90CAF9", "rgba(30, 136, 229, 0.20)", "rgba(144, 202, 249, 0.40)"),
+    "Mod": ("#F48FB1", "rgba(216, 27, 96, 0.22)", "rgba(244, 143, 177, 0.42)"),
+}
+
+
+def _make_type_pill(label: str, *, font_size: str = "9px") -> QLabel:
+    color, bg, border = _TYPE_PILL_COLORS.get(
+        label, ("#FFFFFF", "rgba(255,255,255,0.10)", "rgba(255,255,255,0.25)")
+    )
+    lbl = QLabel(label)
+    lbl.setStyleSheet(
+        f"font-size: {font_size}; font-weight: bold; color: {color}; "
+        f"background-color: {bg}; border: 1px solid {border}; "
+        f"border-radius: 4px; padding: 1px 6px;"
+    )
+    lbl.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+    return lbl
+
+
+# (label, meta keys, oslist token for get_os_icon, base tint before canvas contrast)
+_OS_PLATFORMS = (
+    ("Linux", ("linux",), "linux", "#A5D6A7"),
+    ("Windows", ("windows", "win"), "windows", "#90CAF9"),
+    ("macOS", ("mac", "macos", "osx"), "macos", "#ECEFF1"),
+)
+
+
+def _platform_labels(meta) -> list:
+    """(label, oslist_token, base_tint) for platforms present in meta (never guessed)."""
+    platforms = (meta or {}).get("platforms") if isinstance(meta, dict) else None
+    if not platforms:
+        return []
+    if isinstance(platforms, dict):
+        names = {str(k).strip().lower() for k, v in platforms.items() if v}
+    elif isinstance(platforms, (list, tuple, set)):
+        names = {str(p).strip().lower() for p in platforms if p}
+    elif isinstance(platforms, str):
+        names = {p.strip().lower() for p in platforms.replace(",", " ").split() if p.strip()}
+    else:
+        return []
+    return [
+        (label, token, tint)
+        for label, keys, token, tint in _OS_PLATFORMS
+        if any(k in names for k in keys)
+    ]
+
+
+def _canvas_color(widget) -> QColor:
+    """Background the OS logos sit on: nearest ancestor/setting, else palette."""
+    node = widget
+    while node is not None:
+        bg = getattr(node, "background_color", None)
+        if bg:
+            color = QColor(str(bg))
+            if color.isValid():
+                return color
+        node = node.parentWidget() if hasattr(node, "parentWidget") else None
+    try:
+        from utils.settings import get_settings
+
+        settings = get_settings()
+        value = settings.value("background_color", "#111318") if settings else None
+        color = QColor(str(value or "#111318"))
+        if color.isValid():
+            return color
+    except Exception as e:
+        logger.debug(f"[SearchWidget] Could not read canvas color from settings: {e}")
+    try:
+        from PyQt6.QtGui import QPalette
+
+        return widget.palette().color(QPalette.ColorRole.Window)
+    except Exception as e:
+        logger.debug(f"[SearchWidget] Could not read canvas palette color: {e}")
+        return QColor("#111318")
+
+
+def _make_os_logo(owner, label: str, oslist_token: str, base_tint: str):
+    """14x14 tinted OS logo QLabel (HiDPI-sized), or None when no logo exists."""
+    try:
+        from ui.theme import _readable_on
+        from utils.depot_tag_helpers import get_os_icon
+
+        tint = _readable_on(QColor(base_tint), _canvas_color(owner), 3.0)
+        icon = get_os_icon(oslist_token, tint_color=tint)
+        if icon is None:
+            return None
+        dpr = max(1.0, float(owner.devicePixelRatioF())) if owner is not None else 1.0
+        pixmap = icon.pixmap(int(round(14 * dpr)), int(round(14 * dpr)))
+        if pixmap.isNull():
+            return None
+        pixmap.setDevicePixelRatio(dpr)
+        lbl = QLabel()
+        lbl.setPixmap(pixmap)
+        lbl.setFixedSize(14, 14)
+        lbl.setToolTip(label)
+        lbl.setAccessibleName(label)
+        lbl.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+        return lbl
+    except Exception as e:
+        logger.debug(f"[SearchWidgets] OS logo for {label} unavailable: {e}")
+        return None
+
+
+def _content_type_label(name: str, meta):
+    from utils.search_ranking import classify_content_type
+
+    return classify_content_type(meta or {}, name)
+
+
+def _add_badges(row, widget_owner, name: str, meta, *, font_size: str = "9px") -> int:
+    """Add type pill / OS logos to ``row``; return count added."""
+    meta = meta if isinstance(meta, dict) else {}
+    count = 0
+
+    type_lbl = getattr(widget_owner, "type_lbl", None)
+    label = _content_type_label(name, meta)
+    if label:
+        pill = _make_type_pill(label, font_size=font_size)
+        # Reuse the pre-created hidden label slot when present.
+        if type_lbl is not None:
+            type_lbl.setText(label)
+            color, bg, border = _TYPE_PILL_COLORS.get(
+                label, ("#FFFFFF", "rgba(255,255,255,0.10)", "rgba(255,255,255,0.25)")
+            )
+            type_lbl.setStyleSheet(
+                f"font-size: {font_size}; font-weight: bold; color: {color}; "
+                f"background-color: {bg}; border: 1px solid {border}; "
+                f"border-radius: 4px; padding: 1px 6px;"
+            )
+            type_lbl.show()
+            row.addWidget(type_lbl, 0, Qt.AlignmentFlag.AlignVCenter)
+        else:
+            row.addWidget(pill, 0, Qt.AlignmentFlag.AlignVCenter)
+            widget_owner.type_lbl = pill
+            widget_owner.content_type_lbl = pill
+        count += 1
+
+    widget_owner.platform_chips = {}
+    widget_owner.controller_lbl = None
+    for plat, token, tint in _platform_labels(meta):
+        logo = _make_os_logo(widget_owner, plat, token, tint)
+        if logo is None:
+            continue
+        if plat == "Linux":
+            pill = QWidget()
+            pill.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+            pill.setStyleSheet(
+                "background-color: rgba(76,175,80,0.22); "
+                "border: 1px solid rgba(165,214,167,0.45); border-radius: 4px;"
+            )
+            pill_layout = QHBoxLayout(pill)
+            pill_layout.setContentsMargins(2, 1, 2, 1)
+            pill_layout.setSpacing(0)
+            pill_layout.addWidget(logo)
+            row.addWidget(pill, 0, Qt.AlignmentFlag.AlignVCenter)
+        else:
+            row.addWidget(logo, 0, Qt.AlignmentFlag.AlignVCenter)
+        widget_owner.platform_chips[plat] = logo
+        count += 1
+    widget_owner.platform_lbls = widget_owner.platform_chips
+    return count
+
 
 class SearchItemWidget(QWidget):
     """Custom widget for displaying polished search results — styled like the game library cards."""
-    def __init__(self, name: str, app_id: str, in_library: bool, is_cached: bool = False, parent=None, compact: bool = False):
+    def __init__(self, name: str, app_id: str, in_library: bool, is_cached: bool = False, parent=None, compact: bool = False, meta=None):
         super().__init__(parent)
         self.name = name
         self.app_id = app_id
         self.in_library = in_library
         self.is_cached = is_cached
         self.compact = compact
+        self.meta = dict(meta) if isinstance(meta, dict) else {}
 
         layout = QHBoxLayout(self)
         if compact:
@@ -80,6 +247,9 @@ class SearchItemWidget(QWidget):
         font_size = "12px" if compact else "14px"
         self.name_lbl.setStyleSheet(f"font-size: {font_size}; font-weight: bold; color: {name_color};")
         self.name_lbl.setWordWrap(False)
+        if compact:
+            # Let the title shrink/elide instead of pushing badges off-row.
+            self.name_lbl.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         name_row.addWidget(self.name_lbl, 0, Qt.AlignmentFlag.AlignVCenter)
 
         self.proton_badge = QLabel()
@@ -87,8 +257,30 @@ class SearchItemWidget(QWidget):
         self.proton_badge.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         name_row.addWidget(self.proton_badge, 0, Qt.AlignmentFlag.AlignVCenter)
 
+        self.type_lbl = QLabel()
+        self.type_lbl.hide()
+        self.content_type_lbl = self.type_lbl
+        self.platform_chips = {}
+        self.controller_lbl = None
+        self.badges_widget = None
+        if compact:
+            # Top-bar rows are height-fixed: tiny inline pill only, no extra row.
+            _add_badges(name_row, self, name, self.meta, font_size="8px")
+
         name_row.addStretch()
         info_col.addLayout(name_row)
+
+        if not compact:
+            # Dedicated badge slot: content-type pill + OS logos.
+            badges_widget = QWidget()
+            badges_row = QHBoxLayout(badges_widget)
+            badges_row.setContentsMargins(0, 0, 0, 0)
+            badges_row.setSpacing(6)
+            badge_count = _add_badges(badges_row, self, name, self.meta)
+            badges_row.addStretch()
+            badges_widget.setVisible(badge_count > 0)
+            self.badges_widget = badges_widget
+            info_col.addWidget(badges_widget)
 
         info_col.addStretch(1)
 
@@ -241,12 +433,13 @@ def _set_proton_fetching_on_widget(widget: QWidget, badge_padding: str = "1px 5p
 class SearchTileWidget(QWidget):
     """Tile widget for 3x3 grid view of search results, dynamically expanding with window size."""
 
-    def __init__(self, name: str, app_id: str, in_library: bool, is_cached: bool = False, parent=None):
+    def __init__(self, name: str, app_id: str, in_library: bool, is_cached: bool = False, parent=None, meta=None):
         super().__init__(parent)
         self.name = name
         self.app_id = app_id
         self.in_library = in_library
         self.is_cached = is_cached
+        self.meta = dict(meta) if isinstance(meta, dict) else {}
 
         self.setStyleSheet(
             """
@@ -294,6 +487,22 @@ class SearchTileWidget(QWidget):
         self.name_lbl.setStyleSheet(f"font-size: 12px; font-weight: bold; color: {name_color};")
         self.name_lbl.setWordWrap(False)
         content_layout.addWidget(self.name_lbl)
+
+        # Dedicated badge slot: content-type pill + OS logos.
+        self.type_lbl = QLabel()
+        self.type_lbl.hide()
+        self.content_type_lbl = self.type_lbl
+        self.platform_chips = {}
+        self.controller_lbl = None
+        badges_widget = QWidget()
+        badges_row = QHBoxLayout(badges_widget)
+        badges_row.setContentsMargins(0, 0, 0, 0)
+        badges_row.setSpacing(4)
+        badge_count = _add_badges(badges_row, self, name, self.meta)
+        badges_row.addStretch()
+        badges_widget.setVisible(badge_count > 0)
+        self.badges_widget = badges_widget
+        content_layout.addWidget(badges_widget)
 
         # App ID & Status Badges
         self.meta_row = QHBoxLayout()
@@ -354,12 +563,13 @@ class SearchTileWidget(QWidget):
 class SearchCompactWidget(QWidget):
     """Compact text-only row for listing games without images."""
 
-    def __init__(self, name: str, app_id: str, in_library: bool, is_cached: bool = False, parent=None):
+    def __init__(self, name: str, app_id: str, in_library: bool, is_cached: bool = False, parent=None, meta=None):
         super().__init__(parent)
         self.name = name
         self.app_id = app_id
         self.in_library = in_library
         self.is_cached = is_cached
+        self.meta = dict(meta) if isinstance(meta, dict) else {}
 
         self.setStyleSheet(
             """
@@ -385,6 +595,14 @@ class SearchCompactWidget(QWidget):
         self.name_lbl.setStyleSheet(f"font-size: 12px; font-weight: bold; color: {name_color};")
         self.name_lbl.setWordWrap(False)
         layout.addWidget(self.name_lbl, 1, Qt.AlignmentFlag.AlignVCenter)
+
+        # Tiny inline content-type tag + OS logos (no text chips).
+        self.type_lbl = QLabel()
+        self.type_lbl.hide()
+        self.content_type_lbl = self.type_lbl
+        self.platform_chips = {}
+        self.controller_lbl = None
+        _add_badges(layout, self, name, self.meta, font_size="8px")
 
         # App ID
         self.appid_lbl = QLabel(tr('App ID: {0}').format(app_id,))

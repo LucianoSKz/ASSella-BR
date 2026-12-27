@@ -15,10 +15,6 @@
     "broad": 8,
     "narrow": 0
   },
-  "core/morrenus_api.py": {
-    "broad": 1,
-    "narrow": 2
-  },
   "core/native_steam/compat_tool.py": {
     "broad": 1,
     "narrow": 0
@@ -31,12 +27,20 @@
     "broad": 1,
     "narrow": 0
   },
+  "core/omega_query.py": {
+    "broad": 0,
+    "narrow": 1
+  },
+  "core/providers/hubcap_impl.py": {
+    "broad": 1,
+    "narrow": 2
+  },
   "core/ratings.py": {
     "broad": 1,
     "narrow": 1
   },
   "core/steam_api.py": {
-    "broad": 9,
+    "broad": 10,
     "narrow": 2
   },
   "core/steam_helpers.py": {

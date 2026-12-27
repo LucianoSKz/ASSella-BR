@@ -990,7 +990,9 @@ class ZipImportConfirmationDialog(QDialog):
         # C. Check settings fallback
         settings = get_settings()
         if not installed_bid:
-            installed_bid = str(settings.value(f"installed_buildid/{info['appid']}", "", type=str)).strip()
+            from utils.build_identity import read_installed_build
+
+            installed_bid = read_installed_build(info["appid"], settings=settings)
 
         # Check local DB for game name & metadata
         try:
@@ -1710,18 +1712,30 @@ class ZipImportConfirmationDialog(QDialog):
                         logger.info(tr('[ZipConfirmDialog] Auto-fetching missing manifest {0}_{1} via MRC/Steam CDN...').format(d_id, m_id))
                         raw_bytes, g_err = morrenus_api.generate_single_manifest(d_id, m_id, depot_key=d_key)
                         if raw_bytes and not g_err:
-                            fetched_manifests[f"{d_id}_{m_id}.manifest"] = raw_bytes
-                            # Also cache on disk for downstream tasks
+                            from utils.manifest_resolver import write_validated_manifest_bytes
                             from utils.helpers import get_base_path
+                            clean_written = None
                             for s_dir in [
-                                Path(tempfile.gettempdir()) / "mistwalker_manifests",
                                 Path(get_base_path()) / "manifests",
                             ]:
                                 try:
-                                    s_dir.mkdir(parents=True, exist_ok=True)
-                                    (s_dir / f"{d_id}_{m_id}.manifest").write_bytes(raw_bytes)
+                                    ok, v_reason, clean_written = write_validated_manifest_bytes(
+                                        s_dir / f"{d_id}_{m_id}.manifest",
+                                        raw_bytes,
+                                        expected_depot_id=d_id,
+                                        expected_manifest_id=m_id,
+                                        allow_zip=True,
+                                        sanitize=True,
+                                    )
+                                    if not ok:
+                                        logger.warning(
+                                            f"[ZipConfirm] Rejected invalid manifest {d_id}_{m_id}: {v_reason}"
+                                        )
+                                        clean_written = None
                                 except Exception as e:
-                                    logger.debug(tr('[ZipConfirm] Could not write {0}_{1}.manifest: {2}').format(d_id, m_id, e))
+                                    logger.debug(f"[ZipConfirm] Could not write {d_id}_{m_id}.manifest: {e}")
+                            if clean_written is not None:
+                                fetched_manifests[f"{d_id}_{m_id}.manifest"] = clean_written
 
                     # Inject fetched manifests into zip file so ProcessZipTask reads them directly
                     if fetched_manifests and os.path.exists(self.zip_path):
@@ -1848,6 +1862,7 @@ class ZipImportConfirmationDialog(QDialog):
             }
 
             # 4. Inject missing items cleanly in-place via BatchConfigEditor
+            config_changed = False
             if missing_keys or missing_depots:
                 logger.info(
                     tr('[ZipConfirmDialog] Injecting missing AT0-M info for {0} ({1}): {2} key(s), {3} depot(s)').format(game_name, appid_str, len(missing_keys), len(missing_depots))
@@ -1887,16 +1902,19 @@ class ZipImportConfirmationDialog(QDialog):
                 except Exception as _pl_err:
                     logger.debug(tr('[ZipConfirmDialog] Failed to update plugin_library.json: {0}').format(_pl_err))
 
-            # 5. Apply pinned manifests before the reload notification so Steam/SLSsteam
-            # never observe a reload with stale or missing ManifestIds.
-            pin_applied = False
+                config_changed = True
+
+            # 5. Check pinned manifests if rollback / pin is selected
             if self.pin_checkbox.isChecked() or self.result_data.get("intent") in ("Rollback", "Downgrade"):
                 pinned_manifests = resolve_pinned_manifests(game_data, appid_str)
                 if pinned_manifests:
                     if set_manifest_ids(cfg_path, pinned_manifests, comment=f"{game_name} Pinned Build"):
-                        pin_applied = True
+                        config_changed = True
 
-            if missing_keys or missing_depots or pin_applied:
+            # 6. One reload, only after every write above has landed. Reloading before
+            # the pins are written taught SLSsteam a config without them, and a
+            # rollback that injected nothing never reloaded at all.
+            if config_changed:
                 SLSBridge.notify_reload()
 
         except Exception as e:

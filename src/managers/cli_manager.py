@@ -24,6 +24,7 @@ from core.steam_helpers import (
 )
 from core.tasks.process_zip_task import ProcessZipTask
 from core.tasks.download_depots_task import DownloadDepotsTask
+from core.tasks.omega_download_task import select_depot_download_task
 from core.morrenus_api import download_manifest as download_morrenus_manifest
 
 from utils.settings import get_settings
@@ -285,7 +286,7 @@ def run_cli_update_check(logger: logging.Logger, console: Optional[Console] = No
     check_results: Dict[str, str] = {}
     task = ManifestCheckTask(accela_games, trigger="USER_MANUAL")
 
-    def on_checked(aid: str, status: str):
+    def on_checked(aid: str, status: str, patch_size=None):
         check_results[aid] = status
         game_manager._on_game_update_checked(aid, status)
 
@@ -653,9 +654,17 @@ def run_cli_download_flow(
 
     console.print(tr('[bold cyan]Install target:[/] [green]{0}[/green]').format(target_dest))
 
-    # 7. Start Download using DepotDownloader with Rich Live Progress
+    # 7. Start Download using selected depot engine (omega_factor or DepotDownloaderMod)
     game_data["selected_depots_list"] = selected_depots
-    download_task = DownloadDepotsTask()
+    try:
+        download_task = select_depot_download_task(get_settings())
+    except RuntimeError as selection_err:
+        # Capped Omega selection with no worker (see core.download_engine):
+        # return the existing failure code with the actionable remedy
+        # instead of crashing or silently running unlimited via DDM.
+        logger.error(f"Download engine selection failed: {selection_err}")
+        console.print(f"[bold red]Download aborted: {selection_err}[/bold red]")
+        return 1
     success = run_download_with_rich_progress(
         download_task, game_data, selected_depots, target_dest, console, logger
     )
@@ -858,6 +867,7 @@ def run_cli_mode(
         return path
 
     total_zips = len(command_line_zips)
+    selection_failed = False
 
     for index, zip_path in enumerate(command_line_zips):
         current_job = index + 1
@@ -913,7 +923,18 @@ def run_cli_mode(
 
         game_data["selected_depots_list"] = selected_depots
 
-        download_task = DownloadDepotsTask()
+        try:
+            download_task = select_depot_download_task(settings)
+        except RuntimeError as selection_err:
+            # Capped Omega selection with no worker (see
+            # core.download_engine): abort the batch as failed — never
+            # crash uncaught, never claim success, never fall back to
+            # unlimited DDM for the remaining ZIPs either.
+            logger.error(
+                f"Download engine selection failed for {game_data.get('game_name')}: {selection_err}"
+            )
+            selection_failed = True
+            break
         success = run_download_with_rich_progress(
             download_task, game_data, selected_depots, dest_path, console, logger
         )
@@ -928,11 +949,14 @@ def run_cli_mode(
             logger.info(tr('Download complete: {0}').format(game_data.get('game_name', 'Unknown')))
 
     logger.info(f"\n{'=' * 50}")
-    logger.info(tr('All {0} ZIP(s) processed').format(total_zips))
+    if selection_failed:
+        logger.error("Aborted: download engine selection failed (see above); batch not completed.")
+    else:
+        logger.info(f"All {total_zips} ZIP(s) processed")
     logger.info(f"{'=' * 50}")
 
     _clean_shutdown(app)
-    sys.exit(0)
+    sys.exit(1 if selection_failed else 0)
 
 
 
@@ -1149,10 +1173,23 @@ class CLITaskManager:
 
         import tempfile
 
+        # Per-run handoff dir first; fixed shared dir is a legacy read-only
+        # fallback (last) and is never deleted here.
         temp_manifest_dir = os.path.join(tempfile.gettempdir(), "mistwalker_manifests")
-        if not os.path.exists(temp_manifest_dir):
-            return
+        owned_manifest_dir = self.game_data.get("_manifest_dir") or ""
+        if os.path.normpath(owned_manifest_dir or temp_manifest_dir) == os.path.normpath(temp_manifest_dir):
+            owned_manifest_dir = ""
+        candidate_dirs = [d for d in (owned_manifest_dir, temp_manifest_dir) if d]
+        from utils.steam_manifest import get_install_folder_name
 
+        install_folder = get_install_folder_name(self.game_data)
+        game_ddm_dir = (
+            os.path.join(
+                self.current_dest_path, "steamapps", "common", install_folder, ".DepotDownloader"
+            )
+            if install_folder
+            else ""
+        )
         target_depotcache_dir = os.path.join(self.current_dest_path, "depotcache")
 
         try:
@@ -1160,20 +1197,67 @@ class CLITaskManager:
             manifests_map = self.game_data.get("manifests", {})
 
             if not manifests_map:
-                shutil.rmtree(temp_manifest_dir)
+                if owned_manifest_dir and os.path.exists(owned_manifest_dir):
+                    shutil.rmtree(owned_manifest_dir)
                 return
+
+            from utils.manifest_resolver import copy_validated_manifest, validate_manifest_identity
 
             moved_count = 0
             for depot_id, manifest_gid in manifests_map.items():
                 manifest_filename = f"{depot_id}_{manifest_gid}.manifest"
-                source_path = os.path.join(temp_manifest_dir, manifest_filename)
+                ddm_src = os.path.join(game_ddm_dir, manifest_filename) if game_ddm_dir else ""
                 dest = os.path.join(target_depotcache_dir, manifest_filename)
-                if os.path.exists(source_path):
-                    shutil.move(source_path, dest)
-                    moved_count += 1
+                candidates = [
+                    os.path.join(cand_dir, manifest_filename)
+                    for cand_dir in candidate_dirs
+                ]
+                if ddm_src:
+                    candidates.append(ddm_src)
 
-            self.logger.info(tr('Moved {0} manifest files to depotcache.').format(moved_count))
-            shutil.rmtree(temp_manifest_dir)
+                copied_ok = False
+                for src in candidates:
+                    if not os.path.isfile(src):
+                        continue
+                    if os.path.abspath(src) == os.path.abspath(dest):
+                        if validate_manifest_identity(
+                            src,
+                            expected_depot_id=depot_id,
+                            expected_manifest_id=manifest_gid,
+                            allow_zip=True,
+                        ).valid:
+                            copied_ok = True
+                            break
+                        continue
+                    ok, reason, _ = copy_validated_manifest(
+                        src,
+                        dest,
+                        expected_depot_id=depot_id,
+                        expected_manifest_id=manifest_gid,
+                        allow_zip=True,
+                    )
+                    if ok:
+                        copied_ok = True
+                        moved_count += 1
+                        break
+                    self.logger.warning(
+                        f"Ignoring invalid manifest {src} for {manifest_filename}: {reason}"
+                    )
+                if not copied_ok and os.path.isfile(dest):
+                    if not validate_manifest_identity(
+                        dest,
+                        expected_depot_id=depot_id,
+                        expected_manifest_id=manifest_gid,
+                        allow_zip=True,
+                    ).valid:
+                        self.logger.warning(
+                            f"Existing depotcache manifest {dest} failed validation and no valid replacement was found"
+                        )
+
+            if moved_count:
+                self.logger.info(f"Moved {moved_count} manifest files to depotcache.")
+            if owned_manifest_dir and os.path.exists(owned_manifest_dir):
+                shutil.rmtree(owned_manifest_dir)
         except (OSError, shutil.Error) as e:
             self.logger.error(tr('Failed to move manifests to depotcache: {0}').format(e))
 

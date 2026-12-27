@@ -10,9 +10,9 @@ Comece por [Baixar jogos](/downloading). Esta página explica as configurações
 
 ## O que você precisa
 
-1. **SLSsteam (Headcrab)** instalado e o Steam iniciado através dele. Veja o [Guia de instalação](/install).
-2. Uma **chave de API do Hubcap** salva em **Configurações → Provedores**.
-3. Os **plugins** ativados e instalados (abaixo).
+1. **SLSsteam (Headcrab)** installed and Steam started through it. See the [Installation Guide](/install).
+2. A **Hubcap API key** saved in **Settings → Providers**.
+3. The **plugins** turned on and installed (below).
 
 Se faltar algo, **Configurações → Saúde** mostra em vermelho, e o diálogo de método de download deixa **Steam** acinzentado.
 

@@ -8,6 +8,24 @@ from utils.main_thread import post_to_main_thread
 logger = logging.getLogger(__name__)
 
 
+def _is_deleted(obj) -> bool:
+    """True when the C++ side of a QObject is already gone.
+
+    Touching a deleted QObject's signal does not raise RuntimeError on every
+    PyQt build - some versions segfault inside sip - so check before use.
+    """
+    if obj is None:
+        return True
+    try:
+        from PyQt6 import sip
+    except Exception:
+        return False
+    try:
+        return sip.isdeleted(obj)
+    except Exception:
+        return False
+
+
 class LatchSignal:
     """Signal wrapper that replays finished/error/completed if already emitted before connect."""
     def __init__(self, bound_signal, worker, signal_name):
@@ -111,6 +129,7 @@ class TaskRunner(QObject):
         super().__init__(parent)
         self._thread = None
         self.worker = None
+        self._run_id = 0
         self.destroyed.connect(self._on_destroyed)
 
     def is_running(self) -> bool:
@@ -133,17 +152,35 @@ class TaskRunner(QObject):
         self.worker = new_worker
         new_worker.moveToThread(new_thread)
 
+        # A superseded run must not reach the caller's slots. Filter in the slot
+        # instead of disconnecting: Worker emits completed() from its own thread
+        # at the very moment stop() runs, and disconnecting a signal while it is
+        # being emitted from another thread segfaults inside Qt.
+        self._run_id += 1
+        run_id = self._run_id
+
+        def _guard(slot):
+            def _guarded(*args):
+                if run_id != self._run_id or _is_deleted(self):
+                    return None
+                return slot(*args)
+
+            return _guarded
+
         if on_finished is not None:
-            new_worker.finished.connect(on_finished)
+            new_worker.finished.connect(_guard(on_finished))
         if on_error is not None:
-            new_worker.error.connect(on_error)
+            new_worker.error.connect(_guard(on_error))
         if on_completed is not None:
-            new_worker.completed.connect(on_completed)
+            new_worker.completed.connect(_guard(on_completed))
 
         new_thread.started.connect(new_worker.run)
         new_worker.completed.connect(new_thread.quit)
-        new_thread.finished.connect(new_worker.deleteLater)
-        new_thread.finished.connect(new_thread.deleteLater)
+        # Both objects belong to Python (neither was given a C++ parent), so
+        # their lifetime is the reference count below. Posting deleteLater as
+        # well deletes them twice: Qt frees the object from the deferred-delete
+        # event while the wrapper still holds the pointer, and releasing the
+        # last reference afterwards crashes inside ~QObject.
 
         def _handle_cleanup():
             if self._thread is new_thread:
@@ -165,22 +202,8 @@ class TaskRunner(QObject):
     def stop(self, wait_ms=2000, terminate_on_timeout=False):
         """Stop the current task and clean up resources safely."""
         self._request_task_stop()
-        worker = self.worker
+        self._run_id += 1
         thread = self._thread
-
-        if worker is not None:
-            try:
-                worker.finished.disconnect()
-            except (TypeError, RuntimeError):
-                pass
-            try:
-                worker.error.disconnect()
-            except (TypeError, RuntimeError):
-                pass
-            try:
-                worker.completed.disconnect()
-            except (TypeError, RuntimeError):
-                pass
 
         if thread is not None:
             try:

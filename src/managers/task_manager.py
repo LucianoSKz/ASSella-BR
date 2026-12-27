@@ -1,5 +1,4 @@
 import functools
-import json
 import logging
 import os
 import re
@@ -12,6 +11,11 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional, Set
+
+from utils.depot_selection_store import (
+    load_depot_selection,
+    save_depot_selection,
+)
 
 # QObject and pyqtSlot for robust threading
 from PyQt6.QtCore import (
@@ -32,6 +36,7 @@ except ImportError:
     psutil = None
 
 from core import steam_helpers
+from core.download_status import DownloadStatusSession
 from managers.achievements import AchievementsMixin
 from managers.emulation.chmod import ChmodMixin
 from managers.emulation.goldberg import GoldbergMixin
@@ -83,18 +88,41 @@ def _job_continuation(method):
             return method(self, **kwargs)
         except Exception:
             logger.exception(
-                tr('[TaskManager] Unhandled error in {0}; ending the job as failed.').format(method.__name__)
+                f"[TaskManager] Unhandled error in {method.__name__}; ending the job as failed."
             )
             self._job_failed = True
             try:
                 self.job_finished()
             except Exception:
                 logger.exception(
-                    tr("[TaskManager] job_finished() failed while recovering from an error")
+                    "[TaskManager] job_finished() failed while recovering from an error"
                 )
         return None
 
     return wrapper
+
+
+class _DownloadStatusHostAdapter:
+    """Adapt a Qt presenter (UIStateManager API) to the session host API."""
+
+    def __init__(self, presenter, message_box_resolver=None):
+        self._presenter = presenter
+        self._resolve_message_box = message_box_resolver
+
+    def _sync_message_box(self):
+        if self._resolve_message_box is not None:
+            self._presenter.message_box_class = self._resolve_message_box()
+
+    def render(self, state):
+        self._presenter.render_download_status(state)
+
+    def ask(self, prompt):
+        self._sync_message_box()
+        return self._presenter.ask_download_prompt(prompt)
+
+    def show_error(self, title, message):
+        self._sync_message_box()
+        self._presenter.show_download_error(title, message)
 
 
 class TaskManager(
@@ -157,6 +185,22 @@ class TaskManager(
         # job_finished() used to treat any non-cancelled job as successful.
         self._job_failed = False
         self._finalize_error: Optional[str] = None
+        # Required-write transaction outcome, recorded by the finalize
+        # worker thread and consumed by _finalize_job_logic. The omega
+        # lease is owned by the transaction thread (worker).
+        self._finalize_tx_done = False
+        self._finalize_tx_outcome = None
+        self._finalize_worker_active = False
+        self._omega_finalize_lease_cm = None
+        self._omega_finalize_lease_owner = None
+        self._omega_finalize_lease_dir = None
+        self._omega_ack_required = False
+        self._omega_ack_ok = True
+        self._omega_cleanup_ok = True
+        self._omega_consume_error = None
+        self._pending_omega_conflict_job = None
+        self._omega_conflict_offer_in_flight = False
+        self._omega_conflict_retry_scheduled = False
         self.current_job: Optional[str] = None
         self.current_job_metadata: Optional[Dict[str, Any]] = None
         self.game_data: Optional[Dict[str, Any]] = None
@@ -208,6 +252,9 @@ class TaskManager(
         self._last_download_avg_speed = 0.0
 
         self._delete_files_on_cancel: Optional[bool] = None
+        # Lazily built by _download_status_session() (bare __new__ test
+        # doubles never run __init__; the adapter binds on first use).
+        self._download_status = None
 
         # Guards for post-download finalization
         self._current_active_step = None
@@ -363,9 +410,97 @@ class TaskManager(
         self.main_window.progress_bar.setRange(0, 100)
         self.main_window.progress_bar.setValue(100)
 
+        # Accepted-record anchor: capture + validate the frozen record
+        # BEFORE any parser merge can touch identity fields. The record
+        # (written by apply_accepted_selection at dialog accept) is the
+        # authoritative branch/build/targets/pin/route for this job;
+        # parser enrichment may add keys/names/sizes but must never
+        # override it. Invalid records fail closed with no dispatch.
+        accepted_record = None
+        _parser_identity_mismatch = False
+        # Resume precedence: a saved resume's canonical intent/spec owns
+        # branch/build/targets/remaining scope. An old UI
+        # ``_accepted_selection`` record retained on queued metadata
+        # must never override it (or re-expand remaining depots to the
+        # full accepted selection) - skip the record entirely here,
+        # mirroring the _job_require_proxy resume exemption.
+        _is_resume_job = (
+            isinstance(game_data, dict) and game_data.get("from_omega_resume")
+        ) or (
+            isinstance(self.current_job_metadata, dict)
+            and self.current_job_metadata.get("from_omega_resume")
+        )
+        if (
+            not _is_resume_job
+            and isinstance(self.current_job_metadata, dict)
+            and "_accepted_selection" in self.current_job_metadata
+        ):
+            from utils.download_selection import freeze_accepted_selection
+
+            _raw_record = self.current_job_metadata.get("_accepted_selection")
+            try:
+                if not isinstance(_raw_record, dict):
+                    raise ValueError("invalid accepted download selection")
+                accepted_record = freeze_accepted_selection(
+                    branch=_raw_record.get("branch"),
+                    targets=_raw_record.get("targets"),
+                    build_id=_raw_record.get("build_id"),
+                    pinned=_raw_record.get("pinned"),
+                    require_proxy=bool(
+                        _raw_record.get("require_proxy")
+                        or self.current_job_metadata.get("require_proxy")
+                        or self.current_job_metadata.get("_require_proxy")
+                    ),
+                )
+                # Parser identity mismatch is judged NOW, before the
+                # legacy merge/pin blocks can relabel the merged dict's
+                # build back to the frozen one (which would make foreign
+                # reparsed GIDs look same-identity to the shared apply).
+                from utils.download_selection import positive_uint64_id
+
+                _parser_build = (
+                    positive_uint64_id(game_data.get("buildid"))
+                    if isinstance(game_data, dict)
+                    else None
+                )
+                _parser_branch = (
+                    game_data.get("branch").strip()
+                    if isinstance(game_data, dict)
+                    and isinstance(game_data.get("branch"), str)
+                    and game_data.get("branch").strip()
+                    else None
+                )
+                _parser_identity_mismatch = bool(
+                    (
+                        _parser_build is not None
+                        and accepted_record["build_id"] is not None
+                        and _parser_build != accepted_record["build_id"]
+                    )
+                    or (
+                        _parser_branch is not None
+                        and _parser_branch != accepted_record["branch"]
+                    )
+                )
+            except Exception:
+                _record_msg = (
+                    "This job carries an invalid accepted depot selection "
+                    "snapshot; refusing to download with stale or guessed "
+                    "manifest targets. Retry the update. No direct "
+                    "download was attempted."
+                )
+                logger.error(f"[TaskManager] {_record_msg}")
+                self._handle_task_error((RuntimeError, _record_msg, None))
+                return
+
         # Merge pre-assembled metadata (from SmartUpdateTask or JobQueueManager) if present
         if self.current_job_metadata:
             merged = dict(self.current_job_metadata)
+            if accepted_record is not None and isinstance(
+                merged.get("manifests"), dict
+            ):
+                # Detach the nested map so the legacy merge below cannot
+                # pollute the queued metadata identity in place.
+                merged["manifests"] = dict(merged["manifests"])
             if game_data:
                 if "manifests" in game_data:
                     if not merged.get("_smart_update"):
@@ -409,6 +544,7 @@ class TaskManager(
                 # adopt the fresh buildid from the zip package over stale metadata
                 if (
                     game_data.get("buildid")
+                    and not merged.get("_verify_installed")
                     and not merged.get("pin_build")
                     and not merged.get("is_rollback")
                     and not merged.get("_is_rollback")
@@ -448,6 +584,47 @@ class TaskManager(
 
         self.game_data = game_data
 
+        if accepted_record is not None:
+            # Reapply the frozen accepted record over the parser merge:
+            # enrichment fields (depot keys/names/sizes) survive, but
+            # branch/build/targets/pin/route/selected IDs are exactly
+            # the accepted selection on BOTH actual job dicts - a
+            # reparsed newer build or foreign GIDs never relabel them.
+            from utils.download_selection import apply_accepted_selection
+
+            try:
+                for _carrier in (
+                    self.game_data,
+                    self.current_job_metadata,
+                ):
+                    if not isinstance(_carrier, dict):
+                        continue
+                    if _parser_identity_mismatch and isinstance(
+                        _carrier.get("manifests"), dict
+                    ):
+                        # Foreign-build GIDs merged in by the parser are
+                        # not same-identity enrichment: drop them from
+                        # the authoritative map before applying, so the
+                        # shared apply cannot preserve-relabeled them.
+                        _carrier["manifests"] = dict(
+                            accepted_record["targets"]
+                        )
+                    _updated = apply_accepted_selection(
+                        _carrier, accepted_record
+                    )
+                    _carrier.clear()
+                    _carrier.update(_updated)
+            except Exception:
+                _record_msg = (
+                    "This job carries an invalid accepted depot selection "
+                    "snapshot; refusing to download with stale or guessed "
+                    "manifest targets. Retry the update. No direct "
+                    "download was attempted."
+                )
+                logger.error(f"[TaskManager] {_record_msg}")
+                self._handle_task_error((RuntimeError, _record_msg, None))
+                return
+
         if self.game_data and self.game_data.get("depots"):
             pre_selected = (self.current_job_metadata or {}).get(
                 "selected_depots_list"
@@ -466,26 +643,9 @@ class TaskManager(
                 appid = str((self.game_data or {}).get("appid", ""))
                 depots = (self.game_data or {}).get("depots") or {}
                 if appid and pre_selected:
-                    try:
-                        self.settings.setValue(
-                            f"depot_selection/{appid}",
-                            json.dumps(
-                                {
-                                    "selected": pre_selected,
-                                    "all_available": list(depots.keys()),
-                                    "descriptions": {
-                                        d: depots.get(d, {}).get("desc", "")
-                                        for d in pre_selected
-                                    },
-                                }
-                            ),
-                        )
+                    if save_depot_selection(appid, pre_selected, depots, self.settings):
                         logger.info(
                             tr('Persisted pre-selected depot selection for AppID {0}: {1}').format(appid, pre_selected)
-                        )
-                    except Exception as e:
-                        logger.warning(
-                            tr('Failed to cache pre-selected depot selection: {0}').format(e)
                         )
                 self._start_download_with_destination(
                     pre_selected, library_dest
@@ -513,20 +673,14 @@ class TaskManager(
         depots = game_data.get("depots") or {}
 
         # Load any previously saved depot selection so the dialog restores ticks
-        saved_selection = None
-        if appid:
-            raw = self.settings.value(f"depot_selection/{appid}", "", type=str)
-            if raw:
-                try:
-                    saved_data = json.loads(raw)
-                    saved_selection = saved_data.get("selected", [])
-                except Exception:
-                    pass
+        saved_selection = (
+            list(load_depot_selection(appid, self.settings).selected) if appid else None
+        )
+        if appid and not saved_selection:
             # Fallback: if not in QSettings, check if the game is already installed with an ACF containing InstalledDepots
-            if not saved_selection:
-                acf_installed = (self.game_data or {}).get("installed_depots")
-                if acf_installed and isinstance(acf_installed, list):
-                    saved_selection = [str(d) for d in acf_installed]
+            acf_installed = (self.game_data or {}).get("installed_depots")
+            if acf_installed and isinstance(acf_installed, list):
+                saved_selection = [str(d) for d in acf_installed]
 
         from utils.paths import is_valid_download_directory
 
@@ -596,24 +750,7 @@ class TaskManager(
                     self.game_data["selected_depots_list"] = selected_depots
                 # Persist single-depot selection
                 if appid and selected_depots:
-                    try:
-                        self.settings.setValue(
-                            f"depot_selection/{appid}",
-                            json.dumps(
-                                {
-                                    "selected": selected_depots,
-                                    "all_available": list(depots.keys()),
-                                    "descriptions": {
-                                        d: depots.get(d, {}).get("desc", "")
-                                        for d in selected_depots
-                                    },
-                                }
-                            ),
-                        )
-                    except Exception as e:
-                        logger.warning(
-                            tr('Failed to cache single-depot selection: {0}').format(e)
-                        )
+                    save_depot_selection(appid, selected_depots, depots, self.settings)
                 single_dest = (
                     (self.current_job_metadata or {}).get("library_path")
                     or (self.game_data or {}).get("library_path")
@@ -649,7 +786,28 @@ class TaskManager(
                     isinstance(known_tm, dict) and known_tm.get("library_path")
                 )
         except Exception as e:
-            logger.debug(tr('[TaskManager] storage lock check failed: {0}').format(e))
+            logger.debug(f"[TaskManager] storage lock check failed: {e}")
+        # Compute the job's authoritative target snapshot ONCE: the dialog
+        # must open on the JOB's branch (not its public default) carrying
+        # the transported targets, and the accepted branch/map are read
+        # back after exec below. The effective branch comes from the job
+        # carriers only - never re-read from settings.
+        target_snapshot = self._depot_manifest_targets()
+        _snap_branch = (
+            target_snapshot.get("branch")
+            if isinstance(target_snapshot, dict)
+            else None
+        )
+        dialog_branch = (
+            _snap_branch.strip()
+            if isinstance(_snap_branch, str) and _snap_branch.strip()
+            else "public"
+        )
+        dialog_build_id = (
+            (target_snapshot.get("build_id") or "")
+            if isinstance(target_snapshot, dict)
+            else ""
+        )
         self.main_window.ui_state.depot_dialog = DepotSelectionDialog(
             game_data["appid"],
             game_data["game_name"],
@@ -666,6 +824,10 @@ class TaskManager(
             refetched_depots=(self.game_data or {}).get("refetched_depots"),
             show_storage=show_storage,
             lock_storage=lock_storage_tm,
+            require_proxy=self._job_require_proxy(),
+            branch=dialog_branch,
+            current_build_id=dialog_build_id,
+            manifest_targets=target_snapshot,
         )
 
         if self.main_window.ui_state.depot_dialog.exec():
@@ -686,7 +848,22 @@ class TaskManager(
                 if selected_storage:
                     from utils.library_choice import remember_library
                     remember_library(selected_storage, self.settings)
-                    logger.info(tr('[TaskManager] Remembered storage library: {0}').format(selected_storage))
+                    logger.info(f"[TaskManager] Remembered storage library: {selected_storage}")
+            if self._job_require_proxy():
+                # Required-contract jobs only: capture the dialog's ONE
+                # accepted snapshot after exec, derive the dispatch
+                # selection from its target keys (frozen insertion
+                # order - the separate get_selected_depots() value
+                # above may diverge and is not authoritative here), and
+                # apply it to the exact job dicts
+                # _start_download/_prepare consume, replacing any
+                # source-bundle GIDs. Missing/invalid snapshot fails the
+                # job closed here, before any dispatch below. Unflagged
+                # legacy jobs keep their existing behavior untouched.
+                accepted = self._apply_accepted_depot_targets(depot_dlg)
+                if accepted is False:
+                    return
+                selected_depots = list(accepted["targets"].keys())
             if self.game_data:
                 self.game_data["selected_depots_list"] = selected_depots
                 self.game_data["selected_dlc_appids"] = list(
@@ -718,25 +895,10 @@ class TaskManager(
 
             # Persist the confirmed selection to QSettings so future updates recall it
             if appid and selected_depots:
-                try:
-                    self.settings.setValue(
-                        f"depot_selection/{appid}",
-                        json.dumps(
-                            {
-                                "selected": selected_depots,
-                                "all_available": list(depots.keys()),
-                                "descriptions": {
-                                    d: depots.get(d, {}).get("desc", "")
-                                    for d in selected_depots
-                                },
-                            }
-                        ),
-                    )
+                if save_depot_selection(appid, selected_depots, depots, self.settings):
                     logger.info(
                         tr('Saved depot selection for AppID {0}: {1}').format(appid, selected_depots)
                     )
-                except Exception as e:
-                    logger.warning(tr('Failed to cache depot selection: {0}').format(e))
 
             self._start_download_with_destination(
                 selected_depots, selected_storage
@@ -963,8 +1125,12 @@ class TaskManager(
 
         logger.debug(tr('{0} started; GIF animation removed.').format(action_verb))
         self._update_status_button_color()
-        self.main_window.drop_text_label.setText(
-            tr('{0}: {1}').format(action_verb, self.game_data.get('game_name', ''))
+        self._download_status_session().start(
+            self.game_data.get("game_name", ""),
+            job_type=job_type,
+            job_label=os.path.basename(self.current_job or "")
+            if self.current_job
+            else (self.game_data.get("game_name", "") or ""),
         )
 
         self._init_simplified_stages(selected_depots)
@@ -980,10 +1146,6 @@ class TaskManager(
             appid_val = str(self.game_data.get("appid") or "")
             st.set_stage_status("download", "in_progress")
             st.show_active_job(game_name, appid=appid_val)
-
-        self.main_window.progress_bar.setVisible(True)
-        self.main_window.progress_bar.setValue(0)
-        self.main_window.speed_label.setVisible(True)
 
         # ── Choose download backend ──────────────────────────────────────────
         enable_at0m = sys.platform == "linux" and self.settings.value(
@@ -1036,7 +1198,14 @@ class TaskManager(
                 tr("[TaskManager] Standalone custom folder game '{0}' — using ASSella Downloader backend").format(game_title)
             )
             use_native_steam = False
-        elif explicit_backend == "assella" or is_rollback_requested:
+        elif (
+            explicit_backend == "assella"
+            or is_rollback_requested
+            or (self.game_data and self.game_data.get("from_omega_resume"))
+        ):
+            # Omega resumes always stay on the ASSella/Omega pipeline: the
+            # saved Rust job (and its proxy_present guard) must be resumed,
+            # never converted into a native-steam handoff or a fresh job.
             logger.info(
                 tr("[TaskManager] Job explicitly requested ASSella Downloader {0} for '{1}'").format('(Rollback/Downgrade)' if is_rollback_requested else '', game_title)
             )
@@ -1151,6 +1320,13 @@ class TaskManager(
                 type=str,
             )
 
+        # Required-route jobs must never reach the native backend: refuse
+        # HERE, before the platform-compatibility probe below (which makes
+        # its own direct metadata requests) and before any native dialog.
+        # Unflagged jobs are untouched.
+        if use_native_steam and self._fail_required_route_unsupported("Native Steam"):
+            return
+
         if not use_native_steam:
             self._continue_start_download(
                 dest_path=dest_path,
@@ -1169,18 +1345,15 @@ class TaskManager(
         # second continuation against the same job. Ignore it; the first one owns the job.
         if getattr(self, "_download_probe_in_flight", False):
             logger.warning(
-                tr('[TaskManager] Ignoring duplicate download request for {0}: the platform compatibility probe for the running job is still in progress.').format(appid_str)
+                f"[TaskManager] Ignoring duplicate download request for {appid_str}: "
+                "the platform compatibility probe for the running job is still in progress."
             )
             return
         self._download_probe_in_flight = True
 
-        if (
-            self.main_window
-            and hasattr(self.main_window, "speed_label")
-            and self.main_window.speed_label
-        ):
-            self.main_window.speed_label.setVisible(True)
-            self.main_window.speed_label.setText(tr("Checking platform compatibility..."))
+        self._download_status_session().set_speed(
+            "Checking platform compatibility..."
+        )
 
         def _probe_download_mismatch():
             try:
@@ -1193,7 +1366,7 @@ class TaskManager(
                     game_name=game_title,
                 )
             except Exception as e:
-                logger.debug(tr('[TaskManager] Error during platform mismatch check: {0}').format(e))
+                logger.debug(f"[TaskManager] Error during platform mismatch check: {e}")
                 return False, {}
 
         def _on_dl_probe_done(res):
@@ -1213,7 +1386,7 @@ class TaskManager(
 
         def _on_dl_probe_err(err):
             self._download_probe_in_flight = False
-            logger.debug(tr('[TaskManager] Platform mismatch probe error: {0}').format(err))
+            logger.debug(f"[TaskManager] Platform mismatch probe error: {err}")
             self._continue_start_download(
                 dest_path=dest_path,
                 selected_depots=selected_depots,
@@ -1236,7 +1409,7 @@ class TaskManager(
         except Exception:
             # Never leave the flag (or the job) stuck if the worker cannot start.
             self._download_probe_in_flight = False
-            logger.exception(tr("[TaskManager] Could not start the platform mismatch probe"))
+            logger.exception("[TaskManager] Could not start the platform mismatch probe")
             self._job_failed = True
             self.job_finished()
 
@@ -1245,7 +1418,7 @@ class TaskManager(
         self,
         *,
         dest_path: str,
-        selected_depots: list[str],
+        selected_depots: list,
         appid_str: str,
         game_title: str,
         accent_c: str,
@@ -1259,11 +1432,19 @@ class TaskManager(
             # flight. Nothing else will close it out from here: leaving is_processing
             # set would keep the download controls disabled until a restart.
             logger.info(
-                tr('[TaskManager] Download of {0} abandoned after the platform probe: job already {1}.').format(game_title, 'cancelled' if self.is_cancelling else 'finished')
+                f"[TaskManager] Download of {game_title} abandoned after the platform "
+                f"probe: job already {'cancelled' if self.is_cancelling else 'finished'}."
             )
             if self.is_processing:
                 self._job_failed = True
                 self.job_finished()
+            return
+
+        # Defense for direct continuation entry: a required-route job must
+        # not reach the native mismatch dialog, handoff, or tracked
+        # download from here either (the _start_download guard normally
+        # refuses before the compat probe ever runs).
+        if use_native_steam and self._fail_required_route_unsupported("Native Steam"):
             return
 
         force_add_only_mismatch = False
@@ -1286,19 +1467,20 @@ class TaskManager(
                 if m_act == ACTION_PROCEED:
                     force_add_only_mismatch = True
                     logger.info(
-                        tr('[TaskManager] Platform mismatch acknowledged for {0}; forcing add-only handoff (no auto-install) so Proton can be set before installing.').format(appid_str)
+                        f"[TaskManager] Platform mismatch acknowledged for {appid_str}; "
+                        "forcing add-only handoff (no auto-install) so Proton can be set before installing."
                     )
                 elif m_act == ACTION_ASSELLA_DOWNLOAD:
                     use_native_steam = False
                 else:  # ACTION_CANCEL
                     logger.info(
-                        tr("[TaskManager] User cancelled download on platform mismatch")
+                        "[TaskManager] User cancelled download on platform mismatch"
                     )
                     self.job_finished()
                     return
             except Exception as e:
                 logger.debug(
-                    tr('[TaskManager] Error showing platform mismatch dialog: {0}').format(e)
+                    f"[TaskManager] Error showing platform mismatch dialog: {e}"
                 )
 
         if use_native_steam:
@@ -1470,18 +1652,48 @@ class TaskManager(
 
                 self.download_task = NativeSteamDownloadTask()
         else:
-            from core.tasks.download_depots_task import DownloadDepotsTask
+            try:
+                self.download_task = self._select_download_task_for_job()
+            except RuntimeError as selection_err:
+                # Capped Omega selection with no worker: never silently
+                # fall back to unlimited DDM (see download_engine). Surface
+                # the actionable remedy as this job's error instead.
+                logger.error(f"[TaskManager] Download engine selection failed: {selection_err}")
+                self._handle_task_error((RuntimeError, str(selection_err), None))
+                return
+            if self._job_require_proxy():
+                # Required-route job: only the ACTUAL resolved Omega task
+                # may run (explicit DDM selection, or Omega-missing falling
+                # back to DDM, must refuse here - before signals, runner,
+                # .NET bootstrap, prep, or any download). The resolved
+                # instance type is authoritative, never settings text.
+                from core.tasks.omega_download_task import OmegaDownloadTask
 
-            self.download_task = DownloadDepotsTask()
+                if not isinstance(self.download_task, OmegaDownloadTask):
+                    self._fail_required_route_unsupported("DepotDownloaderMod")
+                    return
+                # The flag may exist only on current_job_metadata (merge
+                # order can drop the parsed True): stamp the exact dict
+                # handed to the worker so its fresh-run gate sees the
+                # job's effective policy, not a re-read setting.
+                if isinstance(self.game_data, dict):
+                    self.game_data["_require_proxy"] = True
+        self._ensure_download_status_started(game_title)
         self.download_task.progress.connect(logger.info)
         self.download_task.progress_percentage.connect(
-            self.main_window.progress_bar.setValue,
+            self._on_download_progress,
             Qt.ConnectionType.QueuedConnection,
         )
         self.download_task.speed_update.connect(
-            self.main_window.speed_label.setText,
+            self._on_download_speed,
             Qt.ConnectionType.QueuedConnection,
         )
+        _stats_sig = getattr(self.download_task, "stats_update", None)
+        if _stats_sig is not None:
+            _stats_sig.connect(
+                self._on_download_stats,
+                Qt.ConnectionType.QueuedConnection,
+            )
         self.download_task.completed.connect(
             self._on_download_complete, Qt.ConnectionType.QueuedConnection
         )
@@ -1501,14 +1713,17 @@ class TaskManager(
 
         self._start_speed_monitor()
         self.is_download_paused = False
-        self.main_window.ui_state.set_pause_button_text("Pause")
-        self.main_window.ui_state.set_download_controls_visible(True)
+        self._download_status_session().show_controls()
 
         # Start achievement generation in parallel if enabled
         achievements_enabled = self.settings.value(
             "generate_achievements", False, type=bool
         )
-        if achievements_enabled and not self.is_cancelling:
+        if (
+            achievements_enabled
+            and not self.is_cancelling
+            and self._achievements_allowed_for_job()
+        ):
             self._start_achievement_generation()
 
         if not self.slssteam_mode_was_active:
@@ -1523,16 +1738,97 @@ class TaskManager(
                 except OSError as e:
                     logger.error(tr('Failed to write app token: {0}').format(e))
 
+    def _download_status_session(self):
+        """The one download-status session, bound to the Qt adapter lazily.
+
+        Real windows expose a ``UIStateManager`` (the Qt host); shells and
+        ``__new__`` test doubles do not, so a UIStateManager-shaped
+        presenter is bound to the same main window instead, resolving
+        ``ThemedMessageBox`` through this module at prompt time so doubles
+        patching ``managers.task_manager.ThemedMessageBox`` still work.
+        """
+        store = self.__dict__
+        session = store.get("_download_status")
+        if session is not None:
+            return session
+        mw = store.get("main_window")
+        ui_state = getattr(mw, "ui_state", None) if mw is not None else None
+        if ui_state is not None and hasattr(
+            type(ui_state), "render_download_status"
+        ):
+            presenter = ui_state
+            host = _DownloadStatusHostAdapter(presenter)
+        else:
+            from managers.ui_state_manager import UIStateManager
+
+            presenter = UIStateManager.__new__(UIStateManager)
+            presenter.main_window = mw
+            presenter.settings = store.get("settings") or getattr(
+                mw, "settings", None
+            )
+            presenter.pause_button = None
+            presenter.cancel_button = None
+            host = _DownloadStatusHostAdapter(
+                presenter,
+                message_box_resolver=lambda: globals().get("ThemedMessageBox"),
+            )
+        session = DownloadStatusSession(host)
+        store["_download_status"] = session
+        return session
+
+    def _ensure_download_status_started(self, label: str = ""):
+        """Start the session if a dispatch path bypassed ``_start_download``.
+
+        Normal flow starts in ``_start_download``; direct
+        ``_continue_start_download`` entry (and bare test doubles) arrive
+        with no session state, and progress/speed must still render.
+        """
+        session = self._download_status_session()
+        if session.state.phase != "idle":
+            return session
+        store = self.__dict__
+        game_data = store.get("game_data")
+        job_type = (
+            game_data.get("job_type", "download")
+            if isinstance(game_data, dict)
+            else "download"
+        )
+        current_job = store.get("current_job")
+        session.start(
+            label,
+            job_type=job_type,
+            job_label=os.path.basename(current_job) if current_job else label,
+        )
+        return session
+
+    # Plain methods (not @pyqtSlot): queued connections to bound methods
+    # also work on the bare __new__ doubles used by existing tests.
+    def _on_download_progress(self, percent):
+        self._download_status_session().set_progress(percent)
+
+    def _on_download_speed(self, text):
+        self._download_status_session().set_speed(text)
+
+    def _on_download_stats(self, stats):
+        self._download_status_session().set_stats(stats)
+
+    def _on_download_complete(self):
+        # Status transition first (100% / cancelling), then the inherited
+        # finalisation phase unchanged (PostInstallMixin).
+        task = self.__dict__.get("download_task")
+        stopped = (
+            task is not None
+            and getattr(task, "is_running_flag", True) is False
+        )
+        cancelled = bool(self.__dict__.get("is_cancelling", False) or stopped)
+        self._download_status_session().complete(cancelled=cancelled)
+        PostInstallMixin._on_download_complete(self)
+
     def _start_speed_monitor(self):
         pass
 
     def _stop_speed_monitor(self):
-        if (
-            self.main_window
-            and hasattr(self.main_window, "speed_label")
-            and self.main_window.speed_label
-        ):
-            self.main_window.speed_label.setText("")
+        self._download_status_session().set_speed("")
         self.is_awaiting_speed_monitor_stop = False
 
     def _on_speed_monitor_stopped(self):
@@ -1546,7 +1842,12 @@ class TaskManager(
     def _on_download_task_stopped(self):
         self.download_runner = None
         self.is_awaiting_download_stop = False
-        self.main_window.job_queue.check_if_safe_to_start_next_job()
+        # A stashed Omega conflict is offered after cleanup and before the
+        # next queued job may dispatch (no concurrent dispatch). While the
+        # stash survives (offer not taken / retry pending), hold dispatch.
+        self._offer_pending_omega_conflict()
+        if getattr(self, "_pending_omega_conflict_job", None) is None:
+            self.main_window.job_queue.check_if_safe_to_start_next_job()
 
     def _on_workshop_task_stopped(self):
         self.workshop_runner = None
@@ -1583,12 +1884,19 @@ class TaskManager(
 
         self.main_window.progress_bar.setVisible(True)
         self.main_window.progress_bar.setValue(0)
-        self.main_window.speed_label.setVisible(False)
+        # Visible status label: workshop tasks emit the shared
+        # cap/region speed format on speed_update (see task wiring below).
+        self.main_window.speed_label.setVisible(True)
+        self.main_window.speed_label.setText("")
 
         from core.tasks.download_workshop_task import DownloadWorkshopTask
 
         self.workshop_task = DownloadWorkshopTask()
         self.workshop_task.progress.connect(logger.info)
+        self.workshop_task.speed_update.connect(
+            self.main_window.speed_label.setText,
+            Qt.ConnectionType.QueuedConnection,
+        )
         self.workshop_task.progress_percentage.connect(
             self.main_window.progress_bar.setValue,
             Qt.ConnectionType.QueuedConnection,
@@ -1614,6 +1922,188 @@ class TaskManager(
         self.is_download_paused = False
         self.main_window.ui_state.set_download_controls_visible(True)
         self.main_window.ui_state.set_pause_button_text("Pause")
+
+    # _omega_proxy_gate_pending / _achievements_allowed_for_job live in
+    # PostInstallMixin (shared with the finalize path).
+
+    def _job_require_proxy(self) -> bool:
+        """Effective required-route policy for the current logical job.
+
+        Logical OR of the boolean snapshots carried on ``game_data`` and
+        ``current_job_metadata`` (either may be the only carrier depending
+        on entrypoint/merge order - the merge at _on_zip_processed keeps a
+        metadata ``False`` over a parsed ``True``, so neither dict alone
+        is authoritative). Non-dict carriers (e.g. attribute doubles in
+        tests) never count as a snapshot. Omega resumes are exempt: the
+        saved spec gate inside OmegaDownloadTask owns their policy.
+        """
+        game_data = getattr(self, "game_data", None)
+        if isinstance(game_data, dict) and game_data.get("from_omega_resume"):
+            return False
+        for carrier in (game_data, getattr(self, "current_job_metadata", None)):
+            if isinstance(carrier, dict) and carrier.get("_require_proxy"):
+                return True
+        return False
+
+    def _depot_manifest_targets(self):
+        """Canonical selection snapshot for the depot dialog (thin wrapper).
+
+        Delegates entirely to the shared contract
+        (``utils.download_selection.build_selection_snapshot``) over the
+        two job carriers, low-to-high priority: ``game_data`` then
+        ``current_job_metadata``. Non-dict carriers (attribute doubles
+        included) contribute nothing. The whole canonical snapshot —
+        branch, build_id, targets, require_proxy, pinned — is passed
+        to the dialog as ``manifest_targets`` and its branch/build_id
+        seed the dialog's initial branch/current build, so a keys-only
+        beta job can never open as public/old-installed-build.
+        """
+        from utils.download_selection import build_selection_snapshot
+
+        game_data = getattr(self, "game_data", None)
+        metadata = getattr(self, "current_job_metadata", None)
+        return build_selection_snapshot(
+            game_data if isinstance(game_data, dict) else {},
+            metadata if isinstance(metadata, dict) else {},
+        )
+
+    def _apply_accepted_depot_targets(self, depot_dlg):
+        """Apply the dialog's ONE accepted snapshot to both job carriers.
+
+        Reads ``get_accepted_selection()`` (the frozen canonical
+        snapshot the dialog returns on successful accept), re-freezes
+        it under required semantics via the shared contract, and stamps
+        it onto copies of ``game_data`` and ``current_job_metadata``
+        through ``apply_accepted_selection`` (in-place identity kept):
+        exact branch/targets, known build always, pin flags true or
+        explicit false with stale pinned id removed, independent
+        rollback markers preserved, required never weakened.
+
+        Returns the frozen snapshot on success (caller derives the
+        dispatch selection from its target keys, in frozen insertion
+        order), or False when the job was failed closed (caller must
+        not start the download): a missing/invalid snapshot — including
+        unknown build identity for a non-empty required selection —
+        never falls back to stale bundle/installed IDs. A config-only
+        empty-target snapshot is valid and returns frozen with no
+        targets (no download follows).
+        """
+        from utils.download_selection import (
+            apply_accepted_selection,
+            freeze_accepted_selection,
+        )
+
+        selection = None
+        get_accepted = getattr(depot_dlg, "get_accepted_selection", None)
+        if callable(get_accepted):
+            try:
+                selection = get_accepted()
+            except Exception:
+                selection = None
+        try:
+            if not isinstance(selection, dict):
+                raise ValueError("invalid accepted download selection")
+            frozen = freeze_accepted_selection(
+                branch=selection.get("branch"),
+                targets=selection.get("targets"),
+                build_id=selection.get("build_id"),
+                pinned=selection.get("pinned"),
+                require_proxy=True,
+            )
+        except Exception:
+            msg = (
+                "This job was prepared under a required stealth route, but the "
+                "depot selection did not return a valid accepted selection "
+                "snapshot; refusing to download with stale or guessed manifest "
+                "targets. Retry the update. No direct download was attempted."
+            )
+            logger.error(f"[TaskManager] {msg}")
+            self._handle_task_error((RuntimeError, msg, None))
+            return False
+        for carrier in (
+            getattr(self, "game_data", None),
+            getattr(self, "current_job_metadata", None),
+        ):
+            if not isinstance(carrier, dict):
+                continue
+            updated = apply_accepted_selection(carrier, frozen)
+            carrier.clear()
+            carrier.update(updated)
+        return frozen
+
+    def _fail_required_route_unsupported(self, backend_label: str) -> bool:
+        """Refuse a required-route job on a backend that cannot honour it.
+
+        Returns True when the job was refused (already failed through the
+        normal task-error lifecycle: ``_job_failed`` set, no completed
+        counter/success history). Returns False for unflagged jobs, which
+        keep their exact legacy dispatch. No new prompt and no automatic
+        backend change: the remedy is an explicit retry with the Omega
+        backend, which is the only backend that can honour the route.
+        """
+        if not self._job_require_proxy():
+            return False
+        msg = (
+            f"This job was prepared under a required stealth route, but the "
+            f"{backend_label} backend cannot honour a required proxy route; "
+            f"refusing to download directly. Retry this update with the "
+            f"ASSella (Omega) download backend, or start a new update from "
+            f"the library. No direct download was attempted."
+        )
+        logger.error(f"[TaskManager] {msg}")
+        self._handle_task_error((RuntimeError, msg, None))
+        return True
+
+    def _select_download_task_for_job(self):
+        """Download task for the current job.
+
+        Omega resumes are forced onto OmegaDownloadTask regardless of the
+        engine preference: the saved Rust job (proxy guard, spec-bound
+        intent) can only be resumed by the omega pipeline, never by a
+        fresh legacy/native attempt.
+        """
+        if self.game_data and self.game_data.get("from_omega_resume"):
+            from core.tasks.omega_download_task import OmegaDownloadTask
+
+            return OmegaDownloadTask()
+        from core.tasks.omega_download_task import select_depot_download_task
+
+        return select_depot_download_task(self.settings)
+
+    def start_omega_resume(self, game_data, selected_depots, dest_path):
+        """Resume an interrupted omega_factor download through the standard pipeline."""
+        self.is_processing = True
+        self._job_failed = False
+        self._finalize_error = None
+        self.is_cancelling = False
+        self._delete_files_on_cancel = False
+        game_name = (
+            game_data.get("game_name")
+            or f"App {game_data.get('appid', 'Unknown')}"
+        )
+        self.current_job = game_name
+        self.current_job_metadata = {
+            "game_name": game_name,
+            "from_omega_resume": True,
+        }
+        # Seed branch/build/pin from the persisted intent (the original
+        # job's recorded choices), never from current settings: an
+        # explicit unpin (False) is a decision and is preserved as such.
+        _intent = game_data.get("_omega_install_intent")
+        if isinstance(_intent, dict):
+            if _intent.get("branch"):
+                self.current_job_metadata["branch"] = _intent["branch"]
+            if _intent.get("buildid"):
+                self.current_job_metadata["buildid"] = _intent["buildid"]
+            if _intent.get("pin_build") is not None:
+                self.current_job_metadata["pin_build"] = bool(_intent["pin_build"])
+        self.game_data = dict(game_data)
+        self.game_data["selected_depots_list"] = list(selected_depots)
+        logger.info(
+            f"[TaskManager] Resuming interrupted omega download for '{game_name}' "
+            f"(AppID {self.game_data.get('appid')}, {len(selected_depots)} depot(s))"
+        )
+        self._start_download(list(selected_depots), dest_path)
 
     def _start_vapor_install_watcher(self, appid: str):
         """
@@ -1819,7 +2309,7 @@ class TaskManager(
         game_name: str = "",
         auto_install: bool = True,
         library_path: str = "",
-        pin_build: bool = False,
+        pin_build: Optional[bool] = None,
         manifest_overrides: Optional[Dict[str, str]] = None,
         build_id: str = "",
         platform_checked: bool = False,
@@ -1830,6 +2320,9 @@ class TaskManager(
 
         platform_checked: set by callers that already ran (and let the user answer)
         the platform mismatch check for this same handoff, so it is not asked twice.
+        pin_build: tri-state choice from the install dialog. True pins the chosen
+        build, False means "latest build" (no pins), None keeps the stored
+        settings/config behaviour.
         """
         app_id_str = str(app_id).strip()
         name = game_name or f"App {app_id_str}"
@@ -1840,7 +2333,7 @@ class TaskManager(
         # Direct-call safeguard: platform compatibility check (offloaded off GUI thread)
         if platform_checked:
             logger.debug(
-                tr('[TaskManager] Platform mismatch already handled for {0}; skipping duplicate prompt').format(app_id_str)
+                f"[TaskManager] Platform mismatch already handled for {app_id_str}; skipping duplicate prompt"
             )
             self._continue_native_steam_handoff(
                 app_id_str=app_id_str,
@@ -1859,7 +2352,8 @@ class TaskManager(
         # second continuation and re-prompt the platform mismatch dialog.
         if getattr(self, "_handoff_probe_in_flight", False):
             logger.warning(
-                tr('[TaskManager] Ignoring duplicate handoff for {0}: the platform compatibility probe for the running handoff is still in progress.').format(app_id_str)
+                f"[TaskManager] Ignoring duplicate handoff for {app_id_str}: "
+                "the platform compatibility probe for the running handoff is still in progress."
             )
             return
         self._handoff_probe_in_flight = True
@@ -1875,7 +2369,7 @@ class TaskManager(
                 )
             except Exception as e:
                 logger.debug(
-                    tr('[TaskManager] Error checking mismatch in start_native_steam_handoff: {0}').format(e)
+                    f"[TaskManager] Error checking mismatch in start_native_steam_handoff: {e}"
                 )
                 return False, {}
 
@@ -1896,7 +2390,7 @@ class TaskManager(
 
         def _on_handoff_probe_err(err):
             self._handoff_probe_in_flight = False
-            logger.debug(tr('[TaskManager] Handoff mismatch probe error: {0}').format(err))
+            logger.debug(f"[TaskManager] Handoff mismatch probe error: {err}")
             self._continue_native_steam_handoff(
                 app_id_str=app_id_str,
                 name=name,
@@ -1918,7 +2412,7 @@ class TaskManager(
             )
         except Exception:
             self._handoff_probe_in_flight = False
-            logger.exception(tr("[TaskManager] Could not start the handoff mismatch probe"))
+            logger.exception("[TaskManager] Could not start the handoff mismatch probe")
             self._job_failed = True
             self.job_finished()
 
@@ -1930,7 +2424,7 @@ class TaskManager(
         name: str,
         auto_install: bool,
         library_path: str,
-        pin_build: bool,
+        pin_build: Optional[bool],
         manifest_overrides: Optional[Dict[str, str]],
         build_id: str,
         is_mismatch: bool,
@@ -1938,7 +2432,7 @@ class TaskManager(
     ):
         if self.is_cancelling:
             logger.info(
-                tr('[TaskManager] Handoff for {0} abandoned: the job was cancelled.').format(app_id_str)
+                f"[TaskManager] Handoff for {app_id_str} abandoned: the job was cancelled."
             )
             return
 
@@ -1961,11 +2455,12 @@ class TaskManager(
                 if m_act == ACTION_PROCEED:
                     auto_install = False
                     logger.info(
-                        tr('[TaskManager] Platform mismatch acknowledged for {0}; adding to Steam with auto_install=False so user can enable Proton before installing.').format(app_id_str)
+                        f"[TaskManager] Platform mismatch acknowledged for {app_id_str}; "
+                        "adding to Steam with auto_install=False so user can enable Proton before installing."
                     )
                 elif m_act == ACTION_ASSELLA_DOWNLOAD:
                     logger.info(
-                        tr('[TaskManager] User chose ASSella downloader for {0}').format(app_id_str)
+                        f"[TaskManager] User chose ASSella downloader for {app_id_str}"
                     )
                     if self.main_window and hasattr(
                         self.main_window, "open_download_dialog"
@@ -1974,12 +2469,12 @@ class TaskManager(
                     return
                 else:  # ACTION_CANCEL
                     logger.info(
-                        tr('[TaskManager] Handoff cancelled due to platform mismatch: {0}').format(app_id_str)
+                        f"[TaskManager] Handoff cancelled due to platform mismatch: {app_id_str}"
                     )
                     return
             except Exception as e:
                 logger.debug(
-                    tr('[TaskManager] Error showing mismatch dialog in _continue_native_steam_handoff: {0}').format(e)
+                    f"[TaskManager] Error showing mismatch dialog in _continue_native_steam_handoff: {e}"
                 )
 
         steam_libs = steam_helpers.get_steam_libraries()
@@ -2034,7 +2529,13 @@ class TaskManager(
         if library_path and steam_helpers.is_path_in_steam_library(library_path):
             steam_helpers.ensure_steam_library(library_path)
 
-        if not pin_build:
+        # Pin intent is tri-state: True = pin the selected build, False = install
+        # the latest build and remove this game's existing pins, None = no
+        # explicit choice, so the stored settings decide.
+        from core.native_steam.steam_manifest_pinning import PIN_MODE_KEY, pin_mode_for
+
+        pin_mode = pin_mode_for(pin_build)
+        if pin_build is None:
             pin_build = self.settings.value(
                 f"pin_build/{app_id_str}", False, type=bool
             )
@@ -2042,6 +2543,11 @@ class TaskManager(
                 build_id = self.settings.value(
                     f"pinned_build_id/{app_id_str}", "", type=str
                 )
+        elif not pin_build:
+            # Latest build: never carry a stale overrides map or build id into
+            # the unpinned install.
+            manifest_overrides = {}
+            build_id = ""
 
         self.is_processing = True
         self._is_handoff_job = True
@@ -2049,10 +2555,12 @@ class TaskManager(
             "appid": app_id_str,
             "game_name": name,
             "library_path": library_path,
-            "pin_build": pin_build,
+            "pin_build": bool(pin_build),
             "manifest_overrides": manifest_overrides or {},
             "buildid": build_id,
         }
+        if pin_mode:
+            self.game_data[PIN_MODE_KEY] = pin_mode
         self.current_job = f"steam_handoff_{app_id_str}"
         self.current_job_metadata = {
             "appid": app_id_str,
@@ -2150,6 +2658,165 @@ class TaskManager(
             + "\n\n".join(str(w) for w in warnings),
         )
 
+    def _omega_conflict_from_error(self, error_type, error_value):
+        """``(job, True)`` when an error payload is a typed Omega conflict."""
+        try:
+            from core.tasks.omega_download_task import OmegaJobConflictError
+        except Exception:
+            return None, False
+        typed = isinstance(error_value, OmegaJobConflictError) or (
+            isinstance(error_type, type)
+            and issubclass(error_type, OmegaJobConflictError)
+        )
+        if not typed:
+            return None, False
+        job = getattr(error_value, "omega_job", None)
+        if job is None:
+            job = getattr(
+                getattr(self, "download_task", None),
+                "_omega_conflict_job",
+                None,
+            )
+        game_data = getattr(self, "game_data", None)
+        if job is None and isinstance(game_data, dict):
+            job = game_data.get("_omega_conflict_job")
+        if job is None:
+            # Fallback for a typed payload without the carried job:
+            # re-inspect the resolved install dir (MainWindow resume
+            # revalidates the exact binding at dispatch).
+            candidates = []
+            task_dir = getattr(
+                getattr(self, "download_task", None), "download_dir", None
+            )
+            if task_dir:
+                candidates.append(task_dir)
+            if isinstance(game_data, dict) and game_data.get("_omega_output_dir"):
+                candidates.append(game_data["_omega_output_dir"])
+            for cand in candidates:
+                if cand and os.path.isfile(
+                    os.path.join(str(cand), ".omega", "job.json")
+                ):
+                    try:
+                        from core.omega_resume import inspect_omega_job
+
+                        job = inspect_omega_job(str(cand))
+                    except Exception as err:
+                        logger.debug(
+                            f"[TaskManager] Omega conflict re-inspect failed for {cand}: {err}"
+                        )
+                    if job is not None:
+                        break
+        return job, True
+
+    def _omega_conflict_dispatch_next(self, mw):
+        """Dispatch-next tail, run only once a conflict stash is resolved."""
+        jq = getattr(mw, "job_queue", None) if mw is not None else None
+        check = (
+            getattr(jq, "check_if_safe_to_start_next_job", None)
+            if jq is not None
+            else None
+        )
+        if callable(check) and not getattr(self, "is_processing", False):
+            check()
+
+    def _schedule_omega_conflict_retry(self):
+        """Schedule one coalesced 5s retry; never pile up timers."""
+        if self.__dict__.get("_omega_conflict_retry_scheduled", False):
+            return
+        self._omega_conflict_retry_scheduled = True
+        try:
+            QTimer.singleShot(5000, self._retry_pending_omega_conflict)
+        except Exception as err:
+            self._omega_conflict_retry_scheduled = False
+            logger.warning(
+                f"[TaskManager] Could not schedule Omega conflict retry: {err}"
+            )
+
+    def _retry_pending_omega_conflict(self):
+        self._omega_conflict_retry_scheduled = False
+        self._offer_pending_omega_conflict()
+
+    def _offer_pending_omega_conflict(self):
+        """Offer MainWindow recovery for a stashed conflict, once idle.
+
+        Ownership contract: the stash is only peeked here. It is cleared
+        (and the dispatch-next tail runs) only when the offer flow takes
+        ownership — returns anything other than ``False`` — or when no
+        offer callable exists at all (fail-open: startup scan re-offers
+        next launch). On ``False``/raise the stash stays, queued dispatch
+        stays held, and one coalesced 5s retry is scheduled. While an
+        offer call is in flight, re-entrant calls return immediately.
+        While the worker thread is still cleaning up (or another job is
+        running) the stash also stays; ``_on_download_task_stopped``
+        retries after clearing the runner flags, before dispatch.
+        Existing MainWindow pending prompts are left untouched.
+        """
+        job = getattr(self, "_pending_omega_conflict_job", None)
+        if job is None:
+            return False
+        if self.__dict__.get("_omega_conflict_offer_in_flight", False):
+            return False
+        if (
+            getattr(self, "is_processing", False)
+            or getattr(self, "is_awaiting_download_stop", False)
+            or getattr(self, "download_runner", None) is not None
+        ):
+            return False
+        mw = getattr(self, "main_window", None)
+        offer = (
+            getattr(mw, "_on_incomplete_omega_jobs_found", None)
+            if mw is not None
+            else None
+        )
+        if not callable(offer):
+            logger.warning(
+                "[TaskManager] Omega conflict recovery unavailable; "
+                "clearing stash, queued jobs will continue (startup scan "
+                "re-offers the interrupted attempt next launch)."
+            )
+            if getattr(self, "_pending_omega_conflict_job", None) is job:
+                self._pending_omega_conflict_job = None
+            self._omega_conflict_dispatch_next(mw)
+            return False
+        kwargs = {}
+        try:
+            import inspect
+
+            params = inspect.signature(offer).parameters
+            if "omega_conflict" in params or any(
+                p.kind == inspect.Parameter.VAR_KEYWORD
+                for p in params.values()
+            ):
+                kwargs["omega_conflict"] = True
+        except (TypeError, ValueError):
+            kwargs["omega_conflict"] = True
+        self._omega_conflict_offer_in_flight = True
+        try:
+            result = offer([job], **kwargs)
+        except Exception:
+            logger.exception(
+                "[TaskManager] Failed to offer Omega conflict recovery; "
+                "keeping the stash and retrying shortly"
+            )
+            result = False
+        finally:
+            self._omega_conflict_offer_in_flight = False
+        if result is False:
+            logger.warning(
+                "[TaskManager] Omega conflict recovery not taken; "
+                "keeping the stash, holding queued dispatch, retrying in 5s."
+            )
+            self._schedule_omega_conflict_retry()
+            return False
+        # Offer took ownership (handled or deferred into MainWindow's own
+        # pending retry): clear only this exact stash entry.
+        if getattr(self, "_pending_omega_conflict_job", None) is job:
+            self._pending_omega_conflict_job = None
+        # Resume/Start Over/Later resolved: let the queue proceed if the
+        # flow did not already dispatch the resumed job.
+        self._omega_conflict_dispatch_next(mw)
+        return True
+
     def _handle_task_error(self, error_info):
         if not self.is_processing:
             return
@@ -2163,18 +2830,67 @@ class TaskManager(
         self._job_failed = True
 
         error_type, error_value, _ = error_info
+        conflict_job, is_omega_conflict = self._omega_conflict_from_error(
+            error_type, error_value
+        )
+        if is_omega_conflict:
+            # Fresh launch refused on a bound unfinished attempt: finish
+            # this attempt as failed (never successful), then offer the
+            # original attempt's recovery only once worker cleanup is
+            # done (see _offer_pending_omega_conflict /
+            # _on_download_task_stopped).
+            self._pending_omega_conflict_job = conflict_job
+            self._download_status_session().fail(error_value)
+            self.job_finished()
+            self._offer_pending_omega_conflict()
+            return
         if (
             isinstance(error_type, type) and issubclass(error_type, InterruptedError)
         ) or isinstance(error_value, InterruptedError):
             self.is_cancelling = True
             self._job_failed = True
+            self._download_status_session().mark_cancelling()
             self.job_finished()
             return
-        ThemedMessageBox.critical(
-            self.main_window, tr("Error"), tr('An error occurred: {0}').format(error_value,)
-        )
+        self._download_status_session().fail(error_value)
         if not self.is_cancelling:
             self.job_finished()
+
+    @staticmethod
+    def _history_entry_kind(*, success, is_handoff, game_data=None, metadata=None, pre_existing_install=False):
+        """Kind for a history entry, from flags present at job end.
+
+        Failure overrides every other flag.  No transfer flag exists on
+        either carrier at this point, so a transfer is indistinguishable
+        from a handoff here and maps to ``handed_off`` (never invented
+        plumbing for a distinct ``transferred`` kind).
+        """
+        if not success:
+            return "failed"
+        carriers = [c for c in (game_data, metadata) if isinstance(c, dict)]
+
+        def _flag(*names):
+            return any(carrier.get(name) for carrier in carriers for name in names)
+
+        def _is_verify():
+            if _flag("_is_verify"):
+                return True
+            return any(
+                str(carrier.get("_operation") or carrier.get("job_type") or "").strip().lower()
+                == "verify"
+                for carrier in carriers
+            )
+
+        if _is_verify():
+            return "verified"
+        if is_handoff:
+            return "handed_off"
+        if (
+            _flag("_is_rollback", "is_rollback", "pin_build", "_smart_update")
+            or pre_existing_install
+        ):
+            return "updated"
+        return "installed"
 
     def job_finished(self):
         """Clean up after job completion"""
@@ -2276,6 +2992,15 @@ class TaskManager(
                 "timestamp": time.time(),
                 "success": ddm_ok,
                 "handed_off": is_handoff,
+                "kind": self._history_entry_kind(
+                    success=ddm_ok,
+                    is_handoff=is_handoff,
+                    game_data=self.game_data,
+                    metadata=getattr(self, "current_job_metadata", None),
+                    pre_existing_install=bool(
+                        getattr(self, "_pre_existing_install", False)
+                    ),
+                ),
             }
 
             if (
@@ -2287,9 +3012,8 @@ class TaskManager(
                     history_entry
                 )
 
-        logger.debug(tr("Job finished; GIF animation removed."))
-        self.main_window.progress_bar.setVisible(False)
-        self.main_window.speed_label.setVisible(False)
+        logger.debug("Job finished; GIF animation removed.")
+        self._download_status_session().reset()
         self.game_data = None
         self.current_dest_path = None
         self._pre_download_entries = set()
@@ -2336,7 +3060,6 @@ class TaskManager(
         self.current_job = None
 
         self.is_download_paused = False
-        self.main_window.ui_state.set_download_controls_visible(False)
         self.download_task = None
         self.is_cancelling = False
         self._download_probe_in_flight = False
@@ -2344,6 +3067,13 @@ class TaskManager(
         self._error_reported_for_job = False
         self._job_failed = False
         self._finalize_error = None
+        self._finalize_tx_done = False
+        self._finalize_tx_outcome = None
+        self._finalize_worker_active = False
+        self._omega_ack_required = False
+        self._omega_ack_ok = True
+        self._omega_cleanup_ok = True
+        self._omega_consume_error = None
         self._delete_files_on_cancel = None
         self.active_workshop_job_id = None
 
@@ -2371,7 +3101,10 @@ class TaskManager(
         ):
             self.main_window.simplified_terminal.show_idle()
 
-        self.main_window.job_queue.check_if_safe_to_start_next_job()
+        # A stashed Omega conflict blocks dispatch until its recovery
+        # prompt has been offered after worker cleanup.
+        if getattr(self, "_pending_omega_conflict_job", None) is None:
+            self.main_window.job_queue.check_if_safe_to_start_next_job()
 
     def _update_status_button_color(self):
         status = self.get_component_status()
@@ -2417,32 +3150,21 @@ class TaskManager(
         if not self.download_task:
             return
 
-        self.is_download_paused = not self.is_download_paused
-
-        try:
-            self.download_task.toggle_pause(self.is_download_paused)
-            if self.is_download_paused:
-                self.main_window.ui_state.set_pause_button_text("Resume")
-                self.main_window.drop_text_label.setText(
-                    tr('Paused: {0}').format(os.path.basename(self.current_job),)
-                )
+        def _apply_toggle(paused):
+            self.download_task.toggle_pause(paused)
+            if paused:
                 self._stop_speed_monitor()
             else:
-                self.main_window.ui_state.set_pause_button_text("Pause")
-                job_type = (
-                    self.game_data.get("job_type", "download")
-                    if self.game_data
-                    else "download"
-                )
-                action_verb = (
-                    tr("Validating") if job_type == "verify" else tr("Downloading")
-                )
-                self.main_window.drop_text_label.setText(
-                    tr('{0}: {1}').format(action_verb, os.path.basename(self.current_job))
-                )
                 self._start_speed_monitor()
+
+        try:
+            session = self._ensure_download_status_started()
+            paused = session.toggle_pause(_apply_toggle)
         except Exception as e:
-            logger.error(tr('Failed to toggle pause: {0}').format(e))
+            logger.error(f"Failed to toggle pause: {e}")
+            return
+        if paused is not None:
+            self.is_download_paused = paused
 
     def cancel_current_job(self):
         if self.workshop_task and self.current_job:
@@ -2479,17 +3201,88 @@ class TaskManager(
         if not display_name and self.current_job:
             display_name = os.path.basename(self.current_job)
 
-        reply = ThemedMessageBox.question(
-            self.main_window,
-            tr("Cancel Job"),
-            tr("Are you sure you want to cancel the download for '{0}'?").format(display_name,),
-            ThemedMessageBox.StandardButton.Yes
-            | ThemedMessageBox.StandardButton.No,
-            ThemedMessageBox.StandardButton.No,
-        )
+        existing_install = getattr(self, "_pre_existing_install", False)
+        session = self._download_status_session()
 
-        if reply == ThemedMessageBox.StandardButton.No:
-            return
+        # Identity of the job being cancelled, captured before the first
+        # modal. Task/session objects are compared by identity (a
+        # replacement job may reuse the same current_job path) and the
+        # session generation catches a reset/restart while prompting.
+        def _identity_snapshot():
+            return (
+                session,
+                getattr(session, "generation", None),
+                self.__dict__.get("download_task"),
+                self.__dict__.get("zip_task"),
+                self.__dict__.get("download_runner"),
+                self.__dict__.get("zip_task_runner"),
+                self.__dict__.get("game_data"),
+                self.__dict__.get("current_job"),
+                self.__dict__.get("current_dest_path"),
+                bool(self.__dict__.get("is_processing", False)),
+            )
+
+        _identity_before_prompt = _identity_snapshot()
+
+        def _job_is_current():
+            now = _identity_snapshot()
+            return (
+                now[1] == _identity_before_prompt[1]
+                and all(
+                    now[i] is _identity_before_prompt[i] for i in range(7)
+                )
+                and now[7:] == _identity_before_prompt[7:]
+                and self.__dict__.get("_download_status", session) is session
+            )
+
+        def _mark_cancelling_now():
+            # Runs after the user confirms the cancel and before the
+            # delete question: a completion arriving during that modal
+            # must already read as a cancellation (default: keep files).
+            if not _job_is_current():
+                return False
+            self.is_cancelling = True
+            self._finalize_cancel_event.set()
+            if getattr(self, "download_runner", None) is not None:
+                self.is_awaiting_download_stop = True
+            self._delete_files_on_cancel = False
+            return True
+
+        if session.state.phase in ("running", "paused"):
+            decision = session.request_cancel(
+                display_name, existing_install=existing_install,
+                on_confirmed=_mark_cancelling_now,
+            )
+            if not decision.confirmed:
+                return
+            if not _job_is_current():
+                return
+            delete_on_cancel = decision.delete_on_cancel
+        else:
+            # Pre-download phase (e.g. zip extraction) or a bare test
+            # double that never started the session: keep the original
+            # prompt order in TaskManager, with the delete prompt still
+            # routed through the status host.
+            reply = ThemedMessageBox.question(
+                self.main_window,
+                "Cancel Job",
+                f"Are you sure you want to cancel the download for '{display_name}'?",
+                ThemedMessageBox.StandardButton.Yes
+                | ThemedMessageBox.StandardButton.No,
+                ThemedMessageBox.StandardButton.No,
+            )
+            if reply == ThemedMessageBox.StandardButton.No:
+                return
+            if not _mark_cancelling_now():
+                return
+            session.mark_cancelling()
+            delete_on_cancel = (
+                False
+                if existing_install
+                else self._confirm_delete_on_cancel(existing_install)
+            )
+            if not _job_is_current():
+                return
 
         logger.info(
             tr('--- Cancelling job: {0} ---').format(os.path.basename(self.current_job))
@@ -2499,13 +3292,7 @@ class TaskManager(
         if self.download_runner is not None:
             self.is_awaiting_download_stop = True
 
-        existing_install = getattr(self, "_pre_existing_install", False)
-        if existing_install:
-            self._delete_files_on_cancel = False
-        else:
-            self._delete_files_on_cancel = self._confirm_delete_on_cancel(
-                existing_install
-            )
+        self._delete_files_on_cancel = delete_on_cancel
 
         if self.download_task:
             self.download_task.stop()
@@ -2513,8 +3300,23 @@ class TaskManager(
             try:
                 self.zip_task.stop()
             except Exception as e:
-                logger.debug(tr('Error stopping zip_task on cancel: {0}').format(e))
-        self._kill_download_process()
+                logger.debug(f"Error stopping zip_task on cancel: {e}")
+        if (
+            self.download_task is not None
+            and self.download_task.__class__.__name__ == "OmegaDownloadTask"
+        ):
+            # Pin the specific worker process at cancel time so a stale grace
+            # timer can never SIGKILL a subsequent job's worker if the user
+            # starts a new download within the 3-second grace window.
+            target_proc = getattr(self.download_task, "process", None)
+            if target_proc is not None:
+                grace = threading.Timer(
+                    3.0, self._kill_download_process, args=(target_proc,)
+                )
+                grace.daemon = True
+                grace.start()
+        else:
+            self._kill_download_process()
 
         if self.achievement_task:
             self.achievement_task.stop()
@@ -2551,32 +3353,66 @@ class TaskManager(
         return False
 
     def _confirm_delete_on_cancel(self, existing_install: bool) -> bool:
-        if existing_install:
-            message = "Existing installation detected. Delete files for this canceled job?"
-            default_button = ThemedMessageBox.StandardButton.No
-        else:
-            message = "Delete partially downloaded files for this job?"
-            default_button = ThemedMessageBox.StandardButton.Yes
-
-        reply = ThemedMessageBox.question(
-            self.main_window,
-            tr("Cancel Download"),
-            message,
-            ThemedMessageBox.StandardButton.Yes
-            | ThemedMessageBox.StandardButton.No,
-            default_button,
+        # Prompt wording/defaults live in the download-status session; the
+        # Qt adapter (or the fallback host for test doubles) asks it.
+        return self._download_status_session().ask_delete_on_cancel(
+            existing_install
         )
-        return reply == ThemedMessageBox.StandardButton.Yes
 
-    def _kill_download_process(self):
-        if self.download_task and self.download_task.process:
+    def _kill_download_process(self, target_proc=None):
+        proc = (
+            target_proc
+            if target_proc is not None
+            else getattr(self.download_task, "process", None)
+        )
+        if proc is not None:
+            if target_proc is not None and proc.poll() is not None:
+                # Parent already reaped: stale timers for a PREVIOUS job
+                # must never touch another process (identity check), but
+                # if this is still the current task's proc and its owned
+                # group lives (descendant holding inherited stdout),
+                # schedule bounded group cleanup off-thread.
+                _task = getattr(self, "download_task", None)
+                if _task is None or getattr(_task, "process", None) is not proc:
+                    return
+                _pgid = getattr(_task, "_owned_pgid", None)
+                try:
+                    from core.download_engine import process_group_alive
+
+                    _group_alive = process_group_alive(_pgid)
+                except Exception:
+                    _group_alive = False
+                if not _group_alive:
+                    return
+
+                def _group_cleanup(_p=proc, _pgid=_pgid):
+                    try:
+                        from core.download_engine import shutdown_process
+
+                        shutdown_process(
+                            _p,
+                            grace_timeout=2,
+                            kill_timeout=2,
+                            owned_pgid=_pgid,
+                        )
+                    except Exception as cleanup_err:
+                        logger.debug(
+                            f"[TaskManager] Owned-group cleanup failed: {cleanup_err}"
+                        )
+
+                threading.Thread(
+                    target=_group_cleanup,
+                    name="omega-owned-group-cleanup",
+                    daemon=True,
+                ).start()
+                return
             if psutil is None:
                 logger.error(
                     tr("psutil unavailable; cannot terminate process safely.")
                 )
                 return
             try:
-                p = psutil.Process(self.download_task.process.pid)
+                p = psutil.Process(proc.pid)
                 for child in p.children(recursive=True):
                     try:
                         child.kill()
@@ -2648,11 +3484,27 @@ class TaskManager(
                     except OSError:
                         pass
 
-            temp_manifest_dir = os.path.join(
-                tempfile.gettempdir(), "mistwalker_manifests"
+            # Per-run manifest dirs only: never rmtree the fixed shared
+            # mistwalker_manifests dir (legacy read-only fallback that other
+            # jobs/processes may still be reading).
+            _fixed_manifest_dir = os.path.normpath(
+                os.path.join(tempfile.gettempdir(), "mistwalker_manifests")
             )
-            if os.path.exists(temp_manifest_dir):
-                shutil.rmtree(temp_manifest_dir)
+            _per_run_dirs = []
+            if isinstance(self.game_data, dict) and self.game_data.get("_manifest_dir"):
+                _per_run_dirs.append(self.game_data["_manifest_dir"])
+            _dl_task = getattr(self, "download_task", None)
+            _prep_dir = getattr(_dl_task, "_prep_manifest_dir", None) if _dl_task is not None else None
+            if _prep_dir:
+                _per_run_dirs.append(_prep_dir)
+            for _cand in _per_run_dirs:
+                _cand_norm = os.path.normpath(_cand)
+                if (
+                    _cand_norm != _fixed_manifest_dir
+                    and os.path.basename(_cand_norm).startswith("mistwalker_manifests_")
+                    and os.path.isdir(_cand_norm)
+                ):
+                    shutil.rmtree(_cand_norm)
 
         except OSError as e:
             logger.error(tr('Failed during cancel cleanup: {0}').format(e))

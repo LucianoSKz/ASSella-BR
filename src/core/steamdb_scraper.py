@@ -309,6 +309,12 @@ class ByparrManager:
         if cls.is_custom_service():
             return cls.is_running()
 
+        from utils.network_status import is_internet_available
+
+        if not is_internet_available():
+            logger.debug("[SteamDB] Offline; skipping Byparr launch.")
+            return False
+
         if not cls.is_local_enabled():
             logger.info(tr("[SteamDB] Local Byparr is disabled by user."))
             return False
@@ -652,6 +658,11 @@ def verify_steamdb_status(timeout_seconds: int = 5) -> Tuple[bool, str]:
     If fast-path fails and Byparr is configured, verifies Byparr.
     Returns (True/False, provider_name).
     """
+    from utils.network_status import is_internet_available
+
+    if not is_internet_available():
+        return False, "Offline"
+
     if cffi_requests:
         try:
             scraper = SteamDBScraper()

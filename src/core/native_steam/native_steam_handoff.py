@@ -19,6 +19,11 @@ import zipfile
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple, Callable
 
+from core.native_steam.sls_registration import (
+    patch_sls_config,
+    poll_license_unlocked,
+    resolve_sls_config_dir,
+)
 from core.native_steam.steam_manifest_pinning import (
     resolve_pinned_manifests,
 )
@@ -36,30 +41,6 @@ def check_slssteam_active() -> bool:
     except Exception as e:
         logger.debug(tr('[NativeHandoff] check_slssteam_active: {0}').format(e))
         return False
-
-
-def get_sls_config_dir() -> Optional[Path]:
-    """Return the active SLSsteam config directory."""
-    try:
-        from core.steam_helpers import get_steam_env
-        env = get_steam_env()
-        if env.sls_config_dir and env.sls_config_dir.is_dir():
-            return env.sls_config_dir
-    except Exception:
-        pass
-
-    flatpak = Path.home() / ".var/app/com.valvesoftware.Steam/.config/SLSsteam"
-    native = Path.home() / ".config/SLSsteam"
-    flatpak_steam = Path.home() / ".var/app/com.valvesoftware.Steam/.steam/steam"
-    if flatpak_steam.is_dir() and flatpak.is_dir():
-        return flatpak
-    if native.is_dir():
-        return native
-    try:
-        native.mkdir(parents=True, exist_ok=True)
-        return native
-    except OSError:
-        return None
 
 
 def get_primary_steamapps(dest_path: str) -> Optional[Path]:
@@ -156,7 +137,7 @@ def get_depotcache_dirs(dest_path: str = "") -> List[Path]:
 
 
 def sync_manifests_to_depotcache(appid: str, dest_path: str = "") -> int:
-    """Extract all .manifest files for appid from Hubcap cache into Steam's depotcache.
+    """Extract all .manifest files for appid from the provider-independent cache.
     Pre-seeding Steam's depotcache allows Steam to install and verify depots locally
     without needing to query external MRC endpoints that may be Cloudflare-blocked.
     """
@@ -166,8 +147,9 @@ def sync_manifests_to_depotcache(appid: str, dest_path: str = "") -> int:
     except Exception:
         base_dir = Path.home() / ".local" / "share" / "ACCELA"
 
-    hubcap_dir = base_dir / "hubcap_manifests"
-    if not hubcap_dir.exists():
+    # The directory name is historical; bundles from every provider land here.
+    manifests_dir = base_dir / "hubcap_manifests"
+    if not manifests_dir.exists():
         return 0
 
     depotcache_dirs = get_depotcache_dirs(dest_path)
@@ -176,27 +158,36 @@ def sync_manifests_to_depotcache(appid: str, dest_path: str = "") -> int:
 
     copied = 0
     from utils.steam_manifest import tolerant_read_zip_member
-    from utils.manifest_resolver import sanitize_manifest_bytes, is_valid_manifest
+    from utils.manifest_resolver import write_validated_manifest_bytes
 
-    for zip_path in hubcap_dir.glob(f"accela_fetch_{appid}*.zip"):
+    for zip_path in manifests_dir.glob(f"accela_fetch_{appid}*.zip"):
         try:
             with zipfile.ZipFile(zip_path, "r") as zf:
                 for name in zf.namelist():
                     if name.endswith(".manifest"):
                         data = tolerant_read_zip_member(zf, name, zip_path=str(zip_path))
-                        data = sanitize_manifest_bytes(data)
-                        if not is_valid_manifest(data):
-                            logger.warning(tr('[SteamHandoff] Skipping invalid manifest {0} in {1}').format(name, zip_path.name))
-                            continue
                         base_name = os.path.basename(name)
+                        parts = base_name[:-len(".manifest")].split("_")
+                        exp_depot = parts[0] if len(parts) == 2 and parts[0].isdigit() else None
+                        exp_gid = parts[1] if len(parts) == 2 and parts[1].isdigit() else None
                         for ddir in depotcache_dirs:
                             try:
-                                ddir.mkdir(parents=True, exist_ok=True)
                                 target = ddir / base_name
-                                if not target.exists() or target.stat().st_size != len(data):
-                                    target.write_bytes(data)
-                                    copied += 1
-                                    logger.info(tr('[SteamHandoff] Synced manifest to depotcache: {0}').format(target))
+                                ok, reason, _ = write_validated_manifest_bytes(
+                                    target,
+                                    data,
+                                    expected_depot_id=exp_depot,
+                                    expected_manifest_id=exp_gid,
+                                    allow_zip=True,
+                                    sanitize=True,
+                                )
+                                if not ok:
+                                    logger.warning(
+                                        f"[SteamHandoff] Skipping invalid manifest {name} in {zip_path.name}: {reason}"
+                                    )
+                                    break
+                                copied += 1
+                                logger.info(f"[SteamHandoff] Synced manifest to depotcache: {target}")
                             except OSError as e:
                                 logger.debug(tr('[SteamHandoff] Failed writing manifest to {0}: {1}').format(ddir, e))
         except Exception as e:
@@ -242,7 +233,7 @@ def perform_steam_handoff(
     if not check_slssteam_active():
         return False, "Steam is not running with SLSsteam active. Please start Steam first."
 
-    sls_config_dir = get_sls_config_dir()
+    sls_config_dir = resolve_sls_config_dir()
     if not sls_config_dir:
         return False, "SLSsteam config directory not found."
 
@@ -261,13 +252,18 @@ def perform_steam_handoff(
         except OSError as e:
             logger.warning(tr('[SteamHandoff] Error checking existing ACF: {0}').format(e))
 
-    # 3. Retrieve depot keys and manifest GIDs (cache-first via _fetch_hubcap_keys)
-    from core.tasks.native_steam_download_task import NativeSteamDownloadTask
-    task_helper = NativeSteamDownloadTask()
-    depot_keys, manifest_gids = task_helper._fetch_hubcap_keys(game_data, appid)
+    # 3. Retrieve depot keys and manifest GIDs (cache-first via the headless resolver)
+    from core.native_steam.depot_metadata import fetch_depot_metadata
+    from core.manifest_provider import get_active_provider_label
+
+    depot_keys, manifest_gids = fetch_depot_metadata(game_data, appid)
 
     if not depot_keys:
-        return False, f"Cannot proceed with Steam handoff for {game_name} ({appid}): Missing Lua metadata and Hubcap API resolution failed."
+        provider_label = get_active_provider_label(full=True)
+        return False, (
+            f"Cannot proceed with Steam handoff for {game_name} ({appid}): "
+            f"Missing Lua metadata and {provider_label} resolution failed."
+        )
 
     if game_data.get("game_name") and game_name.startswith("App "):
         game_name = game_data["game_name"]
@@ -289,7 +285,7 @@ def perform_steam_handoff(
         else:
             selected_depots = [d for d in all_d if str(d) != str(appid)]
     elif is_dlc:
-        selected_depots = filter_dlc_depots_only(selected_depots, appid, depots_meta=depots_meta)
+        selected_depots = filter_dlc_depots_only(selected_depots, appid, depots_meta=depots_meta, keep_unknown_explicit=True)
 
     # Exclude any depots without decryption keys (except shared redists) to avoid Steam DepotWithoutKey errors
     from utils.plugin_games import SHARED_REDISTS
@@ -309,7 +305,7 @@ def perform_steam_handoff(
     if unkeyed_depots:
         # The cache may simply be older than the selected depot. Refresh it
         # once before telling the user content is unavailable.
-        fresh_keys, fresh_gids = task_helper._fetch_hubcap_keys(
+        fresh_keys, fresh_gids = fetch_depot_metadata(
             game_data, appid, force_refresh=True
         )
         if fresh_keys:
@@ -376,17 +372,19 @@ def perform_steam_handoff(
         from utils.dlc_helpers import resolve_dlc_mapping_for_selection
         selected_dlc_apps, _ = resolve_dlc_mapping_for_selection(appid, selected_depots, game_data)
         dlc_appids = list(selected_dlc_apps)
-    patch_ok = task_helper._patch_config(
+    # Pins ride along in the same atomic write as the keys: SLS never reloads a
+    # config that has the depots but not the ManifestIds.
+    patch_result = patch_sls_config(
         config_path, appid, game_name, active_keys, selected_depots=selected_depots,
-        game_data=game_data, dlc_appids=dlc_appids, pinned_manifests=pinned_manifests,
+        game_data=game_data, dlc_appids=dlc_appids,
+        pinned_manifests=pinned_manifests,
     )
-    if not patch_ok:
+    if not patch_result.ok:
         return False, "Failed to patch SLSsteam config.yaml."
 
     # 7. Wait for license event
     _emit("Waiting for Steam license propagation...")
-    task_helper._sls_config_dir = sls_config_dir
-    task_helper._poll_license_unlocked(appid, log_offset, timeout_sec=15.0)
+    poll_license_unlocked(appid, log_offset, timeout_sec=15.0, log_path=sls_log)
     time.sleep(1.5)
 
     # 8. Sync manifests to Steam depotcache so Steam has them locally without needing MRC endpoints
@@ -471,7 +469,7 @@ def perform_steam_handoff(
                 game_folder = Path(dest_lib) / "steamapps" / "common" / installdir
                 if game_folder.is_dir():
                     import shutil
-                    for marker_name in (".assella", ".ASSELLA", ".ACCELA", ".accela", ".DepotDownloader", ".depotdownloader"):
+                    for marker_name in (".assella", ".ASSELLA", ".ACCELA", ".accela", ".DepotDownloader", ".depotdownloader", ".omega"):
                         m_path = game_folder / marker_name
                         if m_path.exists():
                             if m_path.is_dir():

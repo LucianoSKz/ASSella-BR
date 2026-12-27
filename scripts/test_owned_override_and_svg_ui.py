@@ -374,7 +374,7 @@ class TestOwnedOverrideAndSvgUi(unittest.TestCase):
 
         with patch("PyQt6.QtGui.QDesktopServices.openUrl") as mock_open:
             bar.github_button.click()
-            mock_open.assert_called_once_with(QUrl("https://github.com/niwia/ASSella"))
+            mock_open.assert_called_once_with(QUrl("https://github.com/LucianoSKz/ASSella-BR"))
 
     def test_06_svg_logo_rollout(self):
         """ASSella SVG icon helpers produce non-null icons/pixmaps across UI surfaces."""

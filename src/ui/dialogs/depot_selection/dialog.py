@@ -6,7 +6,7 @@ binds the signals, the slots and the event overrides to this one class.
 ``_mixins/__init__.py`` carries the same map.
 
 What stays here is the public surface: the sibling-dialog routing in
-``__new__``, construction and instance state, the result accessors, ``accept``
+``__new__``, construction, the result accessors, ``accept``
 and the Qt event overrides.
 
 The earlier split moved the classification rules, the table items and the
@@ -21,11 +21,12 @@ interactive part.
 
 import logging
 import tempfile
+import threading
 
 from pathlib import Path
 from typing import Dict, Tuple
 
-from PyQt6.QtCore import Qt, QTimer, QEvent, pyqtSignal
+from PyQt6.QtCore import Qt, QEvent, pyqtSignal
 
 from PyQt6.QtWidgets import (
     QApplication,
@@ -33,12 +34,16 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+from ui.dialogs.depot_selection._mixins.titlebar_overlay import DialogTitleBar, TitlebarOverlayMixin, apply_titlebar_overlay, position_titlebar_overlay
 from ui.dialogs.themed_message_box import ThemedMessageBox
 
 from utils.image_fetcher import ImageFetcher
+from utils.main_thread import post_to_main_thread
 from utils.settings import get_settings
+from utils.task_runner import TaskRunner
 
 from ui.dialogs.depot_selection._mixins import (
+    DepotStateMixin,
     BuildUIMixin,
     DepotTableMixin,
     StorageMixin,
@@ -55,7 +60,71 @@ from utils.i18n import tr
 logger = logging.getLogger(__name__)
 
 
+def _generate_recovered_manifests(items, manifest_dirs, cancelled, progress_cb=None, generate_fn=None):
+    """Generate missing recovered-depot manifests. Runs on a worker thread.
+
+    ``items`` is a ``[(depot_id, manifest_id), ...]`` snapshot taken on the
+    GUI thread, ``manifest_dirs`` the two cache directories resolved there,
+    and ``cancelled`` a ``threading.Event`` checked between items (the item
+    in flight always finishes; nothing is force-terminated). Per-item
+    failures are collected, not raised, matching the old GUI loop: a failed
+    generation is logged and the remaining depots are still attempted.
+    """
+    if generate_fn is None:
+        from core import morrenus_api
+
+        generate_fn = morrenus_api.generate_single_manifest
+
+    generated: Dict[str, str] = {}
+    failed = []
+    was_cancelled = False
+    total = len(items)
+    for idx, (r_did, r_mid) in enumerate(items):
+        if cancelled.is_set():
+            was_cancelled = True
+            break
+        if progress_cb is not None:
+            progress_cb(idx, total, str(r_did))
+        try:
+            raw_bytes, g_err = generate_fn(r_did, r_mid)
+        except Exception as e:
+            raw_bytes, g_err = None, str(e)
+        if raw_bytes:
+            from utils.manifest_resolver import write_validated_manifest_bytes
+
+            saved_any = False
+            v_reason = ""
+            for s_dir in manifest_dirs:
+                try:
+                    ok, v_reason, _ = write_validated_manifest_bytes(
+                        s_dir / f"{r_did}_{r_mid}.manifest",
+                        raw_bytes,
+                        expected_depot_id=r_did,
+                        expected_manifest_id=r_mid,
+                        allow_zip=True,
+                        sanitize=True,
+                    )
+                    if not ok:
+                        logger.warning(
+                            f"[DepotSelection] Rejected invalid manifest for {r_did}_{r_mid}: {v_reason}"
+                        )
+                        break
+                    saved_any = True
+                except Exception as e:
+                    logger.debug(f"[DepotSelection] Could not write manifest for {r_did}_{r_mid} to {s_dir}: {e}")
+            if saved_any:
+                generated[str(r_did)] = str(r_mid)
+                logger.info(f"[DepotSelection] Generated manifest for recovered depot {r_did}_{r_mid}")
+            else:
+                failed.append((str(r_did), v_reason or "generated manifest failed validation"))
+        else:
+            failed.append((str(r_did), str(g_err)))
+            logger.warning(f"[DepotSelection] Failed to generate manifest for recovered depot {r_did}: {g_err}")
+    return {"generated": generated, "failed": failed, "cancelled": was_cancelled}
+
+
 class DepotSelectionDialog(
+    DepotStateMixin,
     BuildUIMixin,
     DepotTableMixin,
     StorageMixin,
@@ -66,6 +135,7 @@ class DepotSelectionDialog(
     FileCustomisationMixin,
     BranchBuildMixin,
     MigrationMixin,
+    TitlebarOverlayMixin,
     QDialog,
 ):
     """Thin composer; behaviours live in the ``_mixins`` package."""
@@ -103,17 +173,18 @@ class DepotSelectionDialog(
             from ui.dialogs.single_depot_dialog import SingleDepotSelectionDialog
             return SingleDepotSelectionDialog(*args, **kwargs)
 
-        # Opt-in preview: normal installs use the content-grouped layout when
-        # Settings -> Downloads -> Depot selection -> "Use new depot selector"
-        # is on. DLC-only and AT0-M configuration keep the classic window.
-        is_atom = bool(kwargs.get("is_atom_mode"))
-        if not is_dlc and not is_atom:
+        # Normal installs and DLC-only flows use the content-grouped layout by
+        # default; Settings -> Downloads -> Depot selection -> "Use the classic
+        # depot selector" opts back into the single-list window. AT0-M
+        # configuration keeps the classic window.
+        is_atom = bool(kwargs.get("is_atom_mode") or (len(args) > 18 and args[18]))
+        if not is_atom:
             try:
                 from utils.settings import get_settings
-                use_new = get_settings().value("use_new_depot_selector", False, type=bool)
+                use_classic = get_settings().value("use_classic_depot_selector", False, type=bool)
             except Exception:
-                use_new = False
-            if use_new:
+                use_classic = False
+            if not use_classic:
                 from ui.dialogs.depot_selection.content_dialog import ContentDepotSelectionDialog
                 return super().__new__(ContentDepotSelectionDialog)
 
@@ -126,9 +197,10 @@ class DepotSelectionDialog(
         library_path=None, refetched_depots=None, branch="public",
         branches=None, current_build_id="", lock_storage=False,
         dlc_only_mode=False, lock_dlc_only=False, is_atom_mode=False,
-        dlc_catalog=None, editions=None, **kwargs,
+        dlc_catalog=None, editions=None, require_proxy: bool = False, manifest_targets=None, operation=None, **kwargs,
     ):
         super().__init__(parent)
+        self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Dialog)
         self._init_state(
             app_id, depots, game_name, header_url, selected_depots,
             show_storage, is_single_depot, library_path, refetched_depots,
@@ -140,6 +212,8 @@ class DepotSelectionDialog(
             dlc_catalog=dlc_catalog or kwargs.pop("dlc_catalog", None) or {},
             editions=editions or kwargs.pop("editions", None),
             is_atom_mode=is_atom_mode or kwargs.pop("is_atom_mode", False),
+            require_proxy=require_proxy or kwargs.pop("require_proxy", False), manifest_targets=manifest_targets or kwargs.pop("manifest_targets", None),
+            operation=operation if operation is not None else kwargs.pop("operation", None),
             **kwargs,
         )
         self.resize(700, 540)
@@ -158,16 +232,15 @@ class DepotSelectionDialog(
         root_layout.setContentsMargins(0, 0, 0, 0)
         root_layout.setSpacing(0)
 
-        from ui.dialog_titlebar import DialogTitleBar
-        bar_title = tr("Select DLC Depots (AT0-M)") if (self._is_atom_mode and self._dlc_only_mode) else (tr("Configure AT0-M Depots") if self._is_atom_mode else tr("Select Depots to Download"))
+        # Headless: controls-only overlay over the hero top-right, no title strip.
         self.title_bar = DialogTitleBar(
             self,
-            title=bar_title,
+            title="",
             can_minimize=True,
             can_maximize=True,
             use_power_close=True,
         )
-        root_layout.addWidget(self.title_bar)
+        apply_titlebar_overlay(self)
 
         content_container = QWidget()
         layout = QVBoxLayout(content_container)
@@ -193,160 +266,6 @@ class DepotSelectionDialog(
 
         self._kick_off_enrichment_check()
         self._start_edition_prefetch()
-
-    def _init_state(
-        self, app_id, depots, game_name, header_url, selected_depots,
-        show_storage, is_single_depot, library_path, refetched_depots,
-        branch, branches, current_build_id, missing_hubcap_depots, missing_depots_info,
-        lock_storage: bool = False,
-        dlc_only_mode: bool = False,
-        lock_dlc_only: bool = False,
-        dlc_catalog: dict = None,
-        editions: dict = None,
-        is_atom_mode: bool = False,
-        **kwargs,
-    ) -> None:
-        """Store every constructor argument and wire up signals and timers.
-
-        Split out of __init__ so the constructor reads as a layout spine. All
-        attributes the rest of the class relies on are established here.
-        """
-        self._depots_enriched_signal.connect(self._on_depots_enriched)
-        self._missing_contents_checked_signal.connect(self._on_missing_contents_check_finished)
-        self._missing_depots_updated_signal.connect(self._on_missing_depots_updated)
-        self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Dialog)
-        self.setWindowTitle(tr("Select Depots to Download"))
-        self.app_id = app_id
-        self.depots = {k: v for k, v in (depots or {}).items() if str(k) != str(app_id)}
-        self.game_name = game_name
-        self.header_url = header_url
-        self.selected_depots = selected_depots
-        self.selected_files = []
-        self.show_storage = show_storage
-        self.is_single_depot = is_single_depot
-        self.preferred_library_path = library_path
-        self.lock_storage = lock_storage
-        self.lock_dlc_only = lock_dlc_only
-        self._is_atom_mode = bool(is_atom_mode or kwargs.get("is_atom_mode", False))
-        self._settings = get_settings()
-        self._dlc_only_mode = bool(
-            dlc_only_mode
-            or (self._settings.value(f"dlc_only_mode/{self.app_id}", False, type=bool) if self._settings else False)
-        )
-        self.refetched_depots = [str(d) for d in (refetched_depots or []) if str(d).strip()]
-        self.branch = str(branch or "public")
-        self.branches = dict(branches or {"public": {}})
-        self.is_bundle_stale = bool(kwargs.get("is_bundle_stale", False))
-        self.stale_depots = kwargs.get("stale_depots") or []
-        self.current_build_id = str(current_build_id or "").strip()
-        if not self.current_build_id and not self.is_bundle_stale:
-            self.current_build_id = self._resolve_local_buildid()
-        if not self.current_build_id and self.depots and not self.is_bundle_stale:
-            for d_data in self.depots.values():
-                if isinstance(d_data, dict) and d_data.get("buildid"):
-                    self.current_build_id = str(d_data["buildid"]).strip()
-                    break
-        self._selected_build_id = self.current_build_id
-        if self.is_bundle_stale and not self.current_build_id:
-            self._try_resolve_historical_buildid_async()
-        self._is_build_pinned = False
-        self._manifest_overrides: Dict[str, str] = {}
-        self._recovered_depots_map: Dict[str, str] = {}
-        self._is_checking_missing_contents = False
-        self._spinner_angle = 0
-        self._spinner_timer = QTimer(self)
-        self._spinner_timer.timeout.connect(self._on_spinner_tick)
-
-        if isinstance(missing_hubcap_depots, dict):
-            if not missing_depots_info:
-                # The keys are still worth keeping: we know which depots are
-                # missing even before any metadata arrives. The values are
-                # reason strings, not per-depot metadata, so seed empty dicts
-                # rather than aliasing the whole mapping.
-                missing_depots_info = {str(d): {} for d in missing_hubcap_depots}
-            self.missing_hubcap_depots = [str(d) for d in missing_hubcap_depots.keys() if str(d).strip()]
-        else:
-            self.missing_hubcap_depots = [str(d) for d in (missing_hubcap_depots or []) if str(d).strip()]
-
-        if self.missing_hubcap_depots:
-            self._is_checking_missing_contents = True
-            self._spinner_timer.start(16)
-
-        # Every consumer of this mapping treats the values as per-depot
-        # metadata dicts (minfo.get("name"), minfo.get("size"), and the
-        # isinstance(d_data, dict) platform checks). Keep that invariant even if
-        # a caller hands us something else.
-        self.missing_depots_info = {
-            str(k): (dict(v) if isinstance(v, dict) else {})
-            for k, v in (missing_depots_info or {}).items()
-        }
-        self.selected_storage_path = None
-
-        try:
-            from utils.dlc_helpers import get_owned_dlcs_from_steam, get_injected_dlcs_from_config
-            self._steam_owned_dlcs = get_owned_dlcs_from_steam(self.app_id)
-            self._injected_dlcs = get_injected_dlcs_from_config(self.app_id)
-            from core.steam_helpers import get_owned_steam_appids
-            self._is_base_owned = str(self.app_id) in get_owned_steam_appids()
-        except Exception as _dlc_init_err:
-            logger.debug(tr('[DepotSelectionDialog] Could not load owned/injected DLCs: {0}').format(_dlc_init_err))
-            self._steam_owned_dlcs = set()
-            self._injected_dlcs = set()
-            self._is_base_owned = False
-
-        self._injection_only = False
-        self._config_written = False
-        self.dlc_catalog = dlc_catalog or kwargs.get("dlc_catalog") or {}
-        if editions or kwargs.get("editions"):
-            self._multi_platform_editions = editions or kwargs.get("editions")
-
-    def _load_selection_state(self) -> None:
-        """Load DLC-only mode and whether a previous depot selection exists.
-
-        Must run before the table is built: _populate_table reads these to
-        decide what to preselect.
-        """
-        # Load DLC-only mode state
-        self._dlc_only_mode = bool(
-            self._dlc_only_mode
-            or (self._settings.value(f"dlc_only_mode/{self.app_id}", False, type=bool) if self._settings else False)
-        )
-
-        # Check if saved depot selections exist from previous sessions
-        if self.selected_depots is None and self._settings:
-            saved_val = self._settings.value(f"depot_selection/{self.app_id}", "", type=str)
-            if saved_val:
-                try:
-                    import json
-                    saved_data = json.loads(saved_val)
-                    if saved_data.get("selected"):
-                        self.selected_depots = saved_data["selected"]
-                except Exception:
-                    pass
-
-        self._has_saved_selection = bool(self.selected_depots is not None and len(self.selected_depots) > 0)
-        self._user_interacted = False
-
-    def get_selected_depots(self):
-        if getattr(self, "_injection_only", False):
-            return []
-        selected = []
-        for i in range(self.table_widget.rowCount()):
-            id_item = self.table_widget.item(i, 0)
-            if id_item is None:
-                continue
-            role = id_item.data(Qt.ItemDataRole.UserRole + 2)
-            if role in ("missing", "expander", "unreleased", "dlc_base_locked"):
-                continue
-            # Exclude depotless DlcData items from download queue
-            is_depotless = bool(id_item.data(Qt.ItemDataRole.UserRole + 21))
-            if is_depotless:
-                continue
-            if id_item.checkState() == Qt.CheckState.Checked:
-                depot_id = str(id_item.data(Qt.ItemDataRole.UserRole) or "").strip()
-                if depot_id and depot_id not in selected:
-                    selected.append(depot_id)
-        return selected
 
     def get_selected_dlc_data(self) -> Dict[str, str]:
         """Returns {dlc_app_id: dlc_name} for checked DLC rows in Col 0."""
@@ -407,6 +326,12 @@ class DepotSelectionDialog(
             ThemedMessageBox.warning(self, tr("No Depots Selected"), tr("Please select at least one depot or DLC to proceed."))
             return
 
+        if getattr(self, "_require_proxy", False):
+            _pre = self._required_accept_preflight(selected_depots, checked_dlcs)
+            if _pre is None:
+                return
+            selected_depots, checked_dlcs = _pre
+
         # In DLC-only mode, ensure the base AppID never enters AdditionalApps and persist dlc_only_mode
         if getattr(self, "_dlc_only_mode", False):
             try:
@@ -415,6 +340,7 @@ class DepotSelectionDialog(
                 if config_path and config_path.exists():
                     remove_additional_app(config_path, self.app_id)
                 get_settings().setValue(f"dlc_only_mode/{self.app_id}", True)
+                get_settings().setValue(f"dlc_mode_source/{self.app_id}", "assella")
             except Exception as e:
                 logger.warning(tr('[DepotSelectionDialog] DLC-only config update failed: {0}').format(e))
 
@@ -438,59 +364,38 @@ class DepotSelectionDialog(
                 tr("DLC Mode Saved"),
                 tr("DLC mode is enabled for '{0}'.\n\n✓ Injected {1} DLC(s) into SLSsteam config.\nNo downloads were queued because no downloadable depot files were selected.").format(self.game_name, len(checked_dlcs)),
             )
-            super().accept()
+            self._publish_pending_accepted_selection(); super().accept()
             return
 
-        # 0. On-demand manifest generation for any selected recovered depots that lack files on disk
+        # 0. On-demand manifest generation for any selected recovered depots that lack files on disk.
+        # Runs on a retained TaskRunner off the GUI thread (the required-Stealth
+        # refusal above has already happened, so this never runs unrouted);
+        # accept() resumes in _continue_accept() when generation settles.
         if hasattr(self, "_recovered_depots_map") and self._recovered_depots_map:
             needs_gen = [
                 did for did in selected_depots
                 if did in self._recovered_depots_map and not self._is_manifest_on_disk(did, self._recovered_depots_map[did])
             ]
             if needs_gen:
-                from ui.dialogs.themed_progress_dialog import ThemedProgressDialog
-                from pathlib import Path
-                import tempfile
-                from utils.helpers import get_base_path
-                from core import morrenus_api
-                progress = ThemedProgressDialog(tr('Generating manifest for {0} recovered depot(s)...').format(len(needs_gen),), None, 0, len(needs_gen), self)
-                progress.setWindowModality(Qt.WindowModality.WindowModal)
-                progress.show()
-                for idx, r_did in enumerate(needs_gen):
-                    r_mid = self._recovered_depots_map[r_did]
-                    progress.setValue(idx)
-                    progress.setLabelText(tr('Generating manifest for depot {0}...').format(r_did,))
-                    QApplication.processEvents()
-                    raw_bytes, g_err = morrenus_api.generate_single_manifest(r_did, r_mid)
-                    if raw_bytes:
-                        try:
-                            from utils.manifest_resolver import sanitize_manifest_bytes
-                            raw_bytes = sanitize_manifest_bytes(raw_bytes)
-                        except Exception:
-                            pass
-                        for s_dir in [Path(tempfile.gettempdir()) / "mistwalker_manifests", Path(get_base_path()) / "manifests"]:
-                            try:
-                                s_dir.mkdir(parents=True, exist_ok=True)
-                                (s_dir / f"{r_did}_{r_mid}.manifest").write_bytes(raw_bytes)
-                            except Exception:
-                                pass
-                        self._manifest_overrides[str(r_did)] = str(r_mid)
-                        logger.info(tr('[DepotSelection] Generated manifest for recovered depot {0}_{1}').format(r_did, r_mid))
-                    else:
-                        logger.warning(tr('[DepotSelection] Failed to generate manifest for recovered depot {0}: {1}').format(r_did, g_err))
-                progress.close()
+                self._start_recovered_manifest_generation(needs_gen, selected_depots)
+                return
 
-        # 1b. Missing executable pre-flight guard
-        if not self._verify_executable_selection(selected_depots):
-            return
+        self._continue_accept(selected_depots)
 
-        # Re-fetch selected depots in case user chose to add the executable depot
-        selected_depots = self.get_selected_depots()
+    def _continue_accept(self, selected_depots):
+        """Accept tail after any recovered-manifest generation has settled."""
+        if not getattr(self, "_require_proxy", False):  # 1b legacy exe guard position
+            if not self._verify_executable_selection(selected_depots):
+                return
+            selected_depots = self.get_selected_depots()
 
         # 2. Validate storage selection if enabled
         if self.show_storage:
             if not self.selected_storage_path:
-                ThemedMessageBox.warning(self, tr("No Storage Selected"), tr("Please select a storage location before proceeding."))
+                if self.lock_storage:
+                    ThemedMessageBox.warning(self, "Install Location Unavailable", "Could not determine the existing install location. Refresh the library and try again.")
+                else:
+                    ThemedMessageBox.warning(self, "No Storage Selected", "Please select a storage location before proceeding.")
                 return
 
         # Ensure chosen storage library is registered in Steam libraryfolders.vdf (skip for standalone custom folders)
@@ -516,10 +421,106 @@ class DepotSelectionDialog(
                 remember_library(chosen, self._settings)
                 logger.info(tr('[DepotSelection] Remembered default storage library: {0}').format(chosen))
 
-        super().accept()
+        self._publish_pending_accepted_selection(); super().accept()
+
+    def _start_recovered_manifest_generation(self, needs_gen, selected_depots):
+        """Generate missing recovered manifests off-thread, then resume accept.
+
+        Cancellation is checked between depots and never terminates the
+        worker; the runner is parented to this dialog, so closing the
+        dialog bounds shutdown (TaskRunner stop, no terminate) and the
+        completion handlers drop late results instead of accepting.
+        """
+        runner = getattr(self, "_manifest_generation_runner", None)
+        if runner is not None and runner.is_running():
+            return
+        if runner is None:
+            runner = TaskRunner(self)
+            self._manifest_generation_runner = runner
+
+        from ui.dialogs.themed_progress_dialog import ThemedProgressDialog
+        from utils.helpers import get_base_path
+
+        items = [(str(did), str(self._recovered_depots_map[did])) for did in needs_gen]
+        # Durable base cache first (primary write target for the generated
+        # manifests); fixed shared temp dir is only a last fallback.
+        manifest_dirs = [
+            Path(get_base_path()) / "manifests",
+            Path(tempfile.gettempdir()) / "mistwalker_manifests",
+        ]
+        cancelled = threading.Event()
+        self._manifest_generation_cancel = cancelled
+        self._dialog_closed = False
+
+        progress = ThemedProgressDialog(f"Generating manifest for {len(needs_gen)} recovered depot(s)...", "Cancel", 0, len(needs_gen), self)
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        state = {"settled": False}
+        progress.canceled.connect(cancelled.set)
+
+        def _paint(idx, total, did):
+            from PyQt6 import sip
+
+            if state["settled"] or cancelled.is_set():
+                return
+            if sip.isdeleted(self) or sip.isdeleted(progress):
+                return
+            progress.setValue(idx)
+            progress.setLabelText(f"Generating manifest for depot {did}...")
+
+        def _worker():
+            return _generate_recovered_manifests(
+                items,
+                manifest_dirs,
+                cancelled,
+                progress_cb=lambda idx, total, did: post_to_main_thread(_paint, idx, total, did),
+            )
+
+        def _settle():
+            from PyQt6 import sip
+
+            if state["settled"]:
+                return
+            state["settled"] = True
+            if not sip.isdeleted(progress):
+                progress.close()
+
+        def _done(result):
+            from PyQt6 import sip
+
+            _settle()
+            if sip.isdeleted(self) or getattr(self, "_dialog_closed", False):
+                return
+            self._manifest_overrides.update(result.get("generated") or {})
+            if result.get("cancelled") or cancelled.is_set():
+                logger.info("[DepotSelection] Recovered manifest generation cancelled; accept aborted.")
+                return
+            self._continue_accept(selected_depots)
+
+        def _failed(error):
+            from PyQt6 import sip
+
+            _settle()
+            if sip.isdeleted(self) or getattr(self, "_dialog_closed", False):
+                return
+            _exc_type, exc, _tb = error
+            logger.error(f"[DepotSelection] Recovered manifest generation failed: {exc}")
+            ThemedMessageBox.critical(
+                self,
+                "Manifest Generation Failed",
+                f"Could not generate the recovered manifest(s):\n{exc}",
+            )
+
+        progress.show()
+        runner.run(_worker, on_finished=_done, on_error=_failed)
 
     def closeEvent(self, a0):
         """Ensure image fetch and animation timer are cleaned up when dialog closes."""
+        # A late manifest-generation completion must never accept a closed
+        # dialog; the worker itself is bounded by its TaskRunner parent.
+        self._dialog_closed = True
+        _cancel = getattr(self, "_manifest_generation_cancel", None)
+        if _cancel is not None:
+            _cancel.set()
         if hasattr(self, "_spinner_timer") and self._spinner_timer is not None:
             try:
                 self._spinner_timer.stop()
@@ -540,6 +541,7 @@ class DepotSelectionDialog(
     def changeEvent(self, a0):
         super().changeEvent(a0)
         if a0 and a0.type() == QEvent.Type.WindowStateChange:
+            self._reposition_titlebar_overlay()
             if not self.isMinimized():
                 self.raise_()
                 self.activateWindow()
@@ -584,5 +586,6 @@ class DepotSelectionDialog(
 
     def showEvent(self, a0):
         super().showEvent(a0)
+        self._apply_titlebar_overlay()
         self.raise_()
         self.activateWindow()

@@ -14,9 +14,36 @@ from PyQt6.QtGui import QColor, QPalette
 
 from ui.dialogs.depot_selection import depot_metadata
 from ui.dialogs.depot_selection.rules import format_size
+from ui.dialogs.themed_message_box import ThemedMessageBox
 from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
+
+
+def _refresh_missing_keys(app_id, branch, targets):
+    """User-requested lookup for providers without a searchable key index."""
+    from core.manifest_provider import download_lua
+    from core.tasks.process_zip_task import ProcessZipTask
+    from core.verify_flow import _has_usable_key
+    from managers.depot_key_manager import DepotKeyManager
+
+    manager = DepotKeyManager()
+    before = manager.get_depot_keys(app_id) or {}
+    missing = {did for did in targets if not _has_usable_key(before, did)}
+    if missing:
+        text, error = download_lua(app_id, branch=branch, use_cache=False)
+        if error or not text:
+            raise ValueError("Provider key lookup unavailable")
+        parsed = {}
+        ProcessZipTask._parse_lua(text, parsed, expected_appid=app_id)
+        if str(parsed.get("appid")) != app_id:
+            raise ValueError("Mismatched provider response")
+        candidates = {did: info.get("key") for did, info in parsed.get("depots", {}).items()}
+        new = {did: candidates[did] for did in missing if _has_usable_key(candidates, did)}
+        if new and not manager.save_depot_keys(app_id, new):
+            raise ValueError("Could not save depot keys")
+    keys = manager.get_depot_keys(app_id) or {}
+    return {did: gid for did, gid in targets.items() if _has_usable_key(keys, did)}
 
 
 class DepotMetadataMixin:
@@ -86,11 +113,24 @@ class DepotMetadataMixin:
             if not current.get("name") or not current.get("size"):
                 missing_to_fetch.append(did_str)
 
-        if missing_to_fetch:
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if (
+            missing_to_fetch
+            and not is_category_masked(
+                Category.LIVE_API, settings=getattr(self, "_settings", None)
+            )
+        ):
             self._start_missing_depots_fetch_async(missing_to_fetch)
 
     def _start_missing_depots_fetch_async(self, dids: list):
         """Asynchronously queries steamcmd for any missing depots that lacked local metadata."""
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if is_category_masked(
+            Category.LIVE_API, settings=getattr(self, "_settings", None)
+        ):
+            return
         import threading
         def _worker():
             try:
@@ -160,9 +200,57 @@ class DepotMetadataMixin:
         if hasattr(self, "table_widget") and self.table_widget:
             self.table_widget.viewport().update()
 
+    def _refresh_missing_keys_async(self):
+        import threading
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if self._require_proxy or is_category_masked(Category.THIRD_PARTY, settings=self._settings):
+            return
+        targets = {}
+        for did in self.missing_hubcap_depots:
+            info = self.missing_depots_info.get(str(did), {})
+            gid = str(info.get("manifest_id") or info.get("gid") or "")
+            if gid.isdecimal() and 0 < int(gid) < 2**64:
+                targets[str(did)] = gid
+        app_id, branch = str(self.app_id), self.branch or "public"
+        self.refresh_keys_btn.setEnabled(False)
+        self.refresh_keys_btn.setText("Checking keys…")
+
+        def work():
+            try:
+                recovered = _refresh_missing_keys(app_id, branch, targets)
+                result = "Keys refreshed" if recovered else "No new keys"
+            except Exception as exc:
+                logger.warning("Depot key refresh failed for %s: %s", app_id, type(exc).__name__)
+                recovered, result = {}, "Key lookup failed"
+            try:
+                self._missing_contents_checked_signal.emit({"recovered": recovered, "refresh": result})
+            except RuntimeError:
+                logger.debug("Selector closed before key refresh completed")
+
+        threading.Thread(target=work, daemon=True).start()
+
     def _check_missing_contents_async(self):
-        """Asynchronously checks Hubcap /contents (0-quota) in the background to see if missing depots are now available."""
+        """Asynchronously checks provider /contents (0-quota) in the background to see if missing depots are now available."""
         if not self.missing_hubcap_depots:
+            return
+
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if getattr(self, "_require_proxy", False) or is_category_masked(
+            Category.THIRD_PARTY, settings=getattr(self, "_settings", None)
+        ):
+            # Optional recovery discovery stays local-only under a masked
+            # third-party category: settle the checking/spinner state
+            # (rows render as [Missing]) instead of starting the network
+            # worker.
+            self._is_checking_missing_contents = False
+            if hasattr(self, "_spinner_timer") and self._spinner_timer.isActive():
+                self._spinner_timer.stop()
+            return
+
+        from core.manifest_provider import active_provider_supports, Capability
+        if not active_provider_supports(Capability.CONTENTS):
             return
 
         self._is_checking_missing_contents = True
@@ -178,9 +266,13 @@ class DepotMetadataMixin:
             recovered = {}
             key_states: Dict[str, str] = {}
             try:
-                from core import morrenus_api
-                logger.debug(tr('[DepotSelection] Checking /contents for App {0} in background...').format(app_id_str))
-                contents_data = morrenus_api.get_manifest_contents(app_id_str, branch=branch_str)
+                from core.manifest_provider import (
+                    download_manifest as provider_download_manifest,
+                    get_hubcap_depot_keys,
+                    get_manifest_contents,
+                )
+                logger.debug(f"[DepotSelection] Checking /contents for App {app_id_str} in background...")
+                contents_data = get_manifest_contents(app_id_str, branch=branch_str)
                 if isinstance(contents_data, dict) and "error" not in contents_data:
                     hubcap_depot_ids = contents_data.get("depot_ids", set())
                     manifest_map = contents_data.get("manifest_map") or {}
@@ -193,16 +285,16 @@ class DepotMetadataMixin:
 
                     from managers.depot_key_manager import DepotKeyManager
                     cached_keys = DepotKeyManager().get_depot_keys(app_id_str) or {}
-                    hubcap_key_index = morrenus_api.get_hubcap_depot_keys(allow_network=True)
+                    hubcap_key_index = get_hubcap_depot_keys(allow_network=True)
                     existing_key_dids = hubcap_key_index.get("existing_depot_ids", set()) if isinstance(hubcap_key_index, dict) else set()
                     pending_key_dids = hubcap_key_index.get("pending_depot_ids", set()) if isinstance(hubcap_key_index, dict) else set()
 
-                    # What does Hubcap know about each missing depot?
-                    #   available - Hubcap holds a decryption key for it
-                    #   pending   - Hubcap knows the depot, the key is not out yet
-                    #   unknown   - Hubcap has not indexed the depot at all
+                    # What does the active key index know about each missing depot?
+                    #   available - it holds a decryption key for the depot
+                    #   pending   - it knows the depot, the key is not out yet
+                    #   unknown   - it has not indexed the depot at all
                     # The three must not be collapsed: "no key yet" and
-                    # "Hubcap does not know it" lead to different actions.
+                    # "index does not know it" lead to different actions.
                     key_states: Dict[str, str] = {}
                     for did in target_dids:
                         did_str = str(did)
@@ -213,19 +305,20 @@ class DepotMetadataMixin:
                         else:
                             key_states[did_str] = "unknown"
 
-                    # 1. Check if any missing depots lacking keys now have keys in Hubcap
+                    # 1. Check if any missing depots lacking keys now have keys in the index
                     needs_bundle_refetch = False
                     for did in target_dids:
                         did_str = str(did)
                         if did_str in existing_key_dids and not cached_keys.get(did_str):
-                            logger.info(tr('[DepotSelection] Missing depot {0} now has an AES decryption key on Hubcap!').format(did_str))
+                            logger.info(f"[DepotSelection] Missing depot {did_str} now has an AES decryption key in the provider key index!")
                             needs_bundle_refetch = True
                             break
 
-                    # If Hubcap has added keys, refetch the fresh manifest zip to extract Lua keys and manifests
+                    # If the index has the key but the bundle did not, refetch it to
+                    # pick up the Lua keys and manifests.
                     if needs_bundle_refetch:
-                        logger.info(tr('[DepotSelection] Refetching fresh manifest bundle for App {0} to extract new keys...').format(app_id_str))
-                        fresh_zip, _ = morrenus_api.download_manifest(app_id_str, branch=branch_str, force_update=True)
+                        logger.info(f"[DepotSelection] Refetching fresh manifest bundle for App {app_id_str} to extract new keys...")
+                        fresh_zip, _ = provider_download_manifest(app_id_str, branch=branch_str, force_update=True)
                         if fresh_zip and Path(fresh_zip).exists():
                             try:
                                 from core.tasks.process_zip_task import ProcessZipTask
@@ -235,7 +328,9 @@ class DepotMetadataMixin:
                                     for f_did, f_ddata in parsed_fresh["depots"].items():
                                         f_did_str = str(f_did)
                                         if f_did_str in target_dids:
-                                            self.depots[f_did_str] = f_ddata
+                                            from core.verify_flow import _has_usable_key
+                                            if not _has_usable_key(cached_keys, f_did_str):
+                                                continue
                                             f_mid = f_ddata.get("manifest_id")
                                             if not f_mid and isinstance(f_ddata.get("manifests"), dict):
                                                 f_mid = (f_ddata["manifests"].get(branch_str) or f_ddata["manifests"].get("public") or {}).get("gid")
@@ -287,8 +382,8 @@ class DepotMetadataMixin:
         if hasattr(self, "_spinner_timer") and self._spinner_timer.isActive():
             self._spinner_timer.stop()
 
-        # The payload carries the depots that came back and what Hubcap knows
-        # about the ones that did not.
+        # The payload carries the depots that came back and what the provider
+        # key index knows about the ones that did not.
         if isinstance(payload, dict) and ("recovered" in payload or "key_states" in payload):
             recovered = payload.get("recovered") or {}
             key_states = payload.get("key_states") or {}
@@ -296,6 +391,8 @@ class DepotMetadataMixin:
             recovered = payload or {}
             key_states = {}
 
+        if isinstance(payload, dict) and payload.get("refresh"):
+            self.refresh_keys_btn.setText(payload["refresh"])
         if recovered:
             self._on_missing_depots_recovered(recovered)
 
@@ -328,11 +425,11 @@ class DepotMetadataMixin:
                             tr('Hubcap knows depot {0} but has not published a decryption key yet.').format(did_str)
                         )
                     elif hubcap_status == "missing_key":
-                        tag = tr('[No Key]')
-                        tip = tr('Depot {0} has a manifest on Hubcap but lacks an AES decryption key. It cannot be downloaded.').format(did_str)
+                        tag = "[No Key]"
+                        tip = f"Depot {did_str} has no usable cached key. It cannot be downloaded."
                     else:
-                        tag = tr('[Missing]')
-                        tip = tr("Checked: Hubcap does not know this depot yet")
+                        tag = "[Missing]"
+                        tip = "The configured provider did not supply this depot."
 
                     base_cfg = self._build_config_text(did_str, minfo)
                     cfg_text = f"{tag}  {base_cfg}"
@@ -439,6 +536,131 @@ class DepotMetadataMixin:
         self._update_table_headers()
         self.table_widget.viewport().update()
 
+    def _validate_required_final_targets(self, selected_depots):
+        """Exact validated target map for the FINAL selection, or None.
+
+        One authoritative resolution (see ``_validated_final_targets``):
+        explicit overrides > same-branch job map > recovered GIDs >
+        current-branch row data. Depot rows from SmartUpdate carry only
+        keys/display — their GIDs live in the job map. Warns and returns
+        None when any checked depot has no usable target; the caller
+        commits the returned map to ``_manifest_overrides`` for the queue.
+        """
+        if not getattr(self, "_require_proxy", False):
+            return {}
+        from ui.dialogs.depot_selection._mixins.branch_build import (
+            _validated_final_targets,
+        )
+
+        _branch = getattr(self, "branch", "public") or "public"
+        _job = getattr(self, "_manifest_targets", None) or {}
+        _targets, _invalid = _validated_final_targets(
+            getattr(self, "depots", {}) or {},
+            _branch,
+            self.app_id,
+            selected_depots,
+            job_targets=_job.get("targets"),
+            job_branch=_job.get("branch"),
+            existing_overrides=getattr(self, "_manifest_overrides", None),
+            recovered=getattr(self, "_recovered_depots_map", None),
+            baseline_public=getattr(self, "_baseline_public_targets", None),
+            job_build_id=_job.get("build_id"),
+            accepted_build_id=self.get_selected_build(),
+            authoritative=getattr(self, "_manifest_targets", None) is not None,
+        )
+        if _invalid:
+            ThemedMessageBox.warning(
+                self,
+                "Branch Manifests Unavailable",
+                f"Depot(s) {', '.join(_invalid)} have no usable manifest "
+                f"for branch '{_branch}' under this job's required Stealth "
+                "route. Deselect them to continue.",
+            )
+            return None
+        return _targets
+
+    def _required_accept_preflight(self, selected_depots, checked_dlcs):
+        """Required accept order: executable guard -> final reread ->
+        exact target validation+commit -> recovered-generation refusal.
+
+        Returns ``(selected_depots, checked_dlcs)`` to proceed or None to
+        abort. Runs before any DLC-config/storage/generation side effect.
+        """
+        if not self._verify_executable_selection(selected_depots):
+            return None
+        selected_depots = self.get_selected_depots()
+        checked_dlcs = self.get_selected_dlc_data()
+        if not selected_depots and not checked_dlcs:
+            ThemedMessageBox.warning(self, "No Depots Selected", "Please select at least one depot or DLC to proceed.")
+            return None
+        _final = self._validate_required_final_targets(selected_depots)
+        if _final is None:
+            return None
+        # Freeze the pending accepted snapshot BEFORE committing overrides
+        # or any config side effect: unknown build identity for a required
+        # file job (or pinned selection) refuses here, never falling back
+        # to a stale installed build. Published only on successful accept.
+        try:
+            from utils.download_selection import freeze_accepted_selection
+
+            self._pending_accepted_selection = freeze_accepted_selection(
+                branch=getattr(self, "branch", "public") or "public",
+                targets=_final,
+                build_id=self.get_selected_build(),
+                pinned=self.is_build_pinned(),
+                require_proxy=True,
+            )
+        except ValueError:
+            ThemedMessageBox.warning(
+                self,
+                "Build Identity Unavailable",
+                "The build ID for the selected branch is not known locally, "
+                "so this selection cannot be stamped under the required "
+                "Stealth route. Choose a branch with a known build ID.",
+            )
+            return None
+        self._manifest_overrides = dict(_final)
+        if self._refuse_required_recovered_generation(selected_depots):
+            return None
+        return selected_depots, checked_dlcs
+
+    def _publish_pending_accepted_selection(self) -> None:
+        _pending = getattr(self, "_pending_accepted_selection", None)
+        if isinstance(_pending, dict):
+            self._accepted_selection = {
+                **_pending,
+                "targets": dict(_pending.get("targets") or {}),
+            }
+
+    def _refuse_required_recovered_generation(self, selected_depots) -> bool:
+        """True (after warning) when accept must stop under a required route.
+
+        A selected recovered depot whose manifest file is not on disk would
+        need network generation on the GUI thread in ``accept`` — that must
+        never run unrouted. Selection stays intact; deselect to proceed.
+        Call only after final-target validation has committed the map.
+        """
+        if not getattr(self, "_require_proxy", False):
+            return False
+        recovered = getattr(self, "_recovered_depots_map", None) or {}
+        if not recovered:
+            return False
+        needs_gen = [
+            did for did in selected_depots
+            if did in recovered and not self._is_manifest_on_disk(did, recovered[did])
+        ]
+        if not needs_gen:
+            return False
+        ThemedMessageBox.warning(
+            self,
+            "Manifest Generation Unavailable",
+            "Recovered depot(s) " + ", ".join(str(d) for d in needs_gen)
+            + " still need their manifests generated, which requires network "
+            "generation. That is unavailable under this job's required "
+            "Stealth route. Deselect those depots to continue.",
+        )
+        return True
+
     def _is_manifest_on_disk(self, did: str, mid: str) -> bool:
         """Checks if the .manifest file is already saved in persistent or temporary manifests directory."""
         return depot_metadata.manifest_on_disk(did, mid)
@@ -478,21 +700,80 @@ class DepotMetadataMixin:
         except Exception as e:
             logger.debug(tr('[DepotSelection] DB cache enrichment lookup error: {0}').format(e))
 
+        from utils.kuroko.categories import Category, is_category_masked
+
+        # Snapshot the category masks on the main thread before any worker
+        # starts; the worker below consumes these bools (no cross-thread
+        # settings reads) and guards each network leg independently.
+        _mask_live_api = is_category_masked(
+            Category.LIVE_API, settings=getattr(self, "_settings", None)
+        )
+        _mask_third_party = is_category_masked(
+            Category.THIRD_PARTY, settings=getattr(self, "_settings", None)
+        )
+
+        if _mask_live_api and _mask_third_party:
+            return
+
+        # Snapshot the placeholder depots up front (main thread): the Store
+        # child-app resolver below must only run for depots that still come
+        # up as "Depot <n>" after the sources above have had their chance,
+        # never for depots whose names are already resolved.
+        _placeholder_depots = [
+            (
+                str(did),
+                str(d_data.get("dlcappid") or "")
+                if isinstance(d_data, dict)
+                else "",
+            )
+            for did, d_data in (self.depots or {}).items()
+            if isinstance(d_data, dict) and depot_metadata.needs_name(d_data)
+        ]
+
         import threading
 
         def _worker():
             try:
                 from core.steamdb_scraper import ByparrManager, SteamDBScraper
                 from managers.db_manager import DatabaseManager
-                scraper = SteamDBScraper()
                 depots_info = {}
 
-                # Try SteamDB (via Fast-Path race or Byparr)
-                depots_info = scraper.get_app_depots(str(self.app_id))
+                if not _mask_third_party:
+                    scraper = SteamDBScraper()
+                    # Try SteamDB (via Fast-Path race or Byparr)
+                    depots_info = scraper.get_app_depots(str(self.app_id))
 
-                # Fast fallback: if SteamDB returned empty or Byparr is not running, query Steam Store API
-                if not depots_info:
-                    depots_info = scraper._fetch_depots_fallback_steam_store(str(self.app_id))
+                    # Fast fallback: if SteamDB returned empty or Byparr is not running, query Steam Store API
+                    if not depots_info:
+                        depots_info = scraper._fetch_depots_fallback_steam_store(str(self.app_id))
+
+                # Depots belonging to Store child apps that neither SteamDB's
+                # base-app page nor listofdlc knows about (soundtrack albums
+                # are the common case) stay placeholders after the scrapes
+                # above. Resolve only those, through the same enrichment
+                # record shape, so live row updates and the existing
+                # soundtrack/DLC/artbook/language classification apply as-is.
+                def _named_by_scrapes(did, dlc_id):
+                    rec = depots_info.get(did) or (depots_info.get(dlc_id) if dlc_id else None)
+                    name = str((rec or {}).get("name") or "").strip()
+                    return bool(name) and not depot_metadata.is_placeholder_desc(name)
+
+                _still_placeholder = [
+                    did for did, dlc_id in _placeholder_depots if not _named_by_scrapes(did, dlc_id)
+                ]
+                if _still_placeholder and not _mask_live_api:
+                    try:
+                        from core.steam_api import resolve_unresolved_depot_names
+                        _extra = resolve_unresolved_depot_names(
+                            str(self.app_id), _still_placeholder
+                        ) or {}
+                        if _extra:
+                            depots_info.update(_extra)
+                    except Exception as e:
+                        logger.debug(
+                            f"[DepotSelection] Store child-app depot resolution failed "
+                            f"for {self.app_id}: {e}"
+                        )
 
                 if depots_info:
                     db = DatabaseManager()

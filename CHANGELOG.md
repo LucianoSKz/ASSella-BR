@@ -7,18 +7,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-- **Internationalization (i18n):** the interface, CLI/TUI, web UI and log messages are now localizable via JSON catalogs in `src/res/i18n/` (keyed by the English source string, with automatic English fallback). Language is auto-detected from settings, the `ASSELLA_LANG` environment variable, or the system locale, and can be changed in Settings → ASSella → Language (takes effect on restart). A full Brazilian Portuguese (`pt_BR`) translation is included, plus a pt-BR variant of the bundled SLSsteam config template. See `src/res/i18n/README.md` to add a new language. The pt-BR translation was produced with AI assistance by Muse Ember 1.1.
-
-## [3.2.1] - 2026-12-07
+### Changed
+- **Steam Tab: One Click, One Action Popup**: A single click on a game in **Library → Steam → Games** now opens a themed action popup with **Game Details**, **Download DLCs** / **Manage DLCs**, **Steam Store**, **SteamDB** and **Open Install Folder** (when installed). Double-click no longer hides a separate DLC action and the Steam right-click menu is gone, so the Steam tab uses the same one-click gesture as every other tab. Details, DLC setup (DepotSelectionDialog with the DLC-only guard and the active manifest provider), Store and SteamDB all reuse their existing paths.
+- **Game Details Respects Steam Ownership**: New `utils.game_modes.resolve_game_tier()` classifies each record as **managed**, **DLC-only** or **catalogue** from the record itself rather than the visible tab or a stale status. Unmanaged Steam installs no longer offer **Verify/Install**, branch switching, **Move to AT0-M** or **Uninstall**; DLC-only installs keep those disabled and leave the base game to Steam. DLC depot, unlock and tool actions stay available for configuring DLCs.
 
 ### Fixed
-- **False "Poisoned Manifest" Errors & Transient Drop Resumes (#49):** `DownloadDepotsTask` no longer deletes valid manifests or blames poisoned manifests when `DepotDownloader` exits non-zero on network/Steam connection drops. It now retries with `30s / 60s / 120s` backoff (capped at 10 total resumes), validates the local manifest before running `wudrm`/Hubcap recovery, and reports the actual exit code, `DepotDownloader` error lines, manifest validation status, and recovery error reason.
-- **Chunk-Error Flood GUI Freeze & Log Rotation (#49):** Replaced per-byte stdout decoding with `re.split(rb"[\r\n]")`, throttled repetitive chunk-error floods into 5-second summaries across both depot and workshop downloads, added a 10-minute/1000-error stall watchdog, and gated `LineRotatingFileHandler` rotation behind a file-size `stat` check.
-- **Cancel While Paused & Dialog QThread Crashes (#49):** `stop()` now resumes paused `DepotDownloader` process trees (`psutil` + `SIGCONT`) before terminating; `DirectDownloadThread` (`fileselection.py`) and `_PluginJob` (`at0m_tab.py`) are detached from dialog parents with `sip.isdeleted` guards.
-- **Manifest Boundary Validation:** Rejected non-manifest payloads in `at0m.py` raw-zip extraction and Hubcap `generate_single_manifest`, and prevented `ImportError` on `steam.core.manifest` from misclassifying valid magic manifests as corrupt (a Hubcap bundle ZIP is still rejected in that degraded path).
-- **AT0-M Platform Mismatch Steam Crash & Dialog UI:** Acknowledging `PlatformMismatchDialog` (`Proceed`) now forces add-only handoff (`auto_install=False`) so Steam does not try to install unkeyed native Linux depots before the user selects Proton; offloaded the platform mismatch probe off the GUI thread in `FetchManifestDialog` and `TaskManager`, merged partial `DepotKeyManager` caches with Hubcap bundles in `compat_tool.py`, hardened `sync_manifests_to_depotcache`, and fixed `PlatformMismatchDialog` framing, QSS syntax, and layout sizing; repeated download/handoff requests are now ignored while a platform probe is still running instead of queueing a second prompt.
-- **CI Coverage:** Added `test_download_depots_task_retries` to `.github/workflows/ci.yml`.
+- Steam-tab context menu no longer calls the nonexistent `_open_install_folder` (the folder action now opens the resolved install path), and the DLC discovery callbacks post through `utils.main_thread.post_to_main_thread` instead of scheduling `QTimer.singleShot` from a worker thread.
+- DLC-Only sorting (`dlc_only_first`) now uses the record-aware predicate, so a record-flagged DLC-only game can no longer sort as a normal game.
+- Game Details' DRM tiles (SLSonline, Netsock, EOS proxy, Steamless, Goldberg) are now disabled for record-flagged DLC-only games, not only for setting-flagged ones.
+
+## [3.2.0beta3] - 2026-11-29
+
+### Added
+- **Unified Manifest Provider Registry & Stealth Integration**: Consolidated Hubcap, Ryuu's Manifests, and LuaTools behind a shared provider registry with capability flags (`CONTENTS`, `STATS`, `AUTH`, `WORKSHOP`), bundle provenance tracking, soft-fallback prompts gated on Hubcap API key availability, and Stealth proxy pre-warming / live status reporting in Visor.
+- **Consent-Gated Hubcap Fallback**: When Ryu or LuaTools is set as primary, falling back to Hubcap now requires both a configured Hubcap API key and explicit user approval via a session-remembered prompt; Vapor's local MRC/CDN path stays free of hidden Hubcap calls.
+- **Settings Split into Providers & Services**: Separated manifest/key providers (`Hubcap`, `Ryu (beta)`, `LuaTools`, `OpenValve`) into **Providers** and combined `SteamDB` + `SteamGridDB` into a single scrollable **Services** page above `Theme`, leaving room for future services.
+- **Extensible Visor Health Evaluator**: Added `utils.visor_health` as a pure, Qt-free health evaluator with an `extra_issues` port for future modules.
+- **Parallel Missing-Manifest Fetching**: Bounded 4-worker parallel missing-manifest fetching with a network-error circuit breaker, thread-local HTTP sessions (`WudrmMRCFetcher`, `SteamCDNDownloader`), and live `x/y` progress reporting in the Fetch Manifest dialog.
+- **Interactive Installer Overhaul**: Added animated block logo, locale-aware UTF-8 detection, and gamepad/TTY input support.
+
+### Changed
+- **Core Architectural Consolidation**:
+  - Extracted `"I bought the game"` de-integration (`wipe_sls_only`) and atomic Goldberg backup restoration into `core.deintegration` with a single `batch_config_edit` pass and structured `WipeOutcome`, removing `ui/` imports from `utils/` and `managers/`.
+  - Centralized `installed_buildid` key shapes, read precedence (`settings` vs `acf`), stamping, and clearing in `utils.build_identity`.
+  - Centralized `depot_selection/{appid}` JSON storage in `utils.depot_selection_store`.
+  - Consolidated AT0-M migration eligibility rules across Batch, Game Details, and Depot Selection into `utils.atom_migration_plan`.
+  - Collapsed the Verify continuation state machine into `core.verify_flow.VerifySession`, leaving the Library dialog as a thin UI host.
+  - Extracted headless depot metadata resolution (`core.native_steam.depot_metadata`) and SLS registration (`core.native_steam.sls_registration`) out of `NativeSteamDownloadTask`.
+  - Consolidated provider selection, credential gating, health TTL, and canonical acquisition into `core.manifest_provider` so opening Settings no longer mutates saved provider choices.
+- **True Lazy Imports for Settings Tabs**: Tab modules under `settings_tabs` are now imported on demand when their tab is opened, preventing unused tabs from loading on cold Settings opens and preventing unbuilt tabs (like `Advanced`) from resetting settings on close.
+- **Depot Selection & ProtonDB UI Polish**:
+  - Replaced multi-button storage selectors and `Remember choice` toggles in Single- and Multi-Depot selection dialogs with a unified `ModernComboBox` storage dropdown including `Custom folder...`.
+  - Made left-pane Content categories (`DLC`, `Soundtracks`, `Extras`) collapsible/expandable with tri-state checkboxes, removed the redundant bottom-bar summary label, and wired `Filter content...` to filter both Content groups and Depots simultaneously.
+  - Styled ProtonDB library badges as clean, borderless Title Case text (`Platinum`, `Gold`, `Silver`, `Bronze`, `Borked`, `Native`).
+- **Provider-Agnostic Status Polling**: `_check_hubcap_status_async` and the missing-`/contents` check gate on `providers_with(Capability.CONTENTS)` and call the facade, so `auto` and non-Hubcap providers are no longer skipped.
+- **Depot Dialog Cleanup**: Removed the unused storage-button-group restyle block, the overflow-combo helper and `_add_section_header`; the base dialog's `should_remember_storage()` legacy hook now consistently reports `False` (storage is configured in Settings → Downloads).
+- **Content Filter Debounce**: Typing in `Filter content...` reuses the existing 30 ms refresh coalescer instead of rebuilding both panes per keystroke.
+- Version bumped to **3.2.0beta3** (build `2026-11-29T12:01:00Z`).
+
+### Fixed
+- **Visor Health Offline False-Positive**: Offline Steam with SLS Native API enabled now reports `Good` instead of `Attention`; `Attention` is reserved for running Steam without SLS injection, missing/outdated SLS binaries, config/watcher issues, or external health issues.
+- **Lua-Only Bundle Cache Redundancy**: Dropped the `.manifest`-file-only filter in `ProcessZipTask`'s `available_depots` baseline so valid `.lua`-only bundles use their already-parsed GIDs instead of re-fetching every depot sequentially.
+- **Provider-Agnostic Missing-Key Status & Checks**: Replaced Hubcap-only `"Awaiting Hubcap Key"` labels and tooltips with provider-agnostic `"Missing Key"` wording and gated `/contents` background checks on `Capability.CONTENTS`.
+- **Stealth Tunnel Churn & Silent Bypass**: Tunnel construction is now single-flight (concurrent callers join one background build instead of each spawning a wireproxy that tears down the others), a cold WARP/WireGuard handshake gets a second probe instead of being killed, failures back off 1s → 60s and reset on a successful proxied response instead of muting the proxy for a flat 60s, and a failed pre-warm re-arms itself after 45s. The Visor reports a `Bypassing` state with the remaining window and the last error.
+- **Lua-Only Baseline Regression**: `build_available_depots()` now feeds `check_hubcap_vs_steam_depots`, so a depot is "available" only when its GID is actually known — the previous dict comprehension inserted `None` keys and hid genuinely missing depots. Covered by `scripts/test_bundle_matrix.py`.
+- **Manifest Fetch Overlay Resurrection**: Progress ticks emitted after `FetchManifestDialog` closed no longer rebuild the dismissed loading overlay.
+- **MRC Cache Drops Under Parallel Fetch**: The at0-m MRC SQLite cache runs in WAL mode with a 10s busy timeout, so concurrent manifest workers stop silently losing rows.
+- **Circuit-Breaker Log Noise**: Depots skipped because the fetch breaker opened are logged at info level instead of as per-depot failures.
+- **Crash When Reusing a TaskRunner**: `TaskRunner.stop()` checks `sip.isdeleted(worker)` before disconnecting signals, fixing a SIGSEGV after the worker was already deleted.
+- **Custom Storage Subtitle**: Custom storage entries use `setItemSubtitle()` rather than writing to `UserRole + 1`, which the combo delegate never read.
 
 ## [3.2.0beta1] - 2026-11-22
 

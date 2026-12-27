@@ -22,6 +22,31 @@ from utils.yaml_config_manager import _atomic_write, _get_section_bounds, _norma
 
 logger = logging.getLogger(__name__)
 
+# Job-scoped pin intent. This describes the choice made in the install dialog
+# for THIS job only and is never persisted, so a later pin is not dictated by
+# the previous download's decision.
+PIN_MODE_KEY = "_pin_mode"
+PIN_MODE_LATEST = "latest"
+PIN_MODE_PINNED = "pinned"
+
+
+def pin_mode_for(pinned: Optional[bool]) -> Optional[str]:
+    """Translate a caller's tri-state pin choice into a job-scoped mode.
+
+    True means "pin the selected build", False means "install the latest build
+    and leave no pins behind", None means "no explicit choice in this job".
+    """
+    if pinned is None:
+        return None
+    return PIN_MODE_PINNED if pinned else PIN_MODE_LATEST
+
+
+def is_unpinned_job(game_data: Optional[Dict[str, Any]]) -> bool:
+    """True only when this job explicitly asked for the latest, unpinned build."""
+    if not isinstance(game_data, dict):
+        return False
+    return str(game_data.get(PIN_MODE_KEY) or "").strip().lower() == PIN_MODE_LATEST
+
 
 def get_manifest_ids_with_comments(config_path: Path) -> Dict[str, Tuple[str, str]]:
     """Parse and return all current ManifestIds mappings with comments from config.yaml: {depot_id: (gid, comment)}."""
@@ -88,7 +113,12 @@ def normalize_manifest_overrides(overrides: Any) -> Dict[str, str]:
         else:
             gid = info
         gid_str = str(gid).strip() if gid is not None else ""
-        if depot_id.isdigit() and gid_str.isdigit() and int(gid_str) > 0:
+        if (
+            depot_id.isdigit()
+            and int(depot_id) > 0
+            and gid_str.isdigit()
+            and int(gid_str) > 0
+        ):
             normalized[depot_id] = gid_str
     return normalized
 
@@ -207,6 +237,14 @@ def resolve_pinned_manifests(game_data: Dict[str, Any], appid: str) -> Dict[str,
     settings = get_settings()
     appid_str = str(appid)
 
+    # 0. A job that asked for the latest build never pins, even when the game
+    #    still carries stored pins or overrides from an earlier install.
+    if is_unpinned_job(game_data):
+        logger.info(
+            f"[ManifestPinning] Latest build requested for {appid_str}: ignoring stored pins."
+        )
+        return {}
+
     # 1. Determine if this job is pinned. config.yaml is authoritative for
     # AT0-M pins, so a ManifestIds entry counts even when QSettings drifted.
     try:
@@ -214,7 +252,7 @@ def resolve_pinned_manifests(game_data: Dict[str, Any], appid: str) -> Dict[str,
         _cfg_path = get_user_config_path()
         config_pins = get_manifest_ids(Path(_cfg_path)) if _cfg_path else {}
     except Exception as e:
-        logger.debug(tr('[ManifestPinning] Could not read ManifestIds from config.yaml: {0}').format(e))
+        logger.debug(f"[ManifestPinning] Could not read ManifestIds from config.yaml: {e}")
         config_pins = {}
 
     is_pinned = (
@@ -229,7 +267,7 @@ def resolve_pinned_manifests(game_data: Dict[str, Any], appid: str) -> Dict[str,
                 appid_str, game_data=game_data, manifest_ids=config_pins
             )
         except Exception as e:
-            logger.debug(tr('[ManifestPinning] Config pin detection failed for {0}: {1}').format(appid_str, e))
+            logger.debug(f"[ManifestPinning] Config pin detection failed for {appid_str}: {e}")
 
     if not is_pinned:
         return {}
@@ -241,7 +279,7 @@ def resolve_pinned_manifests(game_data: Dict[str, Any], appid: str) -> Dict[str,
     overrides = normalize_manifest_overrides(game_data.get("manifest_overrides"))
     if overrides:
         logger.info(
-            tr('[ManifestPinning] Resolved {0} explicit pinned manifest(s) for {1}: {2}').format(len(overrides), appid_str, overrides)
+            f"[ManifestPinning] Resolved {len(overrides)} explicit pinned manifest(s) for {appid_str}: {overrides}"
         )
         return overrides
 
@@ -254,7 +292,7 @@ def resolve_pinned_manifests(game_data: Dict[str, Any], appid: str) -> Dict[str,
                 if gid and str(gid).isdigit() and int(str(gid)) > 0:
                     manifest_map[d] = str(gid)
         except Exception as e:
-            logger.debug(tr('[ManifestPinning] Config pin seeding failed for {0}: {1}').format(appid_str, e))
+            logger.debug(f"[ManifestPinning] Config pin seeding failed for {appid_str}: {e}")
 
     # 3. Check depots structure in game_data
     gd_depots = game_data.get("depots")
@@ -313,12 +351,14 @@ def resolve_pinned_manifests(game_data: Dict[str, Any], appid: str) -> Dict[str,
 
     # 6. Supplement / discover from cached hubcap manifest bundles for this build/game
     try:
+        from utils.build_identity import read_installed_build
         from utils.helpers import get_base_path
+
         hubcap_dir = Path(get_base_path()) / "hubcap_manifests"
         if hubcap_dir.exists():
             build_id = str(
                 game_data.get("buildid")
-                or (settings.value(f"installed_buildid/{appid_str}", "") if settings else "")
+                or (read_installed_build(appid_str, settings=settings) if settings else "")
             ).strip()
             zips = []
             if build_id:
@@ -353,6 +393,7 @@ def resolve_pinned_manifests(game_data: Dict[str, Any], appid: str) -> Dict[str,
     return manifest_map
 
 
+
 def get_atom_game_depot_ids(appid: str, game_data: Optional[Dict[str, Any]] = None) -> set:
     """Collect non-shared depot IDs belonging to an AT0-M game (from plugin_library, game_data, and ACF)."""
     appid_str = str(appid).strip()
@@ -373,7 +414,7 @@ def get_atom_game_depot_ids(appid: str, game_data: Optional[Dict[str, Any]] = No
                     if ds.isdigit() and ds != appid_str and ds not in SHARED_REDISTS:
                         depots.add(ds)
         except Exception as e:
-            logger.debug(tr('[ManifestPinning] plugin_library depot lookup failed for {0}: {1}').format(appid_str, e))
+            logger.debug(f"[ManifestPinning] plugin_library depot lookup failed for {appid_str}: {e}")
 
     if isinstance(game_data, dict):
         raw_deps = game_data.get("depots")
@@ -398,7 +439,7 @@ def get_atom_game_depot_ids(appid: str, game_data: Optional[Dict[str, Any]] = No
                 if ds.isdigit() and ds != appid_str and ds not in SHARED_REDISTS:
                     depots.add(ds)
     except Exception as e:
-        logger.debug(tr('[ManifestPinning] ACF depot lookup failed for {0}: {1}').format(appid_str, e))
+        logger.debug(f"[ManifestPinning] ACF depot lookup failed for {appid_str}: {e}")
 
     return depots
 
@@ -420,7 +461,7 @@ def is_atom_game_pinned_in_config(
                 from utils.yaml_config_manager import get_user_config_path
                 config_path = get_user_config_path()
             except Exception as e:
-                logger.debug(tr('[ManifestPinning] Could not resolve config path: {0}').format(e))
+                logger.debug(f"[ManifestPinning] Could not resolve config path: {e}")
                 return False
         manifest_ids = get_manifest_ids(Path(config_path))
 
@@ -433,30 +474,3 @@ def is_atom_game_pinned_in_config(
         if gid and str(gid).isdigit() and int(str(gid)) > 0:
             return True
     return False
-
-# >>> rust-anything: steam-manifest-pinning-rs is on. `rust-anything disable ../../../rust/steam-manifest-pinning-rs` removes this block.
-# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
-def _rust_anything_steam_manifest_pinning_rs():
-    import importlib, os, sys
-    mode = os.environ.get("RUST_ANYTHING_MODE")
-    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_STEAM_MANIFEST_PINNING") == "original":
-        return
-    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../rust/steam-manifest-pinning-rs/python"))
-    sys.path.insert(0, at)
-    try:
-        native = importlib.import_module("steam_manifest_pinning_rs")
-        missing = [name for name in ["normalize_manifest_overrides"] if not callable(getattr(native, name, None))]
-        if missing:
-            raise ImportError("the Rust module does not provide " + ", ".join(missing))
-    except ImportError:
-        if mode == "new":
-            raise
-        return
-    finally:
-        sys.path.remove(at)
-    globals().update({name: getattr(native, name) for name in ["normalize_manifest_overrides"]})
-
-
-_rust_anything_steam_manifest_pinning_rs()
-del _rust_anything_steam_manifest_pinning_rs
-# <<< rust-anything: steam-manifest-pinning-rs

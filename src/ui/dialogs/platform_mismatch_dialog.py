@@ -73,7 +73,7 @@ class PlatformMismatchDialog(QDialog):
 
         self._action = ACTION_CANCEL
 
-        self.setWindowTitle(tr("Platform Mismatch Detected"))
+        self.setWindowTitle("Platform Mismatch Detected")
         self.setWindowModality(Qt.WindowModality.WindowModal)
         self.setMinimumWidth(460)
         self.setMaximumWidth(560)
@@ -85,7 +85,7 @@ class PlatformMismatchDialog(QDialog):
     def _init_ui(self):
         body_lay = install_themed_frame(
             self,
-            tr("Platform Mismatch Detected"),
+            "Platform Mismatch Detected",
             can_minimize=False,
             can_maximize=False,
             use_power_close=True,
@@ -94,7 +94,7 @@ class PlatformMismatchDialog(QDialog):
         )
 
         # Main Title
-        title_lbl = QLabel(tr("Platform Compatibility Mismatch"))
+        title_lbl = QLabel("Platform Compatibility Mismatch")
         title_lbl.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         title_lbl.setStyleSheet(
             "font-size: 11.5pt; font-weight: bold; color: rgba(255, 255, 255, 0.95); border: none; background: transparent;"
@@ -104,11 +104,11 @@ class PlatformMismatchDialog(QDialog):
         # Description
         desc_lbl = QLabel(
             tr("This package only contains the Windows files of the game. Steam on Linux "
-            "cannot play them until you select a compatibility tool (Proton) for it.\n\n"
-            "When you proceed, ASSella adds the game to Steam without auto-starting the download "
-            "so Steam does not fail on the missing Linux depot. Open the game's Properties in Steam, "
-            "go to Compatibility, enable forcing a specific Steam Play compatibility tool, and then "
-            "install. ASSella does not change this for you.")
+               "cannot play them until you select a compatibility tool (Proton) for it.\n\n"
+               "When you proceed, ASSella adds the game to Steam without auto-starting the download "
+               "so Steam does not fail on the missing Linux depot. Open the game's Properties in Steam, "
+               "go to Compatibility, enable forcing a specific Steam Play compatibility tool, and then "
+               "install. ASSella does not change this for you.")
         )
         desc_lbl.setWordWrap(True)
         desc_lbl.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
@@ -158,9 +158,9 @@ class PlatformMismatchDialog(QDialog):
             info_grid.addWidget(lbl_key, row_idx, 0)
             info_grid.addWidget(lbl_val, row_idx, 1)
 
-        _add_row(0, tr("Game:"), f"{self.game_name} ({self.app_id})")
-        _add_row(1, tr("Native Steam Depots (Linux):"), linux_depots_str)
-        _add_row(2, tr("Available Depots (Windows):"), win_depots_str)
+        _add_row(0, "Game:", f"{self.game_name} ({self.app_id})")
+        _add_row(1, "Native Steam Depots (Linux):", linux_depots_str)
+        _add_row(2, "Available Depots (Windows):", win_depots_str)
 
         body_lay.addWidget(info_frame)
 

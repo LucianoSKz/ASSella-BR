@@ -241,14 +241,14 @@ def create_style_tab(dialog) -> QWidget:
     disp_card, disp_layout = dialog._create_card_frame(tr('Display & Presentation'))
 
     dialog.titlebar_position_checkbox = create_checkbox_setting(
-        tr('Move Window Controls to Top'),
+        "Window Controls at Top",
         "titlebar_position",
-        False,
+        True,
         dialog,
-        tr('Places the window close, minimize, and title buttons at the top instead of the bottom.'),
+        "Places the window controls and navigation tabs at the top instead of the bottom.",
         show_description=False,
     )
-    is_top = dialog.settings.value("titlebar_position", "bottom", type=str) == "top"
+    is_top = dialog.settings.value("titlebar_position", "top", type=str) != "bottom"
     dialog.titlebar_position_checkbox.setChecked(is_top)
     dialog.titlebar_position_checkbox.stateChanged.connect(lambda s: on_titlebar_position_changed(dialog, s))
     disp_layout.addWidget(dialog.titlebar_position_checkbox)
@@ -265,7 +265,7 @@ def create_style_tab(dialog) -> QWidget:
     cur_preset = dialog.settings.value("material_preset", "ocean", type=str)
     if cur_preset == "christmas":
         dialog.remember_origins_checkbox.setChecked(False)
-        dialog.remember_origins_checkbox.setLocked(True, tr("Disabled when Christmas theme is active."))
+        dialog.remember_origins_checkbox.setLocked(True, "Disabled when Christmas theme is active.")
     disp_layout.addWidget(dialog.remember_origins_checkbox)
 
     dialog.simplify_denuvo_status_checkbox = create_checkbox_setting(
@@ -387,7 +387,7 @@ def on_preset_changed(dialog, index: int) -> None:
         if hasattr(dialog, "remember_origins_checkbox") and dialog.remember_origins_checkbox:
             if preset_type == "christmas":
                 dialog.remember_origins_checkbox.setChecked(False)
-                dialog.remember_origins_checkbox.setLocked(True, tr("Disabled when Christmas theme is active."))
+                dialog.remember_origins_checkbox.setLocked(True, "Disabled when Christmas theme is active.")
             else:
                 dialog.remember_origins_checkbox.setLocked(False)
                 orig_origins = dialog.settings.value("remember_origins", False, type=bool)

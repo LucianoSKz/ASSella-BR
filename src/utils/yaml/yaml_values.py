@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 from typing import Optional
 
-from utils.yaml.core import _atomic_write
+from utils.yaml.core import _atomic_write, config_write_lock
 
 logger = logging.getLogger(__name__)
 
@@ -235,17 +235,18 @@ def update_yaml_boolean_value(config_path: Path, key: str, value: bool) -> bool:
         if memo is not None and memo in _ALREADY_CORRECT:
             return False
 
-        with open(config_path, "r", encoding="utf-8") as f:
-            content = f.read()
+        with config_write_lock(config_path):
+            with open(config_path, "r", encoding="utf-8") as f:
+                content = f.read()
 
-        new_content = set_yaml_boolean_content(content, key, value)
-        if new_content is None:
-            if memo is not None:
-                _ALREADY_CORRECT.add(memo)
-            return False
+            new_content = set_yaml_boolean_content(content, key, value)
+            if new_content is None:
+                if memo is not None:
+                    _ALREADY_CORRECT.add(memo)
+                return False
 
-        if not _atomic_write(config_path, new_content):
-            return False
+            if not _atomic_write(config_path, new_content):
+                return False
 
         if memo is not None:
             _ALREADY_CORRECT.discard(memo)

@@ -25,37 +25,21 @@ logger = logging.getLogger(__name__)
 # to trust for update comparison. Default: 7 days.
 _LUA_CACHE_MAX_AGE_SECONDS = 7 * 24 * 3600
 
+# End-to-end budget for the hybrid (auto) PICS leg: one Rust omega attempt,
+# no Python worker wait or fallback.
+_HYBRID_PICS_BUDGET_S = 20.0
+
 
 def _is_network_available() -> bool:
-    """Quick pre-flight check: probe Steam store to verify internet connectivity.
-    Returns True if network is reachable, False otherwise.
-    Uses lightweight HEAD requests with short 3s timeout.
+    """Attempt the check unless connectivity is confirmed hard-down.
+
+    The soft probe is only a hint (captive portals, dead DNS, blocked ICMP all
+    produce false negatives); only :func:`utils.network_status.is_hard_offline`
+    is a veto. Otherwise a user with flaky DNS would never get update checks.
     """
-    import urllib.request
-    import urllib.error
-    try:
-        req = urllib.request.Request(
-            "https://store.steampowered.com",
-            method="HEAD",
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(req, timeout=3) as resp:
-            return resp.status < 500
-    except urllib.error.HTTPError:
-        # Any HTTP response from Steam means connectivity is active
-        return True
-    except Exception:
-        # Secondary fallback probe
-        try:
-            req = urllib.request.Request(
-                "https://1.1.1.1",
-                method="HEAD",
-                headers={"User-Agent": "Mozilla/5.0"},
-            )
-            with urllib.request.urlopen(req, timeout=2):
-                return True
-        except Exception:
-            return False
+    from utils.network_status import is_hard_offline
+
+    return not is_hard_offline()
 
 def _get_batched_get_product_info():
     """Lazily import the PICS batch product-info fetcher.
@@ -70,6 +54,246 @@ def _get_batched_get_product_info():
         return batched_get_product_info
     except ImportError:
         return None
+
+
+def _read_depotcache_manifest(appid, depot_id, manifest_gid):
+    """Read an installed depot manifest from Steam's depotcache, if present."""
+    try:
+        from core.native_steam.native_steam_handoff import get_depotcache_dirs
+
+        name = f"{depot_id}_{manifest_gid}.manifest"
+        for cache_dir in get_depotcache_dirs() or []:
+            candidate = Path(cache_dir) / name
+            if candidate.is_file():
+                return candidate.read_bytes()
+            # Steam stores app-prefixed manifests too; accept either naming.
+            prefixed = Path(cache_dir) / f"app{appid}_depot{depot_id}.manifest"
+            if prefixed.is_file():
+                return prefixed.read_bytes()
+    except Exception as e:
+        logger.debug(f"[UpdateCheck {appid}] Could not read depotcache manifest for depot {depot_id}: {e}")
+    return None
+
+
+def _fetch_new_manifest_bytes(appid, depot_diffs, proxy_url=None, require_proxy=False):
+    """Fetch new manifest bytes for the depots whose GID changed.
+
+    Rust-first: one batched ``omega_factor manifest`` fetch (no depotkeys
+    passed — keys stay local), then Python-side filename decryption via
+    ``unpack_and_process_manifest`` (decrypted normalized bytes are
+    mandatory: ``estimate_patch_size`` rejects encrypted manifests, and
+    encrypted bytes must never reach it). Depots the Rust path cannot
+    serve fall back to the existing single-manifest generation path
+    (provider order, proxy settings and depot keys are all owned by that
+    layer). Any failure returns an empty mapping so the caller degrades
+    to an unknown estimate.
+    """
+    fetched = {}
+    try:
+        from core import morrenus_api
+        from managers.depot_key_manager import DepotKeyManager
+
+        depot_keys = {}
+        try:
+            depot_keys = DepotKeyManager().get_depot_keys(str(appid)) or {}
+        except Exception as e:
+            logger.debug(f"[UpdateCheck {appid}] Could not load depot keys: {e}")
+
+        targets = []
+        for depot_id, _saved_gid, current_gid in depot_diffs or ():
+            try:
+                targets.append((int(depot_id), int(current_gid)))
+            except (TypeError, ValueError) as e:
+                logger.debug(f"[UpdateCheck {appid}] Skipping unparseable depot diff {depot_id}/{current_gid}: {e}")
+                continue
+        if targets:
+            try:
+                import tempfile
+
+                from core.at0m import unpack_and_process_manifest
+                from core.omega_query import omega_manifest as _omega_manifest
+
+                with tempfile.TemporaryDirectory() as tmpdir:
+                    res = _omega_manifest(
+                        appid,
+                        targets,
+                        out_dir=tmpdir,
+                        proxy=proxy_url,
+                        require_proxy=require_proxy,
+                    )
+                    if res.error_kind == "proxy_rejected":
+                        logger.warning(
+                            f"[UpdateCheck {appid}] omega manifest fetch refused "
+                            "(proxy route rejected); skipping patch estimate."
+                        )
+                        return {}
+                    if res.ok and isinstance(res.data, dict):
+                        entries = {}
+                        for entry in res.data.get("manifests") or []:
+                            if isinstance(entry, dict):
+                                try:
+                                    key = (
+                                        int(entry.get("depot_id")),
+                                        int(entry.get("manifest_id")),
+                                    )
+                                except (TypeError, ValueError) as e:
+                                    logger.debug(f"[UpdateCheck {appid}] Skipping unparseable omega manifest entry: {e}")
+                                    continue
+                                entries[key] = entry
+                        for depot_id, manifest_id in targets:
+                            entry = entries.get((depot_id, manifest_id))
+                            if entry is None:
+                                continue
+                            depot_key = depot_keys.get(str(depot_id))
+                            if not depot_key:
+                                # No local key: never hand encrypted bytes
+                                # to estimate_patch_size; the fallback below
+                                # generates with provider-side key handling.
+                                continue
+                            try:
+                                file_bytes = Path(entry["path"]).read_bytes()
+                                processed = unpack_and_process_manifest(
+                                    file_bytes, depot_key=depot_key
+                                )
+                            except Exception as e:
+                                logger.debug(
+                                    f"[UpdateCheck {appid}] omega manifest depot {depot_id} read/decrypt failed: {e}"
+                                )
+                                continue
+                            if processed:
+                                fetched[str(depot_id)] = processed
+                    else:
+                        logger.debug(
+                            f"[UpdateCheck {appid}] omega manifest fetch miss "
+                            f"kind={res.error_kind} detail={res.detail}; "
+                            "falling back to per-depot generation."
+                        )
+            except Exception as e:
+                logger.debug(f"[UpdateCheck {appid}] omega manifest fetch failed: {e}")
+
+        for depot_id, _saved_gid, current_gid in depot_diffs or ():
+            if str(depot_id) in fetched:
+                continue
+            raw_bytes, err = morrenus_api.generate_single_manifest(
+                str(depot_id),
+                str(current_gid),
+                depot_key=depot_keys.get(str(depot_id)),
+                **(
+                    {"proxy_url": proxy_url, "require_proxy": require_proxy}
+                    if (proxy_url or require_proxy)
+                    else {}
+                ),
+            )
+            if raw_bytes:
+                fetched[str(depot_id)] = raw_bytes
+            else:
+                logger.debug(
+                    f"[UpdateCheck {appid}] Patch estimate skipped depot {depot_id}: {err}"
+                )
+    except Exception as e:
+        logger.debug(f"[UpdateCheck {appid}] Patch estimate manifest fetch failed: {e}")
+    # A subsequent Verify or Smart Update can consume these exact GIDs. Never
+    # publish estimate inputs inside the installation or as installed evidence.
+    from utils.manifest_resolver import write_validated_manifest_bytes
+
+    for did, _old, gid in depot_diffs or ():
+        raw = fetched.get(str(did))
+        if raw and str(did).isdecimal() and str(gid).isdecimal():
+            try:
+                write_validated_manifest_bytes(
+                    Path(get_base_path()) / "manifests" / f"{did}_{gid}.manifest",
+                    raw, did, gid, allow_zip=False, require_identity=True,
+                )
+            except OSError as exc:
+                logger.debug("Cannot cache patch manifest for depot %s: %s", did, exc)
+    return fetched
+
+
+def _estimate_patch_bytes(appid, depot_diffs, proxy_url=None, require_proxy=False):
+    """Bytes to download for the changed depots, or None when unknown.
+
+    Per-depot fast path: when a depotcache baseline exists, the Rust
+    ``omega_diff`` compressed-byte accounting is preferred; any miss falls
+    back per depot to ``estimate_patch_size`` (whole-file uncompressed).
+    A depot whose fallback also fails makes the whole estimate ``None``
+    (fail-closed, as before).
+    """
+    new_bytes = _fetch_new_manifest_bytes(
+        appid, depot_diffs, proxy_url=proxy_url, require_proxy=require_proxy
+    )
+    if not new_bytes:
+        return None
+
+    depot_keys = {}
+    try:
+        from managers.depot_key_manager import DepotKeyManager
+
+        depot_keys = DepotKeyManager().get_depot_keys(str(appid)) or {}
+    except Exception as e:
+        logger.debug(f"[UpdateCheck {appid}] Could not load depot keys for diff estimate: {e}")
+
+    total = 0
+    for depot_id, saved_gid, _current_gid in depot_diffs or ():
+        did = str(depot_id)
+        if did not in new_bytes:
+            continue
+        new_raw = new_bytes[did]
+        old_raw = _read_depotcache_manifest(appid, depot_id, saved_gid)
+        depot_total = None
+        if old_raw:
+            try:
+                import tempfile
+
+                from core.omega_query import omega_diff
+
+                kw = {}
+                depot_key = depot_keys.get(did)
+                if depot_key:
+                    kw["depotkey"] = depot_key
+                with tempfile.TemporaryDirectory() as tmpdir:
+                    old_path = Path(tmpdir) / "old.manifest"
+                    new_path = Path(tmpdir) / "new.manifest"
+                    old_path.write_bytes(old_raw)
+                    new_path.write_bytes(new_raw)
+                    res = omega_diff(old_path, new_path, **kw)
+                if (
+                    res.ok
+                    and isinstance(res.data, dict)
+                    and type(res.data.get("download_compressed_bytes")) is int
+                ):
+                    data = res.data
+                    chunkless = (
+                        data["download_compressed_bytes"] == 0
+                        and data.get("download_uncompressed_bytes", 0) == 0
+                        and (data.get("files_added", 0) > 0 or data.get("files_modified", 0) > 0)
+                        and data.get("total_new_bytes", 0) > 0
+                    )
+                    if not chunkless:
+                        depot_total = int(data["download_compressed_bytes"])
+                    else:
+                        logger.debug(
+                            f"[UpdateCheck {appid}] omega diff depot {depot_id} reported zero "
+                            "download bytes for changed files; falling back to estimate_patch_size."
+                        )
+                else:
+                    logger.debug(
+                        f"[UpdateCheck {appid}] omega diff miss for depot {depot_id} "
+                        f"kind={getattr(res, 'error_kind', None)} "
+                        f"detail={getattr(res, 'detail', '')}; falling back to estimate_patch_size."
+                    )
+            except Exception as e:
+                logger.debug(
+                    f"[UpdateCheck {appid}] omega diff depot {depot_id} failed: {e}; "
+                    "falling back to estimate_patch_size."
+                )
+        if depot_total is None:
+            depot_total = ManifestCheckTask.estimate_patch_size(
+                {did: new_raw}, {did: old_raw}
+            )
+        if depot_total is None:
+            return None
+        total += depot_total
+    return total
 
 
 def _store_check_diag(appid, diag_meta):
@@ -101,22 +325,46 @@ class ManifestCheckTask(QObject):
     """
 
     # Signals
-    game_update_checked = pyqtSignal(str, str)  # (appid, update_status)
+    game_update_checked = pyqtSignal(str, str, object)  # (appid, update_status, patch_size_bytes|None)
     progress = pyqtSignal(int, int)  # (current, total)
     batch_progress = pyqtSignal(int, int)  # (current_batch, total_batches)
     completed = pyqtSignal()
     error = pyqtSignal(tuple)  # (Exception, message, traceback)
 
-    def __init__(self, games_list, trigger: str = "AUTO_TIMER"):
+    def __init__(self, games_list, trigger: str = "AUTO_TIMER", estimate_patch: bool = False):
         """
         Args:
             games_list: List of game dictionaries to check
             trigger: Trigger source ('USER_MANUAL', 'AUTO_TIMER', 'BOOT_CHECK', 'USER_SINGLE')
+            estimate_patch: Fetch depot manifests to estimate patch download size.
+                Opt-in and only used by single-game checks; the full-library
+                periodic loops must not pay for extra manifest traffic.
         """
         super().__init__()
         self.games_list = games_list
         self.trigger = trigger
+        self.estimate_patch = estimate_patch
+        if estimate_patch:
+            from utils.kuroko.categories import cdn_requires_route
+
+            self._require_patch_proxy = any(g.get("_require_proxy") for g in games_list) or cdn_requires_route()
+        self.patch_size_estimates = {}  # appid -> patch bytes (None when unknown)
         self._is_running = False
+
+    def _estimate_patch(self, appid, depot_diffs):
+        if not self._require_patch_proxy:
+            return _estimate_patch_bytes(appid, depot_diffs)
+        from core.tasks.smart_update_task import acquire_preparation_proxy, release_preparation_proxy
+
+        try:
+            proxy, manager, _ = acquire_preparation_proxy(True)
+        except RuntimeError:
+            logger.info("Skipping patch estimate: required proxy unavailable")
+            return None
+        try:
+            return _estimate_patch_bytes(appid, depot_diffs, proxy_url=proxy, require_proxy=True)
+        finally:
+            release_preparation_proxy(manager)
 
     def run(self):
         """Run the update checks asynchronously using batched API calls"""
@@ -233,7 +481,7 @@ class ManifestCheckTask(QObject):
                     appid = game.get("appid")
                     current_status = game.get("update_status", "")
                     if current_status not in ("update_available",):
-                        self.game_update_checked.emit(appid, "cannot_determine")
+                        self.game_update_checked.emit(appid, "cannot_determine", None)
                 return
 
             # 2. Check update check provider preference from QSettings (default: steampics)
@@ -272,13 +520,6 @@ class ManifestCheckTask(QObject):
                     if batched_get_product_info is None:
                         return {}
                     try:
-                        from core.steam_api import get_steam_worker
-                        _worker = get_steam_worker()
-                        _worker._started_evt.wait(timeout=10)
-                        if not (getattr(_worker.client, "connected", False) and getattr(_worker.client, "logged_on", False)):
-                            logger.debug(tr("Auto-hybrid Steam PICS worker not logged on; relying silently on SteamCMD."))
-                            return {}
-
                         def on_pics_progress(current_fetched, total_to_fetch):
                             progress_val = min(total_games, int(current_fetched * total_games / max(1, total_to_fetch)))
                             self.progress.emit(progress_val, total_games)
@@ -291,6 +532,8 @@ class ManifestCheckTask(QObject):
                             is_cancelled=lambda: not self._is_running,
                             request_timeout=10,
                             on_progress=on_pics_progress,
+                            total_timeout=_HYBRID_PICS_BUDGET_S,
+                            omega_only=True,
                         )
                     except Exception as pics_err:
                         logger.debug(tr('Auto-hybrid Steam PICS fetch error: {0}').format(pics_err))
@@ -385,47 +628,26 @@ class ManifestCheckTask(QObject):
             else:
                 # Primary: Live Steam PICS client (Direct from Valve, authoritative, zero stale cache)
                 if batched_get_product_info is not None:
-                    _worker_ok = False
                     try:
-                        from core.steam_api import get_steam_worker
-                        _worker = get_steam_worker()
-                        _worker._started_evt.wait(timeout=10)
-                        _worker_ok = (
-                            _worker.client is not None
-                            and getattr(_worker.client, "connected", False)
-                            and getattr(_worker.client, "logged_on", False)
+                        logger.info(f"Starting live Steam PICS primary batch check for {len(appid_list)} games...")
+                        def on_pics_progress(current_fetched, total_to_fetch):
+                            progress_val = min(total_games, int(current_fetched * total_games / max(1, total_to_fetch)))
+                            self.progress.emit(progress_val, total_games)
+
+                        batched_results = batched_get_product_info(
+                            appid_list,
+                            access_tokens=access_tokens,
+                            batch_size=50,
+                            rate_limit_delay=0.15,
+                            is_cancelled=lambda: not self._is_running,
+                            request_timeout=10,
+                            on_progress=on_pics_progress,
                         )
-                        if _worker_ok:
-                            logger.info(tr("Steam PICS worker pre-warmed and logged on — starting batch check."))
-                        else:
-                            logger.debug(
-                                tr("Steam PICS worker not logged on; seamlessly falling back to SteamCMD REST API.")
-                            )
-                    except Exception as _pw_err:
-                        logger.debug(tr('Steam PICS worker pre-warm failed: {0}').format(_pw_err))
-                        _worker_ok = False
-
-                    if _worker_ok:
-                        try:
-                            logger.info(tr('Starting live Steam PICS primary batch check for {0} games...').format(len(appid_list)))
-                            def on_pics_progress(current_fetched, total_to_fetch):
-                                progress_val = min(total_games, int(current_fetched * total_games / max(1, total_to_fetch)))
-                                self.progress.emit(progress_val, total_games)
-
-                            batched_results = batched_get_product_info(
-                                appid_list,
-                                access_tokens=access_tokens,
-                                batch_size=50,
-                                rate_limit_delay=0.15,
-                                is_cancelled=lambda: not self._is_running,
-                                request_timeout=10,
-                                on_progress=on_pics_progress,
-                            )
-                        except BaseException as pics_err:
-                            if isinstance(pics_err, (KeyboardInterrupt, SystemExit)):
-                                raise
-                            logger.debug(tr('Steam PICS batch fetch error: {0}').format(pics_err))
-                            batched_results = {}
+                    except BaseException as pics_err:
+                        if isinstance(pics_err, (KeyboardInterrupt, SystemExit)):
+                            raise
+                        logger.debug(f"Steam PICS batch fetch error: {pics_err}")
+                        batched_results = {}
 
                 # Robust Fallback: SteamCMD REST API for any missing, unresolved, or failed games
                 missing_appids = [aid for aid in appid_list if str(aid) not in batched_results]
@@ -469,11 +691,17 @@ class ManifestCheckTask(QObject):
 
                 try:
                     # Use batched results to determine update status
-                    update_status = self._check_game_update_with_batched_data(
+                    update_status, depot_diffs = self._check_game_update_with_batched_data(
                         game, batched_results
                     )
+                    # Estimate download size only for the opt-in single-game path.
+                    patch_size = None
+                    if self.estimate_patch and update_status == "update_available":
+                        patch_size = self._estimate_patch(appid, depot_diffs)
+                    if patch_size is not None:
+                        self.patch_size_estimates[str(appid)] = patch_size
                     # Emit signal with results
-                    self.game_update_checked.emit(appid, update_status)
+                    self.game_update_checked.emit(appid, update_status, patch_size)
 
                     if update_status == "update_available":
                         update_available_count += 1
@@ -487,7 +715,7 @@ class ManifestCheckTask(QObject):
                 except Exception as e:
                     logger.error(tr('Error checking update for game {0}: {1}').format(appid, e))
                     self.error.emit((type(e), str(e), traceback.format_exc()))
-                    self.game_update_checked.emit(appid, "cannot_determine")
+                    self.game_update_checked.emit(appid, "cannot_determine", None)
                     cannot_determine_count += 1
 
                 checked_games += 1
@@ -497,6 +725,58 @@ class ManifestCheckTask(QObject):
 
         finally:
             self.completed.emit()
+
+    @staticmethod
+    def estimate_patch_size(new_manifest_bytes_by_depot, old_manifest_bytes_by_depot):
+        """Estimate download size of a pending patch from depot manifests.
+
+        Sums the size of every file in the NEW manifest whose content differs
+        from the OLD one (new, changed hash/size, or deleted-then-readded).
+        Identical manifests return 0. Any unparseable manifest makes the
+        estimate unavailable (None) rather than lying about size.
+
+        Note: this is the uncompressed on-disk patch estimate; actual wire
+        bytes differ (chunk compression, chunking and CDN dedup).
+
+        Returns:
+            int | None: bytes to download, or None when it cannot be estimated.
+        """
+        from steam.core.manifest import DepotManifest
+
+        def _load(raw):
+            if not raw:
+                return None
+            try:
+                return DepotManifest(raw)
+            except Exception:
+                return None
+
+        total = 0
+        try:
+            for depot_id, new_raw in (new_manifest_bytes_by_depot or {}).items():
+                new_manifest = _load(new_raw)
+                if new_manifest is None or new_manifest.filenames_encrypted:
+                    return None
+                old_raw = (old_manifest_bytes_by_depot or {}).get(depot_id)
+                old_manifest = _load(old_raw) if old_raw else None
+                if old_raw and old_manifest is None:
+                    return None  # unparseable baseline: size would be a guess
+                old_files = {}
+                if old_manifest is not None and not old_manifest.filenames_encrypted:
+                    for f in old_manifest.iter_files():
+                        if not f.is_file:
+                            continue
+                        old_files[f.filename_raw] = (f.sha_content, f.size)
+                for f in new_manifest.iter_files():
+                    if not f.is_file:
+                        continue
+                    signature = (f.sha_content, f.size)
+                    if old_files.get(f.filename_raw) != signature:
+                        total += int(f.size or 0)
+            return total
+        except Exception as e:
+            logger.debug(f"[UpdateCheck] Patch size estimate failed: {e}")
+            return None
 
     @staticmethod
     def _check_game_update_with_batched_data(game_data, batched_results):
@@ -512,26 +792,29 @@ class ManifestCheckTask(QObject):
             batched_results: Dict mapping appid -> product_info from batched_get_product_info()
 
         Returns:
-            str: Status constant ('update_available', 'up_to_date', 'cannot_determine')
+            tuple: (status, depot_diffs) where status is a constant
+                ('update_available', 'up_to_date', 'cannot_determine', ...) and
+                depot_diffs is a list of (depot_id, saved_gid, current_gid) for
+                depots whose manifest changed (empty unless update_available).
         """
         appid = game_data.get("appid")
 
         # Skip if no valid appid
         if not appid or appid in ("0", "N/A", "unknown"):
-            logger.info(tr("[UpdateCheck] Cannot determine status: Invalid/missing AppID '{0}' in game_data").format(appid))
-            return "cannot_determine"
+            logger.info(f"[UpdateCheck] Cannot determine status: Invalid/missing AppID '{appid}' in game_data")
+            return "cannot_determine", []
 
         # Pinned build bypass: If game is pinned to a specific build, ignore updates and treat as up-to-date
         settings = get_settings()
         if settings.value(f"pin_build/{appid}", False, type=bool):
-            logger.info(tr('[UpdateCheck {0}] Game build is pinned. Ignoring updates. Status: up_to_date.').format(appid))
-            return "up_to_date"
+            logger.info(f"[UpdateCheck {appid}] Game build is pinned. Ignoring updates. Status: up_to_date.")
+            return "up_to_date", []
 
         # Standalone custom-folder games bypass: files are not managed via Steam manifests or ACF
         from utils.game_modes import is_accela_managed, is_atom_managed, is_standalone_game
         if is_standalone_game(game_data):
-            logger.info(tr('[UpdateCheck {0}] Standalone custom-folder game. Updates are not managed via Steam manifests. Status: standalone.').format(appid))
-            return "standalone"
+            logger.info(f"[UpdateCheck {appid}] Standalone custom-folder game. Updates are not managed via Steam manifests. Status: standalone.")
+            return "standalone", []
 
         # AT0-M / Vapor / Plugin games bypass: Steam manages file and manifest updates natively.
         # ASSella only checks for the addition of new depots, which is handled exclusively by At0mUpdateChecker.
@@ -541,8 +824,8 @@ class ManifestCheckTask(QObject):
             or game_data.get("update_status") in ("vapor", "at0m", "at0-m")
         )
         if is_atom:
-            logger.info(tr('[UpdateCheck {0}] AT0-M/Plugin game bypass. Steam manages updates natively. Status: at0m.').format(appid))
-            return "at0m"
+            logger.info(f"[UpdateCheck {appid}] AT0-M/Plugin game bypass. Steam manages updates natively. Status: at0m.")
+            return "at0m", []
 
         # DLC-Only mode: the normal .depot file comparison below handles this correctly.
         # It reads all DLC depot IDs from {appid}.depot and looks each one up across ALL
@@ -573,8 +856,8 @@ class ManifestCheckTask(QObject):
             saved_depots = ManifestCheckTask._recover_saved_depots(appid, game_data, depot_file)
 
         if not saved_depots:
-            logger.info(tr('[UpdateCheck {0}] Cannot determine status: Local depot file ({1}) is missing/empty and could not be recovered').format(appid, depot_file))
-            return "cannot_determine"
+            logger.info(f"[UpdateCheck {appid}] Cannot determine status: Local depot file ({depot_file}) is missing/empty and could not be recovered")
+            return "cannot_determine", []
 
         # Reconcile the depot file against what is actually installed, so a depot
         # from an older selection or a pre-update manifest id cannot be compared
@@ -613,9 +896,9 @@ class ManifestCheckTask(QObject):
             
             settings = get_settings()
             installed_branch = settings.value(f"installed_branch/{appid}", "public", type=str)
-            installed_bid = settings.value(f"installed_buildid/{appid}/{selected_branch}",
-                                           settings.value(f"installed_buildid/{appid}", "", type=str),
-                                           type=str)
+            from utils.build_identity import read_installed_build
+
+            installed_bid = read_installed_build(appid, branch=selected_branch, settings=settings)
 
             local_buildid = str(game_data.get("buildid") or "")
             effective_local_bid = installed_bid if (installed_branch == selected_branch and installed_bid) else local_buildid
@@ -650,7 +933,7 @@ class ManifestCheckTask(QObject):
                             "reason": "local_build_newer_than_api",
                         }
                         _store_check_diag(appid, diag_meta)
-                        return "up_to_date"
+                        return "up_to_date", []
                 except (ValueError, TypeError):
                     pass
 
@@ -666,12 +949,12 @@ class ManifestCheckTask(QObject):
                     logger.info(
                         tr("[UpdateCheck {0}] AppID {1} not found in remote API response; preserving existing status '{2}'").format(appid, appid, current_status)
                     )
-                    return current_status
+                    return current_status, []
 
                 logger.info(
                     tr('[UpdateCheck {0}] Cannot determine status: AppID {1} was not returned in remote Steam API results payload').format(appid, appid)
                 )
-                return "cannot_determine"
+                return "cannot_determine", []
 
 
             for saved_depot_id, saved_manifest_id in saved_depots.items():
@@ -701,10 +984,10 @@ class ManifestCheckTask(QObject):
                                 if dlc_ids:
                                     res_dlc = None
                                     try:
-                                        from core.steam_api import get_steam_worker
+                                        from core.steam_api import _execute_pics_product_info, get_steam_worker
                                         worker = get_steam_worker()
                                         if getattr(worker.client, "connected", False) and getattr(worker.client, "logged_on", False):
-                                            res_dlc = worker.execute("get_product_info", apps=dlc_ids, timeout=10)
+                                            res_dlc = _execute_pics_product_info(worker, dlc_ids, timeout=10)
                                     except Exception:
                                         res_dlc = None
 
@@ -825,18 +1108,19 @@ class ManifestCheckTask(QObject):
                     for did, sv, cv in _depot_diffs
                 }
                 _store_check_diag(appid, diag_meta)
-                return "update_available"
+                return "update_available", list(_depot_diffs)
             if all_cannot_determine:
                 diag_meta["reason"] = "no_manifest_resolved"
                 logger.info(
                     tr("[UpdateCheck {0}] Update status: cannot_determine. Reason: None of the {1} saved depot(s) ({2}) resolved to a manifest ID on branch '{3}' from Steam API data. Details: {4}").format(appid, len(saved_depots), list(saved_depots.keys()), selected_branch, '; '.join(reasons))
                 )
-                return "cannot_determine"
+                return "cannot_determine", []
             diag_meta["reason"] = "manifests_match"
             if branch_buildid:
+                from utils.build_identity import stamp_installed_build
+
                 settings = get_settings()
-                settings.setValue(f"installed_buildid/{appid}/{selected_branch}", branch_buildid)
-                settings.setValue(f"installed_buildid/{appid}", branch_buildid)
+                stamp_installed_build(appid, branch_buildid, branch=selected_branch, settings=settings)
                 game_data["buildid"] = branch_buildid
 
                 # Synchronize metadata.json in game directory if present so local metadata doesn't stay stale
@@ -862,11 +1146,11 @@ class ManifestCheckTask(QObject):
                 tr('[UpdateCheck {0}] All installed depot manifests match remote ({1}). Status: up_to_date.').format(appid, list(saved_depots.keys()))
             )
             _store_check_diag(appid, diag_meta)
-            return "up_to_date"
+            return "up_to_date", []
 
         except Exception as e:
-            logger.error(tr('[UpdateCheck {0}] Exception checking for updates: {1}').format(appid, e))
-            return "cannot_determine"
+            logger.error(f"[UpdateCheck {appid}] Exception checking for updates: {e}")
+            return "cannot_determine", []
 
     @staticmethod
     def _get_depot_latest_manifest(depot_id: str, appid: str, batched_results: dict) -> str:

@@ -1,10 +1,11 @@
-from utils.i18n import tr
+import hashlib
 import logging
 import os
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional, Union
+from typing import Any, Dict, Iterable, Optional, Tuple, Union
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 
@@ -339,8 +340,16 @@ def safe_extract_zip(zip_path: str, dest_dir: str) -> int:
     dest = Path(dest_dir).resolve()
     dest.mkdir(parents=True, exist_ok=True)
 
+    # Zip-bomb guard: cap per-member and total decompressed size. Manifest
+    # bundles are small; anything above these bounds is hostile or corrupt.
+    _MAX_MEMBER = 200 * 1024 * 1024
+    _MAX_TOTAL = 2 * 1024 * 1024 * 1024
+
     with zipfile.ZipFile(zip_path, "r") as archive:
         members = archive.infolist()
+        total = sum(m.file_size for m in members)
+        if any(m.file_size > _MAX_MEMBER for m in members) or total > _MAX_TOTAL:
+            raise ValueError(f"Refusing oversized archive: {total} bytes total")
         for member in members:
             name = member.filename
             # Reject absolute paths and Windows drive/UNC forms outright.
@@ -363,29 +372,42 @@ def safe_extract_zip(zip_path: str, dest_dir: str) -> int:
                     raise
 
     return len(members)
-# >>> rust-anything: steam-manifest-rs is on. `rust-anything disable ../../rust/steam-manifest-rs` removes this block.
-# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
-def _rust_anything_steam_manifest_rs():
-    import importlib, os, sys
-    mode = os.environ.get("RUST_ANYTHING_MODE")
-    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_STEAM_MANIFEST") == "original":
-        return
-    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/steam-manifest-rs/python"))
-    sys.path.insert(0, at)
-    try:
-        native = importlib.import_module("steam_manifest_rs")
-        missing = [name for name in ["sanitize_game_name", "get_install_folder_name"] if not callable(getattr(native, name, None))]
-        if missing:
-            raise ImportError("the Rust module does not provide " + ", ".join(missing))
-    except ImportError:
-        if mode == "new":
-            raise
-        return
-    finally:
-        sys.path.remove(at)
-    globals().update({name: getattr(native, name) for name in ["sanitize_game_name", "get_install_folder_name"]})
 
 
-_rust_anything_steam_manifest_rs()
-del _rust_anything_steam_manifest_rs
-# <<< rust-anything: steam-manifest-rs
+def save_manifest_with_sidecar(
+    depot_id: Union[str, int],
+    manifest_id: Union[str, int],
+    manifest_bytes: bytes,
+    output_dir: Union[str, Path],
+) -> Tuple[Path, Path]:
+    """Write {depot}_{gid}.manifest plus its 20-byte SHA-1 sidecar.
+
+    DepotDownloader and ASSella's delta patching both expect the *raw* digest
+    (not hex) next to the manifest, so the sidecar is always written here --
+    never by callers, which is why this lives in one place.
+    """
+    out_path = Path(output_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+
+    manifest_file = out_path / f"{depot_id}_{manifest_id}.manifest"
+    sha_file = out_path / f"{depot_id}_{manifest_id}.manifest.sha"
+
+    from utils.manifest_resolver import write_validated_manifest_bytes
+
+    ok, reason, written = write_validated_manifest_bytes(
+        manifest_file,
+        manifest_bytes,
+        expected_depot_id=depot_id,
+        expected_manifest_id=manifest_id,
+        allow_zip=True,
+        require_identity=False,
+        sanitize=False,
+        write_sha=True,
+    )
+    if not ok or written is None:
+        raise ValueError(
+            f"Refusing invalid manifest for depot {depot_id} ({manifest_id}): {reason}"
+        )
+
+    logger.info(f"Saved manifest to {manifest_file} (SHA sidecar: {sha_file.name})")
+    return manifest_file, sha_file

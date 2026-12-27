@@ -2,13 +2,66 @@ name: CI - Code Health & Syntax
 
 on:
   push:
-    branches: [ main, beta, canary ]
+    branches: [ main, beta, canary, arm64 ]
+    paths-ignore:
+      - 'src/res/ggdeals-lists.json'
   pull_request:
-    branches: [ main, beta, canary ]
+    branches: [ main, beta, canary, arm64 ]
+    paths-ignore:
+      - 'src/res/ggdeals-lists.json'
   workflow_dispatch:
 
 jobs:
+  omega-engine:
+    name: Omega Engine (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src/core/omega_factor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --component clippy
+      - name: Lint native engine
+        run: cargo +stable clippy --locked --all-targets -- -D warnings
+      - name: Test native engine and worker (offline fixtures)
+        run: cargo +stable test --locked --all-targets
+      - name: Test optimized engine
+        if: matrix.os == 'ubuntu-24.04'
+        run: cargo +stable test --locked --release --all-targets
+      # The Python behavioural loop drives the REAL worker in
+      # test_omega_recovery_e2e, but src/deps/omega_factor is gitignored,
+      # so a clean checkout never contains it. Build the worker explicitly
+      # (reusing the deps/build cache the gates above just exercised - the
+      # test step already built this debug binary), stage a stripped copy
+      # for the artifact, and hand it to the lint-and-validate job, which
+      # `needs` this job and downloads the artifact for its own OS/arch.
+      - name: Build omega_factor worker binary
+        run: cargo +stable build --locked --bin omega_factor
+      - name: Stage stripped worker copy for artifact
+        run: |
+          mkdir -p worker-artifact
+          cp target/debug/omega_factor worker-artifact/omega_factor
+          strip worker-artifact/omega_factor
+          chmod +x worker-artifact/omega_factor
+      - name: Upload omega_factor worker
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega_factor-${{ matrix.os }}
+          path: src/core/omega_factor/worker-artifact/omega_factor
+          if-no-files-found: error
+
   lint-and-validate:
+    # Runs only once every omega-engine matrix leg has succeeded, so the
+    # per-OS worker artifact below always exists by construction; if the
+    # artifact is somehow missing the download/install steps fail loudly
+    # instead of the recovery suite being skipped.
+    needs: omega-engine
     strategy:
       fail-fast: false
       matrix:
@@ -22,6 +75,23 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      # Real omega_factor worker for test_omega_recovery_e2e, built by the
+      # omega-engine leg for this same OS/arch (matrix.os values match:
+      # ubuntu-24.04 <-> ubuntu-24.04, ubuntu-24.04-arm <-> ubuntu-24.04-arm).
+      # The artifact holds a single file named omega_factor, so extracting
+      # into src/deps puts it exactly where find_omega_binary looks for the
+      # host-architecture ELF. Missing artifact or binary fails this step.
+      - name: Download omega_factor worker
+        uses: actions/download-artifact@v4
+        with:
+          name: omega_factor-${{ matrix.os }}
+          path: src/deps
+
+      - name: Install omega_factor worker
+        run: |
+          chmod +x src/deps/omega_factor
+          test -x src/deps/omega_factor
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -96,7 +166,7 @@ jobs:
           app = QApplication(["-platform", "offscreen"])
           from utils.paths import Paths
           print(f"Resource base: {Paths.BASE_DIR}")
-          required = ["version", "logo/accela.png", "logo/icon.png"]
+          required = ["version", "logo/accela.png", "logo/icon.png", "night-sky.jpg"]
           missing = [r for r in required if not Paths.resource(r).exists()]
           if missing:
               print(f"::error::Missing required resources: {missing}")
@@ -126,14 +196,15 @@ jobs:
       # Bump deliberately and re-check the wording after upgrading.
       - name: Unresolved Import Gate (ty)
         run: |
-          pip install "ty==0.0.86"
+          pip install "ty==1.1.0"
           ty --version
           echo "Checking for unresolved internal module member imports..."
           # "Module X has no member Y" only: this is the cross-module bug
-          # class. Bare "Cannot resolve imported module" hits are runtime
-          # sys.path cases (morrenus_api, db_manager) that are not defects,
-          # and PyQt6 lacks the stubs ty expects, so both are filtered out.
-          if ty check src/ --python "$(which python3)" 2>&1 | grep "error\[unresolved-import\]: Module " | grep -v "PyQt6"; then
+          # class. Bare "Cannot resolve imported module" / `import-not-found`
+          # hits are runtime sys.path cases (morrenus_api, db_manager) that are
+          # not defects, and PyQt6 lacks the stubs ty expects, so both are
+          # filtered out.
+          if ty check src/ --python "$(which python3)" 2>&1 | grep "error\[missing-module-member\]" | grep -v "PyQt6"; then
             echo "::error::Unresolved import detected above!"
             exit 1
           fi
@@ -180,25 +251,36 @@ jobs:
       # Behavioural suites. All are hermetic: no Steam install, no network, no
       # display and no pre-existing SLSsteam config, so they are safe on a clean
       # runner. They cover the logic that regresses silently - depot->app
-      # mapping, config sync, the optional-component install pipeline, and the
-      # structured logging the status pager depends on.
+      # mapping, config sync, the optional-component install pipeline, the
+      # structured logging the status pager depends on, and the headless
+      # native-steam / depot-selection seams extracted from the Qt task.
       #
       # Each prints a [FAIL] line and exits non-zero on failure. Suites needing
       # local data (the cached_luas corpus sweep) skip explicitly rather than
       # pretending to pass.
+      #
+      # test_omega_recovery_e2e drives the REAL omega_factor worker. It runs
+      # unconditionally here because the omega-engine job built the worker
+      # for this OS/arch and the steps above installed the artifact into
+      # src/deps (failing the job if it was missing).
       - name: Behavioural Test Suites
         run: |
           set -e
-          for suite in test_depot_mapping test_atom_config_sync test_components_ui \
+          for suite in test_depot_mapping test_lua_app_identity test_atom_config_sync test_components_ui \
                        test_logging test_pager_display test_boxart_revalidate \
                        test_config_manager test_depot_selection \
                        test_depot_selection_resolve test_depot_dialog_build \
                        test_manifest_dump test_dump_runner \
                        test_download_depots_task_retries \
                        test_storage_targets test_depot_metadata \
+                       test_headless_depot_metadata \
+                       test_depot_selection_store test_depot_reconcile \
                        test_executable_probe test_selection_policy \
                        test_library_actions test_dlc_discovery \
+                       test_native_dlc_entitlements test_sls_registration \
                        test_batch_atom_migration \
+                       test_atom_migration_plan \
+                       test_verify_session \
                        test_library_tabs test_dlc_mode_ui test_steam_package_info \
                        test_edition_catalog test_dlc_only_ux \
                        test_silent_exception_gate \
@@ -209,22 +291,69 @@ jobs:
                        test_color_utils \
                        test_window_style \
                        test_top_bar_search \
-                       test_luatools_gate \
+                       test_luatools_gate test_visor_health \
+                       test_settings_lazy_imports \
+                       test_provider_registry \
+                       test_provider_selection \
+                       test_bundle_matrix \
                        test_language_depots \
                        test_depots_tab_state \
-                       test_update_checker \
+                       test_update_checker test_update_check_stage \
                        test_sls_lua_config_and_dialogs \
                        test_atom_dlc_and_byparr \
+                       test_download_depots_task_proxy \
+                       test_task_runner_lifecycle \
+                       test_app_update_manager_qt \
                        test_arm64_gating \
                        test_platform_updates \
                        test_steam_updates \
                        test_custom_folder_workflow \
                        test_standalone_custom_folder \
                        test_config_write_safety \
-                       test_yaml_and_ratings_fixes; do
+                       test_yaml_and_ratings_fixes \
+                       test_build_identity \
+                       test_cef_store_injector \
+                       test_nixos_and_gating_fixes test_wipe_sls_only \
+                       test_deintegration \
+                       test_omega_download_task test_omega_resume \
+                       test_omega_manifest_identity test_omega_filelist_compat test_omega_diagnostics \
+                       test_omega_query test_omega_pics_wiring test_omega_workshop_wiring \
+                       test_omega_manifest_check_wiring test_omega_verify_refresh_wiring \
+                       test_omega_plan_preview test_omega_query_run test_omega_verify_audit \
+                       test_verify_findings_dialog test_stealth_categories \
+                       test_download_policy_settings test_omega_launch_policy \
+                       test_omega_proxy_preparation test_omega_intent_contract \
+                       test_omega_finalize_transaction test_omega_recovery_e2e \
+                       test_omega_dlc_recovery_scope test_smart_update_threading \
+                       test_library_dlc_update_regressions \
+                       test_required_proxy_dispatch test_depot_selection_privacy \
+                       test_download_selection_snapshot \
+                       test_stealth_proxy_callers test_pics_unavailable \
+                       test_balanced_screens test_balanced_theme \
+                       test_dashboard_widgets test_downloads_artwork \
+                       test_downloads_preview test_downloads_surface \
+                       test_game_details_lazy test_home_search \
+                       test_library_search test_shell_navigation \
+                       test_game_manager_mixins test_async_ui_actions \
+                       test_assella_pending test_async_dialog_work \
+                       test_batch1_pipeline_fixes test_batch2_network_and_ui_fixes \
+                       test_build_selection_fixes test_depots_tab_mixins \
+                       test_desktop_shortcuts test_dialog_theming_and_layout \
+                       test_download_status test_incremental_screens \
+                       test_isp_bypass_hardening test_library_rules_and_classification \
+                       test_main_window_mixins test_manifest_controller \
+                       test_offline_gate test_owned_override_and_svg_ui \
+                       test_package_5_refactor test_placeholder_depot_resolution \
+                       test_prepared_download test_ratings_observer \
+                       test_rescan_library_setting test_rich_text_menus \
+                       test_search_fallback test_sls_detection_nixos \
+                       test_stale_bundle_buildid test_stealth_backoff \
+                       test_stealth_hardening test_steamless_ui_and_counts \
+                       test_uninstall_confirm_dialog test_verify_assurance; do
             echo "::group::$suite"
+            # Bound hangs (especially offscreen modal dialogs) per suite.
             QT_QPA_PLATFORM=offscreen XDG_RUNTIME_DIR=/tmp \
-              python -u "scripts/$suite.py"
+              timeout --verbose --kill-after=10s 120s python -u "scripts/$suite.py"
             echo "::endgroup::"
           done
 

@@ -35,12 +35,12 @@ Se você está configurando um sistema limpo, sem o ASSella nem o Uran, faça pr
 3. **Salve sua chave de API**: coloque a chave em `~/.config/assella-decky/settings.json`, no campo `"manifest_api_key"`, ou na seção `hubcap` de `~/.config/SLSsteam/katamari.conf.lua`.
 :::
 
-::: info Uma chave do Hubcap para tudo
-ASSella, Uran, Epsilon e os plugins do AT0-M compartilham uma única chave de API do Hubcap. Ela fica em
-`~/.config/SLSsteam/katamari.conf.lua` (seção `hubcap`), que os plugins leem.
-Sempre que a chave mudar em algum lugar, a **mais nova vence** e é copiada para os outros na
-próxima vez que cada app olhar para ela. No ASSella, isso é o botão **Sincronização AT0-M** em
-**Configurações → Provedores → Hubcap**.
+::: info One Hubcap key for everything
+ASSella, Uran, Epsilon and the AT0-M plugins share one Hubcap API key. It lives in
+`~/.config/SLSsteam/katamari.conf.lua` (the `hubcap` section), which the plugins read.
+Whenever the key changes anywhere, the **newest one wins** and is copied to the others the
+next time each app looks at it. In ASSella this is the **AT0-M Sync** switch under
+**Settings → Providers → Hubcap**.
 :::
 
 ---
