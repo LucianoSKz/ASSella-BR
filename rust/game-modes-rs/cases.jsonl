@@ -1,0 +1,67 @@
+{"fn": "is_accela_managed", "args": [{}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [["a", 1]], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [{"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [null], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [{"a": "b"}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": ["x"], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [true], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [0], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [[]], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [{"extra": {"keep": "v1"}}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [[3, 1, 2]], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [null], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [["a", 1]], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [[]], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [0], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [true], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{"a": "b"}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": ["x"], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{"extra": {"keep": "v1"}}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": false, "post": true}
+{"fn": "is_atom_managed", "args": [[3, 1, 2]], "ok": false, "post": true}
+{"fn": "is_accela_managed", "args": [2.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [3.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": ["aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": ["aaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": ["a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [0.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [2.0000000000000004], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [1.9999999999999998], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": ["éé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [1.0000000000000002], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [0.9999999999999999], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": ["é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [["a", 1, "a"]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_accela_managed", "args": [["a"]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [2.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [3.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": ["aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": ["aaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": ["a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [0.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [2.0000000000000004], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [1.9999999999999998], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": ["éé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [1.0000000000000002], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [0.9999999999999999], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": ["é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [["a", 1, "a"]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [["a"]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [[1, 1]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [[1, 1, 1]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_atom_managed", "args": [[1]], "ok": false, "post": true,"from":{"source":"boundary"}}

@@ -1,0 +1,2424 @@
+{
+  "unit": "src/core/steamdb_scraper.py",
+  "files": 1,
+  "fingerprint": "d9c3938ec7c07a92",
+  "file_sha256": {
+    "src/core/steamdb_scraper.py": "3f92a16022ce69cbeb7bf6c5417972357c76e0f4e80f295e72ac261b20c41310"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 775,
+  "cases_hash": "0b545165083ab888",
+  "coverage": {
+    "lines": 1158,
+    "reached": 218,
+    "files": [
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "lines": 1158,
+        "reached": 218,
+        "missed": "36-37, 52-55, 57-60, 63, 66-69, 84-86, 88-91, 95, 97, 179-184, 188-192, 200-201, 206-213, 218-220, 226-238, 247-248, 253-258, 260-263, 277, 282-284, 286-287, 289-290, 293-300, 305-307, 309-310, 312-314, 316-317, 319-321, 323-326, 328-329, 331-332, 335-337, 339-341, 343-344, 346-350, 352-353, 355, 360-370, 372-379, 381, 383-390, 392-396, 399-403, 405-409, 415-426, 428-435, 440-443, 447-454, 456-457, 465-469, 471-477, 480-488, 490-503, 513-514, 516-521, 523-544, 573-577, 581-583, 587-599, 604-611, 615-618, 622-626, 631, 655-663, 665-668, 670, 677-679, 690-691, 693-695, 697, 701-716, 718-725, 727-740, 743-758, 760-776, 778, 780-782, 788-793, 795-796, 798-802, 804, 806-815, 818-825, 827, 829-831, 833, 840-842, 844-850, 852-854, 857-858, 861-871, 874-880, 882-884, 886-888, 890, 894-895, 897-898, 901-911, 913-919, 921-925, 927-934, 936-939, 942-973, 975-978, 980, 988-994, 996-998, 1000-1001, 1003-1007, 1009-1010, 1012-1026, 1028, 1030-1036, 1038-1039, 1041, 1054-1058, 1060-1067, 1069-1070, 1073-1080, 1083-1091, 1094-1100, 1102-1103, 1110-1112, 1114-1122, 1124, 1126-1128, 1130-1131, 1134-1139, 1142-1143, 1145-1151, 1154-1157, 1159-1162, 1165-1171, 1178-1182, 1184-1185, 1187-1193, 1195-1200, 1202-1204, 1207-1216, 1218, 1221-1226, 1228-1230, 1232-1233, 1235-1242, 1244, 1246-1249, 1251-1259, 1262-1263, 1267-1272, 1274-1282, 1284-1296, 1298-1311, 1313-1319, 1355-1359, 1362-1364, 1366, 1368-1376, 1378-1383, 1386-1390, 1397-1399, 1403, 1407-1419, 1421-1427, 1432-1436, 1438-1442, 1444-1448, 1450-1451, 1453-1455, 1461-1465, 1477-1479, 1481, 1484-1495, 1497-1498, 1501-1513, 1515-1524, 1528-1538"
+      }
+    ]
+  },
+  "generated": 775,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 641,
+    "reached": 15,
+    "unreached": [
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 36,
+        "column": 1,
+        "condition": "except ImportError",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 58,
+        "column": 13,
+        "condition": "except ImportError",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 89,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 183,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 191,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 200,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 212,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 237,
+        "column": 13,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 247,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 299,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 365,
+        "column": 21,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 369,
+        "column": 21,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 394,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 407,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 425,
+        "column": 21,
+        "condition": "except subprocess.TimeoutExpired",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 431,
+        "column": 21,
+        "condition": "except subprocess.TimeoutExpired",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 434,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 442,
+        "column": 13,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 487,
+        "column": 17,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 498,
+        "column": 9,
+        "condition": "except requests.exceptions.Timeout",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 500,
+        "column": 9,
+        "condition": "except requests.exceptions.ConnectionError as ce",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 502,
+        "column": 9,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 542,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 575,
+        "column": 9,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 662,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 708,
+        "column": 17,
+        "condition": "except SteamDBRateLimited as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 739,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 746,
+        "column": 13,
+        "condition": "except SteamDBRateLimited as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 760,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 790,
+        "column": 9,
+        "condition": "except SteamDBRateLimited as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 830,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 992,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1025,
+        "column": 17,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1120,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1169,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1313,
+        "column": 33,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1315,
+        "column": 21,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1317,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1375,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1398,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1418,
+        "column": 25,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1425,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1464,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1492,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1512,
+        "column": 25,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1522,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 52,
+        "column": 16,
+        "condition": "self._tried",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 63,
+        "column": 16,
+        "condition": "self._load() is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 67,
+        "column": 12,
+        "condition": "mod is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 84,
+        "column": 8,
+        "condition": "_curl_cffi_available is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 88,
+        "column": 36,
+        "condition": "importlib.util.find_spec(\"curl_cffi\") is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 182,
+        "column": 20,
+        "condition": "url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 199,
+        "column": 25,
+        "condition": "url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 199,
+        "column": 33,
+        "condition": "url.rstrip(\"/\") != BYPARR_DEFAULT_URL.rstrip(\"/\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 206,
+        "column": 12,
+        "condition": "cls.is_custom_service()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 208,
+        "column": 16,
+        "condition": "cls.find_byparr_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 218,
+        "column": 12,
+        "condition": "cls.is_custom_service()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 225,
+        "column": 12,
+        "condition": "cls.is_custom_service()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 230,
+        "column": 24,
+        "condition": "parsed.hostname",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 231,
+        "column": 24,
+        "condition": "parsed.port",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 231,
+        "column": 47,
+        "condition": "parsed.scheme == \"https\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 236,
+        "column": 24,
+        "condition": "res == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 246,
+        "column": 20,
+        "condition": "res == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 254,
+        "column": 12,
+        "condition": "uv",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 261,
+        "column": 31,
+        "condition": "os.access(c, os.X_OK)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 261,
+        "column": 16,
+        "condition": "c.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 275,
+        "column": 31,
+        "condition": "(c / \"main.py\").exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 275,
+        "column": 16,
+        "condition": "c.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 283,
+        "column": 20,
+        "condition": "log_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 283,
+        "column": 41,
+        "condition": "log_path.stat().st_size == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 290,
+        "column": 66,
+        "condition": "s.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 294,
+        "column": 16,
+        "condition": "len(sessions) >= max_sessions",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 305,
+        "column": 12,
+        "condition": "get_settings().value(\"disable_steamdb_scraping\", False, type...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 309,
+        "column": 12,
+        "condition": "cls.is_custom_service()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 312,
+        "column": 16,
+        "condition": "cls.is_local_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 316,
+        "column": 12,
+        "condition": "cls.is_running()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 320,
+        "column": 16,
+        "condition": "cls.is_running()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 324,
+        "column": 20,
+        "condition": "byparr_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 348,
+        "column": 24,
+        "condition": "runner_script.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 350,
+        "column": 55,
+        "condition": "runner_script.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 352,
+        "column": 32,
+        "condition": "(byparr_dir / \"uv.lock\").exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 352,
+        "column": 20,
+        "condition": "uv_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 390,
+        "column": 44,
+        "condition": "sys.platform != \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 401,
+        "column": 24,
+        "condition": "cls.is_running()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 414,
+        "column": 29,
+        "condition": "cls._managed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 414,
+        "column": 12,
+        "condition": "cls._process",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 420,
+        "column": 20,
+        "condition": "sys.platform != \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 439,
+        "column": 27,
+        "condition": "cls.is_running()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 439,
+        "column": 12,
+        "condition": "byparr_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 447,
+        "column": 31,
+        "condition": "auth_header is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 449,
+        "column": 12,
+        "condition": "auth",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 450,
+        "column": 16,
+        "condition": "\":\" in auth",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 453,
+        "column": 18,
+        "condition": "auth.lower().startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 465,
+        "column": 16,
+        "condition": "service_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 466,
+        "column": 16,
+        "condition": "url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 468,
+        "column": 17,
+        "condition": "url.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 468,
+        "column": 46,
+        "condition": "url.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 484,
+        "column": 16,
+        "condition": "r.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 490,
+        "column": 20,
+        "condition": "data.get(\"status\") == \"ok\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 493,
+        "column": 24,
+        "condition": "sol_status == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 513,
+        "column": 16,
+        "condition": "cls.ensure_running()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 520,
+        "column": 53,
+        "condition": "timeout_seconds < 1000",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 526,
+        "column": 16,
+        "condition": "r.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 528,
+        "column": 20,
+        "condition": "data.get(\"status\") == \"ok\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 530,
+        "column": 24,
+        "condition": "sol.get(\"status\") == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 534,
+        "column": 28,
+        "condition": "cf_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 582,
+        "column": 81,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 582,
+        "column": 23,
+        "condition": "s.value(\"steamdb/cooldown_until\", 0, type=float)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 589,
+        "column": 72,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 589,
+        "column": 23,
+        "condition": "s.value(\"steamdb/strikes\", 0, type=int)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 590,
+        "column": 78,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 590,
+        "column": 26,
+        "condition": "s.value(\"steamdb/last_hit\", 0, type=float)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 591,
+        "column": 12,
+        "condition": "now - last_hit > cls.STRIKE_RESET",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 594,
+        "column": 12,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 598,
+        "column": 105,
+        "condition": "reason",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 605,
+        "column": 12,
+        "condition": "remaining > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 609,
+        "column": 16,
+        "condition": "wait > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 616,
+        "column": 12,
+        "condition": "hit",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 616,
+        "column": 20,
+        "condition": "(time.time() - hit[0]) < cls.CACHE_TTL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 622,
+        "column": 12,
+        "condition": "html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 624,
+        "column": 16,
+        "condition": "len(cls._cache) > 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 655,
+        "column": 8,
+        "condition": "cffi_requests",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 659,
+        "column": 16,
+        "condition": "html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 659,
+        "column": 25,
+        "condition": "len(html) > 500",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 665,
+        "column": 8,
+        "condition": "ByparrManager.is_available()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 667,
+        "column": 12,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 677,
+        "column": 27,
+        "condition": "solver_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 690,
+        "column": 16,
+        "condition": "cffi_requests",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 694,
+        "column": 78,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 694,
+        "column": 22,
+        "condition": "s.value(\"steamdb/fast_profile\", \"\", type=str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 695,
+        "column": 66,
+        "condition": "p[\"name\"] == sticky",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 701,
+        "column": 12,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 702,
+        "column": 26,
+        "condition": "s.value(\"steamdb/cf_clearance\", \"\", type=str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 703,
+        "column": 25,
+        "condition": "s.value(\"steamdb/user_agent\", \"\", type=str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 704,
+        "column": 25,
+        "condition": "s.value(\"steamdb/clearance_timestamp\", 0, type=int)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 705,
+        "column": 27,
+        "condition": "cf_ua",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 705,
+        "column": 16,
+        "condition": "cf_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 705,
+        "column": 38,
+        "condition": "time.time() - cf_ts < 7200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 718,
+        "column": 24,
+        "condition": "extra_headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 727,
+        "column": 24,
+        "condition": "_looks_rate_limited(r.status_code, r.text)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 732,
+        "column": 36,
+        "condition": "cf_mitigated == \"challenge\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 732,
+        "column": 67,
+        "condition": "\"challenges.cloudflare.com\" in r.text",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 733,
+        "column": 53,
+        "condition": "is_challenge",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 733,
+        "column": 24,
+        "condition": "r.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 733,
+        "column": 70,
+        "condition": "len(r.text) > 500",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 736,
+        "column": 24,
+        "condition": "is_challenge",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 752,
+        "column": 20,
+        "condition": "extra_headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 763,
+        "column": 16,
+        "condition": "_looks_rate_limited(r.status_code, r.text)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 768,
+        "column": 28,
+        "condition": "cf_mitigated == \"challenge\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 768,
+        "column": 59,
+        "condition": "\"challenges.cloudflare.com\" in r.text",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 769,
+        "column": 45,
+        "condition": "is_challenge",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 769,
+        "column": 16,
+        "condition": "r.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 769,
+        "column": 62,
+        "condition": "len(r.text) > 500",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 770,
+        "column": 20,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 770,
+        "column": 26,
+        "condition": "profile[\"name\"] != sticky",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 774,
+        "column": 16,
+        "condition": "is_challenge",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 780,
+        "column": 12,
+        "condition": "challenge_seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 795,
+        "column": 16,
+        "condition": "ByparrManager.is_running()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 802,
+        "column": 53,
+        "condition": "timeout_seconds < 1000",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 808,
+        "column": 16,
+        "condition": "r.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 812,
+        "column": 20,
+        "condition": "_looks_rate_limited(int(sol.get(\"status\") or 200), html)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 812,
+        "column": 44,
+        "condition": "sol.get(\"status\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 821,
+        "column": 20,
+        "condition": "cf_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 840,
+        "column": 12,
+        "condition": "get_settings().value(\"disable_steamdb_scraping\", False, type...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 846,
+        "column": 12,
+        "condition": "cached is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 848,
+        "column": 12,
+        "condition": "_SteamDBGovernor.cooldown_remaining() > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 861,
+        "column": 32,
+        "condition": "cffi_requests",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 861,
+        "column": 12,
+        "condition": "allow_fast_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 863,
+        "column": 35,
+        "condition": "has_byparr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 866,
+        "column": 16,
+        "condition": "html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 868,
+        "column": 16,
+        "condition": "self.last_failure_reason == \"rate_limited\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 874,
+        "column": 12,
+        "condition": "ByparrManager.is_available()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 876,
+        "column": 16,
+        "condition": "html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 878,
+        "column": 20,
+        "condition": "self.last_failure_reason",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 882,
+        "column": 12,
+        "condition": "self.last_cf_challenged",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 883,
+        "column": 56,
+        "condition": "ByparrManager.is_local_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 883,
+        "column": 16,
+        "condition": "ByparrManager.find_byparr_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 887,
+        "column": 18,
+        "condition": "self.last_failure_reason",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 894,
+        "column": 16,
+        "condition": "html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 903,
+        "column": 16,
+        "condition": "any(\"patch title\" in h.lower() for h in headers)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 903,
+        "column": 20,
+        "condition": "\"patch title\" in h.lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 906,
+        "column": 24,
+        "condition": "len(cols) >= 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 908,
+        "column": 46,
+        "condition": "len(cols) > 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 909,
+        "column": 47,
+        "condition": "len(cols) > 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 910,
+        "column": 48,
+        "condition": "len(cols) > 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 911,
+        "column": 48,
+        "condition": "len(cols) > 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 914,
+        "column": 32,
+        "condition": "clean_bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 916,
+        "column": 37,
+        "condition": "re.search(r\"[hidden]\", a[\"href\"])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 917,
+        "column": 36,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 921,
+        "column": 86,
+        "condition": "clean_bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 923,
+        "column": 32,
+        "condition": "\"/patchnotes/\" in a[\"href\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 924,
+        "column": 81,
+        "condition": "a[\"href\"].startswith(\"/\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 927,
+        "column": 28,
+        "condition": "clean_bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 932,
+        "column": 42,
+        "condition": "title_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 936,
+        "column": 32,
+        "condition": "len(results) >= limit",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 938,
+        "column": 20,
+        "condition": "results",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 944,
+        "column": 41,
+        "condition": "any(\"build\" in h for h in headers)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 944,
+        "column": 16,
+        "condition": "\"build id\" in headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 944,
+        "column": 45,
+        "condition": "\"build\" in h",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 950,
+        "column": 29,
+        "condition": "re.search(r\"[hidden]\", a[\"href\"])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 951,
+        "column": 28,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 953,
+        "column": 77,
+        "condition": "a[\"href\"].startswith(\"/\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 955,
+        "column": 42,
+        "condition": "cols",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 955,
+        "column": 28,
+        "condition": "clean_bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 958,
+        "column": 32,
+        "condition": "digits",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 962,
+        "column": 24,
+        "condition": "clean_bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 963,
+        "column": 50,
+        "condition": "cols",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 964,
+        "column": 43,
+        "condition": "len(cols) > 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 964,
+        "column": 61,
+        "condition": "cols[1] != branch_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 965,
+        "column": 74,
+        "condition": "desc",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 965,
+        "column": 85,
+        "condition": "branch_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 966,
+        "column": 48,
+        "condition": "len(cols) > 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 968,
+        "column": 71,
+        "condition": "\"–\" in time_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 970,
+        "column": 71,
+        "condition": "\"–\" in time_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 971,
+        "column": 38,
+        "condition": "title",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 975,
+        "column": 28,
+        "condition": "len(results) >= limit",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 977,
+        "column": 20,
+        "condition": "results",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 988,
+        "column": 16,
+        "condition": "xml_text",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 998,
+        "column": 21,
+        "condition": "item.findtext(\"guid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1000,
+        "column": 17,
+        "condition": "re.search(r\"\\d+\", guid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1001,
+        "column": 38,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1003,
+        "column": 21,
+        "condition": "item.findtext(\"link\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1004,
+        "column": 33,
+        "condition": "link",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1004,
+        "column": 20,
+        "condition": "build_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1005,
+        "column": 26,
+        "condition": "re.search(r\"[hidden]\", link)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1006,
+        "column": 20,
+        "condition": "m_link",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1009,
+        "column": 20,
+        "condition": "build_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1012,
+        "column": 22,
+        "condition": "item.findtext(\"title\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1013,
+        "column": 25,
+        "condition": "item.findtext(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1017,
+        "column": 16,
+        "condition": "pub_date",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1034,
+        "column": 26,
+        "condition": "title",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1038,
+        "column": 16,
+        "condition": "len(results) >= limit",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1061,
+        "column": 12,
+        "condition": "ajax_html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1063,
+        "column": 16,
+        "condition": "results",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1069,
+        "column": 12,
+        "condition": "_SteamDBGovernor.cooldown_remaining() > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1076,
+        "column": 12,
+        "condition": "results",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1084,
+        "column": 12,
+        "condition": "_SteamDBGovernor.cooldown_remaining() > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1087,
+        "column": 12,
+        "condition": "html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1089,
+        "column": 16,
+        "condition": "results",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1094,
+        "column": 28,
+        "condition": "ByparrManager.is_available()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1094,
+        "column": 16,
+        "condition": "results",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1097,
+        "column": 16,
+        "condition": "byparr_html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1111,
+        "column": 18,
+        "condition": "bid_str.startswith(\"http\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1112,
+        "column": 16,
+        "condition": "is_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1115,
+        "column": 41,
+        "condition": "appid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1115,
+        "column": 63,
+        "condition": "str(appid).isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1117,
+        "column": 20,
+        "condition": "cached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1127,
+        "column": 16,
+        "condition": "html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1135,
+        "column": 59,
+        "condition": "h",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1135,
+        "column": 65,
+        "condition": "\"/depot/\" in h",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1136,
+        "column": 16,
+        "condition": "depot_link",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1137,
+        "column": 27,
+        "condition": "re.search(r\"[hidden]\", depot_link[\"href\"])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1138,
+        "column": 20,
+        "condition": "d_match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1142,
+        "column": 32,
+        "condition": "re.search(r\"[hidden]\", depot_link[\"href\"])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1143,
+        "column": 56,
+        "condition": "m_target",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1147,
+        "column": 24,
+        "condition": "panel",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1149,
+        "column": 29,
+        "condition": "re.search(r\"[hidden]\", a[\"href\"])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1151,
+        "column": 32,
+        "condition": "\"[hidden]\" in a[\"href\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1151,
+        "column": 73,
+        "condition": "re.search(r\"[hidden]\", a[\"href\"])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1155,
+        "column": 32,
+        "condition": "mid != manifest_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1166,
+        "column": 27,
+        "condition": "is_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1166,
+        "column": 12,
+        "condition": "depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1166,
+        "column": 38,
+        "condition": "appid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1166,
+        "column": 60,
+        "condition": "str(appid).isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1181,
+        "column": 16,
+        "condition": "html",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1189,
+        "column": 20,
+        "condition": "header_row",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1192,
+        "column": 21,
+        "condition": "\"id\" in headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1192,
+        "column": 41,
+        "condition": "\"configuration\" in headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1192,
+        "column": 72,
+        "condition": "\"size\" in headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1197,
+        "column": 20,
+        "condition": "len(cols) >= 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1199,
+        "column": 28,
+        "condition": "depot_id.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1204,
+        "column": 42,
+        "condition": "len(cols) > 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1211,
+        "column": 29,
+        "condition": "\"windows\" in os_t",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1211,
+        "column": 50,
+        "condition": "\"win\" in os_t",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1211,
+        "column": 69,
+        "condition": "\"windows\" not in detected_oses",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1213,
+        "column": 28,
+        "condition": "\"linux\" in os_t",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1213,
+        "column": 48,
+        "condition": "\"linux\" not in detected_oses",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1215,
+        "column": 29,
+        "condition": "\"mac\" in os_t",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1215,
+        "column": 46,
+        "condition": "\"apple\" in os_t",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1215,
+        "column": 67,
+        "condition": "\"macos\" not in detected_oses",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1218,
+        "column": 57,
+        "condition": "detected_oses",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1223,
+        "column": 24,
+        "condition": "\"[hidden]\" in text_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1223,
+        "column": 50,
+        "condition": "\"x64\" in text_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1223,
+        "column": 73,
+        "condition": "\"[hidden]\" in text_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1225,
+        "column": 26,
+        "condition": "\"[hidden]\" in text_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1225,
+        "column": 52,
+        "condition": "\"x86\" in text_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1225,
+        "column": 75,
+        "condition": "\"[hidden]\" in text_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1229,
+        "column": 24,
+        "condition": "muted_span",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1241,
+        "column": 28,
+        "condition": "cleaned_words",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1241,
+        "column": 50,
+        "condition": "re.match(r\"[hidden]\", cleaned_words)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1246,
+        "column": 35,
+        "condition": "config_cell.find(string=re.compile(r\"[hidden]\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1246,
+        "column": 88,
+        "condition": "\"dlc\" in config_cell.get_text().lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1247,
+        "column": 66,
+        "condition": "size_cell",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1248,
+        "column": 62,
+        "condition": "dl_cell",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1274,
+        "column": 16,
+        "condition": "resp.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1284,
+        "column": 28,
+        "condition": "d_resp.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1287,
+        "column": 32,
+        "condition": "dlc_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1300,
+        "column": 47,
+        "condition": "DatabaseManager().get_app_info(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1302,
+        "column": 44,
+        "condition": "isinstance(d_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1302,
+        "column": 73,
+        "condition": "str(d_data.get(\"dlcappid\") or \"\") == str(dlc_id)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1302,
+        "column": 77,
+        "condition": "d_data.get(\"dlcappid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1356,
+        "column": 16,
+        "condition": "cls._instance is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1363,
+        "column": 16,
+        "condition": "self._initialized",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1370,
+        "column": 45,
+        "condition": "target_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1370,
+        "column": 16,
+        "condition": "legacy_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1380,
+        "column": 57,
+        "condition": "zstd",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1381,
+        "column": 52,
+        "condition": "zstd",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1412,
+        "column": 28,
+        "condition": "row[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1412,
+        "column": 20,
+        "condition": "row",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1414,
+        "column": 36,
+        "condition": "row[1]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1415,
+        "column": 24,
+        "condition": "self.dctx",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1432,
+        "column": 16,
+        "condition": "builds",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1442,
+        "column": 69,
+        "condition": "b.get(\"depots\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1442,
+        "column": 48,
+        "condition": "b.get(\"buildid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1442,
+        "column": 24,
+        "condition": "isinstance(b, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1444,
+        "column": 20,
+        "condition": "existing_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1446,
+        "column": 35,
+        "condition": "b.get(\"buildid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1447,
+        "column": 40,
+        "condition": "b.get(\"depots\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1447,
+        "column": 28,
+        "condition": "bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1447,
+        "column": 60,
+        "condition": "bid in existing_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1451,
+        "column": 69,
+        "condition": "self.cctx",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1478,
+        "column": 16,
+        "condition": "target_bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1481,
+        "column": 27,
+        "condition": "appid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1481,
+        "column": 49,
+        "condition": "str(appid).isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1484,
+        "column": 12,
+        "condition": "has_valid_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1488,
+        "column": 24,
+        "condition": "str(b.get(\"buildid\")) == target_bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1490,
+        "column": 28,
+        "condition": "depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1494,
+        "column": 16,
+        "condition": "scan_all is not True",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1497,
+        "column": 12,
+        "condition": "scan_all is False",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1506,
+        "column": 39,
+        "condition": "row[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1506,
+        "column": 28,
+        "condition": "row",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1509,
+        "column": 24,
+        "condition": "self.dctx",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1518,
+        "column": 28,
+        "condition": "str(b.get(\"buildid\")) == target_bid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1520,
+        "column": 32,
+        "condition": "depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1532,
+        "column": 20,
+        "condition": "str(b.get(\"buildid\")) == str(buildid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/steamdb_scraper.py",
+        "line": 1536,
+        "column": 20,
+        "condition": "updated",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 749,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/steamdb-scraper-rs",
+      "--inputs",
+      "/tmp/opencode/sdb-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

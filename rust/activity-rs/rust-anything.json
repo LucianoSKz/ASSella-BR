@@ -1,0 +1,50 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/activity.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "activity-rs",
+  "exports": [
+    {
+      "name": "is_our_logger",
+      "file": "src/utils/activity.py",
+      "line": 45,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "log_event",
+      "file": "src/utils/activity.py",
+      "line": 63,
+      "reason": "logging side effects"
+    },
+    {
+      "name": "log_quiet",
+      "file": "src/utils/activity.py",
+      "line": 96,
+      "reason": "logging side effects"
+    },
+    {
+      "name": "log_step",
+      "file": "src/utils/activity.py",
+      "line": 113,
+      "reason": "logging and clock time"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/core/verify_flow.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "verify-flow-rs",
+  "exports": [
+    {
+      "name": "resolve_live_gids",
+      "file": "src/core/verify_flow.py",
+      "line": 306,
+      "params": [
+        {
+          "name": "live_depots",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "branch",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "read_bundle_gids",
+      "file": "src/core/verify_flow.py",
+      "line": 37,
+      "reason": "reads tempdir and manifest files"
+    },
+    {
+      "name": "extract_bundle_token",
+      "file": "src/core/verify_flow.py",
+      "line": 103,
+      "reason": "reads the bundle zip from disk"
+    },
+    {
+      "name": "get_live_depots",
+      "file": "src/core/verify_flow.py",
+      "line": 117,
+      "reason": "network (Steam PICS/steamcmd/Web API)"
+    },
+    {
+      "name": "decide_verify_source",
+      "file": "src/core/verify_flow.py",
+      "line": 133,
+      "reason": "reads QSettings (hide_macos/hide_android) and parses depots.ini"
+    },
+    {
+      "name": "refresh_via_provider",
+      "file": "src/core/verify_flow.py",
+      "line": 193,
+      "reason": "takes or returns a function"
+    }
+  ]
+}

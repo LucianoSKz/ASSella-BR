@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/library_rules.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "library-rules-rs",
+  "exports": [
+    {
+      "name": "is_placeholder_game_name",
+      "file": "src/utils/library_rules.py",
+      "line": 30,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "appid",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_demo_game_name",
+      "file": "src/utils/library_rules.py",
+      "line": 44,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resolve_best_game_name",
+      "file": "src/utils/library_rules.py",
+      "line": 54,
+      "reason": "imports Python managers/db_manager and queries database"
+    },
+    {
+      "name": "extract_depot_ids_from_file",
+      "file": "src/utils/library_rules.py",
+      "line": 103,
+      "reason": "reads depot file from disk"
+    },
+    {
+      "name": "all_depots_are_dlc",
+      "file": "src/utils/library_rules.py",
+      "line": 124,
+      "reason": "imports Python-only utils.dlc_helpers and utils.yaml_config_manager"
+    },
+    {
+      "name": "has_decryption_key_for_game",
+      "file": "src/utils/library_rules.py",
+      "line": 143,
+      "reason": "imports Python-only utils.yaml_config_manager"
+    },
+    {
+      "name": "compute_directory_size",
+      "file": "src/utils/library_rules.py",
+      "line": 175,
+      "reason": "walks filesystem with os.scandir"
+    },
+    {
+      "name": "repair_cached_game_names",
+      "file": "src/utils/library_rules.py",
+      "line": 202,
+      "reason": "mutates game dicts and queries Python DatabaseManager"
+    }
+  ],
+  "end_state": "bindings"
+}

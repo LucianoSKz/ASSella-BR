@@ -1,0 +1,398 @@
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a", "Hello World", "  padded  ", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["éline1\nline2", ".", "src/a/b.ts", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a😀b😀c", "helloabc", "b", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a..ba:b:c", "İstanbul", "tab\tseparated", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["", "hello", "", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a:b:c", "", "İstanbul", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [":line1\nline2", "é", "tab\tseparated", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["emoji 👍🏽 mix", "./x/**/*.jsonkey_name-1", "a:b:c", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a.b.c", "ΣΊΣΥΦΟΣsrc/a/b.ts", "a", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["", ".leading", "a😀b😀cİstanbul", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["abΣΊΣΥΦΟΣ", "😀", "😀", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["日本語のテキス", "é", "日本語のテキスト", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["abc", "abc", "aba:b:c", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a", "Hello World", "ünïcödé", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Ο", "straße", "ΣΊΣΥΦΟΣ", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a:b:cab", "a:b:c", "key_name-1", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["src/a/b.ts", "", "é", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße", "emoji 👍🏽 mix", "日本語のテキスト", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["emoji 👍🏽 mix日本語のテキスト", "straßeé", "ns:key.path", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello", "a", "a..b", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world", "a", "é", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße", "hello", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a", "a", "tab\tseparated", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Hello World  padded  ", "straße", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a😀b😀cns:key.path", ":trailing.", "{name} has {count} itemsa..b", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Hello World", "İstanbula..b", "r", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["emoji 👍🏽 mix", "a😀", "oji 👍🏽 mix", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["line1\nline2{name} has {count} items", "ab{name} has {count} items", "src/a/b.ts", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["é", "abc", "bc", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße", "HELLO", "é", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [":key.pat", "ns:key.pathé", "  padded  ", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["src/a/b.ts", "", "straße", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["./x/**/*.json", "﻿bom", "é", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["line1\nline2", "hellotrailing.", "ΣΊΣΥΦΟΣ", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["{name} has {count} items", ":", "", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["  padded  ", "tab\tseparated", "ns:key.path", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße", "HELLO", "ΣΊΣΥΦΟΣ", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["tab\tseparateda😀b😀c", ":", "a..ba😀b😀c", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["  padded  ", "ab./x/**/*.json", "hello world", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["trailing.", "ns:key.path", "l", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["emoji 👍🏽 mixé", ".leading", "a.b.c", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["key_name-1", "  padded  ", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["./x/**/*.json{name} has {count} items", "﻿bom", "", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße", "a😀b😀c", ".leading", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße{name} has {count} items", "é", "﻿bom", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [":", "{name} has {count} items", ":", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["./x/**/*.jsonline1\nline2", "line1\nline2", "hello world", "ll"], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["HELLO", "key_name-1", "Hello World﻿bom", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ΣΊΣΥΦΟΣ", "par", "tab\tseparated", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["c", "a:b:c", "ab", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["emoji 👍🏽 mix", "emoji 👍🏽 mix", "日本語のテキスト", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a😀b😀c", "İstanbul", "a.b.c", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["éİstanbul", "a:b:ca😀b😀c", "İstanbultrailing.", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["b", ".leading", "ab", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["src/a/b.ts", "ns:key.path", "aa..b", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Hello World", ":a", "é", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["﻿bom", "b", "", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ns:key.pathhello", ":", "hello", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["İstanbul", "abc", "İstanbul", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["key_name-1", "ix", "emoji 👍🏽 mix", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a..b", "straße", "hello", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["C", "a.b.c", "ünïcödé", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["́", "{name} has {count} itemsa..b", "é", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["日本語のテキストns:key.path", "tab\tseparatedab", "a", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a", "a", "key_name-1", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["src/a/b.ts", "/a/b.", "Hello World", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["{name} has {count} items", "ΣΊΣΥΦΟΣ./x/**/*.json", ":", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ΣΊΣΥΦΟΣ", "hello", "LL", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a.b.c", "./x/**/*.json", ":", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["tab\tseparated", "ab", "  padded  a:b:c", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["emoji 👍🏽 mix", "a..b", "ab", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "ns:key.path", "HELLO", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello worldhello world", "src/a/b.ts", "llo worldhel", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world", "😀", "tab\tseparated", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", ".leading", "line1\nline2hello", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a", "abc", "😀日本語のテキスト", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["HELLOline1\nline2", "key_name-1", "😀", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world", "line1\nline2", "trailing.", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["line1\nline2", ".leading", "EADI", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world", "ns:key.path", "straße", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["/b.t", ".leading", "src/a/b.ts", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["key_name-1", "a..ba:b:c", "a.b.c", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a.b.c", "a:b:c", "  padded  ", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["HELLO", "straße", "﻿boma..b", "LO"], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "éΣΊΣΥΦΟΣ", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a..b", "key_name-1", "éHello World", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["abc", "hello world", "hello😀", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["﻿bomline1\nline2", "😀", "日本語のテキスト", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["  padded  ", "e", "é", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": [":", "./x/**/*.json", "key_name-1", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["src/a/b.tshello world", "a.b.c", "./x/**/*.json日本語のテキスト", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ünïcödé", "ΣΊΣΥΦΟΣ", "{name} has {count} itemstab\tseparated", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": [".leading", "line1\nline2", "ng", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Hello World", "ab", "a", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["HELLO", "L", "emoji 👍🏽 mix", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["absrc/a/b.ts", "hello worldHELLO", "{name} has {count} items", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["b\ts", "a😀b😀c", "﻿bomtab\tseparated", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [":", "ab", "İstanbul", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a.b.c", "straße", "ΣΊΣΥΦΟΣ", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["padded", "ab", "  padded  ", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a..b", "ine", "line1\nline2", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "a..btab\tseparated", "a", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["emoji 👍🏽 mixline1\nline2", "Hello World", "é", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ΣΊΣΥΦΟΣa.b.c", "ΣΊΣΥΦΟΣ", "a😀b😀c", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [":", "hello world", "LD", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["trailing.", "helloé", "key_name-1ab", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["İstanbul", "İstanbul😀", ":", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [":", "a.b.c", "a", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße", ":", ".leading", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["  padded  abc", "emoji 👍🏽 mix", "HELLO", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": [".leading", "﻿boma:b:c", "IN", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["key_name-1", "ns:key.path", "a.b.c", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["./x/**/*.json", "/*", "﻿bom﻿bom", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ab", "Hello World", "straße", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a:b:c", "key_name-1", "ΣΊΣΥΦΟΣ", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world﻿bom", "ns:key.path﻿bom", "  padded  ", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["/", "trailing.", "./x/**/*.json", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["abc", "a:b:c.leading", "{name} has {count} items", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["line1\nline2hello world", "emoji 👍🏽 mixa.b.c", "src/a/b.ts", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["trailing.hello world", "ΣΊΣΥΦΟΣ", "İstanbul", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ΣΊΣΥΦΟΣ", "a:b:c", "İstanbul", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Hello World", "tab\tseparated", "ünïcödé", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [".leading", "{", "{name} has {count} items", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["abc", "tab\tseparated", "./x/**/*.json", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world", "ns:key.path", "Hello World", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["  padded  ", "ünïcödéab", "", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ns:key.path", "  padded  ", "a", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["HELLO", "b", "a..b", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a:b:c", ":", "a:b:c", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["./x/**/*.jsonünïcödé", ".leading", "öd", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "ΣΊΣΥΦΟΣ", "abcünïcödé", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["./x/**/*.json", "ΣΊΣΥΦΟΣ", "emoji 👍🏽 mix", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world", "key_name-1", "a..b", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["{name} has {count} items", "a😀b😀c", "emoji 👍🏽 mix", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["b\tseparat", "tab\tseparated", "emoji 👍🏽 mix", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a😀b😀c", "﻿bom", "src/a/b.ts", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["G.", "😀ns:key.path", "hellotrailing.", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["{name} has {count} items", "a", "has {count}", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["", "key_name-1ΣΊΣΥΦΟΣ", "HELLO", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Hello World", "hello world", "tab\tseparated", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["HELLO", "😀", "a.b.c{name} has {count} items", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["日本語のテキスト", "{name} has {count} items", "ünïcödé", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["./x/**/*.json", "", "key_name-1", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["{name} has {count} items", "has {count}", "﻿bom", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [".", "a😀b😀chello world", "./x/**/*.json", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße", "ELL", "tab\tseparatedHELLO", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["line1\nline2", "e1", "﻿bom", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["src/a/b.ts", "hello world", "./x/**/*.json", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["{name} has {count} itemssrc/a/b.ts", ".leadingab", "s {count} i", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["é", "trailing.", "hello😀", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a..b", "a:b:c", "ünïcödéΣΊΣΥΦΟΣ", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["  padded  ", "key_name-1", "", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["aba.b.c", "c", "abca", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world", "tab\tseparated", "İstanbul", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ab", "ünïcödé", "n", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["İstanbul", "trailing.", ":", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ünïcödé", "HELLO", "emoji 👍🏽 mix", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["tab\tseparated", "İstanbul", "line1\nline2", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["é", "ns:key.path", "hello world", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a😀b😀c", ".leading", "İstanbul./x/**/*.json", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": [":", "{name} has {count} items", "a.b.c", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["日本語のテキスト", "", "HELLO", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["E1\n", "line1\nline2", "./x/**/*.jsonΣΊΣΥΦΟΣ", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["İstanbul", "é", "{name} has {count} items", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ELLO", "key_name-1", "HELLO", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["line1\nline2", "key_name-1", "é", {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["  padded  ", "aa😀b😀c", "a", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a..b", "Hello World", ":", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a", "a..b", "a:b:c", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["abc", "a.b.c", "a..b", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["日本語のテキスト", "😀", "src/a/b.ts", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello", "ab", "ünïcödé", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["emoji 👍🏽 mixhello", "ab", "a", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["key_name-1", ":", "_name-", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["日本語のテキスト", "ahello world", "a.b.cline1\nline2", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["", "日本語のテキストsrc/a/b.ts", "abctab\tseparated", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["key_name-1", "ey_name-", "{name} has {count} items", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["line1\nline2", "HELLOΣΊΣΥΦΟΣ", "  padded  tab\tseparated", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["c", "straße", "a:b:c", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["", "hello", "key_name-1", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["src/a/b.ts", "  padded  ", "😀abc", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ey.pa", "İstanbul", "ns:key.path", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["./x/**/*.json", "ト", "日本語のテキスト", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": [".leading", "a:b:c{name} has {count} items", "é", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world", "é", "  padded  ", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["src/a/b.ts", "ΣΊΣΥΦΟΣ", "a..b", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["{name} has {count} items", ".leading", "X", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["or", "a", "hello world", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["İstanbul", "", "./x/**/*.json", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["n", "emoji 👍🏽 mix", ".leading", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["key_name-1a..b", "HELLOHELLO", "emoji 👍🏽 mix", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["﻿bom", "a", "hellohello world", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["İstanbula😀b😀c", "key_name-1ab", "src/a/b.tsé", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["", "a:b:c", "line1\nline2", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["arated", "tab\tseparated", "ns:key.path", true], "error": "TypeError: cannot unpack non-iterable bool object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["hello world﻿bom", "line1\nline2", "Hello World", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["İstanbul", "{name} has {count} itemsΣΊΣΥΦΟΣ", "ab", 0], "error": "TypeError: cannot unpack non-iterable int object", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["héllo wörld", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["👍🏽 thumbs", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["日本語", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["é", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["İstanbul", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["straße", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ılık ırmak", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["👨‍👩‍👧 family", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a b", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ΣΊΣΥΦΟΣ", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a😀b", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["﻿bom", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a²b x½ y①", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["aⅠb Ⅻ", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a𐐀b 𝐀bc", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["कि ٣٤", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Iı İi", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["K K k", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ſ s S", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["x‍y 👨‍👩‍👧", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["a b c　d", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["١٢٣ ٤٥", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["𝟘𝟙 ²³", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["snake_case foo-bar o'neil", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ǅungla Ǆ", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["one\r\ntwo threefour", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["café café", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["ΣΑΣ σας ς", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "héllo wörld", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "👍🏽 thumbs", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "日本語", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "é", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "İstanbul", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "straße", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "ılık ırmak", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "👨‍👩‍👧 family", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "a b", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "ΣΊΣΥΦΟΣ", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "a😀b", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "﻿bom", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "a²b x½ y①", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "aⅠb Ⅻ", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "a𐐀b 𝐀bc", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "कि ٣٤", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "Iı İi", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "K K k", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "ſ s S", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "x‍y 👨‍👩‍👧", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "a b c　d", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "١٢٣ ٤٥", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "𝟘𝟙 ²³", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "snake_case foo-bar o'neil", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "ǅungla Ǆ", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "one\r\ntwo threefour", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "café café", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "ΣΑΣ σας ς", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "héllo wörld", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "👍🏽 thumbs", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "日本語", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "é", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "İstanbul", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "straße", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "ılık ırmak", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "👨‍👩‍👧 family", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "a b", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "ΣΊΣΥΦΟΣ", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "a😀b", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "﻿bom", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "a²b x½ y①", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "aⅠb Ⅻ", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "a𐐀b 𝐀bc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "कि ٣٤", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "Iı İi", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "K K k", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "ſ s S", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "x‍y 👨‍👩‍👧", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "a b c　d", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "١٢٣ ٤٥", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "𝟘𝟙 ²³", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "snake_case foo-bar o'neil", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "ǅungla Ǆ", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "one\r\ntwo threefour", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "café café", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "ΣΑΣ σας ς", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "my comment", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\n  - 333 # my comment\nOther: x\n", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\nOther: x\n", "333", "", {"$tuple": [0, 28, 28]}], "ok": "Plugins: yes\nAdditionalApps:  - 333\n\nOther: x\n", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\nHere: x\n", "333", "", {"$tuple": [0, 28, 36]}], "ok": "Plugins: yes\nAdditionalApps:  - 333\n\nHere: x\n", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n", "333", "", {"$tuple": [0, 28, 28]}], "ok": "Plugins: yes\nAdditionalApps:  - 333\n\n", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:", "333", "", {"$tuple": [0, 27, 27]}], "ok": "Plugins: yes\nAdditionalApps  - 333\n:", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\r\n  - 111\r\nOther: x\r\n", "333", "", {"$tuple": [0, 29, 41]}], "ok": "Plugins: yes\nAdditionalApps:\r\n  - 111\r\n  - 333\nOther: x\r\n", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n\t- 111\n\t- 222\nOther: x\n", "333", "c", {"$tuple": [0, 28, 47]}], "ok": "Plugins: yes\nAdditionalApps:\n\t- 111\n\t- 222\n  - 333 # c\nOther: x\n", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n\n  # note\nOther: x\n", "333", "", {"$tuple": [0, 28, 50]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 333\n\n  # note\nOther: x\n", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n# c\n- a\n- b\nOther: x\n", "333", "x", {"$tuple": [0, 28, 46]}], "ok": "Plugins: yes\nAdditionalApps:\n# c\n- a\n- b\n  - 333 # x\nOther: x\n", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - a\n  foo\n- b\nOther: x\n", "333", "", {"$tuple": [0, 28, 47]}], "ok": "Plugins: yes\nAdditionalApps:\n  - a\n  foo\n- b\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - a\n\tfoo\n  - b\nOther: x\n", "333", "", {"$tuple": [0, 28, 48]}], "ok": "Plugins: yes\nAdditionalApps:\n  - a\n\tfoo\n  - b\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - a\n  - b", "333", "", {"$tuple": [0, 28, 42]}], "ok": "Plugins: yes\nAdditionalApps:\n  - a\n  - b  - 333\n", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - a\r  - b\rOther: x\n", "333", "", {"$tuple": [0, 28, 42]}], "ok": "Plugins: yes\nAdditionalApps:\n  - a\r  - b\r  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["ééé\nAdditionalApps:\n  - 111\nOther: x\n", "333", "c", {"$tuple": [0, 5, 28]}], "ok": "ééé\nA  - 333 # c\ndditionalApps:\n  - 111\nOther: x\n", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\nOther: x\n", "333", "ação", {"$tuple": [0, -24, -10]}], "ok": "Plugins: yes\nAdditiona  - 333 # ação\nlApps:\n  - 111\nOther: x\n", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\nOther: x\n", "333", "", {"$tuple": [-5, 5, 1000]}], "ok": "Plugi  - 333\nns: yes\nAdditionalApps:\n  - 111\nOther: x\n", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", {"$tuple": [0, 0, 5]}], "ok": "  - 333\nPlugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", {"$tuple": [0, 28, 0]}], "ok": "Plugins: yes\nAdditionalApps:  - 333\n\n  - 111\n  - 222\nOther: x\n", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", {"$tuple": [0, 500, 600]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n  - 333\n", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", {"$tuple": [0, 28, 1000]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["", "333", "", {"$tuple": [0, 0, 0]}], "ok": "  - 333\n", "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["   \n\t\n", "333", "", {"$tuple": [0, 0, 3]}], "ok": "  - 333\n   \n\t\n", "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "a\"b'c ", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\n  - 333 # a\"b'c \nOther: x\n", "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111 # comment\n  - 222\nOther: x\n", "333", "x", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111 # commen  - 333 # x\nt\n  - 222\nOther: x\n", "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  -111\n  -  222\nOther: x\n", "333", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  -111\n  -  222\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  x- a\n  - b\nOther: x\n", "333", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  x- a\n  - b\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n - a\n  - b\nOther: x\n", "333", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n - a\n  - b\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n\u000b- a\n  - b\nOther: x\n", "333", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n\u000b- a\n  - b\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n\u001c- a\n  - b\nOther: x\n", "333", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n\u001c- a\n  - b\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - a   - b\nOther: x\n", "333", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  - a   - b\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - a  - b\nOther: x\n", "333", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  - a  - b\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "", "", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\n  - \nOther: x\n", "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "12 34", "  spaced  ", {"$tuple": [0, 29, 45]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\n  - 12 34 #   spaced  \nOther: x\n", "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", {"bad": 1}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", [0, 29, 45]], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\n  - 333\nOther: x\n", "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", [0, 29]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", [0, 29, 45, 1]], "error": "ValueError: too many values to unpack (expected 3)", "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", "abc"], "error": "TypeError: slice indices must be integers or None or have an __index__ method", "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", 5], "error": "TypeError: cannot unpack non-iterable int object", "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", null], "error": "TypeError: cannot unpack non-iterable NoneType object", "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", {"$tuple": [0, true, 45]}], "ok": "P  - 333\nlugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n  - 222\nOther: x\n", "333", "", {"$tuple": [0, 29, 2.5]}], "error": "TypeError: slice indices must be integers or None or have an __index__ method", "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/yaml-apps-inputs.jsonl"}}
+{"fn": "_append_to_additional_apps", "args": ["aaa", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["aaaa", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["aa", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "aaa", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "aaaa", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "aa", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "abca", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "ab", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "a", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "a", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["ééé", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "ééé", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "ééé", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["é", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "é", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "é", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["éé", "😀", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "éé", "abc", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["😀", "😀", "éé", {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["aaa", "a.b.c", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["aaaa", "a.b.c", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["aa", "a.b.c", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "aaa", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "aaaa", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "aa", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a", "a.b.c", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "a", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["ééé", "a.b.c", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "ééé", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "ééé", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["é", "a.b.c", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "é", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "é", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["éé", "a.b.c", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "éé", "straße", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "a.b.c", "éé", "x"], "error": "ValueError: not enough values to unpack (expected 3, got 1)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:a", "ünïcödé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:a:", "ünïcödé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "aaa", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "aaaa", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "aa", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "hel", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "hell", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "he", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["", "ünïcödé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a", "ünïcödé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "a", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "h", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["ééé", "ünïcödé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ééé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "ééé", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["é", "ünïcödé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "é", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "é", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["éé", "ünïcödé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "éé", "hello world", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["a:", "ünïcödé", "éé", {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true,"from":{"source":"boundary"}}
+{"fn": "_append_to_additional_apps", "args": ["Plugins: yes\nAdditionalApps:\n  - 111\n\n  # note\nOther: x\n", "", "", {"$tuple": [0, 28, 50]}], "ok": "Plugins: yes\nAdditionalApps:\n  - 111\n  - \n\n  # note\nOther: x\n", "post": true,"from":{"source":"search"}}
+{"fn": "_append_to_additional_apps", "args": ["Hello World", "333", "c", {"$tuple": [0, 5, 28]}], "ok": "Hello  - 333 # c\n World", "post": true,"from":{"source":"search"}}

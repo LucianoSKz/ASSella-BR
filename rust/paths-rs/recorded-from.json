@@ -1,0 +1,350 @@
+{
+  "unit": "src/utils/paths.py",
+  "files": 1,
+  "fingerprint": "0d786f09dee8c840",
+  "file_sha256": {
+    "src/utils/paths.py": "85df561b397a68266d73055602a569c0dcd5cad0f36fa5deb0e614c1cc1c6e08"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 422,
+  "cases_hash": "1df4706e6874aaa1",
+  "coverage": {
+    "lines": 143,
+    "reached": 47,
+    "files": [
+      {
+        "file": "src/utils/paths.py",
+        "lines": 143,
+        "reached": 47,
+        "missed": "20-23, 26-28, 31-33, 35-36, 44-46, 51-61, 69-71, 76, 81-91, 93-101, 106, 112-114, 116-119, 131, 136, 138, 140, 144, 147-154, 159-176, 190-196"
+      }
+    ]
+  },
+  "generated": 422,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 78,
+    "reached": 14,
+    "unreached": [
+      {
+        "file": "src/utils/paths.py",
+        "line": 59,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 99,
+        "column": 13,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 127,
+        "column": 24,
+        "condition": "isinstance(path, str)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 130,
+        "column": 12,
+        "condition": "clean",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 135,
+        "column": 12,
+        "condition": "raw_str in (\"/tmp\", \"/var/tmp\", \"/proc\", \"/sys\", \"/dev\", \"/\"...",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 137,
+        "column": 12,
+        "condition": "raw_str.startswith((\"/tmp/\", \"/var/tmp/\", \"/proc/\", \"/sys/\",...",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 139,
+        "column": 12,
+        "condition": "\"[hidden]\" in raw_str",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 143,
+        "column": 16,
+        "condition": "resolved_str in (\"/tmp\", \"/var/tmp\", \"/proc\", \"/sys\", \"/dev\"...",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 145,
+        "column": 16,
+        "condition": "resolved_str.startswith((\"/tmp/\", \"/var/tmp/\", \"/proc/\", \"/s...",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 149,
+        "column": 9,
+        "condition": "except (OSError, RuntimeError) as err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 152,
+        "column": 5,
+        "condition": "except (TypeError, ValueError) as err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 175,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 185,
+        "column": 24,
+        "condition": "isinstance(path, str)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 188,
+        "column": 21,
+        "condition": "is_blacklisted_system_path(clean)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 188,
+        "column": 12,
+        "condition": "clean",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 195,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/paths.py",
+        "line": 20,
+        "column": 12,
+        "condition": "relative_path is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 22,
+        "column": 16,
+        "condition": "primary.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 27,
+        "column": 16,
+        "condition": "bundled.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 32,
+        "column": 16,
+        "condition": "user_deps.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 44,
+        "column": 12,
+        "condition": "relative_path is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 52,
+        "column": 12,
+        "condition": "res_icon.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 57,
+        "column": 16,
+        "condition": "media_icon.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 69,
+        "column": 12,
+        "condition": "relative_path is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 88,
+        "column": 12,
+        "condition": "legacy.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 90,
+        "column": 24,
+        "condition": "target.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 93,
+        "column": 88,
+        "condition": "target.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 97,
+        "column": 32,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 97,
+        "column": 38,
+        "condition": "s not in existing",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 113,
+        "column": 8,
+        "condition": "bundled.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 117,
+        "column": 8,
+        "condition": "user_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 147,
+        "column": 16,
+        "condition": "\"[hidden]\" in resolved_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 159,
+        "column": 28,
+        "condition": "isinstance(path_str, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 159,
+        "column": 12,
+        "condition": "path_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 162,
+        "column": 12,
+        "condition": "clean",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 167,
+        "column": 12,
+        "condition": "\"steamapps\" in real.lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 170,
+        "column": 20,
+        "condition": "part.lower() == \"steamapps\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 172,
+        "column": 33,
+        "condition": "os.path.isdir(root)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 172,
+        "column": 24,
+        "condition": "root",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/paths.py",
+        "line": 192,
+        "column": 16,
+        "condition": "p.is_dir()",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/paths-rs"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,276 @@
+{"fn": "resolve_branch_manifest_gid", "args": [0, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "tab\tseparated", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "hello"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "ns:key.path", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, ".leading", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "HELLO日本語のテキスト", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "日本語のテキスト", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "hello world", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, ":", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "İstanbul", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "X", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "a:b:c{name} has {count} items", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "ab", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "a..b"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "HELLO"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "日本語のテキスト"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "src/a/b.ts", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "emoji 👍🏽 mix", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "a😀b😀c", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "﻿bom", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "hello world", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "é", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, ":", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "HELLO", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "a"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "./x/**/*.json日本語のテキスト", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "😀"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "hello worlda.b.c", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "hello", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "  padded  a..b", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "﻿bom", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "hello world", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "emoji 👍🏽 mix", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "trailing.Hello World"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "abc", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "ΣΊΣΥΦΟΣ", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [":", ":", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [":A", ":ab", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "é", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "﻿bomline1\nline2", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "abchello world", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, ":", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "tab\tseparated", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "line1\nline2", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "hello world", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "HELLO"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "﻿bom", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "a", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "::", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "{name} has {count} items", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "a.b.c", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "{name} has {count} items", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "key_name-1", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "src/a/b.ts", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "😀", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "abc", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "İstanbul", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "./x/**/*.jsona", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, ":"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "trailing.", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "{name} has {count} items", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "éa:b:c", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "abc", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "hello", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "key_name-1", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "tab\tseparated", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "line1\nline2", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, ".leading", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "abc", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "emoji 👍🏽 mix", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "😀", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "日本語のテキスト", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "key_name-1", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "ΣΊΣΥΦΟΣ", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "{name} has {count} items", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "trailing.", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], ".leading", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "ünïcödé", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "ab", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "HELLO", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "emoji 👍🏽 mix", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "hello"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "a"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "İstanbul", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "日本語のテキスト", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "😀"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "ünïcödé"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "./x/**/*.json", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "src/a/b.ts", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], ":", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, ".leading", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "src/a/b.ts", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "日本語のテキスト"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "abc", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, ":", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, ".leading", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "hello world", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "line1\nline2", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, ":", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "ünïcödé", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "hello", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "straße", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "hello😀", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "HELLO", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "Hello World", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, ".leading", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "a:b:c", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "ns:key.path", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "x"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "ab", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], ".leading", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "  padded  "], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "Hello World", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "src/a/b.ts", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "hello", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "ns:key.path", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "ΣΊΣΥΦΟΣ", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "abc"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "a.b.c", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "a:b:c"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "ns:key.path", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "ΣΊΣΥΦΟΣHELLO", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "{name} has {count} itemsa:b:c", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "abc", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "ünïcödé", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "straße", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "Hello World日本語のテキスト", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "😀.leading", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "src/a/b.ts", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "HELLO  padded  ", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "a.b.c", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "é", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "a😀b😀c", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "ab", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "  padded  ", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "emoji 👍🏽 mixa:b:c", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "é", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "HELLO﻿bom", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "{name} has {count} items"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "a😀b😀c", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "ab:", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "a.b.c", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "a", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, ":"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], ":İstanbul", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "tab\tseparated", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "key_name-1"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "İstanbul", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "  padded  ", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "hello", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "line1\nline2", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "line1\nline2ünïcödé", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "trailing../x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "Hello Worldhello world", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "a:b:c", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "ab"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "hello", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "😀", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "日本語のテキストünïcödé", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "﻿bom", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, ".leadingabc", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "😀", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "Hello World", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "é", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "{name} has {count} items", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [["a", 1], "./x/**/*.json./x/**/*.json"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "abc"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "  padded  ", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "a:b:c", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "ns:key.path", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "ünïcödé", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "İstanbul"], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "./x/**/*.json", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "hello", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "abc", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "{name} has {count} items  padded  ", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "abctrailing.", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "a.b.ca", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "trailing.", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "HELLO", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": {"b": "c"}}, "😀", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"a": "b"}, "", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[], "ünïcödékey_name-1", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "ns:key.path", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [true, "hello world:", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "  padded  ", true], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "日本語のテキスト", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "./x/**/*.json", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, ".leading", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "HELLO", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": ["x", "  padded  "], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"extra": {"keep": "v1"}}, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"extra": {"keep": "v1"}, "value": null}, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"extra": {"keep": "v1"}, "value": false}, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"extra": {"keep": "v1"}, "value": 0}, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [[3, 1, 2], "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "./x/**/*.json", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "héllo wörld", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "👍🏽 thumbs", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "日本語", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "é", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "İstanbul", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "straße", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "ılık ırmak", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "👨‍👩‍👧 family", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "a b", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "ΣΊΣΥΦΟΣ", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "a😀b", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "﻿bom", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "a²b x½ y①", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "aⅠb Ⅻ", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "a𐐀b 𝐀bc", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "कि ٣٤", false], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "./x/**/*.json", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222", "size": 100}, "beta": {"gid": "333", "size": 50}}}, "beta", false], "ok": "333", "post": true,"from":{"source":"inputs","line":1,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222", "size": 100}}}, "beta", false], "ok": null, "post": true,"from":{"source":"inputs","line":2,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222", "size": 100}, "beta": {}}}, "beta", false], "ok": null, "post": true,"from":{"source":"inputs","line":3,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": "222", "beta": "333"}}, "beta", false], "ok": "333", "post": true,"from":{"source":"inputs","line":4,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": "222"}}, "beta", true], "ok": "111", "post": true,"from":{"source":"inputs","line":5,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": "222"}}, "beta", false], "ok": null, "post": true,"from":{"source":"inputs","line":6,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "222", "manifests": {"public": {"gid": "0", "size": 0}}}, "public", false], "ok": "222", "post": true,"from":{"source":"inputs","line":7,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "", "manifests": {"public": {"gid": "222", "size": 100}}}, "public", false], "ok": "222", "post": true,"from":{"source":"inputs","line":8,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "0", "manifests": {"public": "222"}}, "public", false], "ok": "222", "post": true,"from":{"source":"inputs","line":9,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222"}, "beta": {"gid": "0"}}}, "beta", true], "ok": "111", "post": true,"from":{"source":"inputs","line":10,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"BETA": {"gid": "333"}}}, "beta", false], "ok": null, "post": true,"from":{"source":"inputs","line":11,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {}}, "public", false], "ok": "111", "post": true,"from":{"source":"inputs","line":12,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "", "size": 0}}}, "public", true], "ok": "111", "post": true,"from":{"source":"inputs","line":13,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "beta", false], "ok": null, "post": true,"from":{"source":"inputs","line":14,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "public", false], "ok": null, "post": true,"from":{"source":"inputs","line":15,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": ["not-a-dict", "beta", false], "ok": null, "post": true,"from":{"source":"inputs","line":16,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": null, "manifests": {"public": {"gid": "222"}}}, "", false], "ok": "222", "post": true,"from":{"source":"inputs","line":17,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222"}, "beta": null}}, "beta", false], "ok": null, "post": true,"from":{"source":"inputs","line":18,"file":"inputs.jsonl"}}
+{"fn": "resolve_branch_manifest_gid", "args": [0.0, "./x/**/*.json", false], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [1.0, "./x/**/*.json", false], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [-1.0, "./x/**/*.json", false], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": ["", "./x/**/*.json", false], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": ["a", "./x/**/*.json", false], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [0, ".", false], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [5e-324, "./x/**/*.json", false], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [-5e-324, "./x/**/*.json", false], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [0.0, "src/a/b.ts"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [1.0, "src/a/b.ts"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [-1.0, "src/a/b.ts"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": ["", "src/a/b.ts"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": ["a", "src/a/b.ts"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [0, ""], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [0, "s"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [5e-324, "src/a/b.ts"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [-5e-324, "src/a/b.ts"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [0.0, "tab\tseparated", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [1.0, "tab\tseparated", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [-1.0, "tab\tseparated", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": ["", "tab\tseparated", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": ["a", "tab\tseparated", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "t", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [5e-324, "tab\tseparated", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [-5e-324, "tab\tseparated", true], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "0", "manifests": {"public": "222"}}, "hello", true], "ok": "222", "post": true,"from":{"source":"search"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "0", "manifests": {"public": "222"}}, ":", true], "ok": "222", "post": true,"from":{"source":"search"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "0", "manifests": {"public": "222"}}, "0", true], "ok": "222", "post": true,"from":{"source":"search"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "0", "manifests": {"public": {"gid": "0", "size": 0}}}, "a", true], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "0", "manifests": {"public": {"gid": "0", "size": 0}}}, "ab:", true], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "0", "manifests": {"public": {"gid": "222"}}}, "a", true], "ok": "222", "post": true,"from":{"source":"search"}}

@@ -1,0 +1,315 @@
+{
+  "unit": "src/utils/release_gate.py",
+  "files": 1,
+  "fingerprint": "cadb564af8b30854",
+  "file_sha256": {
+    "src/utils/release_gate.py": "bfcaa798c92a64bfb9285f39ff782aaa6371badd54f39129f56c7bdcf86de675"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 200,
+  "cases_hash": "8b2f5152f62f9b79",
+  "coverage": {
+    "lines": 125,
+    "reached": 34,
+    "files": [
+      {
+        "file": "src/utils/release_gate.py",
+        "lines": 125,
+        "reached": 34,
+        "missed": "60-65, 69-74, 76-77, 81-84, 87-88, 92-104, 109-119, 128-129, 133-137, 141-143, 145-149, 157-164, 172, 174-176, 178-183, 186-190, 193-197, 200-203"
+      }
+    ]
+  },
+  "generated": 200,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 69,
+    "reached": 2,
+    "unreached": [
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 101,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 146,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 162,
+        "column": 9,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 61,
+        "column": 28,
+        "condition": "enrichments",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 62,
+        "column": 27,
+        "condition": "app_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 71,
+        "column": 12,
+        "condition": "isinstance(dep, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 74,
+        "column": 12,
+        "condition": "isinstance(enr, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 76,
+        "column": 57,
+        "condition": "v not in (None, \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 81,
+        "column": 21,
+        "condition": "self._meta(str(depot_id)).get(\"dlcappid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 82,
+        "column": 12,
+        "condition": "owner",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 82,
+        "column": 22,
+        "condition": "owner != self.base_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 88,
+        "column": 46,
+        "condition": "state",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 93,
+        "column": 12,
+        "condition": "dlc_id in self._dlc_state",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 96,
+        "column": 16,
+        "condition": "state",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 96,
+        "column": 26,
+        "condition": "self._db is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 98,
+        "column": 24,
+        "condition": "self._db.get_app_info(dlc_id, bypass_expiration=True)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 100,
+        "column": 53,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 110,
+        "column": 12,
+        "condition": "item_id == self.base_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 112,
+        "column": 12,
+        "condition": "is_dlc_app",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 113,
+        "column": 20,
+        "condition": "self.dlc_release_state(item_id) in UNRELEASED_STATES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 114,
+        "column": 12,
+        "condition": "self._own_state(item_id) in UNRELEASED_STATES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 117,
+        "column": 12,
+        "condition": "owner",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 118,
+        "column": 20,
+        "condition": "self.dlc_release_state(owner) in UNRELEASED_STATES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 129,
+        "column": 21,
+        "condition": "isinstance(enr, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 133,
+        "column": 35,
+        "condition": "states",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 134,
+        "column": 24,
+        "condition": "self.enrichments.get(str(did))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 141,
+        "column": 12,
+        "condition": "self._key_index is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 149,
+        "column": 16,
+        "condition": "self._key_index",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 158,
+        "column": 33,
+        "condition": "getattr(index, \"loaded\", False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 158,
+        "column": 12,
+        "condition": "index is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 175,
+        "column": 12,
+        "condition": "self.is_unreleased(did)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 179,
+        "column": 12,
+        "condition": "state == STATE_AVAILABLE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 186,
+        "column": 12,
+        "condition": "state == STATE_PENDING",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 193,
+        "column": 38,
+        "condition": "reported_missing",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/release_gate.py",
+        "line": 193,
+        "column": 12,
+        "condition": "state == STATE_UNKNOWN",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 117,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/release-gate-rs"
+    ],
+    "cwd": "../.."
+  }
+}

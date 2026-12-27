@@ -1,0 +1,231 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/steam_acf.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "steam-acf-rs",
+  "exports": [
+    {
+      "name": "_find_vdf_block",
+      "file": "src/utils/steam_acf.py",
+      "line": 111,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_detect_broken_acf",
+      "file": "src/utils/steam_acf.py",
+      "line": 129,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_normalize_state_flags",
+      "file": "src/utils/steam_acf.py",
+      "line": 156,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_parse_installed_depots",
+      "file": "src/utils/steam_acf.py",
+      "line": 296,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_format_depot_entry",
+      "file": "src/utils/steam_acf.py",
+      "line": 308,
+      "params": [
+        {
+          "name": "indent",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depot_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "size",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_merge_installed_depots",
+      "file": "src/utils/steam_acf.py",
+      "line": 324,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "wanted",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "per_depot_size",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_insert_installed_depots_block",
+      "file": "src/utils/steam_acf.py",
+      "line": 352,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "wanted",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "per_depot_size",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "steam_is_running",
+      "file": "src/utils/steam_acf.py",
+      "line": 64,
+      "reason": "calls core.steam_helpers.is_steam_running (psutil/socket)"
+    },
+    {
+      "name": "atomic_write_acf",
+      "file": "src/utils/steam_acf.py",
+      "line": 75,
+      "reason": "writes backup and temp files, fsync and os.replace"
+    },
+    {
+      "name": "set_acf_state_flags",
+      "file": "src/utils/steam_acf.py",
+      "line": 208,
+      "reason": "reads and rewrites the ACF file through atomic_write_acf"
+    },
+    {
+      "name": "find_appmanifest_path",
+      "file": "src/utils/steam_acf.py",
+      "line": 392,
+      "reason": "checks files and calls core.steam_helpers.get_steam_libraries"
+    },
+    {
+      "name": "parse_acf_file",
+      "file": "src/utils/steam_acf.py",
+      "line": 422,
+      "reason": "reads the ACF file and imports the third-party vdf package"
+    },
+    {
+      "name": "ensure_acf_has_installed_depots",
+      "file": "src/utils/steam_acf.py",
+      "line": 446,
+      "reason": "filesystem walk and writes through atomic_write_acf"
+    }
+  ]
+}

@@ -1,0 +1,3059 @@
+{
+  "unit": "src/utils/plugin_games.py",
+  "files": 1,
+  "fingerprint": "36402f83da646981",
+  "file_sha256": {
+    "src/utils/plugin_games.py": "41c9e8b36b6e9006777540d464387782cb9e16ab94d0ad3857733795ae42b4c5"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 1192,
+  "cases_hash": "d65ebf720886561d",
+  "coverage": {
+    "lines": 1264,
+    "reached": 93,
+    "files": [
+      {
+        "file": "src/utils/plugin_games.py",
+        "lines": 1264,
+        "reached": 93,
+        "missed": "53-54, 66-79, 81-102, 104-107, 114-125, 127-141, 146-150, 155-159, 164, 169-172, 177-182, 191-195, 260-263, 266-268, 270, 273-275, 277-279, 281-287, 290-294, 296, 298-303, 309-310, 313-321, 324-331, 334-342, 345-353, 355-358, 360-364, 366-379, 381-384, 389-396, 398-400, 403-406, 408-409, 411-412, 417-427, 429-430, 432-437, 439-444, 447-448, 450-456, 460-461, 468-471, 473-476, 478-479, 483-488, 490-491, 494-498, 500-502, 504-505, 512-515, 517-524, 528-529, 533, 535-537, 539, 548-554, 556-557, 562-569, 571-572, 584-589, 591-594, 596, 599-605, 608-610, 613-623, 625-626, 628-642, 644-645, 647-649, 651-653, 655-656, 659, 661-663, 666-668, 672-674, 677-678, 681-690, 693, 702-706, 709-711, 714-716, 719-723, 726, 728-730, 741, 746-750, 755-757, 759-761, 763-766, 768, 770-771, 773, 776-777, 779-783, 785-787, 789-792, 794-796, 798-800, 815-817, 819-823, 825-828, 830-832, 834-838, 840-842, 844-850, 852-877, 880-885, 887-890, 892-909, 912, 917-920, 937, 939-942, 944-962, 965-971, 973-975, 977-985, 987-988, 991-1010, 1013-1021, 1023-1025, 1028-1041, 1043-1052, 1054-1058, 1061-1063, 1065-1077, 1079-1086, 1088-1093, 1096-1109, 1112-1123, 1125-1135, 1138, 1140, 1151-1168, 1179-1188, 1190-1198, 1203-1206, 1208-1219, 1223-1230, 1234-1255, 1260-1263, 1265-1273, 1289-1292, 1294-1295, 1297, 1299-1300, 1303-1307, 1309-1311, 1313-1320, 1324, 1326-1330, 1332-1333, 1335, 1337-1342, 1346-1350, 1352-1355, 1358-1361, 1363-1365, 1368-1375, 1377-1380, 1383-1384, 1386-1391, 1393-1394, 1397-1403, 1405-1406, 1408-1414, 1416-1423, 1440-1443, 1445-1447, 1451-1452, 1454-1455, 1457-1464, 1466-1469, 1471, 1482-1486, 1488-1496, 1498-1500, 1502-1513, 1515-1519, 1540, 1542, 1544-1546, 1548-1550, 1554, 1556, 1558-1562, 1564-1565, 1567-1568, 1571-1572, 1574-1577, 1581-1583, 1586-1588, 1590-1592, 1596-1600, 1602, 1604-1606, 1608, 1611-1614, 1616-1618, 1623-1627, 1630-1631, 1633-1642, 1644-1647, 1651-1655, 1657-1658, 1660-1665, 1668, 1671, 1676-1678, 1680-1681, 1683-1688, 1690-1693, 1695-1698, 1700-1702, 1706-1707, 1712-1714, 1716-1717, 1719-1721, 1724-1725, 1727-1730, 1733-1734, 1736-1738, 1742-1743, 1745-1748, 1751-1752, 1754-1755, 1758-1770, 1783, 1785, 1787-1790, 1792-1795, 1797-1799, 1801-1802, 1804-1808, 1811-1816, 1818-1826, 1829-1832, 1835-1838"
+      }
+    ]
+  },
+  "generated": 1192,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 819,
+    "reached": 10,
+    "unreached": [
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 75,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 87,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 123,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 139,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 330,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 341,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 352,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 362,
+        "column": 5,
+        "condition": "except PluginLibraryCorruptError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 550,
+        "column": 5,
+        "condition": "except PluginLibraryCorruptError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 564,
+        "column": 5,
+        "condition": "except PluginLibraryCorruptError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 587,
+        "column": 5,
+        "condition": "except PluginLibraryCorruptError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 622,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 648,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 722,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 822,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 876,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 961,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 970,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 987,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1009,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1024,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1040,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1057,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1092,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1108,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1122,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1134,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1166,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1191,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1227,
+        "column": 25,
+        "condition": "except Exception as r_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1240,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1247,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1253,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1271,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1354,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1364,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1393,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1405,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1463,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1495,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1517,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1664,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1700,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1736,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1747,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 67,
+        "column": 12,
+        "condition": "lib_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 76,
+        "column": 12,
+        "condition": "strict",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 82,
+        "column": 12,
+        "condition": "_PLUGIN_LIB_CACHE is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 82,
+        "column": 46,
+        "condition": "_PLUGIN_LIB_CACHE_KEY == cache_key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 88,
+        "column": 12,
+        "condition": "strict",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 95,
+        "column": 12,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 96,
+        "column": 12,
+        "condition": "strict",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 117,
+        "column": 16,
+        "condition": "lib_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 121,
+        "column": 28,
+        "condition": "isinstance(current, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 146,
+        "column": 26,
+        "condition": "isinstance(record, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 146,
+        "column": 12,
+        "condition": "record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 148,
+        "column": 8,
+        "condition": "record.get(\"is_atom\") is False",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 148,
+        "column": 42,
+        "condition": "record.get(\"is_accela\") is True",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 148,
+        "column": 77,
+        "condition": "record.get(\"mode\") == \"accela\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 157,
+        "column": 28,
+        "condition": "is_valid_plugin_record(rec)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 157,
+        "column": 8,
+        "condition": "active_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 164,
+        "column": 12,
+        "condition": "get_plugin_game(appid, active_only=True) is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 170,
+        "column": 12,
+        "condition": "active_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 172,
+        "column": 49,
+        "condition": "is_valid_plugin_record(g)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 180,
+        "column": 12,
+        "condition": "did_str in g.get(\"depots\", [])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 180,
+        "column": 46,
+        "condition": "did_str in g.get(\"keys\", {})",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 241,
+        "column": 16,
+        "condition": "m.group(1) == appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 261,
+        "column": 12,
+        "condition": "appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 261,
+        "column": 25,
+        "condition": "appid_str in (\"0\", \"N/A\", \"unknown\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 267,
+        "column": 34,
+        "condition": "dlc_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 268,
+        "column": 12,
+        "condition": "str(d).strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 268,
+        "column": 41,
+        "condition": "str(d).strip() != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 270,
+        "column": 45,
+        "condition": "is_dlc_only is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 273,
+        "column": 8,
+        "condition": "is_dlc_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 279,
+        "column": 16,
+        "condition": "str(d).strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 279,
+        "column": 45,
+        "condition": "str(d).strip() != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 282,
+        "column": 8,
+        "condition": "decryption_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 286,
+        "column": 16,
+        "condition": "did_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 286,
+        "column": 38,
+        "condition": "len(key_str) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 291,
+        "column": 52,
+        "condition": "d not in valid_depot_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 292,
+        "column": 8,
+        "condition": "excluded_unkeyed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 296,
+        "column": 52,
+        "condition": "d in valid_depot_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 299,
+        "column": 8,
+        "condition": "depot_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 302,
+        "column": 38,
+        "condition": "dname",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 302,
+        "column": 16,
+        "condition": "did_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 302,
+        "column": 48,
+        "condition": "did_str != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 310,
+        "column": 70,
+        "condition": "did in published_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 314,
+        "column": 8,
+        "condition": "app_token",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 316,
+        "column": 8,
+        "condition": "app_tokens",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 320,
+        "column": 26,
+        "condition": "tok_s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 320,
+        "column": 16,
+        "condition": "aid_s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 324,
+        "column": 8,
+        "condition": "appid_str not in tokens_to_inject",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 328,
+        "column": 16,
+        "condition": "dkm_tok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 335,
+        "column": 12,
+        "condition": "dlc_id not in tokens_to_inject",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 339,
+        "column": 20,
+        "condition": "dlc_tok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 346,
+        "column": 12,
+        "condition": "did not in tokens_to_inject",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 346,
+        "column": 44,
+        "condition": "did != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 350,
+        "column": 20,
+        "condition": "depot_tok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 355,
+        "column": 8,
+        "condition": "is_dlc_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 357,
+        "column": 82,
+        "condition": "aid in allowed_token_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 383,
+        "column": 12,
+        "condition": "save_plugin_library(lib)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 389,
+        "column": 38,
+        "condition": "previous_record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 390,
+        "column": 41,
+        "condition": "previous_record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 391,
+        "column": 39,
+        "condition": "(previous_record or {}).get(\"keys\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 391,
+        "column": 40,
+        "condition": "previous_record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 395,
+        "column": 12,
+        "condition": "str(other_appid) != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 396,
+        "column": 24,
+        "condition": "other.get(\"dlc_appids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 404,
+        "column": 12,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 429,
+        "column": 24,
+        "condition": "len(clean_dlc_appids) >= DLC_DATA_THRESHOLD",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 430,
+        "column": 12,
+        "condition": "is_dlc_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 439,
+        "column": 16,
+        "condition": "use_dlc_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 451,
+        "column": 16,
+        "condition": "use_dlc_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 470,
+        "column": 16,
+        "condition": "did in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 475,
+        "column": 16,
+        "condition": "editor.contains_depot(did)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 485,
+        "column": 16,
+        "condition": "did not in publishable",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 487,
+        "column": 16,
+        "condition": "did in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 495,
+        "column": 16,
+        "condition": "is_dlc_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 495,
+        "column": 32,
+        "condition": "tok_aid == appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 497,
+        "column": 58,
+        "condition": "tok_aid != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 500,
+        "column": 12,
+        "condition": "editor.committed_successfully",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 512,
+        "column": 48,
+        "condition": "d in mounted_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 515,
+        "column": 12,
+        "condition": "did in (mounted_depots | set(clean_dlc_appids) | {appid_str}...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 517,
+        "column": 8,
+        "condition": "mounted_list != clean_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 517,
+        "column": 40,
+        "condition": "mounted_keys != published_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 520,
+        "column": 12,
+        "condition": "record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 524,
+        "column": 20,
+        "condition": "save_plugin_library(lib)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 535,
+        "column": 30,
+        "condition": "is_dlc_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 553,
+        "column": 8,
+        "condition": "previous_record is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 568,
+        "column": 12,
+        "condition": "previous_record is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 593,
+        "column": 8,
+        "condition": "target_game",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 616,
+        "column": 22,
+        "condition": "dkm.get_keys_for_app(appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 619,
+        "column": 16,
+        "condition": "did_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 626,
+        "column": 8,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 630,
+        "column": 22,
+        "condition": "target_game.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 633,
+        "column": 24,
+        "condition": "bounds",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 636,
+        "column": 25,
+        "condition": "re.match(r\"[hidden]\", line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 637,
+        "column": 28,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 638,
+        "column": 29,
+        "condition": "re.match(r\"[hidden]\", line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 639,
+        "column": 24,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 640,
+        "column": 57,
+        "condition": "m.group(2)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 641,
+        "column": 28,
+        "condition": "comment_has_owner_tag(comment, appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 642,
+        "column": 29,
+        "condition": "gname",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 642,
+        "column": 39,
+        "condition": "len(gname) > 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 642,
+        "column": 58,
+        "condition": "gname in comment",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 644,
+        "column": 32,
+        "condition": "sec == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 652,
+        "column": 16,
+        "condition": "keep_in_additional_apps",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 653,
+        "column": 20,
+        "condition": "target_game.get(\"dlc_only\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 662,
+        "column": 28,
+        "condition": "dlc_id not in remaining_dlc_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 667,
+        "column": 24,
+        "condition": "did not in remaining_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 673,
+        "column": 24,
+        "condition": "dlc_id not in remaining_dlc_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 677,
+        "column": 24,
+        "condition": "target_game.get(\"dlc_only\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 710,
+        "column": 20,
+        "condition": "did not in remaining_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 715,
+        "column": 20,
+        "condition": "did not in remaining_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 728,
+        "column": 18,
+        "condition": "target_game.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 748,
+        "column": 12,
+        "condition": "rec",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 750,
+        "column": 12,
+        "condition": "sync_all_plugin_games_to_config(only={appid_str: rec}) is no...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 755,
+        "column": 19,
+        "condition": "only is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 756,
+        "column": 12,
+        "condition": "lib",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 760,
+        "column": 12,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 768,
+        "column": 41,
+        "condition": "game.get(\"dlc_appids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 768,
+        "column": 16,
+        "condition": "game.get(\"dlc_only\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 780,
+        "column": 20,
+        "condition": "str(did) == appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 782,
+        "column": 20,
+        "condition": "str(did) in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 791,
+        "column": 20,
+        "condition": "did_str in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 798,
+        "column": 12,
+        "condition": "editor.has_changes",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 816,
+        "column": 12,
+        "condition": "aid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 816,
+        "column": 27,
+        "condition": "aid_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 831,
+        "column": 12,
+        "condition": "fb.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 831,
+        "column": 28,
+        "condition": "fb not in libs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 837,
+        "column": 16,
+        "condition": "steamapps.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 852,
+        "column": 12,
+        "condition": "acf_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 855,
+        "column": 25,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 856,
+        "column": 20,
+        "condition": "m_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 858,
+        "column": 26,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 859,
+        "column": 20,
+        "condition": "m_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 861,
+        "column": 27,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 862,
+        "column": 20,
+        "condition": "m_state",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 864,
+        "column": 26,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 865,
+        "column": 20,
+        "condition": "m_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 867,
+        "column": 27,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 868,
+        "column": 20,
+        "condition": "m_build",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 870,
+        "column": 26,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 871,
+        "column": 20,
+        "condition": "m_b_dl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 873,
+        "column": 26,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 874,
+        "column": 20,
+        "condition": "m_b_td",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 880,
+        "column": 16,
+        "condition": "installdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 882,
+        "column": 16,
+        "condition": "record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 883,
+        "column": 30,
+        "condition": "record.get(\"installdir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 884,
+        "column": 24,
+        "condition": "game_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 885,
+        "column": 33,
+        "condition": "record.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 887,
+        "column": 54,
+        "condition": "installdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 888,
+        "column": 30,
+        "condition": "target_folder",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 889,
+        "column": 22,
+        "condition": "downloading_dir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 889,
+        "column": 51,
+        "condition": "state_flags & 1024 != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 890,
+        "column": 30,
+        "condition": "state_flags & 4 != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 892,
+        "column": 38,
+        "condition": "acf_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 892,
+        "column": 29,
+        "condition": "is_dl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 892,
+        "column": 12,
+        "condition": "folder_exists",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 893,
+        "column": 59,
+        "condition": "folder_exists",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 893,
+        "column": 103,
+        "condition": "downloading_dir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 896,
+        "column": 43,
+        "condition": "installdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 896,
+        "column": 30,
+        "condition": "game_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 900,
+        "column": 54,
+        "condition": "target_folder",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 901,
+        "column": 61,
+        "condition": "downloading_dir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 903,
+        "column": 54,
+        "condition": "acf_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 918,
+        "column": 8,
+        "condition": "info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 948,
+        "column": 16,
+        "condition": "did != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 948,
+        "column": 37,
+        "condition": "did not in depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 952,
+        "column": 20,
+        "condition": "tokens",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 954,
+        "column": 20,
+        "condition": "s_tok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 956,
+        "column": 16,
+        "condition": "tokens",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 966,
+        "column": 8,
+        "condition": "lua_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 977,
+        "column": 62,
+        "condition": "candidate.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 978,
+        "column": 8,
+        "condition": "zip_file",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 983,
+        "column": 24,
+        "condition": "name.endswith(\".lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 991,
+        "column": 26,
+        "condition": "allow_hubcap_fetch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 991,
+        "column": 12,
+        "condition": "depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 996,
+        "column": 28,
+        "condition": "os.path.exists(zip_res)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 996,
+        "column": 16,
+        "condition": "zip_res",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1000,
+        "column": 28,
+        "condition": "name.endswith(\".lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1005,
+        "column": 20,
+        "condition": "fresh_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1019,
+        "column": 16,
+        "condition": "key_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1019,
+        "column": 28,
+        "condition": "len(key_str) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1021,
+        "column": 78,
+        "condition": "depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1021,
+        "column": 20,
+        "condition": "did_str != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1021,
+        "column": 45,
+        "condition": "did_str not in depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1031,
+        "column": 12,
+        "condition": "ws_keys_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1036,
+        "column": 33,
+        "condition": "isinstance(app_info.get(\"depots\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1036,
+        "column": 20,
+        "condition": "app_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1038,
+        "column": 24,
+        "condition": "raw_ws",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1038,
+        "column": 35,
+        "condition": "str(raw_ws).strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1046,
+        "column": 24,
+        "condition": "len(parts) >= 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1049,
+        "column": 28,
+        "condition": "len(k_val) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1050,
+        "column": 29,
+        "condition": "k_id == appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1051,
+        "column": 32,
+        "condition": "k_id in depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1052,
+        "column": 33,
+        "condition": "ws_depot_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1052,
+        "column": 49,
+        "condition": "k_id == ws_depot_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1055,
+        "column": 84,
+        "condition": "depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1055,
+        "column": 32,
+        "condition": "k_id != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1055,
+        "column": 54,
+        "condition": "k_id not in depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1061,
+        "column": 12,
+        "condition": "depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1069,
+        "column": 29,
+        "condition": "app_info.get(\"depots\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1069,
+        "column": 16,
+        "condition": "app_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1072,
+        "column": 28,
+        "condition": "did_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1072,
+        "column": 49,
+        "condition": "did_str in NON_DEPOT_KEYS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1072,
+        "column": 78,
+        "condition": "did_str == appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1074,
+        "column": 24,
+        "condition": "is_redist_or_dependency(dinfo, did_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1076,
+        "column": 24,
+        "condition": "is_zero_byte_depot(dinfo, branch=\"public\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1080,
+        "column": 24,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1081,
+        "column": 56,
+        "condition": "dinfo.get(\"manifests\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1081,
+        "column": 28,
+        "condition": "dinfo.get(\"manifest_id\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1083,
+        "column": 30,
+        "condition": "resolve_branch_manifest_gid(dinfo, \"public\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1085,
+        "column": 28,
+        "condition": "has_manifest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1088,
+        "column": 24,
+        "condition": "did_str not in depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1090,
+        "column": 52,
+        "condition": "dinfo.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1090,
+        "column": 24,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1097,
+        "column": 12,
+        "condition": "depot_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1102,
+        "column": 28,
+        "condition": "parts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1102,
+        "column": 38,
+        "condition": "parts[0].strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1104,
+        "column": 32,
+        "condition": "did != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1104,
+        "column": 53,
+        "condition": "did not in depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1106,
+        "column": 51,
+        "condition": "parts[1].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1106,
+        "column": 32,
+        "condition": "len(parts) > 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1106,
+        "column": 76,
+        "condition": "parts[1].strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1113,
+        "column": 8,
+        "condition": "depot_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1118,
+        "column": 24,
+        "condition": "parts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1118,
+        "column": 34,
+        "condition": "parts[0].strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1120,
+        "column": 74,
+        "condition": "parts[1].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1120,
+        "column": 28,
+        "condition": "did not in depot_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1120,
+        "column": 55,
+        "condition": "len(parts) > 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1120,
+        "column": 99,
+        "condition": "parts[1].strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1129,
+        "column": 25,
+        "condition": "app_info.get(\"depots\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1129,
+        "column": 12,
+        "condition": "app_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1132,
+        "column": 79,
+        "condition": "dinfo.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1132,
+        "column": 51,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1132,
+        "column": 20,
+        "condition": "did_str not in depot_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1138,
+        "column": 42,
+        "condition": "str(d) != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1152,
+        "column": 25,
+        "condition": "os.path.isdir(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1152,
+        "column": 8,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1154,
+        "column": 8,
+        "condition": "game_data.get(\"library_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1155,
+        "column": 23,
+        "condition": "game_data.get(\"installdir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1156,
+        "column": 12,
+        "condition": "folder_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1158,
+        "column": 16,
+        "condition": "cand.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1161,
+        "column": 8,
+        "condition": "appid_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1164,
+        "column": 25,
+        "condition": "info.get(\"install_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1164,
+        "column": 16,
+        "condition": "info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1180,
+        "column": 32,
+        "condition": "os.path.isdir(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1180,
+        "column": 12,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1184,
+        "column": 16,
+        "condition": "os.path.exists(m_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1187,
+        "column": 16,
+        "condition": "os.path.isdir(m_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1194,
+        "column": 12,
+        "condition": "os.path.exists(m_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1203,
+        "column": 32,
+        "condition": "os.path.isdir(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1203,
+        "column": 12,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1208,
+        "column": 16,
+        "condition": "LibraryActionsMixin._is_goldberg_applied(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1214,
+        "column": 16,
+        "condition": "any(f.lower().endswith((\".dll.valve\", \".so.valve\")) for f in...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1214,
+        "column": 20,
+        "condition": "f.lower().endswith((\".dll.valve\", \".so.valve\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1216,
+        "column": 24,
+        "condition": "fname.lower().endswith((\".dll.valve\", \".so.valve\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1237,
+        "column": 16,
+        "condition": "os.path.isdir(st_dir)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1244,
+        "column": 16,
+        "condition": "os.path.exists(aid_txt)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1250,
+        "column": 12,
+        "condition": "restore_failures",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1252,
+        "column": 20,
+        "condition": "restore_failures",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1260,
+        "column": 32,
+        "condition": "os.path.isdir(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1260,
+        "column": 12,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1266,
+        "column": 12,
+        "condition": "status in (\"active\", \"stale\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1268,
+        "column": 16,
+        "condition": "removed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1289,
+        "column": 39,
+        "condition": "isinstance(settings, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1289,
+        "column": 8,
+        "condition": "isinstance(game_data, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1294,
+        "column": 25,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1294,
+        "column": 65,
+        "condition": "isinstance(game_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1299,
+        "column": 8,
+        "condition": "settings_obj is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1306,
+        "column": 12,
+        "condition": "game_data.get(\"is_rollback\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1305,
+        "column": 12,
+        "condition": "game_data.get(\"_pin_build\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1304,
+        "column": 9,
+        "condition": "game_data.get(\"pin_build\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1307,
+        "column": 13,
+        "condition": "settings_obj",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1310,
+        "column": 8,
+        "condition": "is_pinned",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1315,
+        "column": 13,
+        "condition": "game_data.get(\"buildid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1316,
+        "column": 77,
+        "condition": "settings_obj",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1326,
+        "column": 14,
+        "condition": "is_dlc_only_mode(appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1328,
+        "column": 8,
+        "condition": "is_dlc",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1329,
+        "column": 57,
+        "condition": "game_data.get(\"selected_depots\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1329,
+        "column": 17,
+        "condition": "get_saved_depot_selection(appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1338,
+        "column": 60,
+        "condition": "d in stored_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1338,
+        "column": 80,
+        "condition": "d in selected_dlc_apps",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1341,
+        "column": 81,
+        "condition": "x.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1342,
+        "column": 82,
+        "condition": "x.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1348,
+        "column": 25,
+        "condition": "os.path.isdir(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1348,
+        "column": 8,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1353,
+        "column": 26,
+        "condition": "status in (\"active\", \"stale\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1359,
+        "column": 25,
+        "condition": "os.path.isdir(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1359,
+        "column": 8,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1370,
+        "column": 12,
+        "condition": "is_dlc",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1371,
+        "column": 16,
+        "condition": "dlc_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1374,
+        "column": 24,
+        "condition": "d not in dlc_info.get(\"key_depot_ids\", [])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1375,
+        "column": 25,
+        "condition": "d not in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1377,
+        "column": 20,
+        "condition": "unkeyed_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1387,
+        "column": 56,
+        "condition": "d not in valid_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1388,
+        "column": 16,
+        "condition": "unkeyed_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1400,
+        "column": 12,
+        "condition": "is_workshop_key_missing(appid_str, game_data=game_data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1413,
+        "column": 12,
+        "condition": "unkeyed_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1412,
+        "column": 12,
+        "condition": "goldberg_active",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1411,
+        "column": 12,
+        "condition": "eos_active",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1410,
+        "column": 12,
+        "condition": "dlc_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1409,
+        "column": 9,
+        "condition": "pinned_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1445,
+        "column": 31,
+        "condition": "config_path is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1446,
+        "column": 12,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1451,
+        "column": 8,
+        "condition": "auto_seed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1454,
+        "column": 12,
+        "condition": "get_yaml_boolean_value(cfg_path, \"Plugins\", default=False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1459,
+        "column": 12,
+        "condition": "_get_section_bounds(content, \"[hidden]\") is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1461,
+        "column": 12,
+        "condition": "_get_section_bounds(content, \"[hidden]\") is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1466,
+        "column": 12,
+        "condition": "is_plugin_check_bypassed()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1468,
+        "column": 16,
+        "condition": "interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1482,
+        "column": 44,
+        "condition": "str(d) not in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1483,
+        "column": 12,
+        "condition": "wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1489,
+        "column": 12,
+        "condition": "index.loaded",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1490,
+        "column": 47,
+        "condition": "index.state(d) == STATE_AVAILABLE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1491,
+        "column": 20,
+        "condition": "available",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1503,
+        "column": 24,
+        "condition": "os.path.exists(zip_res)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1503,
+        "column": 12,
+        "condition": "zip_res",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1508,
+        "column": 24,
+        "condition": "name.endswith(\".lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1512,
+        "column": 16,
+        "condition": "fresh_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1516,
+        "column": 65,
+        "condition": "d in wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1542,
+        "column": 20,
+        "condition": "settings",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1545,
+        "column": 12,
+        "condition": "appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1545,
+        "column": 25,
+        "condition": "appid_str in (\"0\", \"N/A\", \"unknown\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1548,
+        "column": 17,
+        "condition": "game_data.get(\"game_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1549,
+        "column": 49,
+        "condition": "game_data.get(\"game_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1549,
+        "column": 18,
+        "condition": "game_data.get(\"installdir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1556,
+        "column": 14,
+        "condition": "is_dlc_only_mode(appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1558,
+        "column": 8,
+        "condition": "is_dlc",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1560,
+        "column": 35,
+        "condition": "explicit_scope is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1561,
+        "column": 13,
+        "condition": "get_saved_depot_selection(appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1567,
+        "column": 67,
+        "condition": "str(a) != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1568,
+        "column": 61,
+        "condition": "str(d) != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1568,
+        "column": 85,
+        "condition": "str(d) not in dlc_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1577,
+        "column": 17,
+        "condition": "d in depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1577,
+        "column": 35,
+        "condition": "d in dlc_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1577,
+        "column": 54,
+        "condition": "d == appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1581,
+        "column": 49,
+        "condition": "d not in decryption_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1582,
+        "column": 12,
+        "condition": "missing_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1590,
+        "column": 49,
+        "condition": "d not in decryption_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1590,
+        "column": 78,
+        "condition": "d not in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1591,
+        "column": 12,
+        "condition": "missing_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1597,
+        "column": 49,
+        "condition": "d not in valid_keys_and_redists",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1598,
+        "column": 8,
+        "condition": "excluded_unkeyed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1602,
+        "column": 46,
+        "condition": "d in valid_keys_and_redists",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1604,
+        "column": 30,
+        "condition": "dlc_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1604,
+        "column": 12,
+        "condition": "depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1612,
+        "column": 12,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1623,
+        "column": 33,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1623,
+        "column": 8,
+        "condition": "auto_revert_goldberg",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1624,
+        "column": 16,
+        "condition": "revert_goldberg_if_applied(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1630,
+        "column": 28,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1630,
+        "column": 8,
+        "condition": "auto_revert_eos",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1640,
+        "column": 34,
+        "condition": "is_dlc",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1642,
+        "column": 19,
+        "condition": "game_data.get(\"app_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1644,
+        "column": 12,
+        "condition": "registered",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1654,
+        "column": 12,
+        "condition": "game_data.get(\"is_rollback\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1653,
+        "column": 12,
+        "condition": "game_data.get(\"_pin_build\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1652,
+        "column": 9,
+        "condition": "game_data.get(\"pin_build\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1655,
+        "column": 13,
+        "condition": "settings_obj",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1657,
+        "column": 8,
+        "condition": "is_pinned",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1661,
+        "column": 12,
+        "condition": "pinned_manifests",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1676,
+        "column": 14,
+        "condition": "load_plugin_library().get(appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1678,
+        "column": 44,
+        "condition": "\"depots\" in record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1681,
+        "column": 48,
+        "condition": "\"keys\" in record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1693,
+        "column": 53,
+        "condition": "editor.contains_depot(d)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1698,
+        "column": 50,
+        "condition": "editor.contains_key(d)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1698,
+        "column": 20,
+        "condition": "str(d) in allowed_key_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1706,
+        "column": 63,
+        "condition": "str(d) != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1712,
+        "column": 31,
+        "condition": "candidate_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1712,
+        "column": 12,
+        "condition": "adopted_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1716,
+        "column": 63,
+        "condition": "str(d) != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1721,
+        "column": 21,
+        "condition": "os.path.exists(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1721,
+        "column": 8,
+        "condition": "acf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1727,
+        "column": 16,
+        "condition": "set_acf_state_flags(acf_path, 6)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1745,
+        "column": 53,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1745,
+        "column": 20,
+        "condition": "game_data.get(\"library_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1754,
+        "column": 12,
+        "condition": "marker_retained",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1793,
+        "column": 29,
+        "condition": "cancel_check()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1793,
+        "column": 12,
+        "condition": "cancel_check",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1799,
+        "column": 21,
+        "condition": "game_data.get(\"game_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1801,
+        "column": 12,
+        "condition": "progress_callback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1811,
+        "column": 12,
+        "condition": "res.get(\"success\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1818,
+        "column": 16,
+        "condition": "res.get(\"excluded_depots\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1821,
+        "column": 16,
+        "condition": "res.get(\"marker_retained\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1825,
+        "column": 31,
+        "condition": "res.get(\"marker_retained_reason\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_games.py",
+        "line": 1836,
+        "column": 8,
+        "condition": "markers_retained",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1986,
+    "kept": 1
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/plugin-games-rs"
+    ],
+    "cwd": "../.."
+  }
+}

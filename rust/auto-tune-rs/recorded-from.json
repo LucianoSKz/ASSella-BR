@@ -1,0 +1,637 @@
+{
+  "unit": "src/utils/auto_tune.py",
+  "files": 1,
+  "fingerprint": "090933c9370637b4",
+  "file_sha256": {
+    "src/utils/auto_tune.py": "51bffc60c0f73cb813158d6bf3f54b9f80295189e590a066ff47a8b7fc0d1395"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 2019,
+  "cases_hash": "a58e49d5fc0e2fb1",
+  "coverage": {
+    "lines": 263,
+    "reached": 72,
+    "files": [
+      {
+        "file": "src/utils/auto_tune.py",
+        "lines": 263,
+        "reached": 72,
+        "missed": "66-67, 72-75, 79-82, 86-89, 94-96, 101-103, 116-117, 127-157, 162-170, 175-199, 208-211, 216-225, 230-232, 236, 238-244, 248, 250-257, 262-265, 269-272, 275-276, 293-300, 305-310, 325, 327-340, 342-345, 347-348, 350, 352-353, 355-359, 362-367, 369-372, 378-383, 398"
+      }
+    ]
+  },
+  "generated": 2019,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 160,
+    "reached": 14,
+    "unreached": [
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 66,
+        "column": 5,
+        "condition": "except (TypeError, ValueError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 74,
+        "column": 5,
+        "condition": "except (TypeError, ValueError, AttributeError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 81,
+        "column": 5,
+        "condition": "except (TypeError, ValueError, AttributeError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 88,
+        "column": 5,
+        "condition": "except (TypeError, ValueError, AttributeError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 116,
+        "column": 5,
+        "condition": "except (TypeError, ValueError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 142,
+        "column": 9,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 153,
+        "column": 9,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 156,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 168,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 181,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 189,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 196,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 222,
+        "column": 13,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 224,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 243,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 256,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 94,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 101,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 132,
+        "column": 67,
+        "condition": "int(parts[3], 16) & 0x2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 132,
+        "column": 20,
+        "condition": "len(parts) >= 8",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 132,
+        "column": 40,
+        "condition": "parts[1] == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 136,
+        "column": 16,
+        "condition": "iface",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 141,
+        "column": 28,
+        "condition": "_os.path.isdir(f\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 150,
+        "column": 24,
+        "condition": "len(cells) >= 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 150,
+        "column": 44,
+        "condition": "cells[0] == gw_ip",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 150,
+        "column": 66,
+        "condition": "len(cells[3]) == 17",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 162,
+        "column": 12,
+        "condition": "dest_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 166,
+        "column": 12,
+        "condition": "norm.startswith((\"/run/media/\", \"/media/\", \"/mnt/\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 175,
+        "column": 32,
+        "condition": "read_bool(settings, \"enable_stealth_proxy\", False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 175,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 177,
+        "column": 8,
+        "condition": "read_bool(settings, \"stealth_rotation_enabled\", False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 180,
+        "column": 20,
+        "condition": "settings.value(\"stealth_proxy_mode\", \"warp\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 183,
+        "column": 8,
+        "condition": "mode == \"wireguard\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 185,
+        "column": 24,
+        "condition": "settings.value(\"stealth_active_wg_profile\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 186,
+        "column": 20,
+        "condition": "prof",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 187,
+        "column": 31,
+        "condition": "settings.value(\"stealth_proxy_wg_path\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 188,
+        "column": 53,
+        "condition": "wg_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 192,
+        "column": 8,
+        "condition": "mode == \"custom\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 194,
+        "column": 23,
+        "condition": "settings.value(\"stealth_proxy_custom_url\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 195,
+        "column": 20,
+        "condition": "raw.split(\"://\")[-1].split(\"/\")[0].replace(\":\", \"_\")[:24]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 208,
+        "column": 56,
+        "condition": "settings is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 216,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 239,
+        "column": 52,
+        "condition": "settings is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 240,
+        "column": 35,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 241,
+        "column": 41,
+        "condition": "data.get(\"stats\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 250,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 262,
+        "column": 12,
+        "condition": "entry",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 262,
+        "column": 21,
+        "condition": "entry.get(\"count\", 0) <= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 269,
+        "column": 59,
+        "condition": "e.get(\"count\", 0) > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 270,
+        "column": 12,
+        "condition": "scored",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 275,
+        "column": 38,
+        "condition": "sc >= top * 0.97",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 294,
+        "column": 12,
+        "condition": "is_auto_enabled(settings, auto_key)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 298,
+        "column": 8,
+        "condition": "cap >= MIN_CONCURRENCY",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 305,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 308,
+        "column": 12,
+        "condition": "table[\"stats\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 325,
+        "column": 8,
+        "condition": "float(speed_bps) <= SPEED_EPS_BPS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 327,
+        "column": 12,
+        "condition": "errors > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 329,
+        "column": 16,
+        "condition": "en",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 337,
+        "column": 25,
+        "condition": "e[\"count\"] == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 338,
+        "column": 8,
+        "condition": "errors > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 342,
+        "column": 8,
+        "condition": "errors >= 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 344,
+        "column": 8,
+        "condition": "errors >= 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 353,
+        "column": 18,
+        "condition": "table[\"samples\"] % REPROBE_EVERY == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 357,
+        "column": 12,
+        "condition": "en is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 359,
+        "column": 16,
+        "condition": "is_reprobe",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 359,
+        "column": 32,
+        "condition": "(reprobe_cycle % 2 == 0) == prefer_on_even",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 359,
+        "column": 33,
+        "condition": "reprobe_cycle % 2 == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 362,
+        "column": 8,
+        "condition": "used_n == best",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 363,
+        "column": 29,
+        "condition": "_untested_or_stale(up, True)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 363,
+        "column": 12,
+        "condition": "used_n != up",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 365,
+        "column": 31,
+        "condition": "_untested_or_stale(down, False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 365,
+        "column": 12,
+        "condition": "used_n != down",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 367,
+        "column": 8,
+        "condition": "used_n > best",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 367,
+        "column": 26,
+        "condition": "_score(e) < best_score * CLEARLY_BETTER",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 369,
+        "column": 24,
+        "condition": "down != best",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 369,
+        "column": 41,
+        "condition": "down not in stats",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 370,
+        "column": 8,
+        "condition": "used_n < best",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 370,
+        "column": 26,
+        "condition": "_score(e) < best_score * CLEARLY_BETTER",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 378,
+        "column": 66,
+        "condition": "settings is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 379,
+        "column": 43,
+        "condition": "settings is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/auto_tune.py",
+        "line": 381,
+        "column": 8,
+        "condition": "settings is not None",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1309,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/auto-tune-rs"
+    ],
+    "cwd": "../.."
+  }
+}

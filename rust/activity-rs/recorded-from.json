@@ -1,0 +1,126 @@
+{
+  "unit": "src/utils/activity.py",
+  "files": 1,
+  "fingerprint": "876239726641c399",
+  "file_sha256": {
+    "src/utils/activity.py": "1125201077a8adf335f545983f889740d0cf692dd0f3e853f3e2b51bbcb42cc7"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 211,
+  "cases_hash": "e62fdf08ff4617ae",
+  "coverage": {
+    "lines": 59,
+    "reached": 28,
+    "files": [
+      {
+        "file": "src/utils/activity.py",
+        "lines": 59,
+        "reached": 28,
+        "missed": "60, 81, 87, 89-92, 107-108, 133-135, 137-139, 141-147, 149, 151-156, 158-159"
+      }
+    ]
+  },
+  "generated": 211,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 15,
+    "reached": 2,
+    "unreached": [
+      {
+        "file": "src/utils/activity.py",
+        "line": 47,
+        "column": 16,
+        "condition": "name == p",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/activity.py",
+        "line": 47,
+        "column": 29,
+        "condition": "name.startswith(p + \".\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/activity.py",
+        "line": 143,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/activity.py",
+        "line": 81,
+        "column": 8,
+        "condition": "visible is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/activity.py",
+        "line": 87,
+        "column": 19,
+        "condition": "level >= logging.INFO",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/activity.py",
+        "line": 139,
+        "column": 33,
+        "condition": "parts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/activity.py",
+        "line": 152,
+        "column": 8,
+        "condition": "skipped_message",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/activity.py",
+        "line": 152,
+        "column": 28,
+        "condition": "extra.get(\"result\") == skipped_message",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/activity-rs"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,31 @@
+{"fn": "format_bytes", "args": [100], "ok": "100 B", "post": true}
+{"fn": "format_bytes", "args": [-2147483648], "ok": "-2147483648 B", "post": true}
+{"fn": "format_bytes", "args": [1], "ok": "1 B", "post": true}
+{"fn": "format_bytes", "args": [9223372036854775807], "ok": "8388608.00 TB", "post": true}
+{"fn": "format_bytes", "args": [-1], "ok": "-1 B", "post": true}
+{"fn": "format_bytes", "args": [42], "ok": "42 B", "post": true}
+{"fn": "format_bytes", "args": [-100], "ok": "-100 B", "post": true}
+{"fn": "format_bytes", "args": [0], "ok": "0 B", "post": true}
+{"fn": "format_bytes", "args": [255], "ok": "255 B", "post": true}
+{"fn": "format_bytes", "args": [2147483647], "ok": "2.00 GB", "post": true}
+{"fn": "format_bytes", "args": [7], "ok": "7 B", "post": true}
+{"fn": "format_bytes", "args": [2], "ok": "2 B", "post": true}
+{"fn": "format_bytes", "args": [-7], "ok": "-7 B", "post": true}
+{"fn": "format_bytes", "args": [2147483648], "ok": "2.00 GB", "post": true}
+{"fn": "format_bytes", "args": [-2147483649], "ok": "-2147483649 B", "post": true}
+{"fn": "format_bytes", "args": [9007199254740993], "ok": "8192.00 TB", "post": true}
+{"fn": "format_bytes", "args": [-9223372036854775808], "ok": "-9223372036854775808 B", "post": true}
+{"fn": "format_bytes", "args": [{"$int": "9223372036854775808"}], "ok": "8388608.00 TB", "post": true}
+{"fn": "format_bytes", "args": [{"$int": "-9223372036854775809"}], "ok": "-9223372036854775808 B", "post": true}
+{"fn": "format_bytes", "args": [{"$int": "18446744073709551616"}], "ok": "16777216.00 TB", "post": true}
+{"fn": "format_bytes", "args": [1024], "ok": "1.0 KB", "post": true,"from":{"source":"boundary"}}
+{"fn": "format_bytes", "args": [1025], "ok": "1.0 KB", "post": true,"from":{"source":"boundary"}}
+{"fn": "format_bytes", "args": [1023], "ok": "1023 B", "post": true,"from":{"source":"boundary"}}
+{"fn": "format_bytes", "args": [4], "ok": "4 B", "post": true,"from":{"source":"boundary"}}
+{"fn": "format_bytes", "args": [5], "ok": "5 B", "post": true,"from":{"source":"boundary"}}
+{"fn": "format_bytes", "args": [3], "ok": "3 B", "post": true,"from":{"source":"boundary"}}
+{"fn": "format_bytes", "args": [1048576], "ok": "1.0 MB", "post": true,"from":{"source":"search"}}
+{"fn": "format_bytes", "args": [1048577], "ok": "1.0 MB", "post": true,"from":{"source":"search"}}
+{"fn": "format_bytes", "args": [1048575], "ok": "1024.0 KB", "post": true,"from":{"source":"search"}}
+{"fn": "format_bytes", "args": [2147483646], "ok": "2.00 GB", "post": true,"from":{"source":"search"}}
+{"fn": "format_bytes", "args": [1073741823], "ok": "1024.0 MB", "post": true,"from":{"source":"search"}}

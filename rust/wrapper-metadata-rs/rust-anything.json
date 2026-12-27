@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/wrapper_metadata.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "wrapper-metadata-rs",
+  "exports": [
+    {
+      "name": "load_selected_dlcs",
+      "file": "src/utils/wrapper_metadata.py",
+      "line": 43,
+      "params": [
+        {
+          "name": "game_directory",
+          "ts_type": "string | pypath",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "persist_selected_dlcs",
+      "file": "src/utils/wrapper_metadata.py",
+      "line": 16,
+      "reason": "writes the wrapper metadata JSON file to disk"
+    }
+  ]
+}

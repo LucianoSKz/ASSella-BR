@@ -1,0 +1,48 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/desktop_shortcuts.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "desktop-shortcuts-rs",
+  "exports": [
+    {
+      "name": "supported",
+      "file": "src/utils/desktop_shortcuts.py",
+      "line": 28,
+      "params": [],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "find_shortcut",
+      "file": "src/utils/desktop_shortcuts.py",
+      "line": 48,
+      "reason": "calls `_applications_dir`, which reads the environment (`pathlib.Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "has_shortcut",
+      "file": "src/utils/desktop_shortcuts.py",
+      "line": 66,
+      "reason": "calls `find_shortcut`, which calls `_applications_dir`, which reads the environment (`pathlib.Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "create_shortcut",
+      "file": "src/utils/desktop_shortcuts.py",
+      "line": 127,
+      "reason": "calls `_install_icons`, which calls `_icon_base`, which reads the environment (`pathlib.Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "remove_shortcut",
+      "file": "src/utils/desktop_shortcuts.py",
+      "line": 172,
+      "reason": "calls `_refresh_menus`, which reads the environment (`shutil.which`): the recording would hold this machine's value"
+    }
+  ]
+}

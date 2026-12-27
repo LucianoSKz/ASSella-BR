@@ -1,0 +1,296 @@
+{
+  "unit": "src/utils/assella_pending.py",
+  "files": 1,
+  "fingerprint": "97712aaed42f1e46",
+  "file_sha256": {
+    "src/utils/assella_pending.py": "a3594f85bab91f35f2c69ec5df7d1a7949cb33195b460ddf73e19d4a96ab1e0e"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 140,
+  "cases_hash": "777d7caebabdab62",
+  "coverage": {
+    "lines": 173,
+    "reached": 66,
+    "files": [
+      {
+        "file": "src/utils/assella_pending.py",
+        "lines": 173,
+        "reached": 66,
+        "missed": "105-108, 110-113, 115, 117-122, 124-129, 131, 133-135, 137-138, 140-151, 153, 156-158, 160, 162-178, 181, 186-188, 191-195, 198-199, 201-210, 212-227, 230-231, 233-235, 238-240, 242"
+      }
+    ]
+  },
+  "generated": 140,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 87,
+    "reached": 28,
+    "unreached": [
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 120,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 194,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 209,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 225,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 239,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 110,
+        "column": 8,
+        "condition": "cfg_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 112,
+        "column": 47,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 112,
+        "column": 12,
+        "condition": "hasattr(cfg_path, \"exists\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 115,
+        "column": 62,
+        "condition": "str(a).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 117,
+        "column": 8,
+        "condition": "plugin_lib is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 119,
+        "column": 26,
+        "condition": "get_all_plugin_games(active_only=True)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 128,
+        "column": 12,
+        "condition": "isinstance(record, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 129,
+        "column": 24,
+        "condition": "record.get(\"dlc_appids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 134,
+        "column": 12,
+        "condition": "appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 141,
+        "column": 12,
+        "condition": "appid in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 141,
+        "column": 29,
+        "condition": "appid in installed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 141,
+        "column": 51,
+        "condition": "appid in plugin_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 143,
+        "column": 12,
+        "condition": "appid in plugin_dlc_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 143,
+        "column": 42,
+        "condition": "appid in dlc_data_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 145,
+        "column": 12,
+        "condition": "\"[hidden]\" in (comments.get(appid) or \"\").lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 145,
+        "column": 24,
+        "condition": "comments.get(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 147,
+        "column": 12,
+        "condition": "dlc_only_cache is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 148,
+        "column": 16,
+        "condition": "dlc_only_cache.get(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 150,
+        "column": 14,
+        "condition": "is_dlc_only_mode(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 158,
+        "column": 64,
+        "condition": "c",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 186,
+        "column": 17,
+        "condition": "game.get(\"appid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 187,
+        "column": 12,
+        "condition": "appid.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 202,
+        "column": 8,
+        "condition": "cfg_p.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 205,
+        "column": 16,
+        "condition": "sls_dlcs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 207,
+        "column": 24,
+        "condition": "str(d_id).strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 235,
+        "column": 16,
+        "condition": "k.endswith(f\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assella_pending.py",
+        "line": 235,
+        "column": 44,
+        "condition": "k.split(\"/\", 1)[0] in ( \"dlc_only_mode\", \"pin_build\", \"insta...",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 73,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/assella-pending-rs",
+      "--inputs",
+      "/tmp/opencode/assella-pending-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

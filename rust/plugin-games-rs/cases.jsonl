@@ -1,0 +1,1192 @@
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿bom", "a..b", "M", "a..b"], "ok": "﻿bom - M (a..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["src/a/b.tstrailing.", "a..b", "a..b", "hello world"], "ok": "src/a/b.tstrailing. - a..b (hello world)", "post": true}
+{"fn": "build_depot_comment", "args": ["{name} has {count} items", "./x/**/*.json", "hello world", "İstanbul"], "ok": "{name} has {count} items - hello world (İstanbul)", "post": true}
+{"fn": "build_depot_comment", "args": ["tab\tseparated", "C/A/B", "src/a/b.ts", "éabc"], "ok": "tab\tseparated - src/a/b.ts (éabc)", "post": true}
+{"fn": "build_depot_comment", "args": ["{name} has {count} itemsa:b:c", "a😀b😀cline1\nline2", "a.b.c", "Hello World"], "ok": "{name} has {count} itemsa:b:c - a.b.c (Hello World)", "post": true}
+{"fn": "build_depot_comment", "args": ["ab", "ab", "emoji 👍🏽 mix", "ünïcödé"], "ok": "ab - emoji 👍🏽 mix (ünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": ["trailing.", "a.b.ca😀b😀c", "s:k", "ns:key.path"], "ok": "trailing. - s:k (ns:key.path)", "post": true}
+{"fn": "build_depot_comment", "args": ["Hello World", "abc", "emoji 👍🏽 mix", "{name} has {count} items"], "ok": "Hello World - emoji 👍🏽 mix ({name} has {count} items)", "post": true}
+{"fn": "build_depot_comment", "args": ["", "line1\nline2", "trailing.", "é"], "ok": " - trailing. (é)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキスト", "a..b", "a..", "  padded  emoji 👍🏽 mix"], "ok": "日本語のテキスト - a.. (  padded  emoji 👍🏽 mix)", "post": true}
+{"fn": "build_depot_comment", "args": ["a:b:cHELLO", "{name} has {count} items", "a😀b😀c", "L"], "ok": "a:b:cHELLO - a😀b😀c (L)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "e", "a", "a.leading"], "ok": "./x/**/*.json - a (a.leading)", "post": true}
+{"fn": "build_depot_comment", "args": ["straße", "日本語のテキスト{name} has {count} items", "😀Hello World", "aba..b"], "ok": "straße - 😀Hello World (aba..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["  padded  ", "ΣΊΣΥΦΟΣ", "a.b.c", "key_name-1"], "ok": "  padded   - a.b.c (key_name-1)", "post": true}
+{"fn": "build_depot_comment", "args": ["a:", "a.b.c", "line1\nline2", "aHello World"], "ok": "a: - line1\nline2 (aHello World)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello", "a..b", "a.b.c", "ello"], "ok": "hello - a.b.c (ello)", "post": true}
+{"fn": "build_depot_comment", "args": ["a:b:c", "a:b:c", "é", "abcΣΊΣΥΦΟΣ"], "ok": "a:b:c - é (abcΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿bom", "HELLO", "é", ":"], "ok": "﻿bom - é (:)", "post": true}
+{"fn": "build_depot_comment", "args": ["src/a/b.ts", "src/a/b.tsİstanbul", "a.b.c", "straße"], "ok": "src/a/b.ts - a.b.c (straße)", "post": true}
+{"fn": "build_depot_comment", "args": ["{name} has {count} items", "😀", "a😀b😀c", "ünïcödé"], "ok": "{name} has {count} items - a😀b😀c (ünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": ["İstanbulabc", "./x/**/*.jsonhello", "o", "line1\nline2tab\tseparated"], "ok": "İstanbulabc - o (line1\nline2tab\tseparated)", "post": true}
+{"fn": "build_depot_comment", "args": ["Hello World", "Hello Worldabc", "H", "😀"], "ok": "Hello World - H (😀)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello", "  padded  ab", "a😀b😀c", "a﻿bom"], "ok": "hello - a😀b😀c (a﻿bom)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキスト", "emoji 👍🏽 mix", "src/a/b.ts", "a:b:c"], "ok": "日本語のテキスト - src/a/b.ts (a:b:c)", "post": true}
+{"fn": "build_depot_comment", "args": ["key_name-1", "hello world", "EY", "ns:key.path"], "ok": "key_name-1 - EY (ns:key.path)", "post": true}
+{"fn": "build_depot_comment", "args": [":", "h", "ns:key.path", "HELLO"], "ok": ": - ns:key.path (HELLO)", "post": true}
+{"fn": "build_depot_comment", "args": ["ΣΊΣΥΦΟΣ", "ab", ":", "a..b"], "ok": "ΣΊΣΥΦΟΣ - : (a..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["a.b.c", "日本語のテキスト", "é", "ΣΊΣΥΦΟΣ"], "ok": "a.b.c - é (ΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_depot_comment", "args": [":", "./x/**/*.jsonΣΊΣΥΦΟΣ", "ab", "./x/**/*.jsona😀b😀c"], "ok": ": - ab (./x/**/*.jsona😀b😀c)", "post": true}
+{"fn": "build_depot_comment", "args": ["straßeabc", "a..b", "a", "./x/**/*.json"], "ok": "straßeabc - a (./x/**/*.json)", "post": true}
+{"fn": "build_depot_comment", "args": ["ns:key.path", ".leadinga:b:c", "﻿bom", "😀"], "ok": "ns:key.path - ﻿bom (😀)", "post": true}
+{"fn": "build_depot_comment", "args": ["straße", "a", "a", "a"], "ok": "straße - a (a)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello", "Hello World", "straße", "日本語のテキスト"], "ok": "hello - straße (日本語のテキスト)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2", "./x/**/*.json", "ns:key.path", "a.b.c"], "ok": "line1\nline2 - ns:key.path (a.b.c)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.jsonsrc/a/b.ts", "src/a/b.ts", "ab", "A"], "ok": "./x/**/*.jsonsrc/a/b.ts - ab (A)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "src/a/b.ts", "ünïcödésrc/a/b.ts", "c/a"], "ok": "./x/**/*.json - ünïcödésrc/a/b.ts (c/a)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello world", "key_name-1", "﻿bom", "m"], "ok": "hello world - ﻿bom (m)", "post": true}
+{"fn": "build_depot_comment", "args": ["a", "A", "HELLO", "日本語のテキストkey_name-1"], "ok": "a - HELLO (日本語のテキストkey_name-1)", "post": true}
+{"fn": "build_depot_comment", "args": ["key_name-1Hello World", "./x/**/*.json", "line1\nline2", "line1\nline2"], "ok": "key_name-1Hello World - line1\nline2 (line1\nline2)", "post": true}
+{"fn": "build_depot_comment", "args": ["key_name-1", "a:b:c", "key_name-1", "ünïcödé"], "ok": "key_name-1 - key_name-1 (ünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": ["trailing.Hello World", "HELLO", "trailing.", "日本語のテキストab"], "ok": "trailing.Hello World - trailing. (日本語のテキストab)", "post": true}
+{"fn": "build_depot_comment", "args": ["😀.leading", ":", "a.b.c", "a..b"], "ok": "😀.leading - a.b.c (a..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["İstanbul", "a:b:c", "trailing.", "é"], "ok": "İstanbul - trailing. (é)", "post": true}
+{"fn": "build_depot_comment", "args": ["ΣΥΦ", "line1\nline2", "Hello World", "ΣΊΣΥΦΟΣ"], "ok": "ΣΥΦ - Hello World (ΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿bom", "ünïcödé", "tab\tseparated", "a..b"], "ok": "﻿bom - tab\tseparated (a..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["HELLO", "abHELLO", "  padded  ", ""], "ok": "HELLO -   padded   ()", "post": true}
+{"fn": "build_depot_comment", "args": [":", "abc", "日本語のテキスト", "helloline1\nline2"], "ok": ": - 日本語のテキスト (helloline1\nline2)", "post": true}
+{"fn": "build_depot_comment", "args": ["😀a.b.c", "", "a.b.cabc", "trailing."], "ok": "😀a.b.c - a.b.cabc (trailing.)", "post": true}
+{"fn": "build_depot_comment", "args": ["a", "Hello World", "Hello Worldünïcödé", "日本語のテキスト"], "ok": "a - Hello Worldünïcödé (日本語のテキスト)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello world", "  padded  tab\tseparated", "abünïcödé", "İstanbul"], "ok": "hello world - abünïcödé (İstanbul)", "post": true}
+{"fn": "build_depot_comment", "args": ["emoji 👍🏽 mix", "./x/**/*.jsontab\tseparated", "Hello World", "src/a/b.ts"], "ok": "emoji 👍🏽 mix - Hello World (src/a/b.ts)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello﻿bom", "hello world", "hello w", "hello world"], "ok": "hello﻿bom - hello w (hello world)", "post": true}
+{"fn": "build_depot_comment", "args": ["ns:key.path", "é./x/**/*.json", "K", "tab\tseparatedΣΊΣΥΦΟΣ"], "ok": "ns:key.path - K (tab\tseparatedΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_depot_comment", "args": ["Φ", "ΣΊΣΥΦΟΣ", "src/a/b.tsa:b:c", ""], "ok": "Φ - src/a/b.tsa:b:c ()", "post": true}
+{"fn": "build_depot_comment", "args": ["😀", "src/a/b.ts", "キス", "日本語のテキスト"], "ok": "😀 - キス (日本語のテキスト)", "post": true}
+{"fn": "build_depot_comment", "args": ["straße", "日本語のテキスト", "ab", "HELLO"], "ok": "straße - ab (HELLO)", "post": true}
+{"fn": "build_depot_comment", "args": ["y", "key_name-1", "ünïcödé", "ΣΊΣΥΦΟΣ"], "ok": "y - ünïcödé (ΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_depot_comment", "args": ["a", "a", "abc", "ünïcödéé"], "ok": "a - abc (ünïcödéé)", "post": true}
+{"fn": "build_depot_comment", "args": ["a..b", "ab", "a", "😀"], "ok": "a..b - a (😀)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello  padded  ", "a:b:c", ".leading", "ab"], "ok": "hello  padded   - .leading (ab)", "post": true}
+{"fn": "build_depot_comment", "args": ["ab", "﻿bom", "ab", "a:b:c"], "ok": "ab - ab (a:b:c)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "abc", "  padded  ", "HELLO"], "ok": "./x/**/*.json -   padded   (HELLO)", "post": true}
+{"fn": "build_depot_comment", "args": ["ab", "HELLOHello World", "line1\nline2", "ld"], "ok": "ab - line1\nline2 (ld)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2", "İstanbul", "", "abc"], "ok": "line1\nline2 (abc)", "post": true}
+{"fn": "build_depot_comment", "args": ["İstanbulline1\nline2", "a.b.c", "ADDED ", "  padded  "], "ok": "İstanbulline1\nline2 - ADDED  (  padded  )", "post": true}
+{"fn": "build_depot_comment", "args": ["hello", "Hello World", "abc", ""], "ok": "hello - abc ()", "post": true}
+{"fn": "build_depot_comment", "args": ["HELLO.leading", ".leadin", "﻿bomİstanbul", "ünïcödé"], "ok": "HELLO.leading - ﻿bomİstanbul (ünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2", "  padded  ", "ΣΊΣΥΦΟΣ", "😀"], "ok": "line1\nline2 - ΣΊΣΥΦΟΣ (😀)", "post": true}
+{"fn": "build_depot_comment", "args": [".leading", "{name} has {count} items", "KEY_NA", "key_name-1"], "ok": ".leading - KEY_NA (key_name-1)", "post": true}
+{"fn": "build_depot_comment", "args": ["a😀b😀c", "a:b:c", "hello world.leading", "a:"], "ok": "a😀b😀c - hello world.leading (a:)", "post": true}
+{"fn": "build_depot_comment", "args": ["a", "{name} has {count} items", "key_name-1", "a"], "ok": "a - key_name-1 (a)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.jsona:b:c", "straße", "lo world", "hello world"], "ok": "./x/**/*.jsona:b:c - lo world (hello world)", "post": true}
+{"fn": "build_depot_comment", "args": ["abc", ".leading", "a", "😀"], "ok": "abc - a (😀)", "post": true}
+{"fn": "build_depot_comment", "args": ["a.b.c", "a😀b😀c", "ns:key.pathstraße", "a"], "ok": "a.b.c - ns:key.pathstraße (a)", "post": true}
+{"fn": "build_depot_comment", "args": ["a..b", "straßea😀b😀c", "abc", "./x/**/*.json"], "ok": "a..b - abc (./x/**/*.json)", "post": true}
+{"fn": "build_depot_comment", "args": ["😀", "hello world", "HELLO", "{name} has {count} items"], "ok": "😀 - HELLO ({name} has {count} items)", "post": true}
+{"fn": "build_depot_comment", "args": ["emoji 👍🏽 mix", "i", "a😀b😀c", "hello"], "ok": "emoji 👍🏽 mix - a😀b😀c (hello)", "post": true}
+{"fn": "build_depot_comment", "args": ["İstanbul", "  padded  ", "ünïcödé", "straße"], "ok": "İstanbul - ünïcödé (straße)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2", "-1", "ünïcödé", "key_name-1"], "ok": "line1\nline2 - ünïcödé (key_name-1)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキスト", "bc", "abc", "日本語のテキスト"], "ok": "日本語のテキスト - abc (日本語のテキスト)", "post": true}
+{"fn": "build_depot_comment", "args": ["a..b", "key_name-1", "straße", "ΣΊΣΥΦΟΣ"], "ok": "a..b - straße (ΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_depot_comment", "args": ["", "HELLO{name} has {count} items", "é", "ame} h"], "ok": " - é (ame} h)", "post": true}
+{"fn": "build_depot_comment", "args": ["öd", "ünïcödé", "src/a/b.ts", "İstanbul"], "ok": "öd - src/a/b.ts (İstanbul)", "post": true}
+{"fn": "build_depot_comment", "args": ["src/a/b.ts", "é", "tab\tseparateda:b:c", ":"], "ok": "src/a/b.ts - tab\tseparateda:b:c (:)", "post": true}
+{"fn": "build_depot_comment", "args": ["a.b.c", ":", "ns:key.pathstraße", "./x/**/*.json"], "ok": "a.b.c - ns:key.pathstraße (./x/**/*.json)", "post": true}
+{"fn": "build_depot_comment", "args": ["abcline1\nline2", "a😀b😀c", "ΣΊΣΥΦΟΣ", "ns:key.path"], "ok": "abcline1\nline2 - ΣΊΣΥΦΟΣ (ns:key.path)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "HELLO", "straße", "a"], "ok": "./x/**/*.json - straße (a)", "post": true}
+{"fn": "build_depot_comment", "args": ["Hello World", "ΣΊΣΥΦΟΣ", "ünïcödé", "a.b.c"], "ok": "Hello World - ünïcödé (a.b.c)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキスト", "a😀b😀c", "trailing.hello world", "  padded  "], "ok": "日本語のテキスト - trailing.hello world (  padded  )", "post": true}
+{"fn": "build_depot_comment", "args": [".leading", "a..ba", "tab\tseparated", "B\tSEPARA"], "ok": ".leading - tab\tseparated (B\tSEPARA)", "post": true}
+{"fn": "build_depot_comment", "args": ["İstanbulΣΊΣΥΦΟΣ", "a😀b😀ca..b", "tab\tseparateda:b:c", "a😀b😀c"], "ok": "İstanbulΣΊΣΥΦΟΣ - tab\tseparateda:b:c (a😀b😀c)", "post": true}
+{"fn": "build_depot_comment", "args": ["ld", "a.b.c", "ab", "Hello World"], "ok": "ld - ab (Hello World)", "post": true}
+{"fn": "build_depot_comment", "args": [".leading", "a.b.cünïcödé", "ab", "{name} has {count} items"], "ok": ".leading - ab ({name} has {count} items)", "post": true}
+{"fn": "build_depot_comment", "args": ["Hello Worldstraße", "  padded  ", "a.b.c./x/**/*.json", "日本語のテキスト"], "ok": "Hello Worldstraße - a.b.c./x/**/*.json (日本語のテキスト)", "post": true}
+{"fn": "build_depot_comment", "args": ["a:b:c{name} has {count} items", "😀", ":", "a😀b😀c"], "ok": "a:b:c{name} has {count} items - : (a😀b😀c)", "post": true}
+{"fn": "build_depot_comment", "args": ["İstanbul{name} has {count} items", "é", "L", "HELLO"], "ok": "İstanbul{name} has {count} items - L (HELLO)", "post": true}
+{"fn": "build_depot_comment", "args": ["trailing.straße", "ünïcödé", "a:b:c", "é"], "ok": "trailing.straße - a:b:c (é)", "post": true}
+{"fn": "build_depot_comment", "args": ["tab\tseparated", "hello world", "  padded  ", "日本語のテキスト"], "ok": "tab\tseparated -   padded   (日本語のテキスト)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello world", "d", "éabc", "emoji 👍🏽 mixé"], "ok": "hello world - éabc (emoji 👍🏽 mixé)", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿bom", "helloa😀b😀c", "{name} has {count} items", "a:b:c./x/**/*.json"], "ok": "﻿bom - {name} has {count} items (a:b:c./x/**/*.json)", "post": true}
+{"fn": "build_depot_comment", "args": ["é", "İstanbul{name} has {count} items", "a", "a😀b😀c"], "ok": "é - a (a😀b😀c)", "post": true}
+{"fn": "build_depot_comment", "args": ["😀", "a..ba", "key_name-1  padded  ", "src/a/b.ts"], "ok": "😀 - key_name-1  padded   (src/a/b.ts)", "post": true}
+{"fn": "build_depot_comment", "args": ["a..b", "tab\tseparated", "﻿bom", "a:b:c"], "ok": "a..b - ﻿bom (a:b:c)", "post": true}
+{"fn": "build_depot_comment", "args": ["key_name-1", "日本語のテキスト", "é", "emoji 👍🏽 mix"], "ok": "key_name-1 - é (emoji 👍🏽 mix)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2", "HELLO", "a..b", "é"], "ok": "line1\nline2 - a..b (é)", "post": true}
+{"fn": "build_depot_comment", "args": ["", ":", "a..b", "src/a/b.ts"], "ok": " - a..b (src/a/b.ts)", "post": true}
+{"fn": "build_depot_comment", "args": ["ey", "a.b.c", "line1\nline2", "key_name-1"], "ok": "ey - line1\nline2 (key_name-1)", "post": true}
+{"fn": "build_depot_comment", "args": ["tab\tseparated", "ΣΊΣΥΦΟΣhello world", "a.b.c", "a.b.ctrailing."], "ok": "tab\tseparated - a.b.c (a.b.ctrailing.)", "post": true}
+{"fn": "build_depot_comment", "args": ["tab\tseparated😀", "abc", "é.leading", "ünïcödéHello World"], "ok": "tab\tseparated😀 - é.leading (ünïcödéHello World)", "post": true}
+{"fn": "build_depot_comment", "args": ["ünïcödé", "./x/**/*.jsontrailing.", "tab\tseparated", "\tSE"], "ok": "ünïcödé - tab\tseparated (\tSE)", "post": true}
+{"fn": "build_depot_comment", "args": ["a", "é.leading", "hello", ".LEAD"], "ok": "a - hello (.LEAD)", "post": true}
+{"fn": "build_depot_comment", "args": ["ünïcödé", "é", "", "e"], "ok": "ünïcödé (e)", "post": true}
+{"fn": "build_depot_comment", "args": ["é", "Hello World", ".leading", "hello world"], "ok": "é - .leading (hello world)", "post": true}
+{"fn": "build_depot_comment", "args": ["d", "{name} has {count} items", "  padded  ", "ünïcödé"], "ok": "d -   padded   (ünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": ["abc", "é", "ns:key.path", "  padded  "], "ok": "abc - ns:key.path (  padded  )", "post": true}
+{"fn": "build_depot_comment", "args": ["a.b.c", "hello world", "ünïcödé", "key_name-1"], "ok": "a.b.c - ünïcödé (key_name-1)", "post": true}
+{"fn": "build_depot_comment", "args": ["ünïcödé", "﻿bom", "a..b", "a..b"], "ok": "ünïcödé - a..b (a..b)", "post": true}
+{"fn": "build_depot_comment", "args": [":", "abemoji 👍🏽 mix", "a.b.c", "é😀"], "ok": ": - a.b.c (é😀)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキスト", "hello", "trailing.é", "hello worldHELLO"], "ok": "日本語のテキスト - trailing.é (hello worldHELLO)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2ab", "trailing.", "./x/**/*.json", ":a..b"], "ok": "line1\nline2ab - ./x/**/*.json (:a..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["abc", "line1\nline2", "emoji 👍🏽 mix", "emoji 👍"], "ok": "abc - emoji 👍🏽 mix (emoji 👍)", "post": true}
+{"fn": "build_depot_comment", "args": ["ab./x/**/*.json", "ab", "emoji 👍🏽 mix  padded  ", "日本語のテキストa"], "ok": "ab./x/**/*.json - emoji 👍🏽 mix  padded   (日本語のテキストa)", "post": true}
+{"fn": "build_depot_comment", "args": ["😀", "abcİstanbul", "anbul", "ünïcödésrc/a/b.ts"], "ok": "😀 - anbul (ünïcödésrc/a/b.ts)", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿bom", "ΣΊΣΥΦΟΣ", "aünïcödé", "hello"], "ok": "﻿bom - aünïcödé (hello)", "post": true}
+{"fn": "build_depot_comment", "args": ["asrc/a/b.ts", "trailing.", "😀", "trailing."], "ok": "asrc/a/b.ts - 😀 (trailing.)", "post": true}
+{"fn": "build_depot_comment", "args": ["a.b.c", ".leading", "﻿bom", "E"], "ok": "a.b.c - ﻿bom (E)", "post": true}
+{"fn": "build_depot_comment", "args": ["tab\tseparatedline1\nline2", "a", "﻿bom", "﻿bo"], "ok": "tab\tseparatedline1\nline2 - ﻿bom (﻿bo)", "post": true}
+{"fn": "build_depot_comment", "args": ["Hello World", "./x/**/*.json", "ünïcödé", ""], "ok": "Hello World - ünïcödé ()", "post": true}
+{"fn": "build_depot_comment", "args": [":", "{name} has {count} items", ":", "﻿bom"], "ok": ": - : (﻿bom)", "post": true}
+{"fn": "build_depot_comment", "args": ["ab", "./x/**/*.jsona.b.c", "HELLO", "ünïcödé"], "ok": "ab - HELLO (ünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿boma", "a..b", "a..b./x/**/*.json", ".leading"], "ok": "﻿boma - a..b./x/**/*.json (.leading)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "HELLO", "LL", "./x/**/*.json"], "ok": "./x/**/*.json - LL (./x/**/*.json)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキストtab\tseparated", "hello world", "./x/**/*.json", "straße"], "ok": "日本語のテキストtab\tseparated - ./x/**/*.json (straße)", "post": true}
+{"fn": "build_depot_comment", "args": ["aabc", "tab\tseparated", "straßestraße", "a..b"], "ok": "aabc - straßestraße (a..b)", "post": true}
+{"fn": "build_depot_comment", "args": [".leadingΣΊΣΥΦΟΣ", "é", "line1\nline2", "hello"], "ok": ".leadingΣΊΣΥΦΟΣ - line1\nline2 (hello)", "post": true}
+{"fn": "build_depot_comment", "args": ["trailing.﻿bom", "line1\nline2", "a.b.c", "a"], "ok": "trailing.﻿bom - a.b.c (a)", "post": true}
+{"fn": "build_depot_comment", "args": ["ünïcödé", "a..b", "﻿bom", "hello"], "ok": "ünïcödé - ﻿bom (hello)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello world", "", "l", "  padded  straße"], "ok": "hello world - l (  padded  straße)", "post": true}
+{"fn": "build_depot_comment", "args": ["", "./x/**/*.json", "line1\nline2ns:key.path", "src/a/b.ts"], "ok": " - line1\nline2ns:key.path (src/a/b.ts)", "post": true}
+{"fn": "build_depot_comment", "args": ["の", "hello world", "日本語のテキスト", "ns:key.path"], "ok": "の - 日本語のテキスト (ns:key.path)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello", "a.b.c", "hello", ""], "ok": "hello - hello ()", "post": true}
+{"fn": "build_depot_comment", "args": ["  padded  ", "e", "hello", "src/a/b.ts"], "ok": "  padded   - hello (src/a/b.ts)", "post": true}
+{"fn": "build_depot_comment", "args": ["ünïcödé", "a", "hello world", "trailing."], "ok": "ünïcödé - hello world (trailing.)", "post": true}
+{"fn": "build_depot_comment", "args": ["ΣΊΣΥΦΟΣ", "a", "  padded  ", "ünïcödé"], "ok": "ΣΊΣΥΦΟΣ -   padded   (ünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": [".leading", "a", "a😀b😀c", "a😀b😀c"], "ok": ".leading - a😀b😀c (a😀b😀c)", "post": true}
+{"fn": "build_depot_comment", "args": ["abcns:key.path", "a.b.c", "  padded  ünïcödé", "İstanbul"], "ok": "abcns:key.path -   padded  ünïcödé (İstanbul)", "post": true}
+{"fn": "build_depot_comment", "args": ["tab\tseparatedtab\tseparated", "日本語のテキスト", "İstanbul", "a.b.c"], "ok": "tab\tseparatedtab\tseparated - İstanbul (a.b.c)", "post": true}
+{"fn": "build_depot_comment", "args": ["a😀b😀c", "İstanbul", "ns:key.pathsrc/a/b.ts", "日本語のテキスト"], "ok": "a😀b😀c - ns:key.pathsrc/a/b.ts (日本語のテキスト)", "post": true}
+{"fn": "build_depot_comment", "args": ["  padded  ", "b", "a:b:c", "{name} has {count} items"], "ok": "  padded   - a:b:c ({name} has {count} items)", "post": true}
+{"fn": "build_depot_comment", "args": ["Hello Worldab", "İstanbul", "abns:key.path", "hello"], "ok": "Hello Worldab - abns:key.path (hello)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2hello", "a", "İstanbulab", "{name} has {count} itemsünïcödé"], "ok": "line1\nline2hello - İstanbulab ({name} has {count} itemsünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2", "a..b", "日本語のテキスト", "ΣΊΣΥΦΟΣ./x/**/*.json"], "ok": "line1\nline2 - 日本語のテキスト (ΣΊΣΥΦΟΣ./x/**/*.json)", "post": true}
+{"fn": "build_depot_comment", "args": ["😀", "ab", "tab\tseparated", "Hello World"], "ok": "😀 - tab\tseparated (Hello World)", "post": true}
+{"fn": "build_depot_comment", "args": ["a..b", "﻿bom😀", "a😀b😀c", "HELLO"], "ok": "a..b - a😀b😀c (HELLO)", "post": true}
+{"fn": "build_depot_comment", "args": ["é", "{name} has {count} items", "emoji 👍🏽 mix", " 👍🏽 MI"], "ok": "é - emoji 👍🏽 mix ( 👍🏽 MI)", "post": true}
+{"fn": "build_depot_comment", "args": ["ns:key.path", "é日本語のテキスト", "{name} has {count} items", ":"], "ok": "ns:key.path - {name} has {count} items (:)", "post": true}
+{"fn": "build_depot_comment", "args": ["LL", "HELLO", "ΣΊΣΥΦΟΣ", "Hello World"], "ok": "LL - ΣΊΣΥΦΟΣ (Hello World)", "post": true}
+{"fn": "build_depot_comment", "args": ["src/a/b.ts", "hello world", ":", "straße"], "ok": "src/a/b.ts - : (straße)", "post": true}
+{"fn": "build_depot_comment", "args": ["straße", "ünïcödé", "hello", "./x/**/*.json"], "ok": "straße - hello (./x/**/*.json)", "post": true}
+{"fn": "build_depot_comment", "args": [".leadinga:b:c", "İstanbul", "日本語のテキスト", "ab"], "ok": ".leadinga:b:c - 日本語のテキスト (ab)", "post": true}
+{"fn": "build_depot_comment", "args": ["trailing.", "emoji 👍🏽 mix", "ΣΊΣΥΦΟΣ.leading", "ns:key.path"], "ok": "trailing. - ΣΊΣΥΦΟΣ.leading (ns:key.path)", "post": true}
+{"fn": "build_depot_comment", "args": ["{name} has {count} items", "a.b.c", ".leading", "line1\nline2"], "ok": "{name} has {count} items - .leading (line1\nline2)", "post": true}
+{"fn": "build_depot_comment", "args": ["{name} has {count} items", "key_name-1hello world", "İstanbul", "tab\tseparateda..b"], "ok": "{name} has {count} items - İstanbul (tab\tseparateda..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["src/a/b.ts", "trailing.", "ΣΊΣΥΦΟΣabc", "straßea..b"], "ok": "src/a/b.ts - ΣΊΣΥΦΟΣabc (straßea..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキストtab\tseparated", "trailing.", "tab\tseparated", "a..b"], "ok": "日本語のテキストtab\tseparated - tab\tseparated (a..b)", "post": true}
+{"fn": "build_depot_comment", "args": ["trailing.", "iling", "./x/**/*.json", "abc"], "ok": "trailing. - ./x/**/*.json (abc)", "post": true}
+{"fn": "build_depot_comment", "args": ["a", "emoji 👍🏽 mix", "emoji 👍🏽 mixa.b.c", "aba😀b😀c"], "ok": "a - emoji 👍🏽 mixa.b.c (aba😀b😀c)", "post": true}
+{"fn": "build_depot_comment", "args": ["line1\nline2", "straße", "😀src/a/b.ts", ":"], "ok": "line1\nline2 - 😀src/a/b.ts (:)", "post": true}
+{"fn": "build_depot_comment", "args": ["src/a/b.ts", "ΊΣ", "ΣΊΣΥΦΟΣ", "abc"], "ok": "src/a/b.ts - ΣΊΣΥΦΟΣ (abc)", "post": true}
+{"fn": "build_depot_comment", "args": ["a..ba.b.c", "Hello World", ".", ".leading"], "ok": "a..ba.b.c - . (.leading)", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿bomsrc/a/b.ts", "hello world", "ünïcödéstraße", "﻿bom"], "ok": "﻿bomsrc/a/b.ts - ünïcödéstraße (﻿bom)", "post": true}
+{"fn": "build_depot_comment", "args": ["ab", "emoji 👍🏽 mix", "éline1\nline2", "straße"], "ok": "ab - éline1\nline2 (straße)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello world", "./x/**/*.json", "İstanbul", "abc"], "ok": "hello world - İstanbul (abc)", "post": true}
+{"fn": "build_depot_comment", "args": ["{name} has {count} items", "trailing.", "l", "é"], "ok": "{name} has {count} items - l (é)", "post": true}
+{"fn": "build_depot_comment", "args": ["😀b😀c", "a😀b😀c", "HELLO", "ünïcödé"], "ok": "😀b😀c - HELLO (ünïcödé)", "post": true}
+{"fn": "build_depot_comment", "args": ["ab:", "key_name-1", "İstanbulline1\nline2", "hello"], "ok": "ab: - İstanbulline1\nline2 (hello)", "post": true}
+{"fn": "build_depot_comment", "args": ["ΣΊΣΥΦΟΣ", "Hello World", "ΣΊΣΥΦΟΣ", "日本語のテキスト"], "ok": "ΣΊΣΥΦΟΣ - ΣΊΣΥΦΟΣ (日本語のテキスト)", "post": true}
+{"fn": "build_depot_comment", "args": ["key_name-1", "﻿bomstraße", "line1\nline2", "ns:key.path"], "ok": "key_name-1 - line1\nline2 (ns:key.path)", "post": true}
+{"fn": "build_depot_comment", "args": ["p", "  padded  ", "trailing.ns:key.path", "emoji 👍🏽 mix"], "ok": "p - trailing.ns:key.path (emoji 👍🏽 mix)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキスト", "abc", "c", ":"], "ok": "日本語のテキスト - c (:)", "post": true}
+{"fn": "build_depot_comment", "args": ["😀", "a.b.c", ".b.c", "a😀b😀csrc/a/b.ts"], "ok": "😀 - .b.c (a😀b😀csrc/a/b.ts)", "post": true}
+{"fn": "build_depot_comment", "args": ["İstanbul", ":abc", "a", "﻿bom"], "ok": "İstanbul - a (﻿bom)", "post": true}
+{"fn": "build_depot_comment", "args": ["key_name-1", "", "src/a/b.ts", "T"], "ok": "key_name-1 - src/a/b.ts (T)", "post": true}
+{"fn": "build_depot_comment", "args": ["HELLO", "a", "ünïcödé", "emoji 👍🏽 mix"], "ok": "HELLO - ünïcödé (emoji 👍🏽 mix)", "post": true}
+{"fn": "build_depot_comment", "args": ["src/a/b.ts", "éHELLO", "日本語のテキスト", "😀"], "ok": "src/a/b.ts - 日本語のテキスト (😀)", "post": true}
+{"fn": "build_depot_comment", "args": [":", "ns:key.path", "a", "Hello World"], "ok": ": - a (Hello World)", "post": true}
+{"fn": "build_depot_comment", "args": ["abc", "emoji 👍🏽 mix", "hello", "İstanbul"], "ok": "abc - hello (İstanbul)", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿bom", "a:b:c", "tab\tseparatedab", "﻿bom"], "ok": "﻿bom - tab\tseparatedab (﻿bom)", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語のテキストhello world", "a😀b😀c", "a.b.c", "a:b:cHELLO"], "ok": "日本語のテキストhello world - a.b.c (a:b:cHELLO)", "post": true}
+{"fn": "build_depot_comment", "args": ["key_name-1", "abctrailing.", "abc", ":"], "ok": "key_name-1 - abc (:)", "post": true}
+{"fn": "build_depot_comment", "args": ["ünïcödéns:key.path", "src/a/b.tsa😀b😀c", "emoji 👍🏽 mixa", "ns:key.pathhello world"], "ok": "ünïcödéns:key.path - emoji 👍🏽 mixa (ns:key.pathhello world)", "post": true}
+{"fn": "build_depot_comment", "args": ["", "abc", "trailing.hello world", "a😀b😀c"], "ok": " - trailing.hello world (a😀b😀c)", "post": true}
+{"fn": "build_depot_comment", "args": ["straßetrailing.", "İstanbul日本語のテキスト", "HELLO", "é"], "ok": "straßetrailing. - HELLO (é)", "post": true}
+{"fn": "build_depot_comment", "args": ["ΣΊΣΥΦΟΣ", "😀", "a😀b😀cΣΊΣΥΦΟΣ", "😀b😀cΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ - a😀b😀cΣΊΣΥΦΟΣ (😀b😀cΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_depot_comment", "args": ["a😀b😀c", ":", ":", "ab"], "ok": "a😀b😀c - : (ab)", "post": true}
+{"fn": "build_depot_comment", "args": ["hello", "src/a/b.ts", "src/a/b.ts", "key_name-1"], "ok": "hello - src/a/b.ts (key_name-1)", "post": true}
+{"fn": "build_depot_comment", "args": ["é", "a.b.c", "abc", "İstanbul"], "ok": "é - abc (İstanbul)", "post": true}
+{"fn": "build_depot_comment", "args": ["héllo wörld", "﻿bom", "HELLOé", ""], "ok": "héllo wörld - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["👍🏽 thumbs", "﻿bom", "HELLOé", ""], "ok": "👍🏽 thumbs - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["日本語", "﻿bom", "HELLOé", ""], "ok": "日本語 - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["", "﻿bom", "HELLOé", ""], "ok": " - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["é", "﻿bom", "HELLOé", ""], "ok": "é - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["İstanbul", "﻿bom", "HELLOé", ""], "ok": "İstanbul - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["straße", "﻿bom", "HELLOé", ""], "ok": "straße - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["ılık ırmak", "﻿bom", "HELLOé", ""], "ok": "ılık ırmak - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["👨‍👩‍👧 family", "﻿bom", "HELLOé", ""], "ok": "👨‍👩‍👧 family - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["a b", "﻿bom", "HELLOé", ""], "ok": "a b - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["ΣΊΣΥΦΟΣ", "﻿bom", "HELLOé", ""], "ok": "ΣΊΣΥΦΟΣ - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["a😀b", "﻿bom", "HELLOé", ""], "ok": "a😀b - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["﻿bom", "﻿bom", "HELLOé", ""], "ok": "﻿bom - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["a²b x½ y①", "﻿bom", "HELLOé", ""], "ok": "a²b x½ y① - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["aⅠb Ⅻ", "﻿bom", "HELLOé", ""], "ok": "aⅠb Ⅻ - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["a𐐀b 𝐀bc", "﻿bom", "HELLOé", ""], "ok": "a𐐀b 𝐀bc - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["कि ٣٤", "﻿bom", "HELLOé", ""], "ok": "कि ٣٤ - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["Iı İi", "﻿bom", "HELLOé", ""], "ok": "Iı İi - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["K K k", "﻿bom", "HELLOé", ""], "ok": "K K k - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["ſ s S", "﻿bom", "HELLOé", ""], "ok": "ſ s S - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["x‍y 👨‍👩‍👧", "﻿bom", "HELLOé", ""], "ok": "x‍y 👨‍👩‍👧 - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["a b c　d", "﻿bom", "HELLOé", ""], "ok": "a b c　d - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["١٢٣ ٤٥", "﻿bom", "HELLOé", ""], "ok": "١٢٣ ٤٥ - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["𝟘𝟙 ²³", "﻿bom", "HELLOé", ""], "ok": "𝟘𝟙 ²³ - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["snake_case foo-bar o'neil", "﻿bom", "HELLOé", ""], "ok": "snake_case foo-bar o'neil - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["ǅungla Ǆ", "﻿bom", "HELLOé", ""], "ok": "ǅungla Ǆ - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["one\r\ntwo threefour", "﻿bom", "HELLOé", ""], "ok": "one\r\ntwo threefour - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["café café", "﻿bom", "HELLOé", ""], "ok": "café café - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["ΣΑΣ σας ς", "﻿bom", "HELLOé", ""], "ok": "ΣΑΣ σας ς - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "héllo wörld", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "👍🏽 thumbs", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "日本語", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "é", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "İstanbul", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "straße", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ılık ırmak", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "👨‍👩‍👧 family", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "a b", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ΣΊΣΥΦΟΣ", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "a😀b", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "a²b x½ y①", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aⅠb Ⅻ", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "a𐐀b 𝐀bc", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "कि ٣٤", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "Iı İi", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "K K k", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ſ s S", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "x‍y 👨‍👩‍👧", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "a b c　d", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "١٢٣ ٤٥", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "𝟘𝟙 ²³", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "snake_case foo-bar o'neil", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ǅungla Ǆ", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "one\r\ntwo threefour", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "café café", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ΣΑΣ σας ς", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "héllo wörld", ""], "ok": "./x/**/*.json - héllo wörld ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "👍🏽 thumbs", ""], "ok": "./x/**/*.json - 👍🏽 thumbs ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "日本語", ""], "ok": "./x/**/*.json - 日本語 ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "", ""], "ok": "./x/**/*.json ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "é", ""], "ok": "./x/**/*.json - é ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "İstanbul", ""], "ok": "./x/**/*.json - İstanbul ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "straße", ""], "ok": "./x/**/*.json - straße ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "ılık ırmak", ""], "ok": "./x/**/*.json - ılık ırmak ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "👨‍👩‍👧 family", ""], "ok": "./x/**/*.json - 👨‍👩‍👧 family ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "a b", ""], "ok": "./x/**/*.json - a b ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "ΣΊΣΥΦΟΣ", ""], "ok": "./x/**/*.json - ΣΊΣΥΦΟΣ ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "a😀b", ""], "ok": "./x/**/*.json - a😀b ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "﻿bom", ""], "ok": "./x/**/*.json - ﻿bom ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "a²b x½ y①", ""], "ok": "./x/**/*.json - a²b x½ y① ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "aⅠb Ⅻ", ""], "ok": "./x/**/*.json - aⅠb Ⅻ ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "a𐐀b 𝐀bc", ""], "ok": "./x/**/*.json - a𐐀b 𝐀bc ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "कि ٣٤", ""], "ok": "./x/**/*.json - कि ٣٤ ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "Iı İi", ""], "ok": "./x/**/*.json - Iı İi ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "K K k", ""], "ok": "./x/**/*.json - K K k ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "ſ s S", ""], "ok": "./x/**/*.json - ſ s S ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "x‍y 👨‍👩‍👧", ""], "ok": "./x/**/*.json - x‍y 👨‍👩‍👧 ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "a b c　d", ""], "ok": "./x/**/*.json - a b c　d ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "١٢٣ ٤٥", ""], "ok": "./x/**/*.json - ١٢٣ ٤٥ ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "𝟘𝟙 ²³", ""], "ok": "./x/**/*.json - 𝟘𝟙 ²³ ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "snake_case foo-bar o'neil", ""], "ok": "./x/**/*.json - snake_case foo-bar o'neil ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "ǅungla Ǆ", ""], "ok": "./x/**/*.json - ǅungla Ǆ ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "one\r\ntwo threefour", ""], "ok": "./x/**/*.json - one\r\ntwo threefour ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "café café", ""], "ok": "./x/**/*.json - café café ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "ΣΑΣ σας ς", ""], "ok": "./x/**/*.json - ΣΑΣ σας ς ()", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "héllo wörld"], "ok": "./x/**/*.json - HELLOé (héllo wörld)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "👍🏽 thumbs"], "ok": "./x/**/*.json - HELLOé (👍🏽 thumbs)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "日本語"], "ok": "./x/**/*.json - HELLOé (日本語)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "é"], "ok": "./x/**/*.json - HELLOé (é)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "İstanbul"], "ok": "./x/**/*.json - HELLOé (İstanbul)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "straße"], "ok": "./x/**/*.json - HELLOé (straße)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "ılık ırmak"], "ok": "./x/**/*.json - HELLOé (ılık ırmak)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "👨‍👩‍👧 family"], "ok": "./x/**/*.json - HELLOé (👨‍👩‍👧 family)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "a b"], "ok": "./x/**/*.json - HELLOé (a b)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "ΣΊΣΥΦΟΣ"], "ok": "./x/**/*.json - HELLOé (ΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "a😀b"], "ok": "./x/**/*.json - HELLOé (a😀b)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "﻿bom"], "ok": "./x/**/*.json - HELLOé (﻿bom)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "a²b x½ y①"], "ok": "./x/**/*.json - HELLOé (a²b x½ y①)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "aⅠb Ⅻ"], "ok": "./x/**/*.json - HELLOé (aⅠb Ⅻ)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "a𐐀b 𝐀bc"], "ok": "./x/**/*.json - HELLOé (a𐐀b 𝐀bc)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "कि ٣٤"], "ok": "./x/**/*.json - HELLOé (कि ٣٤)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "Iı İi"], "ok": "./x/**/*.json - HELLOé (Iı İi)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "K K k"], "ok": "./x/**/*.json - HELLOé (K K k)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "ſ s S"], "ok": "./x/**/*.json - HELLOé (ſ s S)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "x‍y 👨‍👩‍👧"], "ok": "./x/**/*.json - HELLOé (x‍y 👨‍👩‍👧)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "a b c　d"], "ok": "./x/**/*.json - HELLOé (a b c　d)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "١٢٣ ٤٥"], "ok": "./x/**/*.json - HELLOé (١٢٣ ٤٥)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "𝟘𝟙 ²³"], "ok": "./x/**/*.json - HELLOé (𝟘𝟙 ²³)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "snake_case foo-bar o'neil"], "ok": "./x/**/*.json - HELLOé (snake_case foo-bar o'neil)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "ǅungla Ǆ"], "ok": "./x/**/*.json - HELLOé (ǅungla Ǆ)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "one\r\ntwo threefour"], "ok": "./x/**/*.json - HELLOé (one\r\ntwo threefour)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "café café"], "ok": "./x/**/*.json - HELLOé (café café)", "post": true}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "ΣΑΣ σας ς"], "ok": "./x/**/*.json - HELLOé (ΣΑΣ σας ς)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true}
+{"fn": "build_key_comment", "args": ["HELLO", "ab", "ab", "ünïcödé"], "ok": "HELLO - ab (ünïcödé)", "post": true}
+{"fn": "build_key_comment", "args": ["日本語のテキストemoji 👍🏽 mix", "a:b:c", ":b:", "﻿bom"], "ok": "日本語のテキストemoji 👍🏽 mix - :b: (﻿bom)", "post": true}
+{"fn": "build_key_comment", "args": ["src/a/b.ts", "a..b", ":", ""], "ok": "src/a/b.ts - : ()", "post": true}
+{"fn": "build_key_comment", "args": [":", "tab\tseparateda", ":", "line1\nline2"], "ok": ": - : (line1\nline2)", "post": true}
+{"fn": "build_key_comment", "args": ["HELLO  padded  ", "src/a/b.ts", ".leadingline1\nline2", "ns:key.path"], "ok": "HELLO  padded   - .leadingline1\nline2 (ns:key.path)", "post": true}
+{"fn": "build_key_comment", "args": ["😀", "  padded  日本語のテキスト", "  padded  ", "hello:"], "ok": "😀 -   padded   (hello:)", "post": true}
+{"fn": "build_key_comment", "args": ["  padded  src/a/b.ts", "hello world", "tab\tseparatedhello", "emoji 👍🏽 mix"], "ok": "  padded  src/a/b.ts - tab\tseparatedhello (emoji 👍🏽 mix)", "post": true}
+{"fn": "build_key_comment", "args": ["src/a/b.ts", "{name} has {count} itemsline1\nline2", "ans:key.path", "a.b.cns:key.path"], "ok": "src/a/b.ts - ans:key.path (a.b.cns:key.path)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bomtab\tseparated", "./x/**/*.jsonHELLO", "src/a/b.ts", "ΣΊΣΥΦΟΣstraße"], "ok": "﻿bomtab\tseparated - src/a/b.ts (ΣΊΣΥΦΟΣstraße)", "post": true}
+{"fn": "build_key_comment", "args": ["ünïcödé", "{name} has {count} items", "a.b.cHello World", "hello"], "ok": "ünïcödé - a.b.cHello World (hello)", "post": true}
+{"fn": "build_key_comment", "args": ["", "key_name-1line1\nline2", "emoji 👍🏽 mix", "a..b"], "ok": " - emoji 👍🏽 mix (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "ab", "日本語のテキスト", "straße"], "ok": "a😀b😀c - 日本語のテキスト (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["a{name} has {count} items", "日本語のテキスト", "Hello World", "straße"], "ok": "a{name} has {count} items - Hello World (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hellotrailing.", "日本語のテキスト.leading", "line1\nline2hello"], "ok": "日本語のテキスト - 日本語のテキスト.leading (line1\nline2hello)", "post": true}
+{"fn": "build_key_comment", "args": ["./x/**/*.json", "", "{name} has {count} items", "日本語のテキスト"], "ok": "./x/**/*.json - {name} has {count} items (日本語のテキスト)", "post": true}
+{"fn": "build_key_comment", "args": ["é", "{name} has {count} items", "abc", "😀hello"], "ok": "é - abc (😀hello)", "post": true}
+{"fn": "build_key_comment", "args": ["İstanbul", "A", "a..b", "a"], "ok": "İstanbul - a..b (a)", "post": true}
+{"fn": "build_key_comment", "args": ["abc", "src/a/b.t", "tab\tseparated", "line1\nline2src/a/b.ts"], "ok": "abc - tab\tseparated (line1\nline2src/a/b.ts)", "post": true}
+{"fn": "build_key_comment", "args": ["hello world", "a.b.cHello World", "ab", "orl"], "ok": "hello world - ab (orl)", "post": true}
+{"fn": "build_key_comment", "args": [".leading", "src/a/b.ts", "﻿bom", "line1\nline2"], "ok": ".leading - ﻿bom (line1\nline2)", "post": true}
+{"fn": "build_key_comment", "args": ["hello world.leading", "emoji 👍🏽 mix", "Hello World", "{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": "hello world.leading - Hello World ({name} has {count} itemsΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "İstanbul", "a.b.c", "a😀b😀ca.b.c"], "ok": "a😀b😀c - a.b.c (a😀b😀ca.b.c)", "post": true}
+{"fn": "build_key_comment", "args": ["emoji 👍🏽 mix", "ab", "emoji 👍🏽 mix﻿bom", "a"], "ok": "emoji 👍🏽 mix - emoji 👍🏽 mix﻿bom (a)", "post": true}
+{"fn": "build_key_comment", "args": ["İstanbul", "a.b.c", "ns:key.path./x/**/*.json", "ünïcödé"], "ok": "İstanbul - ns:key.path./x/**/*.json (ünïcödé)", "post": true}
+{"fn": "build_key_comment", "args": ["tab\tseparated", "hello", "{name} has {count} items", "a:b:ckey_name-1"], "ok": "tab\tseparated - {name} has {count} items (a:b:ckey_name-1)", "post": true}
+{"fn": "build_key_comment", "args": ["hello world", "straße", "L", "trailing."], "ok": "hello world - L (trailing.)", "post": true}
+{"fn": "build_key_comment", "args": ["OM", "hello", "ünïcödéhello world", "﻿bom"], "ok": "OM - ünïcödéhello world (﻿bom)", "post": true}
+{"fn": "build_key_comment", "args": ["a.b.c﻿bom", "{name} has {count} items😀", "key_name-1日本語のテキスト", "name} has {count} i"], "ok": "a.b.c﻿bom - key_name-1日本語のテキスト (name} has {count} i)", "post": true}
+{"fn": "build_key_comment", "args": ["key_name-1", "straßehello world", "B😀C", "{name} has {count} itemsa😀b😀c"], "ok": "key_name-1 - B😀C ({name} has {count} itemsa😀b😀c)", "post": true}
+{"fn": "build_key_comment", "args": [":", "ünïcödé", "éé", ":"], "ok": ": - éé (:)", "post": true}
+{"fn": "build_key_comment", "args": ["a:b:c", "trailing.", "hello world", "{name} has {count} items"], "ok": "a:b:c - hello world ({name} has {count} items)", "post": true}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "ße", "straße", "HELLO"], "ok": "日本語のテキスト - straße (HELLO)", "post": true}
+{"fn": "build_key_comment", "args": ["emoji 👍🏽 mix", "İstanbul😀", "ab", "HELLO"], "ok": "emoji 👍🏽 mix - ab (HELLO)", "post": true}
+{"fn": "build_key_comment", "args": ["a:b:c", "é", ":", "﻿bom"], "ok": "a:b:c - : (﻿bom)", "post": true}
+{"fn": "build_key_comment", "args": ["Hello World", "a:b:c", "line1\nline2", "./x/**/*.json"], "ok": "Hello World - line1\nline2 (./x/**/*.json)", "post": true}
+{"fn": "build_key_comment", "args": ["./x/**/*.json", "😀", "😀", "  padded  "], "ok": "./x/**/*.json - 😀 (  padded  )", "post": true}
+{"fn": "build_key_comment", "args": ["HELLO", "a.b.ctab\tseparated", "straße", "İstanbul"], "ok": "HELLO - straße (İstanbul)", "post": true}
+{"fn": "build_key_comment", "args": ["Hello World", "日本語のテキスト", ".leading", "﻿bom.leading"], "ok": "Hello World - .leading (﻿bom.leading)", "post": true}
+{"fn": "build_key_comment", "args": ["ns:key.pathab", "straßeHello World", "", "{name} has {count} items"], "ok": "ns:key.pathab ({name} has {count} items)", "post": true}
+{"fn": "build_key_comment", "args": ["a..b", "Hello World", "src/a/b.ts", "hello"], "ok": "a..b - src/a/b.ts (hello)", "post": true}
+{"fn": "build_key_comment", "args": ["İstanbul", "line1\nline2", "ünïcödé", "hello world:"], "ok": "İstanbul - ünïcödé (hello world:)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bomhello world", "ns:key.patha.b.c", "İstanbulünïcödé", "é"], "ok": "﻿bomhello world - İstanbulünïcödé (é)", "post": true}
+{"fn": "build_key_comment", "args": ["hello world", "a:b:c", "hello world", "ns:key.path"], "ok": "hello world - hello world (ns:key.path)", "post": true}
+{"fn": "build_key_comment", "args": ["src/a/b.ts", "hello", "😀", "straßea"], "ok": "src/a/b.ts - 😀 (straßea)", "post": true}
+{"fn": "build_key_comment", "args": ["key_name-1", "a.b.c", "./x/**/*.json", "ab"], "ok": "key_name-1 - ./x/**/*.json (ab)", "post": true}
+{"fn": "build_key_comment", "args": ["./x/**/*.json", "abchello", "trailing.", "a:b:c"], "ok": "./x/**/*.json - trailing. (a:b:c)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "tab\tseparated", "straßestraße", "ab"], "ok": "﻿bom - straßestraße (ab)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2a", "tab\tseparated", "abc", "  padded  "], "ok": "line1\nline2a - abc (  padded  )", "post": true}
+{"fn": "build_key_comment", "args": ["😀", "😀", "ΣΊΣΥΦΟΣ", "{name} has {count} items"], "ok": "😀 - ΣΊΣΥΦΟΣ ({name} has {count} items)", "post": true}
+{"fn": "build_key_comment", "args": ["tab\tseparated", "ΣΊΣΥΦΟΣ", ":", "Σ"], "ok": "tab\tseparated - : (Σ)", "post": true}
+{"fn": "build_key_comment", "args": ["trailing.", "😀", "a..bhello world", "a:b:c"], "ok": "trailing. - a..bhello world (a:b:c)", "post": true}
+{"fn": "build_key_comment", "args": ["HELLO", "", "abc", "a😀b😀c"], "ok": "HELLO - abc (a😀b😀c)", "post": true}
+{"fn": "build_key_comment", "args": ["a.b.c", "﻿bom", ".leadinga:b:c", "ab﻿bom"], "ok": "a.b.c - .leadinga:b:c (ab﻿bom)", "post": true}
+{"fn": "build_key_comment", "args": ["{name} has {count} items", "a:b:c", "a.b.c", "a.b.c"], "ok": "{name} has {count} items - a.b.c (a.b.c)", "post": true}
+{"fn": "build_key_comment", "args": ["  padded  ", "a.b.c", "./x/**/*.json", "a"], "ok": "  padded   - ./x/**/*.json (a)", "post": true}
+{"fn": "build_key_comment", "args": ["{name} has {count} itemsa", "﻿bom", "  padded  ", "a..ba:b:c"], "ok": "{name} has {count} itemsa -   padded   (a..ba:b:c)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "", "ΣΊΣΥΦΟΣ", "Hello Worlda..b"], "ok": "﻿bom - ΣΊΣΥΦΟΣ (Hello Worlda..b)", "post": true}
+{"fn": "build_key_comment", "args": ["HELLO", "tab\tseparatedstraße", "", "ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "ok": "HELLO (ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", ".leadingİstanbul", "ΣΊΣΥΦΟΣ", "straße"], "ok": "line1\nline2 - ΣΊΣΥΦΟΣ (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["straße", "ns:key.path", ":KEY.", "src/a/b.tsünïcödé"], "ok": "straße - :KEY. (src/a/b.tsünïcödé)", "post": true}
+{"fn": "build_key_comment", "args": ["ns:key.path", "abc", "😀", "trailing.:"], "ok": "ns:key.path - 😀 (trailing.:)", "post": true}
+{"fn": "build_key_comment", "args": ["hello", "ΣΊΣΥΦΟΣ  padded  ", "ΣΊΣΥΦΟΣ", "straße"], "ok": "hello - ΣΊΣΥΦΟΣ (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["straßeΣΊΣΥΦΟΣ", "ed ", "  padded  ", "a.b.c"], "ok": "straßeΣΊΣΥΦΟΣ -   padded   (a.b.c)", "post": true}
+{"fn": "build_key_comment", "args": ["abc", "  padded  ", "😀", "  padded  "], "ok": "abc [AppKey] (  padded  )", "post": true}
+{"fn": "build_key_comment", "args": ["a..bemoji 👍🏽 mix", "日本語のテキスト", "key_name-1", "a.b.c"], "ok": "a..bemoji 👍🏽 mix - key_name-1 (a.b.c)", "post": true}
+{"fn": "build_key_comment", "args": ["json", "a.b.c", "é./x/**/*.json", "a"], "ok": "json - é./x/**/*.json (a)", "post": true}
+{"fn": "build_key_comment", "args": ["  padded  ", "t", "a.b.c", "src/a/b.ts"], "ok": "  padded   - a.b.c (src/a/b.ts)", "post": true}
+{"fn": "build_key_comment", "args": ["lin", "line1\nline2", "ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ", "./x/**/*.json"], "ok": "lin - ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ (./x/**/*.json)", "post": true}
+{"fn": "build_key_comment", "args": ["ünïcödéhello", "ns:key.pathhello", "hello", "tab\tseparateda"], "ok": "ünïcödéhello - hello (tab\tseparateda)", "post": true}
+{"fn": "build_key_comment", "args": ["ab", "é.leading", "﻿bom", "abc😀"], "ok": "ab - ﻿bom (abc😀)", "post": true}
+{"fn": "build_key_comment", "args": ["HELLO", "key_name-1trailing.", "aemoji 👍🏽 mix", "  padded  Hello World"], "ok": "HELLO - aemoji 👍🏽 mix (  padded  Hello World)", "post": true}
+{"fn": "build_key_comment", "args": ["Hello World", "ΣΊΣΥΦΟΣ", "tab\tseparated", "emoji 👍🏽 mixemoji 👍🏽 mix"], "ok": "Hello World - tab\tseparated (emoji 👍🏽 mixemoji 👍🏽 mix)", "post": true}
+{"fn": "build_key_comment", "args": ["😀a.b.c", "﻿bom", "hello", "./x/**/*.json"], "ok": "😀a.b.c - hello (./x/**/*.json)", "post": true}
+{"fn": "build_key_comment", "args": ["./x/**/*.json", "a", "HELLO", "a..b"], "ok": "./x/**/*.json - HELLO (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["é", "a😀b😀c", "./x/**/*.json", "a"], "ok": "é - ./x/**/*.json (a)", "post": true}
+{"fn": "build_key_comment", "args": ["emoji 👍🏽 mixa😀b😀c", "a..bns:key.path", "hello", "日本語のテキスト"], "ok": "emoji 👍🏽 mixa😀b😀c - hello (日本語のテキスト)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "tab\tseparated", "İstanbul", "ünïcödé"], "ok": "a😀b😀c - İstanbul (ünïcödé)", "post": true}
+{"fn": "build_key_comment", "args": ["abc", "  padded  ", "abc", "a.b.c"], "ok": "abc - abc (a.b.c)", "post": true}
+{"fn": "build_key_comment", "args": ["key_name-1", "ΣΊΣΥΦΟΣ", "y_name-", "abΣΊΣΥΦΟΣ"], "ok": "key_name-1 - y_name- (abΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_key_comment", "args": ["emoji 👍🏽 mix", "😀ab", ":", "trailing.:"], "ok": "emoji 👍🏽 mix - : (trailing.:)", "post": true}
+{"fn": "build_key_comment", "args": ["a.b.c", "a😀b😀ca:b:c", "a😀b😀chello world", "é"], "ok": "a.b.c - a😀b😀chello world (é)", "post": true}
+{"fn": "build_key_comment", "args": ["ΣΊΣΥΦΟΣkey_name-1", "trailing.", "hello", "é"], "ok": "ΣΊΣΥΦΟΣkey_name-1 - hello (é)", "post": true}
+{"fn": "build_key_comment", "args": ["HELLO", "a😀b😀c", "a😀b😀c", "é"], "ok": "HELLO - a😀b😀c (é)", "post": true}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "﻿bom", "  padded  ", ""], "ok": "日本語のテキスト -   padded   ()", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "straße", "hello", "line1\nline2"], "ok": "a😀b😀c - hello (line1\nline2)", "post": true}
+{"fn": "build_key_comment", "args": ["a.b.c", "a", "a:b:c", "ab"], "ok": "a.b.c - a:b:c (ab)", "post": true}
+{"fn": "build_key_comment", "args": ["atab\tseparated", "line1\nline2", "a", ".leading"], "ok": "atab\tseparated - a (.leading)", "post": true}
+{"fn": "build_key_comment", "args": ["tab\tseparated", "straße", "straße", "ns:key.path"], "ok": "tab\tseparated - straße (ns:key.path)", "post": true}
+{"fn": "build_key_comment", "args": ["😀", "ns:key.path", "é", "hello"], "ok": "😀 - é (hello)", "post": true}
+{"fn": "build_key_comment", "args": ["./x/**/*.jsonHELLO", "key_name-1", "a..b", "a😀b😀c"], "ok": "./x/**/*.jsonHELLO - a..b (a😀b😀c)", "post": true}
+{"fn": "build_key_comment", "args": ["a", "́", "😀", "é"], "ok": "a - 😀 (é)", "post": true}
+{"fn": "build_key_comment", "args": ["{name} has {count} itemsa:b:c", "HELLO", "  padded  ./x/**/*.json", "İstanbul"], "ok": "{name} has {count} itemsa:b:c -   padded  ./x/**/*.json (İstanbul)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "line1\nline2", "./x/**/*.json", ""], "ok": "﻿bom - ./x/**/*.json ()", "post": true}
+{"fn": "build_key_comment", "args": ["straße", "Hello World", "hello world", ""], "ok": "straße - hello world ()", "post": true}
+{"fn": "build_key_comment", "args": ["abc", "a", "a..b", "日本語のテキスト"], "ok": "abc - a..b (日本語のテキスト)", "post": true}
+{"fn": "build_key_comment", "args": ["emoji 👍🏽 mix", "  padded  ", "a", "a..b"], "ok": "emoji 👍🏽 mix - a (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", "a😀b😀c", "trailing.", "emoji 👍🏽 mix"], "ok": "line1\nline2 - trailing. (emoji 👍🏽 mix)", "post": true}
+{"fn": "build_key_comment", "args": ["ΣΊΣΥΦΟΣ", "a.b.cemoji 👍🏽 mix", "日本語のテキスト", "HELLO"], "ok": "ΣΊΣΥΦΟΣ - 日本語のテキスト (HELLO)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "{name} has {count} items", "ΣΊΣΥΦΟΣ", "emoji 👍🏽 mixstraße"], "ok": "a😀b😀c - ΣΊΣΥΦΟΣ (emoji 👍🏽 mixstraße)", "post": true}
+{"fn": "build_key_comment", "args": ["straße", ":b", "a:b:c", "a..b"], "ok": "straße - a:b:c (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["emoji 👍🏽 mix", "", ".leading", "ünïcödé{name} has {count} items"], "ok": "emoji 👍🏽 mix - .leading (ünïcödé{name} has {count} items)", "post": true}
+{"fn": "build_key_comment", "args": [".leading", "日本語のテキスト", "tab\tseparated", "😀"], "ok": ".leading - tab\tseparated (😀)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", ".ts", "atrailing.", "src/a/b.ts"], "ok": "line1\nline2 - atrailing. (src/a/b.ts)", "post": true}
+{"fn": "build_key_comment", "args": ["a..b", "", "😀", "trailing.  padded  "], "ok": "a..b - 😀 (trailing.  padded  )", "post": true}
+{"fn": "build_key_comment", "args": ["a:b:c", "line1\nline2", "a😀b😀c", "Hello Worldns:key.path"], "ok": "a:b:c - a😀b😀c (Hello Worldns:key.path)", "post": true}
+{"fn": "build_key_comment", "args": ["HELLOabc", "ELLO", "﻿bom", "😀"], "ok": "HELLOabc - ﻿bom (😀)", "post": true}
+{"fn": "build_key_comment", "args": ["ünïcödéline1\nline2", "{name} has {count} items", "hello world", "ΣΊΣΥΦΟΣ"], "ok": "ünïcödéline1\nline2 - hello world (ΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_key_comment", "args": ["::", "Hello World", "line1\nline2", "﻿bom"], "ok": ":: - line1\nline2 (﻿bom)", "post": true}
+{"fn": "build_key_comment", "args": ["ünïcödé", "abHello World", "a..b", "ab"], "ok": "ünïcödé - a..b (ab)", "post": true}
+{"fn": "build_key_comment", "args": ["a.b.c", "Hello World", "ns:key.path", "a:b:c"], "ok": "a.b.c - ns:key.path (a:b:c)", "post": true}
+{"fn": "build_key_comment", "args": ["a.b.cstraße", "tab\tseparated", "a.b.c", "hello world"], "ok": "a.b.cstraße - a.b.c (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["straße", "key_name-1", "key_name-1", "  padded  "], "ok": "straße - key_name-1 (  padded  )", "post": true}
+{"fn": "build_key_comment", "args": ["  padded  ", "line1\nline2", "trailing.", "a:b:c"], "ok": "  padded   - trailing. (a:b:c)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", "{name} has {count} items", "line1\nline2", "a..b"], "ok": "line1\nline2 - line1\nline2 (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["tab\tseparated", "a.b.c{name} has {count} items", "hello worldemoji 👍🏽 mix", "hello"], "ok": "tab\tseparated - hello worldemoji 👍🏽 mix (hello)", "post": true}
+{"fn": "build_key_comment", "args": ["abc", "a", "a😀b😀c", "line1\nline2"], "ok": "abc - a😀b😀c (line1\nline2)", "post": true}
+{"fn": "build_key_comment", "args": ["ab", ".b", "./x/**/*.json", "a..b"], "ok": "ab - ./x/**/*.json (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["a.b.c", "{name} has {count} items", "./x/**/*.json", "/**/"], "ok": "a.b.c - ./x/**/*.json (/**/)", "post": true}
+{"fn": "build_key_comment", "args": ["a..b", "é", "😀", "ünïcödé"], "ok": "a..b - 😀 (ünïcödé)", "post": true}
+{"fn": "build_key_comment", "args": ["a:b:c", "key_name-1", "straße", "ΣΊΣΥΦΟΣé"], "ok": "a:b:c - straße (ΣΊΣΥΦΟΣé)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", "a", "😀", "a:b:c"], "ok": "line1\nline2 - 😀 (a:b:c)", "post": true}
+{"fn": "build_key_comment", "args": ["hello world", "HELLO", "src/a/b.ts", "ns:key.path"], "ok": "hello world - src/a/b.ts (ns:key.path)", "post": true}
+{"fn": "build_key_comment", "args": ["hello world", "ünïcödé", "  padded  ", "ab"], "ok": "hello world -   padded   (ab)", "post": true}
+{"fn": "build_key_comment", "args": ["😀", "a", "Hello World", "😀"], "ok": "😀 - Hello World (😀)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "a", "a..b", "a😀b😀c"], "ok": "a😀b😀c - a..b (a😀b😀c)", "post": true}
+{"fn": "build_key_comment", "args": ["é", "{name} has {count} itemsab", "abab", "straße"], "ok": "é - abab (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["a..b", "a:b:c", "{name} has {count} items", ".B"], "ok": "a..b - {name} has {count} items (.B)", "post": true}
+{"fn": "build_key_comment", "args": ["ünïcödéhello", "Hello World", "tab\tseparated", "emoji 👍🏽 mix"], "ok": "ünïcödéhello - tab\tseparated (emoji 👍🏽 mix)", "post": true}
+{"fn": "build_key_comment", "args": ["İstanbul", "key_name-1", ":", "éa:b:c"], "ok": "İstanbul - : (éa:b:c)", "post": true}
+{"fn": "build_key_comment", "args": ["b:cab", "  padded  ", "a:b:cabc", "😀key_name-1"], "ok": "b:cab - a:b:cabc (😀key_name-1)", "post": true}
+{"fn": "build_key_comment", "args": ["trailing.", "hello world", "😀", "ünïcödéline1\nline2"], "ok": "trailing. - 😀 (ünïcödéline1\nline2)", "post": true}
+{"fn": "build_key_comment", "args": ["  padded  ", "", "{name} has {count} items", "a..b"], "ok": "  padded   - {name} has {count} items (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["tab\tseparated", "İstanbulhello world", "  padded  ", "{name} has {count} items"], "ok": "tab\tseparated -   padded   ({name} has {count} items)", "post": true}
+{"fn": "build_key_comment", "args": ["tab\tseparated😀", "HELLO", "L", "straße"], "ok": "tab\tseparated😀 - L (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["a:b:c", "B:", "aab", "ΣΊΣΥΦΟΣ"], "ok": "a:b:c - aab (ΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_key_comment", "args": ["ab", "ns:key.path", "straßea.b.c", "  padded  "], "ok": "ab - straßea.b.c (  padded  )", "post": true}
+{"fn": "build_key_comment", "args": ["  padded  ", "ab", "src/a/b.ts", "emoji 👍🏽 mix"], "ok": "  padded   - src/a/b.ts (emoji 👍🏽 mix)", "post": true}
+{"fn": "build_key_comment", "args": ["src/a/b.ts", "} i", "{name} has {count} items", "./x/**/*.jsonhello"], "ok": "src/a/b.ts - {name} has {count} items (./x/**/*.jsonhello)", "post": true}
+{"fn": "build_key_comment", "args": ["ünïcödé", "ns:key.path", "KEY", "﻿bom"], "ok": "ünïcödé - KEY (﻿bom)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", "HELLO", "tab\tseparated", "日本語のテキストemoji 👍🏽 mix"], "ok": "line1\nline2 - tab\tseparated (日本語のテキストemoji 👍🏽 mix)", "post": true}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "tab\tseparated", "trailing."], "ok": "İstanbul - tab\tseparated (trailing.)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "é", "tab\tseparated", ""], "ok": "a😀b😀c - tab\tseparated ()", "post": true}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "Hello World", "src/a/b.ts", "hello"], "ok": "日本語のテキスト - src/a/b.ts (hello)", "post": true}
+{"fn": "build_key_comment", "args": ["ünïcödéΣΊΣΥΦΟΣ", "trailing.", "ΦΟ", "ab"], "ok": "ünïcödéΣΊΣΥΦΟΣ - ΦΟ (ab)", "post": true}
+{"fn": "build_key_comment", "args": ["é", "tab\tseparated", "ΣΊΣΥΦΟΣ", "a"], "ok": "é - ΣΊΣΥΦΟΣ (a)", "post": true}
+{"fn": "build_key_comment", "args": ["a..b", "a", ".", "İstanbul"], "ok": "a..b - . (İstanbul)", "post": true}
+{"fn": "build_key_comment", "args": ["ab", ":ΣΊΣΥΦΟΣ", "ünïcödé﻿bom", "a"], "ok": "ab - ünïcödé﻿bom (a)", "post": true}
+{"fn": "build_key_comment", "args": ["\tS", "hello world", "a😀b😀c", "line1\nline2tab\tseparated"], "ok": "\tS - a😀b😀c (line1\nline2tab\tseparated)", "post": true}
+{"fn": "build_key_comment", "args": [":", "HELLO", "line1\nline2", ".leading"], "ok": ": - line1\nline2 (.leading)", "post": true}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "src/a/b.tsab", "﻿bom日本語のテキスト", "語"], "ok": "日本語のテキスト - ﻿bom日本語のテキスト (語)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", "😀", "HELLOHello World", "hello world"], "ok": "line1\nline2 - HELLOHello World (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["tab\tseparated", "abc", "ns:key.path", "b"], "ok": "tab\tseparated - ns:key.path (b)", "post": true}
+{"fn": "build_key_comment", "args": ["a..ba.b.c", "  padded  ", "PADDED  ", "hello"], "ok": "a..ba.b.c - PADDED   (hello)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀", "a😀b😀c", ".leading", "./x/**/*.json"], "ok": "a😀b😀 - .leading (./x/**/*.json)", "post": true}
+{"fn": "build_key_comment", "args": [":", "ΣΊΣΥΦΟΣHELLO", "a😀b😀c", "{name} has {count} items"], "ok": ": - a😀b😀c ({name} has {count} items)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "L", "Hello World", "日本語のテキスト"], "ok": "a😀b😀c - Hello World (日本語のテキスト)", "post": true}
+{"fn": "build_key_comment", "args": [".leading", "", "日本語のテキスト", "スト"], "ok": ".leading - 日本語のテキスト (スト)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", "😀", "line1\nline2", "{name} has {count} items"], "ok": "line1\nline2 - line1\nline2 ({name} has {count} items)", "post": true}
+{"fn": "build_key_comment", "args": ["trailing.", "﻿bom", "  padded  ", "  p"], "ok": "trailing. -   padded   (  p)", "post": true}
+{"fn": "build_key_comment", "args": ["a", ":", ":", "ünïcödé"], "ok": "a - : (ünïcödé)", "post": true}
+{"fn": "build_key_comment", "args": ["Σ", "a.b.cΣΊΣΥΦΟΣ", "emoji 👍🏽 mix", ":"], "ok": "Σ - emoji 👍🏽 mix (:)", "post": true}
+{"fn": "build_key_comment", "args": ["", "hello world", "a:b:c", "é"], "ok": " - a:b:c (é)", "post": true}
+{"fn": "build_key_comment", "args": ["MOJI 👍", "emoji 👍🏽 mixé", ":", "hello"], "ok": "MOJI 👍 - : (hello)", "post": true}
+{"fn": "build_key_comment", "args": ["ï", ".leading", "Hello World", "ünïcödé"], "ok": "ï - Hello World (ünïcödé)", "post": true}
+{"fn": "build_key_comment", "args": [".", "a.b.c", "straße", "a:b:c"], "ok": ". - straße (a:b:c)", "post": true}
+{"fn": "build_key_comment", "args": [".leadingHELLO", "a..b", "key_name-1{name} has {count} items", "tab\tseparated"], "ok": ".leadingHELLO - key_name-1{name} has {count} items (tab\tseparated)", "post": true}
+{"fn": "build_key_comment", "args": ["  padded  emoji 👍🏽 mix", "é", "trailing.", "straße"], "ok": "  padded  emoji 👍🏽 mix - trailing. (straße)", "post": true}
+{"fn": "build_key_comment", "args": [":c", "﻿bom", "a:b:c", "😀a..b"], "ok": ":c - a:b:c (😀a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["😀", "", "LO", "HELLO"], "ok": "😀 - LO (HELLO)", "post": true}
+{"fn": "build_key_comment", "args": ["éline1\nline2", "a😀b😀c", "./x/**/*.json", "a"], "ok": "éline1\nline2 - ./x/**/*.json (a)", "post": true}
+{"fn": "build_key_comment", "args": ["ns:key.path", "hello", "abc", "tab\tseparated"], "ok": "ns:key.path - abc (tab\tseparated)", "post": true}
+{"fn": "build_key_comment", "args": ["é", "tab\tseparated", "ab\t", "a:b:c"], "ok": "é - ab\t (a:b:c)", "post": true}
+{"fn": "build_key_comment", "args": ["pad", "  padded  ", "a.b.c", "a.b.c"], "ok": "pad - a.b.c (a.b.c)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b😀c", "key_name-1", "ΣΊΣΥΦΟΣ", "a😀b😀cHello World"], "ok": "a😀b😀c - ΣΊΣΥΦΟΣ (a😀b😀cHello World)", "post": true}
+{"fn": "build_key_comment", "args": ["src/a/b.ts", "é", "ΣΊΣΥΦΟΣ", "trailing.src/a/b.ts"], "ok": "src/a/b.ts - ΣΊΣΥΦΟΣ (trailing.src/a/b.ts)", "post": true}
+{"fn": "build_key_comment", "args": ["ns:key.path", "", "HELLO", "﻿bom./x/**/*.json"], "ok": "ns:key.path - HELLO (﻿bom./x/**/*.json)", "post": true}
+{"fn": "build_key_comment", "args": ["é./x/**/*.json", "hello world", "éΣΊΣΥΦΟΣ", "a"], "ok": "é./x/**/*.json - éΣΊΣΥΦΟΣ (a)", "post": true}
+{"fn": "build_key_comment", "args": ["HELLO", "  padded  ", "ΣΊΣΥΦΟΣ", "😀"], "ok": "HELLO - ΣΊΣΥΦΟΣ (😀)", "post": true}
+{"fn": "build_key_comment", "args": [".leading", ".leading", "İstanbul", "a..b"], "ok": ".leading - İstanbul (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["a", "a.b.c", "emoji 👍🏽 mix", "a.b.c.leading"], "ok": "a - emoji 👍🏽 mix (a.b.c.leading)", "post": true}
+{"fn": "build_key_comment", "args": ["ey_name-1", "key_name-1", "./x/**/*.jsonns:key.path", "ns:key.path"], "ok": "ey_name-1 - ./x/**/*.jsonns:key.path (ns:key.path)", "post": true}
+{"fn": "build_key_comment", "args": ["line1\nline2", "a😀b😀c", "e", "Hello World"], "ok": "line1\nline2 - e (Hello World)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "a😀b😀c", "a😀b😀c", "{name} has {count} items"], "ok": "﻿bom - a😀b😀c ({name} has {count} items)", "post": true}
+{"fn": "build_key_comment", "args": ["ab", "ns:key.path", "src/a/b.ts", "日本語のテキスト"], "ok": "ab - src/a/b.ts (日本語のテキスト)", "post": true}
+{"fn": "build_key_comment", "args": ["key_name-1", "HELLO", "abc", "./x/**/*.json:"], "ok": "key_name-1 - abc (./x/**/*.json:)", "post": true}
+{"fn": "build_key_comment", "args": ["stra", "a.b.c", "line1\nline2", "straße"], "ok": "stra - line1\nline2 (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["İstanbula.b.c", "İstanbul", "hello world", "trailing."], "ok": "İstanbula.b.c - hello world (trailing.)", "post": true}
+{"fn": "build_key_comment", "args": ["hello", "tab\tseparated", "a:b:c", "HELLO"], "ok": "hello - a:b:c (HELLO)", "post": true}
+{"fn": "build_key_comment", "args": ["hello", "a:b:chello world", "ab", "😀"], "ok": "hello - ab (😀)", "post": true}
+{"fn": "build_key_comment", "args": ["src/a/b.ts", "İstanbul", "tab\tseparated", "İstanbul"], "ok": "src/a/b.ts [AppKey] (İstanbul)", "post": true}
+{"fn": "build_key_comment", "args": ["a..b", "﻿bom", "aa..b", "a.b.c"], "ok": "a..b - aa..b (a.b.c)", "post": true}
+{"fn": "build_key_comment", "args": ["t", "src/a/b.ts", "emoji 👍🏽 mix", "日本語のテキスト  padded  "], "ok": "t - emoji 👍🏽 mix (日本語のテキスト  padded  )", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "emoji 👍🏽 mix", "emoji 👍🏽 mixHello World", "OJI 👍🏽"], "ok": "﻿bom - emoji 👍🏽 mixHello World (OJI 👍🏽)", "post": true}
+{"fn": "build_key_comment", "args": ["trailing.", "ünïcödé", "a.b.c", "a..b"], "ok": "trailing. - a.b.c (a..b)", "post": true}
+{"fn": "build_key_comment", "args": ["D", "İstanbul", "ns:key.path", "Hello World"], "ok": "D - ns:key.path (Hello World)", "post": true}
+{"fn": "build_key_comment", "args": ["😀:", "straße", "{name} has {count} items", "src/a/b.ts"], "ok": "😀: - {name} has {count} items (src/a/b.ts)", "post": true}
+{"fn": "build_key_comment", "args": ["a.b.c", "src/a/b.ts", "a:b:c", "straße"], "ok": "a.b.c - a:b:c (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["héllo wörld", "l", "İstanbul", "hello world"], "ok": "héllo wörld - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["👍🏽 thumbs", "l", "İstanbul", "hello world"], "ok": "👍🏽 thumbs - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["日本語", "l", "İstanbul", "hello world"], "ok": "日本語 - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["", "l", "İstanbul", "hello world"], "ok": " - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["é", "l", "İstanbul", "hello world"], "ok": "é - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["İstanbul", "l", "İstanbul", "hello world"], "ok": "İstanbul - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["straße", "l", "İstanbul", "hello world"], "ok": "straße - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["ılık ırmak", "l", "İstanbul", "hello world"], "ok": "ılık ırmak - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["👨‍👩‍👧 family", "l", "İstanbul", "hello world"], "ok": "👨‍👩‍👧 family - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["a b", "l", "İstanbul", "hello world"], "ok": "a b - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["ΣΊΣΥΦΟΣ", "l", "İstanbul", "hello world"], "ok": "ΣΊΣΥΦΟΣ - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["a😀b", "l", "İstanbul", "hello world"], "ok": "a😀b - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["a²b x½ y①", "l", "İstanbul", "hello world"], "ok": "a²b x½ y① - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["aⅠb Ⅻ", "l", "İstanbul", "hello world"], "ok": "aⅠb Ⅻ - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["a𐐀b 𝐀bc", "l", "İstanbul", "hello world"], "ok": "a𐐀b 𝐀bc - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["कि ٣٤", "l", "İstanbul", "hello world"], "ok": "कि ٣٤ - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["Iı İi", "l", "İstanbul", "hello world"], "ok": "Iı İi - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["K K k", "l", "İstanbul", "hello world"], "ok": "K K k - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["ſ s S", "l", "İstanbul", "hello world"], "ok": "ſ s S - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["x‍y 👨‍👩‍👧", "l", "İstanbul", "hello world"], "ok": "x‍y 👨‍👩‍👧 - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["a b c　d", "l", "İstanbul", "hello world"], "ok": "a b c　d - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["١٢٣ ٤٥", "l", "İstanbul", "hello world"], "ok": "١٢٣ ٤٥ - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["𝟘𝟙 ²³", "l", "İstanbul", "hello world"], "ok": "𝟘𝟙 ²³ - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["snake_case foo-bar o'neil", "l", "İstanbul", "hello world"], "ok": "snake_case foo-bar o'neil - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["ǅungla Ǆ", "l", "İstanbul", "hello world"], "ok": "ǅungla Ǆ - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["one\r\ntwo threefour", "l", "İstanbul", "hello world"], "ok": "one\r\ntwo threefour - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["café café", "l", "İstanbul", "hello world"], "ok": "café café - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["ΣΑΣ σας ς", "l", "İstanbul", "hello world"], "ok": "ΣΑΣ σας ς - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "héllo wörld", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "👍🏽 thumbs", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "日本語", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "é", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "İstanbul", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "straße", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "ılık ırmak", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "👨‍👩‍👧 family", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "a b", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "ΣΊΣΥΦΟΣ", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "a😀b", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "﻿bom", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "a²b x½ y①", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "aⅠb Ⅻ", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "a𐐀b 𝐀bc", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "कि ٣٤", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "Iı İi", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "K K k", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "ſ s S", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "x‍y 👨‍👩‍👧", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "a b c　d", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "١٢٣ ٤٥", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "𝟘𝟙 ²³", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "snake_case foo-bar o'neil", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "ǅungla Ǆ", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "one\r\ntwo threefour", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "café café", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "ΣΑΣ σας ς", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "héllo wörld", "hello world"], "ok": "﻿bom - héllo wörld (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "👍🏽 thumbs", "hello world"], "ok": "﻿bom - 👍🏽 thumbs (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "日本語", "hello world"], "ok": "﻿bom - 日本語 (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "", "hello world"], "ok": "﻿bom (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "é", "hello world"], "ok": "﻿bom - é (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "straße", "hello world"], "ok": "﻿bom - straße (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "ılık ırmak", "hello world"], "ok": "﻿bom - ılık ırmak (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "👨‍👩‍👧 family", "hello world"], "ok": "﻿bom - 👨‍👩‍👧 family (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "a b", "hello world"], "ok": "﻿bom - a b (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "ΣΊΣΥΦΟΣ", "hello world"], "ok": "﻿bom - ΣΊΣΥΦΟΣ (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "a😀b", "hello world"], "ok": "﻿bom - a😀b (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "﻿bom", "hello world"], "ok": "﻿bom - ﻿bom (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "a²b x½ y①", "hello world"], "ok": "﻿bom - a²b x½ y① (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "aⅠb Ⅻ", "hello world"], "ok": "﻿bom - aⅠb Ⅻ (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "a𐐀b 𝐀bc", "hello world"], "ok": "﻿bom - a𐐀b 𝐀bc (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "कि ٣٤", "hello world"], "ok": "﻿bom - कि ٣٤ (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "Iı İi", "hello world"], "ok": "﻿bom - Iı İi (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "K K k", "hello world"], "ok": "﻿bom - K K k (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "ſ s S", "hello world"], "ok": "﻿bom - ſ s S (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "x‍y 👨‍👩‍👧", "hello world"], "ok": "﻿bom - x‍y 👨‍👩‍👧 (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "a b c　d", "hello world"], "ok": "﻿bom - a b c　d (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "١٢٣ ٤٥", "hello world"], "ok": "﻿bom - ١٢٣ ٤٥ (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "𝟘𝟙 ²³", "hello world"], "ok": "﻿bom - 𝟘𝟙 ²³ (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "snake_case foo-bar o'neil", "hello world"], "ok": "﻿bom - snake_case foo-bar o'neil (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "ǅungla Ǆ", "hello world"], "ok": "﻿bom - ǅungla Ǆ (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "one\r\ntwo threefour", "hello world"], "ok": "﻿bom - one\r\ntwo threefour (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "café café", "hello world"], "ok": "﻿bom - café café (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "ΣΑΣ σας ς", "hello world"], "ok": "﻿bom - ΣΑΣ σας ς (hello world)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "héllo wörld"], "ok": "﻿bom - İstanbul (héllo wörld)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "👍🏽 thumbs"], "ok": "﻿bom - İstanbul (👍🏽 thumbs)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "日本語"], "ok": "﻿bom - İstanbul (日本語)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", ""], "ok": "﻿bom - İstanbul ()", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "é"], "ok": "﻿bom - İstanbul (é)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "İstanbul"], "ok": "﻿bom - İstanbul (İstanbul)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "straße"], "ok": "﻿bom - İstanbul (straße)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "ılık ırmak"], "ok": "﻿bom - İstanbul (ılık ırmak)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "👨‍👩‍👧 family"], "ok": "﻿bom - İstanbul (👨‍👩‍👧 family)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "a b"], "ok": "﻿bom - İstanbul (a b)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "ΣΊΣΥΦΟΣ"], "ok": "﻿bom - İstanbul (ΣΊΣΥΦΟΣ)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "a😀b"], "ok": "﻿bom - İstanbul (a😀b)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "﻿bom"], "ok": "﻿bom - İstanbul (﻿bom)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "a²b x½ y①"], "ok": "﻿bom - İstanbul (a²b x½ y①)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "aⅠb Ⅻ"], "ok": "﻿bom - İstanbul (aⅠb Ⅻ)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "a𐐀b 𝐀bc"], "ok": "﻿bom - İstanbul (a𐐀b 𝐀bc)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "कि ٣٤"], "ok": "﻿bom - İstanbul (कि ٣٤)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "Iı İi"], "ok": "﻿bom - İstanbul (Iı İi)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "K K k"], "ok": "﻿bom - İstanbul (K K k)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "ſ s S"], "ok": "﻿bom - İstanbul (ſ s S)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "x‍y 👨‍👩‍👧"], "ok": "﻿bom - İstanbul (x‍y 👨‍👩‍👧)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "a b c　d"], "ok": "﻿bom - İstanbul (a b c　d)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "١٢٣ ٤٥"], "ok": "﻿bom - İstanbul (١٢٣ ٤٥)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "𝟘𝟙 ²³"], "ok": "﻿bom - İstanbul (𝟘𝟙 ²³)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "snake_case foo-bar o'neil"], "ok": "﻿bom - İstanbul (snake_case foo-bar o'neil)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "ǅungla Ǆ"], "ok": "﻿bom - İstanbul (ǅungla Ǆ)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "one\r\ntwo threefour"], "ok": "﻿bom - İstanbul (one\r\ntwo threefour)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "café café"], "ok": "﻿bom - İstanbul (café café)", "post": true}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "ΣΑΣ σας ς"], "ok": "﻿bom - İstanbul (ΣΑΣ σας ς)", "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a😀b😀c", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["abc", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ab", {}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["trailing.😀", -100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["trailing.", 2147483647], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a😀b😀c", -2147483648], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["﻿bomemoji 👍🏽 mix", "  padded  "], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["😀ünïcödé", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["😀", 100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["😀", "hello world"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ab", "trailing.ab"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2", -2147483648], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["﻿bom./x/**/*.json", 255], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a﻿bom", "line1\nline2"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["./x/**/*.json", 0], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a:b:c", {}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["hello world", null], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a.b.c", -2147483648], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparated", 100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["é", 2147483647], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["日本語のテキスト", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["😀", 0], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ns:key.path", 0], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["abc日本語のテキスト", 9223372036854775807], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["r", "Hello World"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ns:key.path", 100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a.b.c", 2], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a", "x"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["worl", "hello world"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["hello", "hello"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ab", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["E1\nL", "line1\nline2"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["HELLO", "tab\tseparatedab"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a.b.c", 0], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparatedHello World", 1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ab", "B"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["src/a/b.ts", 1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["src/a/b.ts", "hello"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["src/a/b.tsns:key.path", 7], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [" ", "  padded  "], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a..b", "hello"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["./x/**/*.json日本語のテキスト", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbulhello world", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["emoji 👍🏽 mix😀", "abcİstanbul"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparated", 255], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["straße", "a"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a.b.c", "ab"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", 42], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ΣΊΣΥΦΟΣ", -100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparated", 7], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["́", "é"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [".leading", "hello"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a..b", "😀  padded  "], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", ""], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["é", "a"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["hello world", -100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödé", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a..b", "ns:key.path"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ab", "a..b"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["Hello World", " W"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödéabc", 42], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbula😀b😀c", "x"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["key_name-1", "-1"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["key_name-1", ["a", 1]], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a:b:c", 42], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ab", "a"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul😀", "tan"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["key_name-1", {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a.b.c", 2147483647], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["  padded  ", "İstanbul"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["日本語のテキスト", "line1\nline2"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["HELLO", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a:b:c", ":b"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["😀", -100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["éhello world", true], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["", -100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a:b:c", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["é", "e"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", "a:b:c"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["j", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a.b.c", ".B"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["﻿boma", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["emoji 👍🏽 mix", -2147483648], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ΣΊΣΥΦΟΣ", 1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", "x"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["é", 0], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["emoji 👍🏽 mix", "x"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ns:key.pathabc", {}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["日本語のテキスト", -100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["abc", 100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ns:key.path", "./x/**/*.jsonstraße"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["  padded  emoji 👍🏽 mix", 2], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["key_name-1", "straßeab"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["SRC", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a😀b😀cabc", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["trailing.", 7], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["/*.", "  padded  ./x/**/*.json"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", 255], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a😀b😀c", "line1\nline2"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["abc", "ABC"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ns:key.path", "trailing."], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["key_name-1", 42], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödé", 2147483647], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["OHELLO", "HELLOHELLO"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["é:", null], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödé", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["straße", "abc"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["HE", "HELLO"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a.b.c", ".B."], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a", "étrailing."], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", 7], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["  padded  ", 100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ns:key.path", {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["./x/**/*.json", true], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ns:key.path﻿bom", -100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödéa:b:c", []], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ab", "Hello World"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [".leading", 42], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a:b:c", "aline1\nline2"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["", "HELLO"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [".leading  padded  ", ":"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["abc", 0], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["e", "key_name-1"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["emoji 👍🏽 mix", ":"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["hello", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", "abİstanbul"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2", "ine"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["hello./x/**/*.json", -100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2", "key_name-1"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["src/a/b.ts", true], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["Hello World", 2147483647], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [".leading", "abc"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["key_name-1", "HELLOHELLO"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödé", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a..btrailing.", "straße"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2﻿bom", "ünïcödé"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparated", ".leading"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["hello", "x"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2", 2], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2line1\nline2", 7], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["﻿bom", 2], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ab", 0], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2ΣΊΣΥΦΟΣ", 100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparated", "ed"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["e", "é"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":trailing.", "HELLOtab\tseparated"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["  padded  ", 1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["", 9223372036854775807], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "nbu"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ΣΊΣΥΦΟΣ", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["é", "a:b:c"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["straße", 2], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["\nline2", "line1\nline2a😀b😀c"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a😀b😀c", 255], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a😀b😀c", 42], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["😀", "src/a/b.tsns:key.path"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["abc", 2], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["TR", "straße"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2", 42], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödé./x/**/*.json", {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["./x/**/*.json", 7], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["./x/**/*.json", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["{name} has {count} itemsa:b:c", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["é.leading", 1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a😀b😀c", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a", 1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["straße", "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["line1\nline2", 255], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ΣΊΣΥΦΟΣ", 2], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["src/a/b.ts", 2147483647], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödé", 42], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a:b:c", "ab"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["日本語のテキスト", "HELLO{name} has {count} items"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["﻿bom", 100], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["straße", 2147483647], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparated", "HELLO"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a.b.c", 9223372036854775807], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": [":", 2], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ünïcödéhello world", 9223372036854775807], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["﻿bom", "HELLOa.b.c"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparated", "a:b:c"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["﻿bomhello world", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul{name} has {count} items", -2147483648], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a..ba", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 9223372036854775807], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["emoji 👍🏽 mix", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["  padded  ", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "emoji 👍🏽 mix./x/**/*.json"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["{name} has {count} itemsİstanbul", -1], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["straße", 9223372036854775807], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["tab\tseparated", "\tsepa"], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["héllo wörld", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["👍🏽 thumbs", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["日本語", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["é", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["straße", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ılık ırmak", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["👨‍👩‍👧 family", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a b", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ΣΊΣΥΦΟΣ", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a😀b", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["﻿bom", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a²b x½ y①", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["aⅠb Ⅻ", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a𐐀b 𝐀bc", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["कि ٣٤", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["Iı İi", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["K K k", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ſ s S", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["x‍y 👨‍👩‍👧", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["a b c　d", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["١٢٣ ٤٥", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["𝟘𝟙 ²³", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["snake_case foo-bar o'neil", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ǅungla Ǆ", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["one\r\ntwo threefour", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["café café", {"a": "b"}], "ok": false, "post": true}
+{"fn": "comment_has_owner_tag", "args": ["ΣΑΣ σας ς", {"a": "b"}], "ok": false, "post": true}
+{"fn": "build_depot_comment", "args": ["./", "﻿bom", "HELLOé", ""], "ok": "./ - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x", "﻿bom", "HELLOé", ""], "ok": "./x - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": [".", "﻿bom", "HELLOé", ""], "ok": ". - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aa", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaa", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "a", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "aa", ""], "ok": "./x/**/*.json - aa ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "aaa", ""], "ok": "./x/**/*.json - aaa ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "a", ""], "ok": "./x/**/*.json - a ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "aa"], "ok": "./x/**/*.json - HELLOé (aa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "aaa"], "ok": "./x/**/*.json - HELLOé (aaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "a"], "ok": "./x/**/*.json - HELLOé (a)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.jso", "﻿bom", "HELLOé", ""], "ok": "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.jso - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json", "﻿bom", "HELLOé", ""], "ok": "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.js", "﻿bom", "HELLOé", ""], "ok": "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.js - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ""], "ok": "./x/**/*.json - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ""], "ok": "./x/**/*.json - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ""], "ok": "./x/**/*.json - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "./x/**/*.json - HELLOé (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "./x/**/*.json - HELLOé (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "./x/**/*.json - HELLOé (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/", "﻿bom", "HELLOé", ""], "ok": "./x/ - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaaa", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "aaaa", ""], "ok": "./x/**/*.json - aaaa ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "aaaa"], "ok": "./x/**/*.json - HELLOé (aaaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["éé", "﻿bom", "HELLOé", ""], "ok": "éé - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "éé", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "éé", ""], "ok": "./x/**/*.json - éé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "éé"], "ok": "./x/**/*.json - HELLOé (éé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["é", "﻿bom", "HELLOé", ""], "ok": "é - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "é", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "é", ""], "ok": "./x/**/*.json - é ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "é"], "ok": "./x/**/*.json - HELLOé (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "﻿bom", "HELLOé", ""], "ok": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", ""], "ok": "./x/**/*.json - éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "./x/**/*.json - HELLOé (éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["ééé", "﻿bom", "HELLOé", ""], "ok": "ééé - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ééé", "HELLOé", ""], "ok": "./x/**/*.json - HELLOé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "ééé", ""], "ok": "./x/**/*.json - ééé ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "﻿bom", "HELLOé", "ééé"], "ok": "./x/**/*.json - HELLOé (ééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["aa", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "aa - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["aaa", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "aaa - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["a", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "a - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "ke", "./x/**/*.json"], "ok": "😀 - ke (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key", "./x/**/*.json"], "ok": "😀 - key (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "k", "./x/**/*.json"], "ok": "😀 - k (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "./"], "ok": "😀 - key_name-1{name} has {count} items (./)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "./x"], "ok": "😀 - key_name-1{name} has {count} items (./x)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "."], "ok": "😀 - key_name-1{name} has {count} items (.)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": " - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "", "./x/**/*.json"], "ok": "😀 (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", ""], "ok": "😀 - key_name-1{name} has {count} items ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} itemskey_name-1{name} has {count} i", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} itemskey_name-1{name} has {count} i (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} itemskey_name-1{name} has {count} it", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} itemskey_name-1{name} has {count} it (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} itemskey_name-1{name} has {count} ", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} itemskey_name-1{name} has {count}  (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.jso"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.jso)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.js"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.js)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["aaaa", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "aaaa - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_", "./x/**/*.json"], "ok": "😀 - key_ (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "./x/"], "ok": "😀 - key_name-1{name} has {count} items (./x/)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["éé", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "éé - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "éé", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "éé", "./x/**/*.json"], "ok": "😀 - éé (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "éé"], "ok": "😀 - key_name-1{name} has {count} items (éé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["é", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "é - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "é", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "é", "./x/**/*.json"], "ok": "😀 - é (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "é"], "ok": "😀 - key_name-1{name} has {count} items (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "./x/**/*.json"], "ok": "😀 - éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "😀 - key_name-1{name} has {count} items (éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["ééé", "a:b:c", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "ééé - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "ééé", "key_name-1{name} has {count} items", "./x/**/*.json"], "ok": "😀 - key_name-1{name} has {count} items (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "ééé", "./x/**/*.json"], "ok": "😀 - ééé (./x/**/*.json)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["😀", "a:b:c", "key_name-1{name} has {count} items", "ééé"], "ok": "😀 - key_name-1{name} has {count} items (ééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./", "ünïcödé", "key_name-1", "a:b:c"], "ok": "./ - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x", "ünïcödé", "key_name-1", "a:b:c"], "ok": "./x - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": [".", "ünïcödé", "key_name-1", "a:b:c"], "ok": ". - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aa", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaa", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "a", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "ke", "a:b:c"], "ok": "./x/**/*.json - ke (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key", "a:b:c"], "ok": "./x/**/*.json - key (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "k", "a:b:c"], "ok": "./x/**/*.json - k (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "a:"], "ok": "./x/**/*.json - key_name-1 (a:)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "a:b"], "ok": "./x/**/*.json - key_name-1 (a:b)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "a"], "ok": "./x/**/*.json - key_name-1 (a)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["", "ünïcödé", "key_name-1", "a:b:c"], "ok": " - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "", "a:b:c"], "ok": "./x/**/*.json (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", ""], "ok": "./x/**/*.json - key_name-1 ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.jso", "ünïcödé", "key_name-1", "a:b:c"], "ok": "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.jso - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json", "ünïcödé", "key_name-1", "a:b:c"], "ok": "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.js", "ünïcödé", "key_name-1", "a:b:c"], "ok": "./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.json./x/**/*.js - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1key_name-1key_name-1key_name-1key_name-1key_name-1key_", "a:b:c"], "ok": "./x/**/*.json - key_name-1key_name-1key_name-1key_name-1key_name-1key_name-1key_ (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1key_name-1key_name-1key_name-1key_name-1key_name-1key_n", "a:b:c"], "ok": "./x/**/*.json - key_name-1key_name-1key_name-1key_name-1key_name-1key_name-1key_n (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1key_name-1key_name-1key_name-1key_name-1key_name-1key", "a:b:c"], "ok": "./x/**/*.json - key_name-1key_name-1key_name-1key_name-1key_name-1key_name-1key (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:"], "ok": "./x/**/*.json - key_name-1 (a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b"], "ok": "./x/**/*.json - key_name-1 (a:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b:ca:b)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/", "ünïcödé", "key_name-1", "a:b:c"], "ok": "./x/ - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "aaaa", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_", "a:b:c"], "ok": "./x/**/*.json - key_ (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "a:b:"], "ok": "./x/**/*.json - key_name-1 (a:b:)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["éé", "ünïcödé", "key_name-1", "a:b:c"], "ok": "éé - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "éé", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "éé", "a:b:c"], "ok": "./x/**/*.json - éé (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "éé"], "ok": "./x/**/*.json - key_name-1 (éé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["é", "ünïcödé", "key_name-1", "a:b:c"], "ok": "é - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "é", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "é", "a:b:c"], "ok": "./x/**/*.json - é (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "é"], "ok": "./x/**/*.json - key_name-1 (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "ünïcödé", "key_name-1", "a:b:c"], "ok": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "a:b:c"], "ok": "./x/**/*.json - éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "./x/**/*.json - key_name-1 (éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["ééé", "ünïcödé", "key_name-1", "a:b:c"], "ok": "ééé - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ééé", "key_name-1", "a:b:c"], "ok": "./x/**/*.json - key_name-1 (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "ééé", "a:b:c"], "ok": "./x/**/*.json - ééé (a:b:c)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_depot_comment", "args": ["./x/**/*.json", "ünïcödé", "key_name-1", "ééé"], "ok": "./x/**/*.json - key_name-1 (ééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aa", "l", "İstanbul", "hello world"], "ok": "aa - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaa", "l", "İstanbul", "hello world"], "ok": "aaa - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["a", "l", "İstanbul", "hello world"], "ok": "a - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "ll", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "lll", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "aa", "hello world"], "ok": "﻿bom - aa (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "aaa", "hello world"], "ok": "﻿bom - aaa (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "a", "hello world"], "ok": "﻿bom - a (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "he"], "ok": "﻿bom - İstanbul (he)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "hel"], "ok": "﻿bom - İstanbul (hel)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "h"], "ok": "﻿bom - İstanbul (h)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "l", "İstanbul", "hello world"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "l", "İstanbul", "hello world"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "l", "İstanbul", "hello world"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "hello world"], "ok": "﻿bom - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "hello world"], "ok": "﻿bom - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "hello world"], "ok": "﻿bom - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "hello worldhello worldhello worldhello worldhello worldhello wor"], "ok": "﻿bom - İstanbul (hello worldhello worldhello worldhello worldhello worldhello wor)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "hello worldhello worldhello worldhello worldhello worldhello worl"], "ok": "﻿bom - İstanbul (hello worldhello worldhello worldhello worldhello worldhello worl)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "hello worldhello worldhello worldhello worldhello worldhello wo"], "ok": "﻿bom - İstanbul (hello worldhello worldhello worldhello worldhello worldhello wo)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaa", "l", "İstanbul", "hello world"], "ok": "aaaa - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "llll", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "aaaa", "hello world"], "ok": "﻿bom - aaaa (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "hell"], "ok": "﻿bom - İstanbul (hell)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["éé", "l", "İstanbul", "hello world"], "ok": "éé - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "éé", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "éé", "hello world"], "ok": "﻿bom - éé (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "éé"], "ok": "﻿bom - İstanbul (éé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["é", "l", "İstanbul", "hello world"], "ok": "é - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "é", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "é", "hello world"], "ok": "﻿bom - é (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "é"], "ok": "﻿bom - İstanbul (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "l", "İstanbul", "hello world"], "ok": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "hello world"], "ok": "﻿bom - éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "﻿bom - İstanbul (éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["ééé", "l", "İstanbul", "hello world"], "ok": "ééé - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "ééé", "İstanbul", "hello world"], "ok": "﻿bom - İstanbul (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "ééé", "hello world"], "ok": "﻿bom - ééé (hello world)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["﻿bom", "l", "İstanbul", "ééé"], "ok": "﻿bom - İstanbul (ééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aa", "hello world", "{name} has {count} items", "HELLO"], "ok": "aa - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaa", "hello world", "{name} has {count} items", "HELLO"], "ok": "aaa - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["a", "hello world", "{name} has {count} items", "HELLO"], "ok": "a - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "he", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hel", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "h", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{n", "HELLO"], "ok": "日本語のテキスト - {n (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{na", "HELLO"], "ok": "日本語のテキスト - {na (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{", "HELLO"], "ok": "日本語のテキスト - { (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "HE"], "ok": "日本語のテキスト - {name} has {count} items (HE)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "HEL"], "ok": "日本語のテキスト - {name} has {count} items (HEL)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "H"], "ok": "日本語のテキスト - {name} has {count} items (H)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["", "hello world", "{name} has {count} items", "HELLO"], "ok": " - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "", "HELLO"], "ok": "日本語のテキスト (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", ""], "ok": "日本語のテキスト - {name} has {count} items ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "hello world", "{name} has {count} items", "HELLO"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "hello world", "{name} has {count} items", "HELLO"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "hello world", "{name} has {count} items", "HELLO"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello worldhello worldhello worldhello worldhello worldhello wor", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello worldhello worldhello worldhello worldhello worldhello worl", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello worldhello worldhello worldhello worldhello worldhello wo", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items{name} has {count} items{name} has {coun", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items{name} has {count} items{name} has {coun (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items{name} has {count} items{name} has {count", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items{name} has {count} items{name} has {count (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items{name} has {count} items{name} has {cou", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items{name} has {count} items{name} has {cou (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "HELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELL"], "ok": "日本語のテキスト - {name} has {count} items (HELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELL)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "HELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "HELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHEL"], "ok": "日本語のテキスト - {name} has {count} items (HELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHELLOHEL)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaa", "hello world", "{name} has {count} items", "HELLO"], "ok": "aaaa - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hell", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{nam", "HELLO"], "ok": "日本語のテキスト - {nam (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "HELL"], "ok": "日本語のテキスト - {name} has {count} items (HELL)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["éé", "hello world", "{name} has {count} items", "HELLO"], "ok": "éé - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "éé", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "éé", "HELLO"], "ok": "日本語のテキスト - éé (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "éé"], "ok": "日本語のテキスト - {name} has {count} items (éé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["é", "hello world", "{name} has {count} items", "HELLO"], "ok": "é - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "é", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "é", "HELLO"], "ok": "日本語のテキスト - é (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "é"], "ok": "日本語のテキスト - {name} has {count} items (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "hello world", "{name} has {count} items", "HELLO"], "ok": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "HELLO"], "ok": "日本語のテキスト - éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "日本語のテキスト - {name} has {count} items (éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["ééé", "hello world", "{name} has {count} items", "HELLO"], "ok": "ééé - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "ééé", "{name} has {count} items", "HELLO"], "ok": "日本語のテキスト - {name} has {count} items (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "ééé", "HELLO"], "ok": "日本語のテキスト - ééé (HELLO)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["日本語のテキスト", "hello world", "{name} has {count} items", "ééé"], "ok": "日本語のテキスト - {name} has {count} items (ééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aa", "ünïcödé", "a.b.c", "é"], "ok": "aa - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaa", "ünïcödé", "a.b.c", "é"], "ok": "aaa - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["a", "ünïcödé", "a.b.c", "é"], "ok": "a - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "aa", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "aaa", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "a", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.", "é"], "ok": "İstanbul - a. (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b", "é"], "ok": "İstanbul - a.b (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a", "é"], "ok": "İstanbul - a (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "aa"], "ok": "İstanbul - a.b.c (aa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "aaa"], "ok": "İstanbul - a.b.c (aaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "a"], "ok": "İstanbul - a.b.c (a)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["", "ünïcödé", "a.b.c", "é"], "ok": " - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "", "é"], "ok": "İstanbul (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", ""], "ok": "İstanbul - a.b.c ()", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "ünïcödé", "a.b.c", "é"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "ünïcödé", "a.b.c", "é"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "ünïcödé", "a.b.c", "é"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.", "é"], "ok": "İstanbul - a.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b. (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.c", "é"], "ok": "İstanbul - a.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b", "é"], "ok": "İstanbul - a.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b.ca.b (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "İstanbul - a.b.c (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "İstanbul - a.b.c (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "İstanbul - a.b.c (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["aaaa", "ünïcödé", "a.b.c", "é"], "ok": "aaaa - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "aaaa", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.", "é"], "ok": "İstanbul - a.b. (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "aaaa"], "ok": "İstanbul - a.b.c (aaaa)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["éé", "ünïcödé", "a.b.c", "é"], "ok": "éé - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "éé", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "éé", "é"], "ok": "İstanbul - éé (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "éé"], "ok": "İstanbul - a.b.c (éé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["é", "ünïcödé", "a.b.c", "é"], "ok": "é - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "é", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "é", "é"], "ok": "İstanbul - é (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "ünïcödé", "a.b.c", "é"], "ok": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "é"], "ok": "İstanbul - éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "İstanbul - a.b.c (éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["ééé", "ünïcödé", "a.b.c", "é"], "ok": "ééé - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ééé", "a.b.c", "é"], "ok": "İstanbul - a.b.c (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "ééé", "é"], "ok": "İstanbul - ééé (é)", "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["İstanbul", "ünïcödé", "a.b.c", "ééé"], "ok": "İstanbul - a.b.c (ééé)", "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "aaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", 3], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabca", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcab", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", 64], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", 65], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", 63], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abca", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "aaaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", 4], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["éé", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "éé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["é", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["ééé", -1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["abc", "ééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["aa", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["aaa", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "aaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 2], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 3], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 64], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 65], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 63], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["aaaa", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "aaaa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", 4], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["éé", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "éé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["é", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["ééé", 1], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "comment_has_owner_tag", "args": ["İstanbul", "ééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "build_key_comment", "args": ["a", ":", ":", ":"], "ok": "a [AppKey] (:)", "post": true,"from":{"source":"search"}}

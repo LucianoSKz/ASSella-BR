@@ -1,0 +1,124 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-27T11:26:44Z",
+  "port": "bbff484a4498d500",
+  "crate_name": "activity-rs",
+  "unit": "src/utils/activity.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "is_our_logger"
+  ],
+  "cases": 211,
+  "matched": 211,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 1.752502124910777,
+  "bench": [
+    {
+      "fn": "is_our_logger",
+      "cases": 211,
+      "original_ns": 930.383825798713,
+      "rust_ns": 530.8888431995941,
+      "speedup": 1.752502124910777
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "kept": [
+    {
+      "name": "log_event",
+      "file": "src/utils/activity.py",
+      "line": 63,
+      "reason": "logging side effects"
+    },
+    {
+      "name": "log_quiet",
+      "file": "src/utils/activity.py",
+      "line": 96,
+      "reason": "logging side effects"
+    },
+    {
+      "name": "log_step",
+      "file": "src/utils/activity.py",
+      "line": 113,
+      "reason": "logging and clock time"
+    }
+  ],
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-27T00:21:30Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-27.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 211,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:3"
+        ]
+      },
+      {
+        "id": "canary",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "the replay with 8 changed answers",
+        "inputs": {
+          "count": 8,
+          "source": "recorded, answer changed",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:3"
+        ]
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 79,
+          "source": "fresh+boundary+perturbed",
+          "seed": 550171063
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:3"
+        ]
+      }
+    ],
+    "rests_on": [
+      "3 functions kept in the original"
+    ],
+    "not_known": [
+      {
+        "what": "13 condition outcomes (such as src/utils/activity.py:47:16 `name == p` was never true)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      }
+    ]
+  },
+  "data": {
+    "cases": 211,
+    "generated": 211,
+    "supplied": 0,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/activity-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/activity-rs/report/card.svg"
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-25T12:23:58Z",
+  "port": "c453b60f7489829e",
+  "crate_name": "edition-helpers-rs",
+  "unit": "src/utils/edition_helpers.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "clean_package_name",
+    "make_short_edition_name",
+    "match_selection_to_edition"
+  ],
+  "cases": 834,
+  "matched": 834,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "notes": [
+    "error messages not compared: 71 recorded errors checked by class only (`record --messages` compares the text too)"
+  ],
+  "speedup": 1.1691351764333715,
+  "bench": [
+    {
+      "fn": "clean_package_name",
+      "cases": 246,
+      "original_ns": 1551.092373211448,
+      "rust_ns": 519.5929608581378,
+      "speedup": 2.985206671487099
+    },
+    {
+      "fn": "make_short_edition_name",
+      "cases": 388,
+      "original_ns": 2220.408953156191,
+      "rust_ns": 1066.3869227679622,
+      "speedup": 2.082179465772889
+    },
+    {
+      "fn": "match_selection_to_edition",
+      "cases": 200,
+      "original_ns": 860.1026354299644,
+      "rust_ns": 3345.4046667126627,
+      "speedup": 0.25709972966443484
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "kept": [
+    {
+      "name": "get_available_platforms",
+      "file": "src/utils/edition_helpers.py",
+      "line": 87,
+      "reason": "uses edition_catalog network and settings"
+    },
+    {
+      "name": "get_default_platform",
+      "file": "src/utils/edition_helpers.py",
+      "line": 163,
+      "reason": "calls get_available_platforms"
+    },
+    {
+      "name": "fetch_store_packages",
+      "file": "src/utils/edition_helpers.py",
+      "line": 179,
+      "reason": "network, disk cache and module globals"
+    },
+    {
+      "name": "fetch_package_contents_batch",
+      "file": "src/utils/edition_helpers.py",
+      "line": 201,
+      "reason": "uses steam worker and module globals"
+    },
+    {
+      "name": "resolve_edition_depots",
+      "file": "src/utils/edition_helpers.py",
+      "line": 304,
+      "reason": "uses Qt helpers and dlc_helpers"
+    },
+    {
+      "name": "resolve_multi_platform_editions",
+      "file": "src/utils/edition_helpers.py",
+      "line": 618,
+      "reason": "calls get_available_platforms and resolve_edition_depots"
+    }
+  ],
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-25T05:00:16Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-25.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 834,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "error-messages-not-compared:71",
+          "functions-kept-in-the-original:6"
+        ]
+      },
+      {
+        "id": "canary",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "the replay with 16 changed answers",
+        "inputs": {
+          "count": 16,
+          "source": "recorded, answer changed",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "error-messages-not-compared:71",
+          "functions-kept-in-the-original:6"
+        ]
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 273,
+          "source": "fresh+boundary+perturbed",
+          "seed": 622336156
+        },
+        "reason": null,
+        "rests_on": [
+          "error-messages-not-compared:71",
+          "functions-kept-in-the-original:6"
+        ]
+      }
+    ],
+    "rests_on": [
+      "71 error messages not compared",
+      "6 functions kept in the original"
+    ],
+    "not_known": [
+      {
+        "what": "395 condition outcomes (such as src/utils/edition_helpers.py:51:8 `\"complete\" in name_lower` was never true)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      },
+      {
+        "what": "what 71 recorded errors said, compared by class only",
+        "command": "rust-anything record --messages rust/edition-helpers-rs",
+        "then": "compare again"
+      }
+    ]
+  },
+  "data": {
+    "cases": 834,
+    "generated": 834,
+    "supplied": 0,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/edition-helpers-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/edition-helpers-rs/report/card.svg"
+}

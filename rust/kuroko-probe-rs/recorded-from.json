@@ -1,0 +1,1237 @@
+{
+  "unit": "src/utils/kuroko/probe.py",
+  "files": 4,
+  "fingerprint": "1a0ab61b9f1c0d45",
+  "file_sha256": {
+    "src/utils/kuroko/config.py": "d1dd44efce8ded1ccfd59e266f28a279a6df9eed3c9068b27d2ad17b524e900b",
+    "src/utils/kuroko/probe.py": "276d0a95e3ef2d4267accb0dd57867adf98adb0a47be4c7d22853e0a6dee1528",
+    "src/utils/kuroko/scoring.py": "39d81d8797a000e05887e367d13f666d954a29b959985c6f7a9c66bf3258563b",
+    "src/utils/kuroko/tunnel.py": "59027422b5c1adcf5b90996ef49a8907a9493d13f8e94fac43ad36079c5e9491"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 289,
+  "cases_hash": "9e6a4d93acaeab53",
+  "coverage": {
+    "lines": 371,
+    "reached": 47,
+    "files": [
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "lines": 371,
+        "reached": 47,
+        "missed": "26-33, 57-58, 60-64, 66-68, 72, 75-76, 78-83, 85-87, 89-96, 99-105, 107-108, 110-114, 116, 125-127, 129-131, 134-135, 137-143, 145-152, 155-174, 176-178, 180-184, 186, 191, 202-204, 206-209, 212-213, 215-221, 223-226, 228-235, 237-250, 253-273, 275-276, 278-283, 285-302, 304-305, 307-314, 316-318, 337-339, 341-342, 345-356, 358-364, 366-369, 371, 373-385, 387-394, 396-399, 401, 403-421, 423-426, 429, 443-445, 448-458, 460, 462-473, 475, 477-484, 487"
+      }
+    ]
+  },
+  "generated": 289,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 304,
+    "reached": 8,
+    "unreached": [
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 50,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 62,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 117,
+        "column": 5,
+        "condition": "except urllib.error.HTTPError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 121,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 189,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 205,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 91,
+        "column": 13,
+        "condition": "except Exception as endpoint_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 95,
+        "column": 5,
+        "condition": "except ImportError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 112,
+        "column": 13,
+        "condition": "except Exception as endpoint_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 147,
+        "column": 13,
+        "condition": "except Exception as probe_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 151,
+        "column": 5,
+        "condition": "except ImportError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 182,
+        "column": 13,
+        "condition": "except Exception as curl_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 225,
+        "column": 9,
+        "condition": "except Exception as pe",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 247,
+        "column": 9,
+        "condition": "except Exception as se",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 249,
+        "column": 5,
+        "condition": "except ImportError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 280,
+        "column": 13,
+        "condition": "except ValueError as ve",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 282,
+        "column": 9,
+        "condition": "except Exception as pe",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 311,
+        "column": 13,
+        "condition": "except ValueError as ve",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 313,
+        "column": 9,
+        "condition": "except Exception as se",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 367,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 397,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 424,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 456,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 471,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 69,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 87,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 100,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 119,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 121,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 141,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 183,
+        "column": 17,
+        "condition": "except (subprocess.TimeoutExpired, Exception) as term_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 188,
+        "column": 21,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 193,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 204,
+        "column": 13,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 233,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 246,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 55,
+        "column": 8,
+        "condition": "wg_bin",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 81,
+        "column": 8,
+        "condition": "keygen_fn is _DEFAULT_KEYGEN",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 81,
+        "column": 41,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 83,
+        "column": 12,
+        "condition": "pkg_fn is not _DEFAULT_KEYGEN",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 100,
+        "column": 8,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 132,
+        "column": 24,
+        "condition": "peers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 136,
+        "column": 33,
+        "condition": "peer_endpoint",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 136,
+        "column": 20,
+        "condition": "peer_pub",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 136,
+        "column": 13,
+        "condition": "v4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 140,
+        "column": 8,
+        "condition": "v6",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 178,
+        "column": 8,
+        "condition": "path_fn is _DEFAULT_GET_CACHED_PATH",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 178,
+        "column": 48,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 180,
+        "column": 12,
+        "condition": "pkg_path_fn is not _DEFAULT_GET_CACHED_PATH",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 184,
+        "column": 30,
+        "condition": "conf_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 184,
+        "column": 12,
+        "condition": "force_refresh",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 187,
+        "column": 16,
+        "condition": "\"[hidden]\" in content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 187,
+        "column": 45,
+        "condition": "\"[hidden]\" in content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 193,
+        "column": 8,
+        "condition": "gen_fn is _DEFAULT_GENERATE_WARP",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 193,
+        "column": 45,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 195,
+        "column": 12,
+        "condition": "pkg_gen_fn is not _DEFAULT_GENERATE_WARP",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 217,
+        "column": 8,
+        "condition": "os.path.isfile(config_text_or_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 230,
+        "column": 12,
+        "condition": "stripped.startswith(\"[\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 230,
+        "column": 41,
+        "condition": "stripped.endswith(\"]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 232,
+        "column": 16,
+        "condition": "section_name in (\"[hidden]\", \"http\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 238,
+        "column": 12,
+        "condition": "skip_section",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 242,
+        "column": 12,
+        "condition": "re.match(r\"[hidden]\", stripped, re.IGNORECASE)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 26,
+        "column": 8,
+        "condition": "local_sym is not default_sym",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 29,
+        "column": 8,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 31,
+        "column": 12,
+        "condition": "pkg_sym is not default_sym",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 57,
+        "column": 12,
+        "condition": "probe_alive(proxy_url, timeout=min(5.0, timeout))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 85,
+        "column": 20,
+        "condition": "resp.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 86,
+        "column": 24,
+        "condition": "url.endswith(\"/trace\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 100,
+        "column": 8,
+        "condition": "curl_bin",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 107,
+        "column": 20,
+        "condition": "url.endswith(\"/trace\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 145,
+        "column": 20,
+        "condition": "resp.status_code < 500",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 156,
+        "column": 8,
+        "condition": "curl_bin",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 180,
+        "column": 20,
+        "condition": "res.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 223,
+        "column": 16,
+        "condition": "p_resp.status_code < 500",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 237,
+        "column": 16,
+        "condition": "s_resp.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 240,
+        "column": 24,
+        "condition": "chunk",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 244,
+        "column": 20,
+        "condition": "ping_ms == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 254,
+        "column": 8,
+        "condition": "curl_bin",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 316,
+        "column": 8,
+        "condition": "ping_ms > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 345,
+        "column": 13,
+        "condition": "mode",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 346,
+        "column": 8,
+        "condition": "mode == \"warp\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 350,
+        "column": 20,
+        "condition": "manager.start(cfg, port=0)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 353,
+        "column": 20,
+        "condition": "ok_conn",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 362,
+        "column": 17,
+        "condition": "ok_speed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 362,
+        "column": 29,
+        "condition": "ping_ms > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 366,
+        "column": 65,
+        "condition": "ok_speed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 373,
+        "column": 10,
+        "condition": "mode == \"wireguard\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 374,
+        "column": 22,
+        "condition": "wg_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 375,
+        "column": 33,
+        "condition": "os.path.isfile(conf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 375,
+        "column": 16,
+        "condition": "conf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 379,
+        "column": 20,
+        "condition": "manager.start(conf_path, port=0)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 382,
+        "column": 20,
+        "condition": "ok_conn",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 392,
+        "column": 17,
+        "condition": "ok_speed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 392,
+        "column": 29,
+        "condition": "ping_ms > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 396,
+        "column": 65,
+        "condition": "ok_speed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 403,
+        "column": 10,
+        "condition": "mode == \"custom\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 404,
+        "column": 16,
+        "condition": "custom_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 405,
+        "column": 16,
+        "condition": "url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 407,
+        "column": 12,
+        "condition": "\"://\" not in url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 412,
+        "column": 20,
+        "condition": "ok_conn",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 419,
+        "column": 17,
+        "condition": "ok_speed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 419,
+        "column": 29,
+        "condition": "ping_ms > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 423,
+        "column": 65,
+        "condition": "ok_speed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 448,
+        "column": 13,
+        "condition": "mode",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 449,
+        "column": 8,
+        "condition": "mode == \"warp\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 453,
+        "column": 20,
+        "condition": "manager.start(cfg, port=0)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 462,
+        "column": 10,
+        "condition": "mode == \"wireguard\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 463,
+        "column": 22,
+        "condition": "wg_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 464,
+        "column": 33,
+        "condition": "os.path.isfile(conf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 464,
+        "column": 16,
+        "condition": "conf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 468,
+        "column": 20,
+        "condition": "manager.start(conf_path, port=0)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 477,
+        "column": 10,
+        "condition": "mode == \"custom\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 478,
+        "column": 16,
+        "condition": "custom_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 479,
+        "column": 16,
+        "condition": "url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/probe.py",
+        "line": 481,
+        "column": 12,
+        "condition": "\"://\" not in url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 19,
+        "column": 8,
+        "condition": "COOLDOWN_DURATION != _DEFAULT_COOLDOWN_DURATION",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 22,
+        "column": 8,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 31,
+        "column": 8,
+        "condition": "last_err is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 33,
+        "column": 8,
+        "condition": "now - last_err > _get_cooldown_duration()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 60,
+        "column": 12,
+        "condition": "endpoint_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 62,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 68,
+        "column": 37,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 79,
+        "column": 8,
+        "condition": "exit_label",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 81,
+        "column": 10,
+        "condition": "endpoint_id in scores",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 81,
+        "column": 36,
+        "condition": "\"exit_label\" in scores[endpoint_id]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 93,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 99,
+        "column": 35,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 107,
+        "column": 31,
+        "condition": "default",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 108,
+        "column": 8,
+        "condition": "raw is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 110,
+        "column": 8,
+        "condition": "isinstance(raw, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 112,
+        "column": 16,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 114,
+        "column": 12,
+        "condition": "raw.startswith(\"[\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 114,
+        "column": 36,
+        "condition": "raw.endswith(\"]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 117,
+        "column": 20,
+        "condition": "isinstance(parsed, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 118,
+        "column": 63,
+        "condition": "str(x).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 122,
+        "column": 8,
+        "condition": "isinstance(raw, (list, tuple))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/scoring.py",
+        "line": 123,
+        "column": 48,
+        "condition": "str(x).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 35,
+        "column": 8,
+        "condition": "local_sym is not default_sym",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 38,
+        "column": 8,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 40,
+        "column": 12,
+        "condition": "pkg_sym is not default_sym",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 55,
+        "column": 34,
+        "condition": "obj := weak_self()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 60,
+        "column": 12,
+        "condition": "self._custom_binary_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 75,
+        "column": 16,
+        "condition": "self._process is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 75,
+        "column": 46,
+        "condition": "self._process.poll() is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 101,
+        "column": 46,
+        "condition": "os.access(bin_path, os.X_OK)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 101,
+        "column": 20,
+        "condition": "bin_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 104,
+        "column": 46,
+        "condition": "os.access(bin_path, os.X_OK)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 104,
+        "column": 20,
+        "condition": "bin_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 123,
+        "column": 20,
+        "condition": "os.path.exists(tmp_name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 148,
+        "column": 15,
+        "condition": "time.time() < deadline",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 150,
+        "column": 16,
+        "condition": "proc is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 153,
+        "column": 16,
+        "condition": "poll_code is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 159,
+        "column": 16,
+        "condition": "self._check_socks5_ready(host, allocated_port)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 160,
+        "column": 35,
+        "condition": "proc",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 178,
+        "column": 12,
+        "condition": "proc is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 179,
+        "column": 16,
+        "condition": "proc.poll() is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 190,
+        "column": 16,
+        "condition": "proc.stderr is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 196,
+        "column": 12,
+        "condition": "self._temp_conf_path is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 200,
+        "column": 20,
+        "condition": "conf_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 213,
+        "column": 12,
+        "condition": "any(tok in low for tok in (\"fatal\", \"error\", \"panic\", \"faile...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 213,
+        "column": 16,
+        "condition": "tok in low",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 220,
+        "column": 12,
+        "condition": "pipe is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 227,
+        "column": 28,
+        "condition": "line",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 230,
+        "column": 24,
+        "condition": "len(self._stderr_tail) > 20",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 245,
+        "column": 24,
+        "condition": "reply == b\"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/tunnel.py",
+        "line": 282,
+        "column": 12,
+        "condition": "_global_kuroko_instance is None",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/kuroko-probe-rs",
+      "--inputs",
+      "/tmp/opencode/kuroko-probe-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

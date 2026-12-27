@@ -1783,3 +1783,29 @@ def enrich_dlc_names_with_byparr_or_store(
                 logger.debug(tr('[DLC] Store batch lookup failed for {0}: {1}').format(chunk, exc))
 
     return enriched
+# >>> rust-anything: dlc-helpers-rs is on. `rust-anything disable ../../rust/dlc-helpers-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_dlc_helpers_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_DLC_HELPERS") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/dlc-helpers-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("dlc_helpers_rs")
+        missing = [name for name in ["is_dlc_depot", "is_base_game_main_depot", "filter_dlc_depots_only"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["is_dlc_depot", "is_base_game_main_depot", "filter_dlc_depots_only"]})
+
+
+_rust_anything_dlc_helpers_rs()
+del _rust_anything_dlc_helpers_rs
+# <<< rust-anything: dlc-helpers-rs

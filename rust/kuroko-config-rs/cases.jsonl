@@ -1,0 +1,370 @@
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "  padded  a..b"}, "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 100, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["abc", 255, "hello world"], "ok": "abc\n\n[Socks5]\nBindAddress = hello world:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", 2147483647, "日本語のテキストline1\nline2"], "ok": "hello world\n\n[Socks5]\nBindAddress = 日本語のテキストline1\nline2:2147483647\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a", 100, "straßeabc"], "ok": "a\n\n[Socks5]\nBindAddress = straßeabc:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["HELLO", 2147483647, "日本語のテキストtrailing."], "ok": "HELLO\n\n[Socks5]\nBindAddress = 日本語のテキストtrailing.:2147483647\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2", {"$undefined": true}, {"$undefined": true}], "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ünïcödé"], "kwargs": {"host": "İstanbul"}, "ok": "ünïcödé\n\n[Socks5]\nBindAddress = İstanbul:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["  padded  hello"], "kwargs": {"host": "Hello World"}, "ok": "padded  hello\n\n[Socks5]\nBindAddress = Hello World:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2"], "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [":", 2, "a.b.c"], "ok": ":\n\n[Socks5]\nBindAddress = a.b.c:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["helloHELLO"], "kwargs": {"host": "ns:key.path"}, "ok": "helloHELLO\n\n[Socks5]\nBindAddress = ns:key.path:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a.b.c", 42, "straße日本語のテキスト"], "ok": "a.b.c\n\n[Socks5]\nBindAddress = straße日本語のテキスト:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΊΣΥΦΟΣa😀b😀c", 9223372036854775807, "﻿bom"], "ok": "ΣΊΣΥΦΟΣa😀b😀c\n\n[Socks5]\nBindAddress = ﻿bom:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ab", -100, "abc"], "ok": "ab\n\n[Socks5]\nBindAddress = abc:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a", 255, {"$undefined": true}], "ok": "a\n\n[Socks5]\nBindAddress = 127.0.0.1:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2", 9223372036854775807, "a.b.c"], "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = a.b.c:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["key_name-1", 7], "ok": "key_name-1\n\n[Socks5]\nBindAddress = 127.0.0.1:7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a:b:c😀", {"$undefined": true}, {"$undefined": true}], "ok": "a:b:c😀\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ünïcödé", {"$undefined": true}, {"$undefined": true}], "ok": "ünïcödé\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΊΣΥΦΟΣ", -100], "ok": "ΣΊΣΥΦΟΣ\n\n[Socks5]\nBindAddress = 127.0.0.1:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a:b:c", 255, {"$undefined": true}], "ok": "a:b:c\n\n[Socks5]\nBindAddress = 127.0.0.1:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.", 7, "straße"], "ok": "trailing.\n\n[Socks5]\nBindAddress = straße:7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΊΣΥΦΟΣ", 0, "İstanbulΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ\n\n[Socks5]\nBindAddress = İstanbulΣΊΣΥΦΟΣ:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["日本語のテキスト"], "kwargs": {"host": "a:b:c"}, "ok": "日本語のテキスト\n\n[Socks5]\nBindAddress = a:b:c:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["Hello World"], "kwargs": {"host": "ünïcödé"}, "ok": "Hello World\n\n[Socks5]\nBindAddress = ünïcödé:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["aİstanbul", 100, "src/a/b.ts"], "ok": "aİstanbul\n\n[Socks5]\nBindAddress = src/a/b.ts:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["c", 2, "abc"], "ok": "c\n\n[Socks5]\nBindAddress = abc:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2"], "kwargs": {"host": "{name} has {count} items"}, "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = {name} has {count} items:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["tab\tseparated{name} has {count} items", 2, {"$undefined": true}], "ok": "tab\tseparated{name} has {count} items\n\n[Socks5]\nBindAddress = 127.0.0.1:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2", 9223372036854775807, "﻿bom"], "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = ﻿bom:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.", 255, "日本語のテキスト"], "ok": "trailing.\n\n[Socks5]\nBindAddress = 日本語のテキスト:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a:b:c", 7, "A:B:"], "ok": "a:b:c\n\n[Socks5]\nBindAddress = A:B::7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a", 9223372036854775807, "a"], "ok": "a\n\n[Socks5]\nBindAddress = a:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.", -2147483648, "HELLO"], "ok": "trailing.\n\n[Socks5]\nBindAddress = HELLO:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["́", -100, "é"], "ok": "́\n\n[Socks5]\nBindAddress = é:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 9223372036854775807, "emoji 👍🏽 mix"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = emoji 👍🏽 mix:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix", 2, " 👍🏽 mix"], "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress =  👍🏽 mix:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbul", -2147483648], "ok": "İstanbul\n\n[Socks5]\nBindAddress = 127.0.0.1:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", 2147483647], "ok": "hello world\n\n[Socks5]\nBindAddress = 127.0.0.1:2147483647\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ab", 9223372036854775807, "HELLO"], "ok": "ab\n\n[Socks5]\nBindAddress = HELLO:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom日本語のテキスト", 1, {"$undefined": true}], "ok": "﻿bom日本語のテキスト\n\n[Socks5]\nBindAddress = 127.0.0.1:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a"], "kwargs": {"host": "﻿bom"}, "ok": "a\n\n[Socks5]\nBindAddress = ﻿bom:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 100, "{name} has {count} itemshello world"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = {name} has {count} itemshello world:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a", -1, "hello world"], "ok": "a\n\n[Socks5]\nBindAddress = hello world:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", 255, "a..b"], "ok": "hello world\n\n[Socks5]\nBindAddress = a..b:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["{name} has {count} items", 9223372036854775807], "ok": "{name} has {count} items\n\n[Socks5]\nBindAddress = 127.0.0.1:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["😀", 100, {"$undefined": true}], "ok": "😀\n\n[Socks5]\nBindAddress = 127.0.0.1:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["HELLO", 2147483647, "Hello World"], "ok": "HELLO\n\n[Socks5]\nBindAddress = Hello World:2147483647\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["tab\tseparated", 255, "İstanbul"], "ok": "tab\tseparated\n\n[Socks5]\nBindAddress = İstanbul:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", -100, "llo "], "ok": "hello world\n\n[Socks5]\nBindAddress = llo :-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["key_name-1", 2147483647, {"$undefined": true}], "ok": "key_name-1\n\n[Socks5]\nBindAddress = 127.0.0.1:2147483647\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbul"], "kwargs": {"host": "Hello World"}, "ok": "İstanbul\n\n[Socks5]\nBindAddress = Hello World:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["😀a😀b😀c", 0, "emoji 👍🏽 mix"], "ok": "😀a😀b😀c\n\n[Socks5]\nBindAddress = emoji 👍🏽 mix:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a..b"], "kwargs": {"host": "straße"}, "ok": "a..b\n\n[Socks5]\nBindAddress = straße:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a..b./x/**/*.json", 255, "a😀b😀c"], "ok": "a..b./x/**/*.json\n\n[Socks5]\nBindAddress = a😀b😀c:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbul", 255], "ok": "İstanbul\n\n[Socks5]\nBindAddress = 127.0.0.1:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["日本語のテキスト", -100], "ok": "日本語のテキスト\n\n[Socks5]\nBindAddress = 127.0.0.1:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mixstraße", -2147483648, ""], "ok": "emoji 👍🏽 mixstraße\n\n[Socks5]\nBindAddress = :-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["abc", 255, "a.b.c"], "ok": "abc\n\n[Socks5]\nBindAddress = a.b.c:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["  padded  "], "kwargs": {"host": "emoji 👍🏽 mix"}, "ok": "padded\n\n[Socks5]\nBindAddress = emoji 👍🏽 mix:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["abab", 9223372036854775807, "a.b.c"], "ok": "abab\n\n[Socks5]\nBindAddress = a.b.c:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix"], "kwargs": {"host": "key_name-1:"}, "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress = key_name-1::1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["😀", -1], "ok": "😀\n\n[Socks5]\nBindAddress = 127.0.0.1:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello", 9223372036854775807, "abhello"], "ok": "hello\n\n[Socks5]\nBindAddress = abhello:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", -100], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = 127.0.0.1:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["déa"], "kwargs": {"host": "ünïcödéa:b:c"}, "ok": "déa\n\n[Socks5]\nBindAddress = ünïcödéa:b:c:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix", -1, "🏽"], "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress = 🏽:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["abc", 0, "a..b"], "ok": "abc\n\n[Socks5]\nBindAddress = a..b:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello", 0, "abhello world"], "ok": "hello\n\n[Socks5]\nBindAddress = abhello world:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["{name} has {count} items", 42, "src/a/b.ts"], "ok": "{name} has {count} items\n\n[Socks5]\nBindAddress = src/a/b.ts:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [":İstanbul", 42, "İstanbul"], "ok": ":İstanbul\n\n[Socks5]\nBindAddress = İstanbul:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", -2147483648, "abc"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = abc:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ünïcödé", 1, "src/a/b.ts"], "ok": "ünïcödé\n\n[Socks5]\nBindAddress = src/a/b.ts:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", -2147483648], "ok": "hello world\n\n[Socks5]\nBindAddress = 127.0.0.1:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ünïcödéHello World"], "kwargs": {"host": "src/a/b.tsabc"}, "ok": "ünïcödéHello World\n\n[Socks5]\nBindAddress = src/a/b.tsabc:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbul", -100, ":"], "ok": "İstanbul\n\n[Socks5]\nBindAddress = ::-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [".leading", 9223372036854775807, "{name} has {count} items"], "ok": ".leading\n\n[Socks5]\nBindAddress = {name} has {count} items:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 0, {"$undefined": true}], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = 127.0.0.1:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ab", 9223372036854775807, "key_name-1"], "ok": "ab\n\n[Socks5]\nBindAddress = key_name-1:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello"], "kwargs": {"host": "emoji 👍🏽 mix"}, "ok": "hello\n\n[Socks5]\nBindAddress = emoji 👍🏽 mix:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello", 255, "a😀b😀c"], "ok": "hello\n\n[Socks5]\nBindAddress = a😀b😀c:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a:b:c"], "kwargs": {"host": "a..b"}, "ok": "a:b:c\n\n[Socks5]\nBindAddress = a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["HELLO"], "kwargs": {"host": "a😀b😀c"}, "ok": "HELLO\n\n[Socks5]\nBindAddress = a😀b😀c:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [":", 2147483647, "ns:key.path"], "ok": ":\n\n[Socks5]\nBindAddress = ns:key.path:2147483647\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["-", 0, "﻿bomkey_name-1"], "ok": "-\n\n[Socks5]\nBindAddress = ﻿bomkey_name-1:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a", 42, ":"], "ok": "a\n\n[Socks5]\nBindAddress = ::42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 7, "Hello World"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = Hello World:7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["b\tseparate", 255, "a.b.ctab\tseparated"], "ok": "b\tseparate\n\n[Socks5]\nBindAddress = a.b.ctab\tseparated:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [".leading", 255, "line1\nline2"], "ok": ".leading\n\n[Socks5]\nBindAddress = line1\nline2:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["😀"], "ok": "😀\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.", 0, "  padded  key_name-1"], "ok": "trailing.\n\n[Socks5]\nBindAddress =   padded  key_name-1:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2", 1, "a😀b😀c"], "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = a😀b😀c:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΊΣΥΦΟΣ", 255, ":"], "ok": "ΣΊΣΥΦΟΣ\n\n[Socks5]\nBindAddress = ::255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["straße", -1, {"$undefined": true}], "ok": "straße\n\n[Socks5]\nBindAddress = 127.0.0.1:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a😀b😀c", -1, "{name} has {count} items"], "ok": "a😀b😀c\n\n[Socks5]\nBindAddress = {name} has {count} items:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["{name} has {count} items"], "kwargs": {"host": "has {c"}, "ok": "{name} has {count} items\n\n[Socks5]\nBindAddress = has {c:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["tab\tseparated😀"], "kwargs": {"host": "line1\nline2"}, "ok": "tab\tseparated😀\n\n[Socks5]\nBindAddress = line1\nline2:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ünïcödé", 0, "a.b.c"], "ok": "ünïcödé\n\n[Socks5]\nBindAddress = a.b.c:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a:b:c"], "kwargs": {"host": ":b"}, "ok": "a:b:c\n\n[Socks5]\nBindAddress = :b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [":", -100, "ab"], "ok": ":\n\n[Socks5]\nBindAddress = ab:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2"], "kwargs": {"host": "ne1\nline2"}, "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = ne1\nline2:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΊΣΥΦΟΣ", 1, "a:b:c"], "ok": "ΣΊΣΥΦΟΣ\n\n[Socks5]\nBindAddress = a:b:c:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["😀", -100, {"$undefined": true}], "ok": "😀\n\n[Socks5]\nBindAddress = 127.0.0.1:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a😀b😀cünïcödé", -2147483648], "ok": "a😀b😀cünïcödé\n\n[Socks5]\nBindAddress = 127.0.0.1:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbul", -2147483648, ""], "ok": "İstanbul\n\n[Socks5]\nBindAddress = :-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix"], "kwargs": {"host": "a😀b😀c"}, "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress = a😀b😀c:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 42, "é"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = é:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["日本語のテキスト", -100, "日本語のテキスト"], "ok": "日本語のテキスト\n\n[Socks5]\nBindAddress = 日本語のテキスト:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", 255, "  padded  "], "ok": "hello world\n\n[Socks5]\nBindAddress =   padded  :255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello", 7, "ell"], "ok": "hello\n\n[Socks5]\nBindAddress = ell:7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["日本語のテキストab", 255, {"$undefined": true}], "ok": "日本語のテキストab\n\n[Socks5]\nBindAddress = 127.0.0.1:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["lo", 0, "hello"], "ok": "lo\n\n[Socks5]\nBindAddress = hello:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a.b.c", 100, "日本語のテキスト"], "ok": "a.b.c\n\n[Socks5]\nBindAddress = 日本語のテキスト:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json  padded  ", 1, {"$undefined": true}], "ok": "./x/**/*.json  padded\n\n[Socks5]\nBindAddress = 127.0.0.1:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ünïcödé{name} has {count} items", -100, "S "], "ok": "ünïcödé{name} has {count} items\n\n[Socks5]\nBindAddress = S :-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a", 2, "a.b.c"], "ok": "a\n\n[Socks5]\nBindAddress = a.b.c:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["HELLOabc", 7, {"$undefined": true}], "ok": "HELLOabc\n\n[Socks5]\nBindAddress = 127.0.0.1:7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ünïcödéline1\nline2", 42, "tab\tseparated"], "ok": "ünïcödéline1\n\nline2\n\n[Socks5]\nBindAddress = tab\tseparated:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["tab\tseparated", -2147483648, "asrc/a/b.ts"], "ok": "tab\tseparated\n\n[Socks5]\nBindAddress = asrc/a/b.ts:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İ", -100, "İstanbul"], "ok": "İ\n\n[Socks5]\nBindAddress = İstanbul:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "é"}, "ok": "é\n\n[Socks5]\nBindAddress = é:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["src/a/b.ts", 2147483647, "S"], "ok": "src/a/b.ts\n\n[Socks5]\nBindAddress = S:2147483647\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", 100, "abc"], "ok": "é\n\n[Socks5]\nBindAddress = abc:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ünïcödé", -2147483648], "ok": "ünïcödé\n\n[Socks5]\nBindAddress = 127.0.0.1:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["key_name-1hello world", -1], "ok": "key_name-1hello world\n\n[Socks5]\nBindAddress = 127.0.0.1:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 42, {"$undefined": true}], "ok": "﻿bom\n\n[Socks5]\nBindAddress = 127.0.0.1:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix日本語のテキスト", 100, "straße"], "ok": "emoji 👍🏽 mix日本語のテキスト\n\n[Socks5]\nBindAddress = straße:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["HELLO", 9223372036854775807, "日本語のテキストline1\nline2"], "ok": "HELLO\n\n[Socks5]\nBindAddress = 日本語のテキストline1\nline2:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ns:key.path"], "kwargs": {"host": "./x/**/*.jsonsrc/a/b.ts"}, "ok": "ns:key.path\n\n[Socks5]\nBindAddress = ./x/**/*.jsonsrc/a/b.ts:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["HELLO", 7, "ns:key.path"], "ok": "HELLO\n\n[Socks5]\nBindAddress = ns:key.path:7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", -2147483648, "é"], "ok": "hello world\n\n[Socks5]\nBindAddress = é:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["tab\tseparated"], "kwargs": {"host": "E"}, "ok": "tab\tseparated\n\n[Socks5]\nBindAddress = E:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix", -2147483648, "İstanbul"], "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress = İstanbul:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", 0, "{name} has {count} items日本語のテキスト"], "ok": "é\n\n[Socks5]\nBindAddress = {name} has {count} items日本語のテキスト:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["{name} has {count} items", {"$undefined": true}], "ok": "{name} has {count} items\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mixİstanbul", -1, "{name} has {count} items"], "ok": "emoji 👍🏽 mixİstanbul\n\n[Socks5]\nBindAddress = {name} has {count} items:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [":Hello World", {"$undefined": true}, {"$undefined": true}], "ok": ":Hello World\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", 2, {"$undefined": true}], "ok": "hello world\n\n[Socks5]\nBindAddress = 127.0.0.1:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["Oh", -1, "HELLOhello world"], "ok": "Oh\n\n[Socks5]\nBindAddress = HELLOhello world:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["src/a/b.ts", 42], "ok": "src/a/b.ts\n\n[Socks5]\nBindAddress = 127.0.0.1:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["HELLO😀", 42, "hello"], "ok": "HELLO😀\n\n[Socks5]\nBindAddress = hello:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello worldabc", 9223372036854775807, "a.b.c"], "ok": "hello worldabc\n\n[Socks5]\nBindAddress = a.b.c:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a:b:c"], "kwargs": {"host": "ab"}, "ok": "a:b:c\n\n[Socks5]\nBindAddress = ab:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstan"], "kwargs": {"host": "İstanbul"}, "ok": "İstan\n\n[Socks5]\nBindAddress = İstanbul:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix", 9223372036854775807, "﻿bom"], "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress = ﻿bom:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a.b.c", 9223372036854775807, "Hello World日本語のテキスト"], "ok": "a.b.c\n\n[Socks5]\nBindAddress = Hello World日本語のテキスト:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["src/a/b.ts", 9223372036854775807, "key_name-1"], "ok": "src/a/b.ts\n\n[Socks5]\nBindAddress = key_name-1:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix", 2, "key_name-1"], "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress = key_name-1:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["😀", -100, "./x/**/*.json"], "ok": "😀\n\n[Socks5]\nBindAddress = ./x/**/*.json:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["", {"$undefined": true}, {"$undefined": true}], "ok": "\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ns:key.path", -100, {"$undefined": true}], "ok": "ns:key.path\n\n[Socks5]\nBindAddress = 127.0.0.1:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["HELLO", 9223372036854775807, "src/a/b.ts"], "ok": "HELLO\n\n[Socks5]\nBindAddress = src/a/b.ts:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2", 1, "trailing."], "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = trailing.:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello", 2147483647, "key_name-1:"], "ok": "hello\n\n[Socks5]\nBindAddress = key_name-1::2147483647\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [":", -2147483648], "ok": ":\n\n[Socks5]\nBindAddress = 127.0.0.1:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["straße"], "kwargs": {"host": "hello worldΣΊΣΥΦΟΣ"}, "ok": "straße\n\n[Socks5]\nBindAddress = hello worldΣΊΣΥΦΟΣ:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbula😀b😀c", 0, "trailing."], "ok": "İstanbula😀b😀c\n\n[Socks5]\nBindAddress = trailing.:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello worlda:b:c"], "kwargs": {"host": "a"}, "ok": "hello worlda:b:c\n\n[Socks5]\nBindAddress = a:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["R", 42, "straße"], "ok": "R\n\n[Socks5]\nBindAddress = straße:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["{name} has {count} items", -2147483648, "ΣΊΣΥΦΟΣ"], "ok": "{name} has {count} items\n\n[Socks5]\nBindAddress = ΣΊΣΥΦΟΣ:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbul", 2, "  padded  ab"], "ok": "İstanbul\n\n[Socks5]\nBindAddress =   padded  ab:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["{name} has {count} items", -2147483648, "s {"], "ok": "{name} has {count} items\n\n[Socks5]\nBindAddress = s {:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", 9223372036854775807, ""], "ok": "hello world\n\n[Socks5]\nBindAddress = :9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.", 9223372036854775807, "😀src/a/b.ts"], "ok": "trailing.\n\n[Socks5]\nBindAddress = 😀src/a/b.ts:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΊΣΥΦΟΣ", -1, "ΟΣ"], "ok": "ΣΊΣΥΦΟΣ\n\n[Socks5]\nBindAddress = ΟΣ:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a.b.c", 9223372036854775807, "İstanbul"], "ok": "a.b.c\n\n[Socks5]\nBindAddress = İstanbul:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom"], "kwargs": {"host": "HELLOa.b.c"}, "ok": "﻿bom\n\n[Socks5]\nBindAddress = HELLOa.b.c:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a😀b😀c", 1, "hello"], "ok": "a😀b😀c\n\n[Socks5]\nBindAddress = hello:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["abc", 42, "ab"], "ok": "abc\n\n[Socks5]\nBindAddress = ab:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a"], "kwargs": {"host": "  padded  "}, "ok": "a\n\n[Socks5]\nBindAddress =   padded  :1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["abc", 0, {"$undefined": true}], "ok": "abc\n\n[Socks5]\nBindAddress = 127.0.0.1:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΊΣΥΦΟΣ", 2, ":"], "ok": "ΣΊΣΥΦΟΣ\n\n[Socks5]\nBindAddress = ::2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["line1\nline2", 100, "\n"], "ok": "line1\n\nline2\n\n[Socks5]\nBindAddress = \n:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.", 100, "./x/**/*.json"], "ok": "trailing.\n\n[Socks5]\nBindAddress = ./x/**/*.json:100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["straße"], "kwargs": {"host": ".leadingtrailing."}, "ok": "straße\n\n[Socks5]\nBindAddress = .leadingtrailing.:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.a:b:c", 42, {"$undefined": true}], "ok": "trailing.a:b:c\n\n[Socks5]\nBindAddress = 127.0.0.1:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["  padded  ", 1], "ok": "padded\n\n[Socks5]\nBindAddress = 127.0.0.1:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["key_name-1", 7, {"$undefined": true}], "ok": "key_name-1\n\n[Socks5]\nBindAddress = 127.0.0.1:7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["src/a/b.ts", -100], "ok": "src/a/b.ts\n\n[Socks5]\nBindAddress = 127.0.0.1:-100\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.", 2, "İstanbul"], "ok": "trailing.\n\n[Socks5]\nBindAddress = İstanbul:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ab", 255, "a..btrailing."], "ok": "ab\n\n[Socks5]\nBindAddress = a..btrailing.:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "ünïcödé"}, "ok": "é\n\n[Socks5]\nBindAddress = ünïcödé:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["key_name-1", -1, "-"], "ok": "key_name-1\n\n[Socks5]\nBindAddress = -:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello", 0, "😀a"], "ok": "hello\n\n[Socks5]\nBindAddress = 😀a:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [".leading", 1, {"$undefined": true}], "ok": ".leading\n\n[Socks5]\nBindAddress = 127.0.0.1:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a..b", {"$undefined": true}, {"$undefined": true}], "ok": "a..b\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["trailing.", 255, "tab\tseparated"], "ok": "trailing.\n\n[Socks5]\nBindAddress = tab\tseparated:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix", -1, "mix"], "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress = mix:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbula:b:c", 0, "ns:key.path"], "ok": "İstanbula:b:c\n\n[Socks5]\nBindAddress = ns:key.path:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["emoji 👍🏽 mix", 42, "key_name-1a:b:c"], "ok": "emoji 👍🏽 mix\n\n[Socks5]\nBindAddress = key_name-1a:b:c:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["  padded  ", 42], "ok": "padded\n\n[Socks5]\nBindAddress = 127.0.0.1:42\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["hello world", -2147483648, "  padded  "], "ok": "hello world\n\n[Socks5]\nBindAddress =   padded  :-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["", 255, ".leading"], "ok": "\n\n[Socks5]\nBindAddress = .leading:255\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [".", 0, "src/a/b.ts"], "ok": ".\n\n[Socks5]\nBindAddress = src/a/b.ts:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [":.leading"], "ok": ":.leading\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [".leading", -2147483648, "key_name-1Hello World"], "ok": ".leading\n\n[Socks5]\nBindAddress = key_name-1Hello World:-2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["日本語のテキスト", 2], "ok": "日本語のテキスト\n\n[Socks5]\nBindAddress = 127.0.0.1:2\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["  padded  line1\nline2", 1, "a..b"], "ok": "padded  line1\n\nline2\n\n[Socks5]\nBindAddress = a..b:1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["héllo wörld"], "kwargs": {"host": "  padded  a..b"}, "ok": "héllo wörld\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["👍🏽 thumbs"], "kwargs": {"host": "  padded  a..b"}, "ok": "👍🏽 thumbs\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["日本語"], "kwargs": {"host": "  padded  a..b"}, "ok": "日本語\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [""], "kwargs": {"host": "  padded  a..b"}, "ok": "\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["İstanbul"], "kwargs": {"host": "  padded  a..b"}, "ok": "İstanbul\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["straße"], "kwargs": {"host": "  padded  a..b"}, "ok": "straße\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ılık ırmak"], "kwargs": {"host": "  padded  a..b"}, "ok": "ılık ırmak\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["👨‍👩‍👧 family"], "kwargs": {"host": "  padded  a..b"}, "ok": "👨‍👩‍👧 family\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a b"], "kwargs": {"host": "  padded  a..b"}, "ok": "a b\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΊΣΥΦΟΣ"], "kwargs": {"host": "  padded  a..b"}, "ok": "ΣΊΣΥΦΟΣ\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a😀b"], "kwargs": {"host": "  padded  a..b"}, "ok": "a😀b\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom"], "kwargs": {"host": "  padded  a..b"}, "ok": "﻿bom\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a²b x½ y①"], "kwargs": {"host": "  padded  a..b"}, "ok": "a²b x½ y①\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["aⅠb Ⅻ"], "kwargs": {"host": "  padded  a..b"}, "ok": "aⅠb Ⅻ\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a𐐀b 𝐀bc"], "kwargs": {"host": "  padded  a..b"}, "ok": "a𐐀b 𝐀bc\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["कि ٣٤"], "kwargs": {"host": "  padded  a..b"}, "ok": "कि ٣٤\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["Iı İi"], "kwargs": {"host": "  padded  a..b"}, "ok": "Iı İi\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["K K k"], "kwargs": {"host": "  padded  a..b"}, "ok": "K K k\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ſ s S"], "kwargs": {"host": "  padded  a..b"}, "ok": "ſ s S\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["x‍y 👨‍👩‍👧"], "kwargs": {"host": "  padded  a..b"}, "ok": "x‍y 👨‍👩‍👧\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["a b c　d"], "kwargs": {"host": "  padded  a..b"}, "ok": "a b c　d\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["١٢٣ ٤٥"], "kwargs": {"host": "  padded  a..b"}, "ok": "١٢٣ ٤٥\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["𝟘𝟙 ²³"], "kwargs": {"host": "  padded  a..b"}, "ok": "𝟘𝟙 ²³\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["snake_case foo-bar o'neil"], "kwargs": {"host": "  padded  a..b"}, "ok": "snake_case foo-bar o'neil\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ǅungla Ǆ"], "kwargs": {"host": "  padded  a..b"}, "ok": "ǅungla Ǆ\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["one\r\ntwo threefour"], "kwargs": {"host": "  padded  a..b"}, "ok": "one\r\n\ntwo \nthree\nfour\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["café café"], "kwargs": {"host": "  padded  a..b"}, "ok": "café café\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["ΣΑΣ σας ς"], "kwargs": {"host": "  padded  a..b"}, "ok": "ΣΑΣ σας ς\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", -7, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:-7\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", -1, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:-1\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", 0, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:0\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", 2147483648, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:2147483648\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", -2147483649, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:-2147483649\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", 9007199254740993, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:9007199254740993\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", 9223372036854775807, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:9223372036854775807\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", -9223372036854775808, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:-9223372036854775808\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", {"$undefined": true}, {"$undefined": true}], "ok": "é\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "héllo wörld"}, "ok": "é\n\n[Socks5]\nBindAddress = héllo wörld:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "👍🏽 thumbs"}, "ok": "é\n\n[Socks5]\nBindAddress = 👍🏽 thumbs:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "日本語"}, "ok": "é\n\n[Socks5]\nBindAddress = 日本語:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": ""}, "ok": "é\n\n[Socks5]\nBindAddress = :1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "İstanbul"}, "ok": "é\n\n[Socks5]\nBindAddress = İstanbul:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "straße"}, "ok": "é\n\n[Socks5]\nBindAddress = straße:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "ılık ırmak"}, "ok": "é\n\n[Socks5]\nBindAddress = ılık ırmak:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "👨‍👩‍👧 family"}, "ok": "é\n\n[Socks5]\nBindAddress = 👨‍👩‍👧 family:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "a b"}, "ok": "é\n\n[Socks5]\nBindAddress = a b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "ΣΊΣΥΦΟΣ"}, "ok": "é\n\n[Socks5]\nBindAddress = ΣΊΣΥΦΟΣ:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "a😀b"}, "ok": "é\n\n[Socks5]\nBindAddress = a😀b:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "﻿bom"}, "ok": "é\n\n[Socks5]\nBindAddress = ﻿bom:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "a²b x½ y①"}, "ok": "é\n\n[Socks5]\nBindAddress = a²b x½ y①:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "aⅠb Ⅻ"}, "ok": "é\n\n[Socks5]\nBindAddress = aⅠb Ⅻ:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "a𐐀b 𝐀bc"}, "ok": "é\n\n[Socks5]\nBindAddress = a𐐀b 𝐀bc:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "कि ٣٤"}, "ok": "é\n\n[Socks5]\nBindAddress = कि ٣٤:1080\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", {"$int": "9223372036854775808"}, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:9223372036854775808\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", {"$int": "-9223372036854775809"}, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:-9223372036854775809\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": ["é", {"$int": "18446744073709551616"}, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:18446744073709551616\n", "post": true}
+{"fn": "assemble_kuroko_config", "args": [""], "ok": "\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPrivateKey = abc\n"], "ok": "[Interface]\n\nPrivateKey = abc\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPrivateKey = abc\nPostUp = route add\nPreDown = x\nPostDown=y\nPreUp = z\nSaveConfig = true\n"], "ok": "[Interface]\n\nPrivateKey = abc\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["postup = a\npredown = b\npostdown = c\npreup = d\nsaveconfig = e\n"], "ok": "\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\n  PostUp = route\n  PREUP= x\n\tPostDown\t=\n"], "ok": "[Interface]\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Socks5]\nBindAddress = 1.2.3.4:1080\n[Interface]\nPrivateKey = x\n"], "ok": "[Interface]\n\nPrivateKey = x\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[HTTP]\nfoo=1\n[Interface]\nPrivateKey = x\n"], "ok": "[Interface]\n\nPrivateKey = x\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Socks5]\nfoo\n[Peer]\nAllowed = 1\n"], "ok": "[Peer]\n\nAllowed = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Socks5]\nfoo\n[Interface]\nKeep = 1\n"], "ok": "[Interface]\n\nKeep = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[http]\nfoo\n[Interface]\nKeep = 1\n"], "ok": "[Interface]\n\nKeep = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[HTTPS]\nfoo\n[Interface]\nKeep = 1\n"], "ok": "[HTTPS]\n\nfoo\n\n[Interface]\n\nKeep = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[socks5 ]\nfoo\n[Peer]\nx = 1\n"], "ok": "[Peer]\n\nx = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[ socks5]\nfoo\n[Peer]\nx = 1\n"], "ok": "[Peer]\n\nx = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\r\nPrivateKey = x\r\n[Socks5]\r\nfoo\r\n[Peer]\r\nx = 1\r\n"], "ok": "[Interface]\r\n\nPrivateKey = x\r\n\n[Peer]\r\n\nx = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPrivateKey = x\n [Socks5] \nfoo\n"], "ok": "[Interface]\n\nPrivateKey = x\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPrivateKey = x\n[Peer]\nAllowed = 1\n"], "ok": "[Interface]\n\nPrivateKey = x\n\n[Peer]\n\nAllowed = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["PrivateKey = x\n\n\n"], "ok": "PrivateKey = x\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["  \t \n[Interface]\nPrivateKey = x\n"], "ok": "[Interface]\n\nPrivateKey = x\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPostUp=1\nPostUp = 2\nPostUp: 3\n"], "ok": "[Interface]\n\nPostUp: 3\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPostUp=1\n"], "ok": "[Interface]\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["Postup = 1\nPostup= 2\n"], "ok": "\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPrivateKey = x\n[Socks5]\n[Peer]\ny = 2\n"], "ok": "[Interface]\n\nPrivateKey = x\n\n[Peer]\n\ny = 2\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["no header\n"], "ok": "no header\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[unclosed\npostup = x\n"], "ok": "[unclosed\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["postup = x\n"], "ok": "\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["PREUP = a\npreUp = b\n"], "ok": "\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nfoo\u000bPostUp = 1\n"], "ok": "[Interface]\n\nfoo\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\n PostUp = 1\n"], "ok": "[Interface]\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nx =  PostUp = 1\n"], "ok": "[Interface]\n\nx =  PostUp = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPostUp = 1\n"], "ok": "[Interface]\n\nPostUp \n= 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["\n"], "ok": "\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["\r\n"], "ok": "\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["[Interface]\nPrivateKey = x\n[Socks5]"], "ok": "[Interface]\n\nPrivateKey = x\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["/tmp/opencode/kuroko_cfg_file.conf"], "ok": "[Interface]\n\nPrivateKey = abc\n\n[Peer]\n\nx = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["/tmp/opencode/kuroko_cfg_file2.conf"], "ok": "[Interface]\n\nKeep = 1\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["/tmp/opencode/missing_kuroko_cfg.conf"], "ok": "/tmp/opencode/missing_kuroko_cfg.conf\n\n[Socks5]\nBindAddress = 127.0.0.1:1080\n", "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/kuroko-config-inputs.jsonl"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 1080, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 1081, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:1081\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 1079, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:1079\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["a"], "kwargs": {"host": "  padded  a..b"}, "ok": "a\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["aa"], "kwargs": {"host": "  padded  a..b"}, "ok": "aa\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 1, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:1\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 2, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": " "}, "ok": "é\n\n[Socks5]\nBindAddress =  :1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "  "}, "ok": "é\n\n[Socks5]\nBindAddress =   :1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", -2, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:-2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["aaaaaaaaaa"], "kwargs": {"host": "  padded  a..b"}, "ok": "aaaaaaaaaa\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["aaaaaaaaaaa"], "kwargs": {"host": "  padded  a..b"}, "ok": "aaaaaaaaaaa\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["aaaaaaaaa"], "kwargs": {"host": "  padded  a..b"}, "ok": "aaaaaaaaa\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 10, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:10\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 11, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:11\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 9, "  padded  a..b"], "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:9\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "  padded  "}, "ok": "é\n\n[Socks5]\nBindAddress =   padded  :1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "  padded  a"}, "ok": "é\n\n[Socks5]\nBindAddress =   padded  a:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "  padded "}, "ok": "é\n\n[Socks5]\nBindAddress =   padded :1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "  padded  a..b"}, "ok": "é\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "é"}, "ok": "é\n\n[Socks5]\nBindAddress = é:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["éééééééééé"], "kwargs": {"host": "  padded  a..b"}, "ok": "éééééééééé\n\n[Socks5]\nBindAddress =   padded  a..b:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é"], "kwargs": {"host": "éééééééééé"}, "ok": "é\n\n[Socks5]\nBindAddress = éééééééééé:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 1080, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 1081, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:1081\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 1079, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:1079\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": [".", 2, "x/**/*"], "ok": ".\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./", 2, "x/**/*"], "ok": "./\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["", 2, "x/**/*"], "ok": "\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 1, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:1\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 0, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:0\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, "x"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, "x/"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, ""], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = :2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", -1, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:-1\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", -2, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:-2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.j", 2, "x/**/*"], "ok": "./x/**/*.j\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.js", 2, "x/**/*"], "ok": "./x/**/*.js\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.", 2, "x/**/*"], "ok": "./x/**/*.\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 10, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:10\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 11, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:11\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 9, "x/**/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*:9\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, "x/**/*x/**"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*x/**:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, "x/**/*x/**/"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*x/**/:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, "x/**/*x/*"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = x/**/*x/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 2, "x/**/*"], "ok": "é\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, "é"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = é:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["éééééééééé", 2, "x/**/*"], "ok": "éééééééééé\n\n[Socks5]\nBindAddress = x/**/*:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["./x/**/*.json", 2, "éééééééééé"], "ok": "./x/**/*.json\n\n[Socks5]\nBindAddress = éééééééééé:2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 1080, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::1080\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 1081, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::1081\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 1079, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::1079\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["a", 100, ":"], "ok": "a\n\n[Socks5]\nBindAddress = ::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["aa", 100, ":"], "ok": "aa\n\n[Socks5]\nBindAddress = ::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["", 100, ":"], "ok": "\n\n[Socks5]\nBindAddress = ::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 1, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::1\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 2, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 0, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::0\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 100, "::"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = :::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 100, ""], "ok": "﻿bom\n\n[Socks5]\nBindAddress = :100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", -1, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::-1\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", -2, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::-2\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["aaaaaaaaaa", 100, ":"], "ok": "aaaaaaaaaa\n\n[Socks5]\nBindAddress = ::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["aaaaaaaaaaa", 100, ":"], "ok": "aaaaaaaaaaa\n\n[Socks5]\nBindAddress = ::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["aaaaaaaaa", 100, ":"], "ok": "aaaaaaaaa\n\n[Socks5]\nBindAddress = ::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 10, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::10\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 11, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::11\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 9, ":"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::9\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 100, "::::::::::"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = :::::::::::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 100, ":::::::::::"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::::::::::::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 100, ":::::::::"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = ::::::::::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["é", 100, ":"], "ok": "é\n\n[Socks5]\nBindAddress = ::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 100, "é"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = é:100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["éééééééééé", 100, ":"], "ok": "éééééééééé\n\n[Socks5]\nBindAddress = ::100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["﻿bom", 100, "éééééééééé"], "ok": "﻿bom\n\n[Socks5]\nBindAddress = éééééééééé:100\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "assemble_kuroko_config", "args": ["/tmp/opencode/kuroko_cfg_file.conf", 100, "é"], "ok": "[Interface]\n\nPrivateKey = abc\n\n[Peer]\n\nx = 1\n\n[Socks5]\nBindAddress = é:100\n", "post": true,"from":{"source":"search"}}
+{"fn": "assemble_kuroko_config", "args": ["[unclosed\npostup = x\n", 42, {"$undefined": true}], "ok": "[unclosed\n\n[Socks5]\nBindAddress = 127.0.0.1:42\n", "post": true,"from":{"source":"search"}}
+{"fn": "assemble_kuroko_config", "args": ["[unclosed\npostup = x\n", 42, "İstanbul"], "ok": "[unclosed\n\n[Socks5]\nBindAddress = İstanbul:42\n", "post": true,"from":{"source":"search"}}

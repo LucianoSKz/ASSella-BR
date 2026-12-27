@@ -1,0 +1,156 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/ui/text_menus.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "text-menus-rs",
+  "exports": [
+    {
+      "name": "_calculate_os_priority",
+      "file": "src/ui/text_menus.py",
+      "line": 28,
+      "params": [
+        {
+          "name": "os_val",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_calculate_lang_priority",
+      "file": "src/ui/text_menus.py",
+      "line": 44,
+      "params": [
+        {
+          "name": "lang_val",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "desc_str",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_sort_depots",
+      "file": "src/ui/text_menus.py",
+      "line": 62,
+      "params": [
+        {
+          "name": "depots_map",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_format_size",
+      "file": "src/ui/text_menus.py",
+      "line": 76,
+      "params": [
+        {
+          "name": "size",
+          "ts_type": "string | int | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_format_os",
+      "file": "src/ui/text_menus.py",
+      "line": 90,
+      "params": [
+        {
+          "name": "os_val",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_parse_numeric_selection",
+      "file": "src/ui/text_menus.py",
+      "line": 106,
+      "params": [
+        {
+          "name": "user_input",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "max_count",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "default_all",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "True",
+          "positional_only": false
+        },
+        {
+          "name": "default_indices",
+          "ts_type": "int[] | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "int[] | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

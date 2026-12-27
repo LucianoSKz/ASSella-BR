@@ -1,0 +1,447 @@
+{"fn": "sanitize_game_name", "args": ["{name} has {count} itemskey_name-1"], "ok": "{name} has {count} itemskey_name-1", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "sanitize_game_name", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "sanitize_game_name", "args": ["straße"], "ok": "straße", "post": true}
+{"fn": "sanitize_game_name", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "sanitize_game_name", "args": ["ns:key.patha😀b😀c"], "ok": "nskey.patha😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "sanitize_game_name", "args": ["Hello World"], "ok": "Hello World", "post": true}
+{"fn": "sanitize_game_name", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "ok": "日本語のテキストΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "sanitize_game_name", "args": [""], "ok": "", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing."], "ok": "trailing.", "post": true}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": ["a"], "ok": "a", "post": true}
+{"fn": "sanitize_game_name", "args": ["line1\nline2"], "ok": "line1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["a:b:ca"], "ok": "abca", "post": true}
+{"fn": "sanitize_game_name", "args": ["hello world"], "ok": "hello world", "post": true}
+{"fn": "sanitize_game_name", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "sanitize_game_name", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "sanitize_game_name", "args": [":"], "ok": "", "post": true}
+{"fn": "sanitize_game_name", "args": ["ns:key.patha:b:c"], "ok": "nskey.pathabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "sanitize_game_name", "args": ["ns:key.path"], "ok": "nskey.path", "post": true}
+{"fn": "sanitize_game_name", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["éline1\nline2"], "ok": "éline1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["a:b:c"], "ok": "abc", "post": true}
+{"fn": "sanitize_game_name", "args": [":straße"], "ok": "straße", "post": true}
+{"fn": "sanitize_game_name", "args": ["é"], "ok": "é", "post": true}
+{"fn": "sanitize_game_name", "args": ["ünïcödéa..b"], "ok": "ünïcödéa..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["./x/**/*.json"], "ok": ".x.json", "post": true}
+{"fn": "sanitize_game_name", "args": ["emoji 👍🏽 mixΣΊΣΥΦΟΣ"], "ok": "emoji 👍🏽 mixΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["a..b"], "ok": "a..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["a😀b😀c日本語のテキスト"], "ok": "a😀b😀c日本語のテキスト", "post": true}
+{"fn": "sanitize_game_name", "args": ["İstanbulabc"], "ok": "İstanbulabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀ns:key.path"], "ok": "😀nskey.path", "post": true}
+{"fn": "sanitize_game_name", "args": ["aemoji 👍🏽 mix"], "ok": "aemoji 👍🏽 mix", "post": true}
+{"fn": "sanitize_game_name", "args": ["src/a/b.ts"], "ok": "srcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["  padded  "], "ok": "padded", "post": true}
+{"fn": "sanitize_game_name", "args": [":a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "sanitize_game_name", "args": ["HELLO"], "ok": "HELLO", "post": true}
+{"fn": "sanitize_game_name", "args": ["src/a/b.tssrc/a/b.ts"], "ok": "srcab.tssrcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "sanitize_game_name", "args": ["tab\tseparatedabc"], "ok": "tab\tseparatedabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["emoji 👍🏽 mixa"], "ok": "emoji 👍🏽 mixa", "post": true}
+{"fn": "sanitize_game_name", "args": ["abctab\tseparated"], "ok": "abctab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["  padded  a.b.c"], "ok": "padded  a.b.c", "post": true}
+{"fn": "sanitize_game_name", "args": ["aab"], "ok": "aab", "post": true}
+{"fn": "sanitize_game_name", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true}
+{"fn": "sanitize_game_name", "args": ["abé"], "ok": "abé", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語のテキストabc"], "ok": "日本語のテキストabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語のテキストtab\tseparated"], "ok": "日本語のテキストtab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["straßea..b"], "ok": "straßea..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.emoji 👍🏽 mix"], "ok": "trailing.emoji 👍🏽 mix", "post": true}
+{"fn": "sanitize_game_name", "args": ["hello worldns:key.path"], "ok": "hello worldnskey.path", "post": true}
+{"fn": "sanitize_game_name", "args": ["﻿bomline1\nline2"], "ok": "﻿bomline1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "sanitize_game_name", "args": ["aabc"], "ok": "aabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["./x/**/*.jsonline1\nline2"], "ok": ".x.jsonline1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": [":./x/**/*.json"], "ok": ".x.json", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1a..b"], "ok": "key_name-1a..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["  padded  İstanbul"], "ok": "padded  İstanbul", "post": true}
+{"fn": "sanitize_game_name", "args": ["ns:key.pathİstanbul"], "ok": "nskey.pathİstanbul", "post": true}
+{"fn": "sanitize_game_name", "args": ["line1\nline2İstanbul"], "ok": "line1\nline2İstanbul", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀😀"], "ok": "😀😀", "post": true}
+{"fn": "sanitize_game_name", "args": ["ünïcödéé"], "ok": "ünïcödéé", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀emoji 👍🏽 mix"], "ok": "😀emoji 👍🏽 mix", "post": true}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} items😀"], "ok": "{name} has {count} items😀", "post": true}
+{"fn": "sanitize_game_name", "args": ["é./x/**/*.json"], "ok": "é.x.json", "post": true}
+{"fn": "sanitize_game_name", "args": [".leadinga😀b😀c"], "ok": ".leadinga😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} items{name} has {count} items"], "ok": "{name} has {count} items{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": ["::"], "ok": "", "post": true}
+{"fn": "sanitize_game_name", "args": ["ésrc/a/b.ts"], "ok": "ésrcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["étab\tseparated"], "ok": "étab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["helloa..b"], "ok": "helloa..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["src/a/b.tstrailing."], "ok": "srcab.tstrailing.", "post": true}
+{"fn": "sanitize_game_name", "args": ["ΣΊΣΥΦΟΣ.leading"], "ok": "ΣΊΣΥΦΟΣ.leading", "post": true}
+{"fn": "sanitize_game_name", "args": ["HELLOstraße"], "ok": "HELLOstraße", "post": true}
+{"fn": "sanitize_game_name", "args": ["éa..b"], "ok": "éa..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["  padded  ünïcödé"], "ok": "padded  ünïcödé", "post": true}
+{"fn": "sanitize_game_name", "args": [".leadingab"], "ok": ".leadingab", "post": true}
+{"fn": "sanitize_game_name", "args": ["a😀b😀c:"], "ok": "a😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.{name} has {count} items"], "ok": "trailing.{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀:"], "ok": "😀", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.日本語のテキスト"], "ok": "trailing.日本語のテキスト", "post": true}
+{"fn": "sanitize_game_name", "args": ["HELLOa.b.c"], "ok": "HELLOa.b.c", "post": true}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} itemssrc/a/b.ts"], "ok": "{name} has {count} itemssrcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["a:b:c{name} has {count} items"], "ok": "abc{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": ["hello worldΣΊΣΥΦΟΣ"], "ok": "hello worldΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} itemstrailing."], "ok": "{name} has {count} itemstrailing.", "post": true}
+{"fn": "sanitize_game_name", "args": ["./x/**/*.jsonkey_name-1"], "ok": ".x.jsonkey_name-1", "post": true}
+{"fn": "sanitize_game_name", "args": ["src/a/b.tstab\tseparated"], "ok": "srcab.tstab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["İstanbultab\tseparated"], "ok": "İstanbultab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["a..b:"], "ok": "a..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1﻿bom"], "ok": "key_name-1﻿bom", "post": true}
+{"fn": "sanitize_game_name", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": "ΣΊΣΥΦΟΣnskey.path", "post": true}
+{"fn": "sanitize_game_name", "args": ["tab\tseparatedtab\tseparated"], "ok": "tab\tseparatedtab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["ΣΊΣΥΦΟΣabc"], "ok": "ΣΊΣΥΦΟΣabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["emoji 👍🏽 mix日本語のテキスト"], "ok": "emoji 👍🏽 mix日本語のテキスト", "post": true}
+{"fn": "sanitize_game_name", "args": ["line1\nline2a😀b😀c"], "ok": "line1\nline2a😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} itemsé"], "ok": "{name} has {count} itemsé", "post": true}
+{"fn": "sanitize_game_name", "args": ["﻿bom{name} has {count} items"], "ok": "﻿bom{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": "İstanbulΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["abcline1\nline2"], "ok": "abcline1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["hellons:key.path"], "ok": "hellonskey.path", "post": true}
+{"fn": "sanitize_game_name", "args": ["helloHELLO"], "ok": "helloHELLO", "post": true}
+{"fn": "sanitize_game_name", "args": ["emoji 👍🏽 mixabc"], "ok": "emoji 👍🏽 mixabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語のテキスト﻿bom"], "ok": "日本語のテキスト﻿bom", "post": true}
+{"fn": "sanitize_game_name", "args": ["  padded  src/a/b.ts"], "ok": "padded  srcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.a😀b😀c"], "ok": "trailing.a😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["abΣΊΣΥΦΟΣ"], "ok": "abΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": [".leading:"], "ok": ".leading", "post": true}
+{"fn": "sanitize_game_name", "args": ["abca😀b😀c"], "ok": "abca😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["a..bünïcödé"], "ok": "a..bünïcödé", "post": true}
+{"fn": "sanitize_game_name", "args": ["line1\nline2ΣΊΣΥΦΟΣ"], "ok": "line1\nline2ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["ékey_name-1"], "ok": "ékey_name-1", "post": true}
+{"fn": "sanitize_game_name", "args": ["straße{name} has {count} items"], "ok": "straße{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": ["﻿bom.leading"], "ok": "﻿bom.leading", "post": true}
+{"fn": "sanitize_game_name", "args": ["éabc"], "ok": "éabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀a.b.c"], "ok": "😀a.b.c", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語のテキストa:b:c"], "ok": "日本語のテキストabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀tab\tseparated"], "ok": "😀tab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["ünïcödéline1\nline2"], "ok": "ünïcödéline1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["abc{name} has {count} items"], "ok": "abc{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": ["HELLO./x/**/*.json"], "ok": "HELLO.x.json", "post": true}
+{"fn": "sanitize_game_name", "args": ["aHello World"], "ok": "aHello World", "post": true}
+{"fn": "sanitize_game_name", "args": ["atrailing."], "ok": "atrailing.", "post": true}
+{"fn": "sanitize_game_name", "args": ["abcabc"], "ok": "abcabc", "post": true}
+{"fn": "sanitize_game_name", "args": [":a:b:c"], "ok": "abc", "post": true}
+{"fn": "sanitize_game_name", "args": ["a:b:cHello World"], "ok": "abcHello World", "post": true}
+{"fn": "sanitize_game_name", "args": ["Hello Worldé"], "ok": "Hello Worldé", "post": true}
+{"fn": "sanitize_game_name", "args": ["ns:key.pathHELLO"], "ok": "nskey.pathHELLO", "post": true}
+{"fn": "sanitize_game_name", "args": ["é.leading"], "ok": "é.leading", "post": true}
+{"fn": "sanitize_game_name", "args": ["straße日本語のテキスト"], "ok": "straße日本語のテキスト", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.a..b"], "ok": "trailing.a..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["emoji 👍🏽 mix./x/**/*.json"], "ok": "emoji 👍🏽 mix.x.json", "post": true}
+{"fn": "sanitize_game_name", "args": ["﻿bomns:key.path"], "ok": "﻿bomnskey.path", "post": true}
+{"fn": "sanitize_game_name", "args": ["hellotab\tseparated"], "ok": "hellotab\tseparated", "post": true}
+{"fn": "sanitize_game_name", "args": ["ns:key.pathünïcödé"], "ok": "nskey.pathünïcödé", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1key_name-1"], "ok": "key_name-1key_name-1", "post": true}
+{"fn": "sanitize_game_name", "args": ["HELLOline1\nline2"], "ok": "HELLOline1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["ΣΊΣΥΦΟΣsrc/a/b.ts"], "ok": "ΣΊΣΥΦΟΣsrcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": [":key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語のテキスト日本語のテキスト"], "ok": "日本語のテキスト日本語のテキスト", "post": true}
+{"fn": "sanitize_game_name", "args": ["tab\tseparateda:b:c"], "ok": "tab\tseparatedabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["a..b./x/**/*.json"], "ok": "a..b.x.json", "post": true}
+{"fn": "sanitize_game_name", "args": ["a.b.c{name} has {count} items"], "ok": "a.b.c{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": [".leadingns:key.path"], "ok": ".leadingnskey.path", "post": true}
+{"fn": "sanitize_game_name", "args": ["ns:key.pathsrc/a/b.ts"], "ok": "nskey.pathsrcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["HELLOemoji 👍🏽 mix"], "ok": "HELLOemoji 👍🏽 mix", "post": true}
+{"fn": "sanitize_game_name", "args": ["ΣΊΣΥΦΟΣ日本語のテキスト"], "ok": "ΣΊΣΥΦΟΣ日本語のテキスト", "post": true}
+{"fn": "sanitize_game_name", "args": ["a日本語のテキスト"], "ok": "a日本語のテキスト", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.a.b.c"], "ok": "trailing.a.b.c", "post": true}
+{"fn": "sanitize_game_name", "args": ["helloab"], "ok": "helloab", "post": true}
+{"fn": "sanitize_game_name", "args": ["a  padded  "], "ok": "a  padded", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1HELLO"], "ok": "key_name-1HELLO", "post": true}
+{"fn": "sanitize_game_name", "args": ["ΣΊΣΥΦΟΣ  padded  "], "ok": "ΣΊΣΥΦΟΣ  padded", "post": true}
+{"fn": "sanitize_game_name", "args": [".leadingHello World"], "ok": ".leadingHello World", "post": true}
+{"fn": "sanitize_game_name", "args": ["line1\nline2hello world"], "ok": "line1\nline2hello world", "post": true}
+{"fn": "sanitize_game_name", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": "a..bΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["İstanbula"], "ok": "İstanbula", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀.leading"], "ok": "😀.leading", "post": true}
+{"fn": "sanitize_game_name", "args": ["a.b.csrc/a/b.ts"], "ok": "a.b.csrcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["abcsrc/a/b.ts"], "ok": "abcsrcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.src/a/b.ts"], "ok": "trailing.srcab.ts", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1hello world"], "ok": "key_name-1hello world", "post": true}
+{"fn": "sanitize_game_name", "args": [".leading{name} has {count} items"], "ok": ".leading{name} has {count} items", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.Hello World"], "ok": "trailing.Hello World", "post": true}
+{"fn": "sanitize_game_name", "args": ["a:b:cHELLO"], "ok": "abcHELLO", "post": true}
+{"fn": "sanitize_game_name", "args": ["hellokey_name-1"], "ok": "hellokey_name-1", "post": true}
+{"fn": "sanitize_game_name", "args": ["a😀b😀cline1\nline2"], "ok": "a😀b😀cline1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["./x/**/*.jsonΣΊΣΥΦΟΣ"], "ok": ".x.jsonΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["aa..b"], "ok": "aa..b", "post": true}
+{"fn": "sanitize_game_name", "args": ["straßea😀b😀c"], "ok": "straßea😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["hello worldHello World"], "ok": "hello worldHello World", "post": true}
+{"fn": "sanitize_game_name", "args": ["İstanbul😀"], "ok": "İstanbul😀", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語のテキストkey_name-1"], "ok": "日本語のテキストkey_name-1", "post": true}
+{"fn": "sanitize_game_name", "args": ["a.b.ctrailing."], "ok": "a.b.ctrailing.", "post": true}
+{"fn": "sanitize_game_name", "args": ["😀  padded  "], "ok": "😀  padded", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1a.b.c"], "ok": "key_name-1a.b.c", "post": true}
+{"fn": "sanitize_game_name", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": ".x.jsonemoji 👍🏽 mix", "post": true}
+{"fn": "sanitize_game_name", "args": ["  padded  emoji 👍🏽 mix"], "ok": "padded  emoji 👍🏽 mix", "post": true}
+{"fn": "sanitize_game_name", "args": ["src/a/b.tshello"], "ok": "srcab.tshello", "post": true}
+{"fn": "sanitize_game_name", "args": ["tab\tseparatedline1\nline2"], "ok": "tab\tseparatedline1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["ab:"], "ok": "ab", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1line1\nline2"], "ok": "key_name-1line1\nline2", "post": true}
+{"fn": "sanitize_game_name", "args": ["hello worlda:b:c"], "ok": "hello worldabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["a.b.cabc"], "ok": "a.b.cabc", "post": true}
+{"fn": "sanitize_game_name", "args": ["hellotrailing."], "ok": "hellotrailing.", "post": true}
+{"fn": "sanitize_game_name", "args": ["key_name-1İstanbul"], "ok": "key_name-1İstanbul", "post": true}
+{"fn": "sanitize_game_name", "args": ["abHELLO"], "ok": "abHELLO", "post": true}
+{"fn": "sanitize_game_name", "args": ["trailing.trailing."], "ok": "trailing.trailing.", "post": true}
+{"fn": "sanitize_game_name", "args": ["Hello WorldHello World"], "ok": "Hello WorldHello World", "post": true}
+{"fn": "sanitize_game_name", "args": ["abns:key.path"], "ok": "abnskey.path", "post": true}
+{"fn": "sanitize_game_name", "args": ["aΣΊΣΥΦΟΣ"], "ok": "aΣΊΣΥΦΟΣ", "post": true}
+{"fn": "sanitize_game_name", "args": ["a:"], "ok": "a", "post": true}
+{"fn": "sanitize_game_name", "args": ["a:b:c./x/**/*.json"], "ok": "abc.x.json", "post": true}
+{"fn": "sanitize_game_name", "args": ["﻿boma😀b😀c"], "ok": "﻿boma😀b😀c", "post": true}
+{"fn": "sanitize_game_name", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true}
+{"fn": "sanitize_game_name", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "sanitize_game_name", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "sanitize_game_name", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true}
+{"fn": "sanitize_game_name", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "sanitize_game_name", "args": ["a b"], "ok": "a b", "post": true}
+{"fn": "sanitize_game_name", "args": ["a😀b"], "ok": "a😀b", "post": true}
+{"fn": "sanitize_game_name", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true}
+{"fn": "sanitize_game_name", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
+{"fn": "sanitize_game_name", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
+{"fn": "sanitize_game_name", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "sanitize_game_name", "args": ["Iı İi"], "ok": "Iı İi", "post": true}
+{"fn": "sanitize_game_name", "args": ["K K k"], "ok": "K K k", "post": true}
+{"fn": "sanitize_game_name", "args": ["ſ s S"], "ok": "ſ s S", "post": true}
+{"fn": "sanitize_game_name", "args": ["x‍y 👨‍👩‍👧"], "ok": "x‍y 👨‍👩‍👧", "post": true}
+{"fn": "sanitize_game_name", "args": ["a b c　d"], "ok": "a b c　d", "post": true}
+{"fn": "sanitize_game_name", "args": ["١٢٣ ٤٥"], "ok": "١٢٣ ٤٥", "post": true}
+{"fn": "sanitize_game_name", "args": ["𝟘𝟙 ²³"], "ok": "𝟘𝟙 ²³", "post": true}
+{"fn": "sanitize_game_name", "args": ["snake_case foo-bar o'neil"], "ok": "snake_case foo-bar o'neil", "post": true}
+{"fn": "sanitize_game_name", "args": ["ǅungla Ǆ"], "ok": "ǅungla Ǆ", "post": true}
+{"fn": "sanitize_game_name", "args": ["one\r\ntwo threefour"], "ok": "one\r\ntwo threefour", "post": true}
+{"fn": "sanitize_game_name", "args": ["café café"], "ok": "café café", "post": true}
+{"fn": "sanitize_game_name", "args": ["ΣΑΣ σας ς"], "ok": "ΣΑΣ σας ς", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": null, "a": true, "b": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": 0, "2": [], "😀": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": "b"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": ["a", 1], "ünï": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": true, "2": ["a", 1], "home": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": {}, "title": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": 0, "home": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [[]], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": [], "title": {"a": {"b": "c"}}, "a.b": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": ["a", 1], "😀": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": ["a", 1], "title": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": "x", "10": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": [], "2": 0, "10": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {}, "b": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": 0, "a": "x", "2": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": {"a": {"b": "c"}}, "ünï": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": ["a", 1], "home": {"a": {"b": "c"}}, "2": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {"b": "c"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": ["x"], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": "x", "home": 0, "title": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": {"a": "b"}, "home": null, "😀": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": null, "home": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": true, "a": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": "x", "home": {"a": {"b": "c"}}, "title": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": {}, "home": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {"a": "b"}, "home": true, "😀": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {"a": {"b": "c"}}, "😀": {}, "b": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": {"a": {"b": "c"}}, "title": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": true, "b": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": {}, "a.b": {}, "10": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": "x", "😀": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": [], "b": "x", "title": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": {}, "home": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [["a", 1]], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": null, "😀": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": {}, "2": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": null, "2": {"a": "b"}, "10": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": null, "a.b": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": {"a": "b"}, "ünï": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": "x", "2": 0, "ünï": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": "x", "10": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": [], "ünï": 0, "a": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {}, "ünï": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": ["a", 1], "ünï": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [null], "error": "AttributeError: 'NoneType' object has no attribute 'get'", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": 0, "ünï": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": null, "a.b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": [], "😀": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {"a": "b"}, "ünï": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": {"a": "b"}, "ünï": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": "x", "a.b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": ["a", 1], "ünï": [], "title": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": [], "a.b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {"a": {"b": "c"}}, "home": "x", "title": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": null, "a": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": {"a": {"b": "c"}}, "ünï": null, "2": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": true, "10": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": null, "ünï": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": 0, "10": null, "a": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": {"a": {"b": "c"}}, "title": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {"a": {"b": "c"}}, "title": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": ["a", 1], "nav": {"a": "b"}, "ünï": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {"a": "b"}, "a": 0, "b": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": {"a": {"b": "c"}}, "2": null, "home": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {"a": "b"}, "b": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": {"a": "b"}, "title": {}, "b": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": "x", "a.b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": true, "a.b": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": true, "😀": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": {"a": "b"}, "b": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": [], "10": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": null, "a.b": {"a": {"b": "c"}}, "b": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": {"a": "b"}, "😀": {"a": {"b": "c"}}, "a.b": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": {"a": {"b": "c"}}, "2": true, "a.b": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [0], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": [], "2": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": true, "a.b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": [], "home": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {"a": "b"}, "title": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": null, "b": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": "x", "title": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": ["a", 1], "b": "x", "title": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": {"a": "b"}, "a.b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": {"a": {"b": "c"}}, "10": ["a", 1], "a.b": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": true, "2": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": {}, "ünï": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": null, "home": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": 0, "😀": null, "10": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": true, "title": true, "a": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": null, "a": true, "title": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": "x", "home": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": ["a", 1], "😀": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": [], "10": null, "title": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": true, "home": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {}, "2": true, "a.b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": [], "ünï": 0, "nav": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": {"a": {"b": "c"}}, "title": ["a", 1], "nav": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": {"a": {"b": "c"}}, "10": null, "a": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {}, "nav": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": {"a": "b"}, "10": {"a": {"b": "c"}}, "a.b": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {"a": {"b": "c"}}, "home": {}, "a.b": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": ["a", 1], "2": {"a": "b"}, "ünï": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {"a": "b"}, "title": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": [], "10": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": true, "2": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": true, "b": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": "x", "a": {"a": "b"}, "10": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": ["a", 1], "a.b": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": 0, "2": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": 0, "2": 0, "title": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": true, "title": null, "a": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": {}, "10": [], "title": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": [], "title": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": 0, "title": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": {}, "nav": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": ["a", 1], "2": "x", "ünï": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": 0, "b": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": {"a": "b"}, "title": [], "a": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {"a": "b"}, "ünï": {"a": {"b": "c"}}, "title": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": {"a": "b"}, "nav": [], "ünï": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": "x", "b": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": {"a": {"b": "c"}}, "nav": "x", "ünï": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": 0, "😀": [], "2": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": [], "title": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": 0, "10": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": null, "a.b": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": true, "2": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": {"a": {"b": "c"}}, "10": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": {"a": "b"}, "10": 0, "home": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": true, "2": "x", "10": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": [], "10": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": {"a": {"b": "c"}}, "a.b": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": [], "title": true, "😀": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"😀": {"a": "b"}, "2": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": {}, "b": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": true, "b": "x", "😀": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": {"a": {"b": "c"}}, "10": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a": ["a", 1], "ünï": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": null, "a": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"ünï": true}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": {"a": {"b": "c"}}, "b": "x", "ünï": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": true, "10": {}, "home": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": ["a", 1], "2": {"a": "b"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": true, "b": 0}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"b": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"a.b": [], "b": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"home": {"a": "b"}, "nav": {"a": {"b": "c"}}, "2": {"a": {"b": "c"}}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"nav": null, "title": [], "b": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"10": ["a", 1], "ünï": [], "title": []}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"2": ["a", 1], "b": ["a", 1]}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"title": 0, "2": {"a": {"b": "c"}}, "nav": "x"}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"extra": {"keep": "v1"}}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": "App_None", "post": true}
+{"fn": "get_install_folder_name", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": "App_None", "post": true}
+{"fn": "sanitize_game_name", "args": ["{name} h"], "ok": "{name} h", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["{name} ha"], "ok": "{name} ha", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["{name} "], "ok": "{name}", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["{"], "ok": "{", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["{n"], "ok": "{n", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} itemskey_na"], "ok": "{name} has {count} itemskey_na", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} itemskey_nam"], "ok": "{name} has {count} itemskey_nam", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["{name} has {count} itemskey_n"], "ok": "{name} has {count} itemskey_n", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["éééééééé"], "ok": "éééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["é"], "ok": "é", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["éééééééééééééééééééééééééééééé"], "ok": "éééééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["aaaaaaaa"], "ok": "aaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["aaaaaaaaa"], "ok": "aaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["aaaaaaa"], "ok": "aaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["aa"], "ok": "aa", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "sanitize_game_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}

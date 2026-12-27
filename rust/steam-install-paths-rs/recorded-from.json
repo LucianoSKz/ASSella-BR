@@ -1,0 +1,161 @@
+{
+  "unit": "src/utils/steam_install_paths.py",
+  "files": 1,
+  "fingerprint": "2b65b7f02655d905",
+  "file_sha256": {
+    "src/utils/steam_install_paths.py": "e0c8b852019b93f4ff1c77f957608527ef0745ee7073c149fdbd3b1618ca0c47"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 589,
+  "cases_hash": "a2690efa814ca055",
+  "coverage": {
+    "lines": 57,
+    "reached": 27,
+    "files": [
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "lines": 57,
+        "reached": 27,
+        "missed": "49-54, 56-59, 70-74, 76-78, 88-92, 109-115"
+      }
+    ]
+  },
+  "generated": 589,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 31,
+    "reached": 6,
+    "unreached": [
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 52,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 56,
+        "column": 13,
+        "condition": "_INSTALLDIR_RE.search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 57,
+        "column": 12,
+        "condition": "match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 70,
+        "column": 21,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 71,
+        "column": 29,
+        "condition": "library_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 71,
+        "column": 12,
+        "condition": "appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 76,
+        "column": 12,
+        "condition": "os.path.isfile(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 88,
+        "column": 8,
+        "condition": "actual == expected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 90,
+        "column": 8,
+        "condition": "os.name == \"nt\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 91,
+        "column": 16,
+        "condition": "actual.casefold() == expected.casefold()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 109,
+        "column": 12,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 111,
+        "column": 16,
+        "condition": "installdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_install_paths.py",
+        "line": 112,
+        "column": 12,
+        "condition": "expected",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 161,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/steam-install-paths-rs"
+    ],
+    "cwd": "../.."
+  }
+}

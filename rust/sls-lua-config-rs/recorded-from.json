@@ -1,0 +1,434 @@
+{
+  "unit": "src/utils/sls_lua_config.py",
+  "files": 1,
+  "fingerprint": "3ef2ad1313ac2a5e",
+  "file_sha256": {
+    "src/utils/sls_lua_config.py": "61d43ddd34d3f2004843d8a2c059348b92a38695195662cd5a0578d0a6dce759"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 511,
+  "cases_hash": "3fcd7d5d7cf41abc",
+  "coverage": {
+    "lines": 169,
+    "reached": 42,
+    "files": [
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "lines": 169,
+        "reached": 42,
+        "missed": "29-34, 37-40, 45, 50, 58-63, 69, 82-94, 96, 100-104, 108-114, 131-134, 136-145, 147, 152-158, 160-161, 164-167, 170-174, 183-186, 197-198, 200-201, 203, 205-214, 216, 237, 239-241, 243-250, 252-256, 258-262, 264-269, 271"
+      }
+    ]
+  },
+  "generated": 511,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 108,
+    "reached": 12,
+    "unreached": [
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 33,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 68,
+        "column": 12,
+        "condition": "isinstance(val, str)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 112,
+        "column": 9,
+        "condition": "except ValueError as err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 144,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 172,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 213,
+        "column": 9,
+        "condition": "except ValueError as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 221,
+        "column": 23,
+        "condition": "isinstance(key, str)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 246,
+        "column": 5,
+        "condition": "except (ValueError, TypeError)",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 31,
+        "column": 20,
+        "condition": "cfg.parent",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 31,
+        "column": 12,
+        "condition": "cfg",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 38,
+        "column": 8,
+        "condition": "xdg_config",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 59,
+        "column": 8,
+        "condition": "s.startswith(\"true\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 61,
+        "column": 8,
+        "condition": "s.startswith(\"false\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 84,
+        "column": 12,
+        "condition": "ch in ('\"', \"'\", \"\\\\\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 86,
+        "column": 12,
+        "condition": "ch == \"n\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 88,
+        "column": 12,
+        "condition": "ch == \"r\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 90,
+        "column": 12,
+        "condition": "ch == \"t\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 92,
+        "column": 12,
+        "condition": "ch == \"0\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 100,
+        "column": 9,
+        "condition": "re.search(r'[hidden]', val_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 101,
+        "column": 8,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 102,
+        "column": 29,
+        "condition": "m.group(1) is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 108,
+        "column": 9,
+        "condition": "re.search(r'[hidden]', val_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 109,
+        "column": 8,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 131,
+        "column": 12,
+        "condition": "conf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 133,
+        "column": 12,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 139,
+        "column": 17,
+        "condition": "re.search(rf'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 140,
+        "column": 16,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 142,
+        "column": 20,
+        "condition": "b is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 152,
+        "column": 12,
+        "condition": "conf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 155,
+        "column": 29,
+        "condition": "cfg.get(\"enabled\", True)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 156,
+        "column": 28,
+        "condition": "cfg.get(\"notify\", True)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 157,
+        "column": 34,
+        "condition": "cfg.get(\"auto_recover\", True)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 158,
+        "column": 35,
+        "condition": "cfg.get(\"run_on_reload\", False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 197,
+        "column": 8,
+        "condition": "ts <= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 200,
+        "column": 8,
+        "condition": "ts >= 20200101000000",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 205,
+        "column": 30,
+        "condition": "any(s.endswith(y) for y in (\"[hidden]\", \"[hidden]\", \"[hidden...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 205,
+        "column": 8,
+        "condition": "len(s) in (9, 10)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 205,
+        "column": 34,
+        "condition": "s.endswith(y)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 239,
+        "column": 12,
+        "condition": "conf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 240,
+        "column": 12,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 243,
+        "column": 21,
+        "condition": "settings.value(\"morrenus_api_key\", \"\", type=str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 245,
+        "column": 24,
+        "condition": "str(settings.value(\"morrenus_api_key_timestamp\", 0)).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 248,
+        "column": 8,
+        "condition": "local_key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 248,
+        "column": 22,
+        "condition": "local_ts == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 254,
+        "column": 18,
+        "condition": "hub.get(\"api_key_timestamp\", 0)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 258,
+        "column": 34,
+        "condition": "is_valid_hubcap_key(lua_key)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 258,
+        "column": 8,
+        "condition": "lua_sort > local_sort",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 264,
+        "column": 74,
+        "condition": "is_valid_hubcap_key(local_key)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 264,
+        "column": 9,
+        "condition": "local_sort > lua_sort",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 264,
+        "column": 35,
+        "condition": "local_sort > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 264,
+        "column": 54,
+        "condition": "lua_sort == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/sls_lua_config.py",
+        "line": 266,
+        "column": 16,
+        "condition": "ok",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/sls-lua-config-rs"
+    ],
+    "cwd": "../.."
+  }
+}

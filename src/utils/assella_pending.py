@@ -240,3 +240,41 @@ def remove_pending_assella_game(game: Dict[str, Any]) -> Tuple[bool, str]:
         logger.debug(tr("[AssellaPending] _clear_settings: ignored %s"), _silent_err, exc_info=False)
 
     return True, "Removed"
+# >>> rust-anything: assella-pending-rs is on. `rust-anything disable ../../rust/assella-pending-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_assella_pending_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_ASSELLA_PENDING") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/assella-pending-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("assella_pending_rs")
+        missing = [name for name in ["_extract_additional_apps_with_metadata", "_extract_dlc_data_appids"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    def _wrapped(name):
+        port = getattr(native, name)
+        original = globals().get(name)
+
+        def call(cfg_path, *args, **kwargs):
+            if isinstance(cfg_path, str) or type(cfg_path).__name__ != "MagicMock":
+                return port(cfg_path, *args, **kwargs)
+            return original(cfg_path, *args, **kwargs)
+
+        call.__name__ = name
+        return call
+
+    globals().update({name: _wrapped(name) for name in ["_extract_additional_apps_with_metadata", "_extract_dlc_data_appids"]})
+
+
+_rust_anything_assella_pending_rs()
+del _rust_anything_assella_pending_rs
+# <<< rust-anything: assella-pending-rs

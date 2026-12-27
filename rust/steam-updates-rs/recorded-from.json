@@ -1,0 +1,343 @@
+{
+  "unit": "src/utils/steam_updates.py",
+  "files": 1,
+  "fingerprint": "dd8ab1b791d3f775",
+  "file_sha256": {
+    "src/utils/steam_updates.py": "3c598ce23154f2500ecf1fb66295438c9354a7b171de37da01efc5ce3ad56c18"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 10,
+  "cases_hash": "c83c4cc7fc4e2197",
+  "coverage": {
+    "lines": 146,
+    "reached": 32,
+    "files": [
+      {
+        "file": "src/utils/steam_updates.py",
+        "lines": 146,
+        "reached": 32,
+        "missed": "41-42, 44-51, 53-59, 61-63, 68-74, 79-81, 83-91, 93-100, 112, 114-119, 126, 132-138, 143-147, 157-159, 163-168, 170-177, 179, 183-191, 193-196, 198-201, 203-206, 208-212, 214-216"
+      }
+    ]
+  },
+  "generated": 10,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 70,
+    "reached": 3,
+    "unreached": [
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 50,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 72,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 90,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 98,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 125,
+        "column": 8,
+        "condition": "settings.get(INHIBIT_KEY.lower(), \"\").lower() in _TRUE_VALUE...",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 127,
+        "column": 12,
+        "condition": "settings.get(FORCE_SELF_UPDATE_KEY.lower(), \"\").lower() in _...",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 136,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 166,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 175,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 189,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 210,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 47,
+        "column": 20,
+        "condition": "env.steam_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 47,
+        "column": 12,
+        "condition": "env",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 61,
+        "column": 12,
+        "condition": "p not in paths",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 70,
+        "column": 16,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 80,
+        "column": 8,
+        "condition": "existing is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 86,
+        "column": 20,
+        "condition": "env.steam_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 86,
+        "column": 12,
+        "condition": "env",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 88,
+        "column": 16,
+        "condition": "p.parent.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 96,
+        "column": 12,
+        "condition": "flatpak_steam.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 115,
+        "column": 16,
+        "condition": "line",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 115,
+        "column": 24,
+        "condition": "\"=\" not in line",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 134,
+        "column": 35,
+        "condition": "is_blocking(path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 134,
+        "column": 16,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 144,
+        "column": 12,
+        "condition": "stripped",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 144,
+        "column": 24,
+        "condition": "stripped.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 144,
+        "column": 52,
+        "condition": "stripped.startswith(\";\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 147,
+        "column": 12,
+        "condition": "bool(sep)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 147,
+        "column": 26,
+        "condition": "key.strip().lower() in _OWN_KEYS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 157,
+        "column": 8,
+        "condition": "blocked",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 165,
+        "column": 56,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 170,
+        "column": 59,
+        "condition": "_is_our_key(line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 186,
+        "column": 20,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 194,
+        "column": 47,
+        "condition": "_is_our_key(line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 195,
+        "column": 12,
+        "condition": "len(kept) == len(lines)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 201,
+        "column": 16,
+        "condition": "line.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 201,
+        "column": 37,
+        "condition": "line.strip().startswith((\"#\", \";\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 204,
+        "column": 16,
+        "condition": "meaningful",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_updates.py",
+        "line": 214,
+        "column": 12,
+        "condition": "touched",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/steam-updates-rs"
+    ],
+    "cwd": "../.."
+  }
+}

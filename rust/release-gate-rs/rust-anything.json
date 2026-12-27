@@ -1,0 +1,46 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/release_gate.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "release-gate-rs",
+  "exports": [
+    {
+      "name": "unreleased_tooltip",
+      "file": "src/utils/release_gate.py",
+      "line": 40,
+      "params": [
+        {
+          "name": "item_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "is_dlc_app",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False",
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ReleaseGate",
+      "file": "src/utils/release_gate.py",
+      "line": 48,
+      "reason": "class: object with DB and hubcap index access"
+    }
+  ]
+}

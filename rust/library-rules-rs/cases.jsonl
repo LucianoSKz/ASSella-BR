@@ -1,0 +1,210 @@
+{"fn": "is_placeholder_game_name", "args": [0, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, {"a": {"b": "c"}}], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, 0], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, "x"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], []], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], {}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], []], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, true], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, {}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, null], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", true], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], 0], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, {"a": "b"}], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, {}], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], 0], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, ["a", 1]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, ["a", 1]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, []], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, true], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, {}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", []], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, "x"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, {}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, {"a": "b"}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], "x"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, "x"], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, []], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, null], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, {"a": "b"}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, "x"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, ["a", 1]], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, null], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, true], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, {"a": "b"}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, ["a", 1]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], ["a", 1]], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], {"a": "b"}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, []], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], true], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, 0], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, ["a", 1]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, null], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, {"a": "b"}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, ["a", 1]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, 0], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, null], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], true], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, []], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, 0], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, "x"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", ["a", 1]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", {"a": "b"}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], "x"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], ["a", 1]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], {"a": "b"}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, {}], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], {}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [["a", 1], null], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[], null], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", 0], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, 0], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, 0], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, true], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, true], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", "x"], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", {}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, []], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [null, null], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [true, {}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, {"a": "b"}], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{}, "x"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}], "ok": true, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": {"b": "c"}}, []], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", null], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [0, true], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, {"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": ["x", "X"], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"extra": {"keep": "v1"}}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"extra": {"keep": "v1"}, "value": null}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"extra": {"keep": "v1"}, "value": false}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [{"extra": {"keep": "v1"}, "value": 0}, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [[3, 1, 2], {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [[]], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [0], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{"a": "b"}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [true], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [["a", 1]], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": ["x"], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [null], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{"extra": {"keep": "v1"}}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": false, "post": true}
+{"fn": "is_demo_game_name", "args": [[3, 1, 2]], "ok": false, "post": true}
+{"fn": "is_placeholder_game_name", "args": [1.0, {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [2.0, {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0.0, {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["a", {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["aa", {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["", {"$undefined": true}], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, 1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, 2.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, 0.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, "a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, "aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [-1.0, {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, -1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [1.0000000000000002, {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0.9999999999999999, {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["é", {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, 1.0000000000000002], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, 0.9999999999999999], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [5e-324, {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [-5e-324, {"$undefined": true}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, 5e-324], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0, -5e-324], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [1.0, {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [2.0, {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0.0, {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["a", {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["aa", {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["", {"a": {"b": "c"}}], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, 1.0], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, 2.0], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, 0.0], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, "a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, "aa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, ""], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [-1.0, {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, -1.0], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [1.0000000000000002, {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0.9999999999999999, {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["é", {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, 1.0000000000000002], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, 0.9999999999999999], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, "é"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [5e-324, {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [-5e-324, {"a": {"b": "c"}}], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, 5e-324], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [null, -5e-324], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [1.0, 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [2.0, 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0.0, 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["a", 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["aa", 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["", 0], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, 1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, 2.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, 0.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, "a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, "aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [-1.0, 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, -1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [1.0000000000000002, 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [0.9999999999999999, 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["é", 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, 1.0000000000000002], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, 0.9999999999999999], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [5e-324, 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [-5e-324, 0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, 5e-324], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": [{"a": "b"}, -5e-324], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [2.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [0.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": ["a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": ["aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [[1]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [[1, 1]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [-1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [1.0000000000000002], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [0.9999999999999999], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": ["é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [5e-324], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_demo_game_name", "args": [-5e-324], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_placeholder_game_name", "args": ["x", ""], "ok": false, "post": true,"from":{"source":"search"}}

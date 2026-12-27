@@ -1,0 +1,884 @@
+{
+  "unit": "src/core/lua_tools_api.py",
+  "files": 1,
+  "fingerprint": "4b17e97ad42e1dfb",
+  "file_sha256": {
+    "src/core/lua_tools_api.py": "21c2bb94fc4f4726294b53273afe235f6d0c1ebb176cfcc99c80939e056bd353"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 213,
+  "cases_hash": "4b8d96dd784dc080",
+  "coverage": {
+    "lines": 521,
+    "reached": 83,
+    "files": [
+      {
+        "file": "src/core/lua_tools_api.py",
+        "lines": 521,
+        "reached": 83,
+        "missed": "50-52, 56-58, 62-64, 85-95, 99-106, 115-120, 125-135, 144-147, 149, 151-156, 159-168, 171-181, 183-184, 186-191, 194, 196-207, 210-214, 216, 224-234, 238-249, 253-262, 271-278, 287-288, 290-292, 294-298, 300-308, 314-318, 320-321, 324-325, 328-337, 339, 341-345, 347-352, 354-363, 372-376, 379-385, 387-397, 399-400, 403-410, 412, 414-417, 419-423, 425-426, 428-432, 437-444, 446-450, 459-462, 464-472, 475-476, 478-482, 485-491, 494, 499-501, 503-505, 507-514, 517-519, 522-523, 531-534, 538-540, 542-546, 548-549, 552-559, 561, 563-567, 569-571, 573-577, 581-586, 595-599, 601-607, 610-622, 627-632, 637-650, 662-664, 666, 668-670, 672-674, 678-693, 695-696, 698-699, 701-706"
+      }
+    ]
+  },
+  "generated": 213,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 207,
+    "reached": 0,
+    "unreached": [
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 93,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 105,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 119,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 133,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 183,
+        "column": 9,
+        "condition": "except urllib.error.HTTPError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 201,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 232,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 247,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 259,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 356,
+        "column": 9,
+        "condition": "except urllib.error.HTTPError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 361,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 390,
+        "column": 9,
+        "condition": "except urllib.error.HTTPError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 396,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 416,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 470,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 510,
+        "column": 13,
+        "condition": "except socket.timeout",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 512,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 533,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 565,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 584,
+        "column": 13,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 616,
+        "column": 9,
+        "condition": "except urllib.error.HTTPError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 621,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 630,
+        "column": 9,
+        "condition": "except (OSError, zipfile.BadZipFile) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 648,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 703,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 86,
+        "column": 16,
+        "condition": "cache_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 91,
+        "column": 16,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 125,
+        "column": 16,
+        "condition": "cls.is_unlocked()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 145,
+        "column": 16,
+        "condition": "cls.is_unlocked()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 149,
+        "column": 16,
+        "condition": "force_refresh",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 152,
+        "column": 20,
+        "condition": "appid_str in cls._fixes_mem_cache",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 154,
+        "column": 24,
+        "condition": "(now - ts) < FIXES_CACHE_TTL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 160,
+        "column": 16,
+        "condition": "appid_str in disk_cache",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 164,
+        "column": 20,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 164,
+        "column": 47,
+        "condition": "(now - ts) < FIXES_CACHE_TTL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 184,
+        "column": 16,
+        "condition": "e.code == 404",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 197,
+        "column": 48,
+        "condition": "isinstance(disk_cache[appid_str].get(\"data\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 197,
+        "column": 20,
+        "condition": "appid_str in disk_cache",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 204,
+        "column": 44,
+        "condition": "isinstance(disk_cache[appid_str].get(\"data\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 204,
+        "column": 16,
+        "condition": "appid_str in disk_cache",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 225,
+        "column": 16,
+        "condition": "file_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 230,
+        "column": 46,
+        "condition": "session.get(\"refresh_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 230,
+        "column": 16,
+        "condition": "isinstance(session, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 255,
+        "column": 12,
+        "condition": "file_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 271,
+        "column": 16,
+        "condition": "cls.is_unlocked()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 274,
+        "column": 31,
+        "condition": "session.get(\"refresh_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 274,
+        "column": 16,
+        "condition": "session",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 276,
+        "column": 12,
+        "condition": "allow_cached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 278,
+        "column": 16,
+        "condition": "cls.get_valid_access_token() is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 287,
+        "column": 16,
+        "condition": "cls.is_unlocked()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 291,
+        "column": 31,
+        "condition": "session.get(\"refresh_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 291,
+        "column": 16,
+        "condition": "session",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 294,
+        "column": 16,
+        "condition": "allow_cached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 296,
+        "column": 20,
+        "condition": "token",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 298,
+        "column": 23,
+        "condition": "cls.load_session()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 303,
+        "column": 98,
+        "condition": "user.get(\"email\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 303,
+        "column": 78,
+        "condition": "meta.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 303,
+        "column": 53,
+        "condition": "meta.get(\"full_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 303,
+        "column": 24,
+        "condition": "claims.get(\"global_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 314,
+        "column": 16,
+        "condition": "cls.is_unlocked()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 317,
+        "column": 31,
+        "condition": "session.get(\"refresh_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 317,
+        "column": 16,
+        "condition": "session",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 324,
+        "column": 12,
+        "condition": "session.get(\"access_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 324,
+        "column": 44,
+        "condition": "expires_at > now + 60",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 343,
+        "column": 24,
+        "condition": "new_session.get(\"access_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 349,
+        "column": 24,
+        "condition": "new_session.get(\"refresh_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 351,
+        "column": 24,
+        "condition": "new_session.get(\"user\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 358,
+        "column": 16,
+        "condition": "e.code in (400, 401)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 372,
+        "column": 16,
+        "condition": "cls.is_unlocked()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 375,
+        "column": 12,
+        "condition": "len(code) != 6",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 391,
+        "column": 16,
+        "condition": "e.code in (400, 404)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 393,
+        "column": 16,
+        "condition": "e.code == 410",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 399,
+        "column": 16,
+        "condition": "token_hash",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 419,
+        "column": 37,
+        "condition": "isinstance(session[\"session\"], dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 419,
+        "column": 12,
+        "condition": "\"session\" in session",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 422,
+        "column": 29,
+        "condition": "session.get(\"user\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 422,
+        "column": 16,
+        "condition": "user",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 425,
+        "column": 51,
+        "condition": "session.get(\"refresh_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 425,
+        "column": 16,
+        "condition": "session.get(\"access_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 430,
+        "column": 12,
+        "condition": "cls.save_session(session)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 437,
+        "column": 16,
+        "condition": "ignore_online",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 441,
+        "column": 20,
+        "condition": "fix.get(\"tags\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 443,
+        "column": 17,
+        "condition": "t.get(\"slug\") == \"online-fix\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 443,
+        "column": 50,
+        "condition": "\"online fix\" in (t.get(\"name\") or \"\").lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 443,
+        "column": 67,
+        "condition": "t.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 446,
+        "column": 16,
+        "condition": "str(fix.get(\"id\", \"\")).startswith(\"online-fix:\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 448,
+        "column": 20,
+        "condition": "is_online",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 459,
+        "column": 16,
+        "condition": "cls.is_unlocked()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 500,
+        "column": 20,
+        "condition": "cls._active_pkce",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 503,
+        "column": 16,
+        "condition": "time.time() > cls._active_pkce[\"deadline\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 538,
+        "column": 57,
+        "condition": "raw_request",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 539,
+        "column": 69,
+        "condition": "len(first_line.split()) > 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 543,
+        "column": 37,
+        "condition": "code_list[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 543,
+        "column": 20,
+        "condition": "code_list",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 569,
+        "column": 51,
+        "condition": "session.get(\"refresh_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 569,
+        "column": 16,
+        "condition": "session.get(\"access_token\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 581,
+        "column": 33,
+        "condition": "cls._active_pkce.get(\"server\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 581,
+        "column": 12,
+        "condition": "cls._active_pkce",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 595,
+        "column": 16,
+        "condition": "cls.is_unlocked()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 598,
+        "column": 16,
+        "condition": "token",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 613,
+        "column": 20,
+        "condition": "download_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 613,
+        "column": 37,
+        "condition": "download_url.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 617,
+        "column": 16,
+        "condition": "e.code == 401",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 638,
+        "column": 20,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 641,
+        "column": 16,
+        "condition": "age > FIX_ZIP_CACHE_TTL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 644,
+        "column": 20,
+        "condition": "cls._is_valid_fix_archive(path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 668,
+        "column": 12,
+        "condition": "cls._cached_fix_zip(target_file)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 673,
+        "column": 16,
+        "condition": "download_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 674,
+        "column": 26,
+        "condition": "err",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 688,
+        "column": 32,
+        "condition": "chunk",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 692,
+        "column": 28,
+        "condition": "progress_cb",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 692,
+        "column": 44,
+        "condition": "total_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 695,
+        "column": 16,
+        "condition": "total_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 695,
+        "column": 35,
+        "condition": "downloaded != total_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 698,
+        "column": 20,
+        "condition": "cls._is_valid_fix_archive(temp_target)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/lua_tools_api.py",
+        "line": 704,
+        "column": 16,
+        "condition": "temp_target.exists()",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/lua-tools-api-rs",
+      "--inputs",
+      "/tmp/opencode/lta-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

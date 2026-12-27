@@ -1,0 +1,938 @@
+{
+  "unit": "src/utils/edition_catalog.py",
+  "files": 1,
+  "fingerprint": "7cb07fc8eec2b8b6",
+  "file_sha256": {
+    "src/utils/edition_catalog.py": "090867ec2de80987307790881e676be792e5efbfc2ab44ad3c500dcf0bef59b1"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 385,
+  "cases_hash": "d4cd5030b11c93bb",
+  "coverage": {
+    "lines": 404,
+    "reached": 80,
+    "files": [
+      {
+        "file": "src/utils/edition_catalog.py",
+        "lines": 404,
+        "reached": 80,
+        "missed": "42, 46-61, 65-73, 86-89, 93-98, 103-110, 115-117, 119, 128-135, 153-155, 157-164, 166-169, 171-178, 180-185, 187, 189-190, 192-197, 199-201, 203, 208-209, 216-217, 224-225, 253, 266-271, 273-274, 276-278, 280-286, 288-293, 296-297, 299-300, 302-313, 316-319, 321-323, 325-327, 329, 340-342, 344-349, 351-352, 363-364, 366-368, 370-382, 384-386, 388, 390-392, 394-399, 401-415, 417-422, 424, 426, 428-430, 432-434, 437, 448-449, 469-472, 474-476, 479-480, 482, 484-493, 495-498, 500, 502-505, 507-514, 516, 521-526, 539-546, 548-549, 562-570, 572-582, 584-590, 592-604"
+      }
+    ]
+  },
+  "generated": 385,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 243,
+    "reached": 7,
+    "unreached": [
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 50,
+        "column": 5,
+        "condition": "except FileNotFoundError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 52,
+        "column": 5,
+        "condition": "except (OSError, ValueError) as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 72,
+        "column": 5,
+        "condition": "except OSError as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 108,
+        "column": 9,
+        "condition": "except (urllib.error.URLError, ValueError, OSError) as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 252,
+        "column": 26,
+        "condition": "_CURRENCY_GROUP_RE.search(package_group)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 255,
+        "column": 17,
+        "condition": "_BRANDED_CURRENCY_RE.search(text)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 255,
+        "column": 54,
+        "condition": "_NUMBERED_CURRENCY_RE.search(text)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 306,
+        "column": 17,
+        "condition": "except (TypeError, ValueError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 373,
+        "column": 9,
+        "condition": "except (TypeError, ValueError) as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 406,
+        "column": 17,
+        "condition": "except (TypeError, ValueError) as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 566,
+        "column": 9,
+        "condition": "except (TypeError, ValueError) as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 596,
+        "column": 13,
+        "condition": "except (TypeError, ValueError) as _silent_err",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 55,
+        "column": 12,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 59,
+        "column": 16,
+        "condition": "isinstance(data[bucket], dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 93,
+        "column": 12,
+        "condition": "isinstance(entry, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 96,
+        "column": 12,
+        "condition": "isinstance(stamp, (int, float))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 98,
+        "column": 12,
+        "condition": "(time.time() - stamp) < CACHE_TTL_SECONDS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 128,
+        "column": 36,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 132,
+        "column": 8,
+        "condition": "name.endswith(suffix)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 154,
+        "column": 12,
+        "condition": "key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 154,
+        "column": 19,
+        "condition": "key in (\"0\", \"N/A\", \"unknown\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 159,
+        "column": 8,
+        "condition": "_fresh(entry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 160,
+        "column": 29,
+        "condition": "entry.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 161,
+        "column": 35,
+        "condition": "entry.get(\"platforms\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 162,
+        "column": 36,
+        "condition": "entry.get(\"dlc_appids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 163,
+        "column": 12,
+        "condition": "allow_network",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 168,
+        "column": 12,
+        "condition": "isinstance(payload, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 171,
+        "column": 12,
+        "condition": "((payload or {}).get(\"data\") or {}).get(key)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 171,
+        "column": 13,
+        "condition": "(payload or {}).get(\"data\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 171,
+        "column": 14,
+        "condition": "payload",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 172,
+        "column": 14,
+        "condition": "node.get(\"common\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 173,
+        "column": 16,
+        "condition": "node.get(\"extended\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 175,
+        "column": 8,
+        "condition": "isinstance(raw_os, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 176,
+        "column": 70,
+        "condition": "p.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 177,
+        "column": 10,
+        "condition": "isinstance(raw_os, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 178,
+        "column": 64,
+        "condition": "str(p).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 182,
+        "column": 8,
+        "condition": "isinstance(raw_dlc, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 183,
+        "column": 64,
+        "condition": "d.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 184,
+        "column": 10,
+        "condition": "isinstance(raw_dlc, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 185,
+        "column": 58,
+        "condition": "str(d).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 189,
+        "column": 30,
+        "condition": "dlc_appids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 189,
+        "column": 12,
+        "condition": "platforms",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 192,
+        "column": 16,
+        "condition": "common.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 209,
+        "column": 16,
+        "condition": "(facts or {}).get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 209,
+        "column": 17,
+        "condition": "facts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 217,
+        "column": 49,
+        "condition": "facts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 217,
+        "column": 16,
+        "condition": "facts.get(\"platforms\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 225,
+        "column": 50,
+        "condition": "facts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 225,
+        "column": 16,
+        "condition": "facts.get(\"dlc_appids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 273,
+        "column": 8,
+        "condition": "data is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 276,
+        "column": 19,
+        "condition": "(data.get(\"response\") or {}).get(\"store_items\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 276,
+        "column": 20,
+        "condition": "data.get(\"response\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 281,
+        "column": 21,
+        "condition": "item.get(\"purchase_options\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 283,
+        "column": 16,
+        "condition": "bid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 285,
+        "column": 20,
+        "condition": "bid_int not in bundle_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 289,
+        "column": 16,
+        "condition": "pid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 291,
+        "column": 29,
+        "condition": "opt.get(\"package_group\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 293,
+        "column": 32,
+        "condition": "opt.get(\"purchase_option_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 296,
+        "column": 48,
+        "condition": "is_sub",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 296,
+        "column": 20,
+        "condition": "group == \"subscriptions\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 299,
+        "column": 20,
+        "condition": "is_currency_option(group, option_text)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 302,
+        "column": 24,
+        "condition": "clean_package_name(option_text)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 305,
+        "column": 55,
+        "condition": "price_cents not in (None, \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 341,
+        "column": 12,
+        "condition": "key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 341,
+        "column": 19,
+        "condition": "key in (\"0\", \"N/A\", \"unknown\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 341,
+        "column": 57,
+        "condition": "key.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 346,
+        "column": 8,
+        "condition": "_fresh(entry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 347,
+        "column": 33,
+        "condition": "entry.get(\"ids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 348,
+        "column": 12,
+        "condition": "allow_network",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 363,
+        "column": 12,
+        "condition": "bundle_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 378,
+        "column": 12,
+        "condition": "_fresh(entry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 379,
+        "column": 24,
+        "condition": "entry.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 380,
+        "column": 40,
+        "condition": "entry.get(\"app_ids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 381,
+        "column": 25,
+        "condition": "app_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 381,
+        "column": 16,
+        "condition": "name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 385,
+        "column": 18,
+        "condition": "allow_network",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 390,
+        "column": 24,
+        "condition": "allow_network",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 390,
+        "column": 8,
+        "condition": "missing_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 401,
+        "column": 84,
+        "condition": "data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 401,
+        "column": 27,
+        "condition": "(data.get(\"response\") or {}).get(\"store_items\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 401,
+        "column": 28,
+        "condition": "data.get(\"response\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 410,
+        "column": 28,
+        "condition": "item.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 411,
+        "column": 28,
+        "condition": "item.get(\"included_appids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 414,
+        "column": 24,
+        "condition": "isinstance(included, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 413,
+        "column": 50,
+        "condition": "str(a).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 413,
+        "column": 69,
+        "condition": "str(a) != \"0\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 417,
+        "column": 29,
+        "condition": "app_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 417,
+        "column": 20,
+        "condition": "name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 429,
+        "column": 20,
+        "condition": "b not in found_bids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 449,
+        "column": 22,
+        "condition": "res",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 471,
+        "column": 8,
+        "condition": "dlc_appids is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 472,
+        "column": 58,
+        "condition": "str(d).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 475,
+        "column": 12,
+        "condition": "bundle_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 479,
+        "column": 8,
+        "condition": "fetch_bundle != _ORIGINAL_FETCH_BUNDLE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 486,
+        "column": 16,
+        "condition": "bundle",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 489,
+        "column": 26,
+        "condition": "base in apps",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 490,
+        "column": 12,
+        "condition": "dlc_set is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 493,
+        "column": 20,
+        "condition": "base_in_bundle",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 495,
+        "column": 24,
+        "condition": "family",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 495,
+        "column": 34,
+        "condition": "len(family) < len(others)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 502,
+        "column": 20,
+        "condition": "dlc_set",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 502,
+        "column": 37,
+        "condition": "family",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 502,
+        "column": 47,
+        "condition": "len(family) < len(others)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 508,
+        "column": 18,
+        "condition": "base_in_bundle",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 521,
+        "column": 12,
+        "condition": "raw_text",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 540,
+        "column": 12,
+        "condition": "key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 540,
+        "column": 23,
+        "condition": "key.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 543,
+        "column": 8,
+        "condition": "_fresh(entry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 544,
+        "column": 34,
+        "condition": "(entry or {}).get(\"packages\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 544,
+        "column": 35,
+        "condition": "entry",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 545,
+        "column": 12,
+        "condition": "allow_network",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 569,
+        "column": 12,
+        "condition": "wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 577,
+        "column": 12,
+        "condition": "_fresh(entry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 578,
+        "column": 37,
+        "condition": "entry.get(\"app_ids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 579,
+        "column": 16,
+        "condition": "apps",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 581,
+        "column": 14,
+        "condition": "allow_network",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 592,
+        "column": 17,
+        "condition": "((data or {}).get(\"response\") or {}).get(\"store_items\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 592,
+        "column": 18,
+        "condition": "(data or {}).get(\"response\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 592,
+        "column": 19,
+        "condition": "data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 599,
+        "column": 24,
+        "condition": "item.get(\"included_appids\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 600,
+        "column": 94,
+        "condition": "isinstance(included, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 600,
+        "column": 56,
+        "condition": "str(a).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 600,
+        "column": 75,
+        "condition": "str(a) != \"0\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_catalog.py",
+        "line": 602,
+        "column": 16,
+        "condition": "apps",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1280,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/edition-catalog-rs"
+    ],
+    "cwd": "../.."
+  }
+}

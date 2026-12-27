@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/core/native_steam/steam_manifest_pinning.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "steam-manifest-pinning-rs",
+  "exports": [
+    {
+      "name": "normalize_manifest_overrides",
+      "file": "src/core/native_steam/steam_manifest_pinning.py",
+      "line": 75,
+      "params": [
+        {
+          "name": "overrides",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

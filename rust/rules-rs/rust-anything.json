@@ -1,0 +1,119 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/ui/dialogs/depot_selection/rules.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "rules-rs",
+  "exports": [
+    {
+      "name": "is_bonus_or_media_depot",
+      "file": "src/ui/dialogs/depot_selection/rules.py",
+      "line": 72,
+      "params": [
+        {
+          "name": "depot_data",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "get_smart_default_depots",
+      "file": "src/ui/dialogs/depot_selection/rules.py",
+      "line": 89,
+      "params": [
+        {
+          "name": "depots",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "target_platform",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"linux\"",
+          "positional_only": false
+        },
+        {
+          "name": "language",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"english\"",
+          "positional_only": false
+        }
+      ],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "format_size",
+      "file": "src/ui/dialogs/depot_selection/rules.py",
+      "line": 196,
+      "params": [
+        {
+          "name": "size_bytes",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "get_effective_single_depot",
+      "file": "src/ui/dialogs/depot_selection/rules.py",
+      "line": 249,
+      "params": [
+        {
+          "name": "depots",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "app_id",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\"",
+          "positional_only": false
+        }
+      ],
+      "returns": "tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "is_effectively_single_depot",
+      "file": "src/ui/dialogs/depot_selection/rules.py",
+      "line": 212,
+      "reason": "reads QSettings via get_settings"
+    }
+  ]
+}

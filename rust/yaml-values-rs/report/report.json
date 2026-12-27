@@ -1,0 +1,67 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-25T12:28:14Z",
+  "port": "f958c1e77e76ea58",
+  "crate_name": "yaml-values-rs",
+  "unit": "src/utils/yaml/yaml_values.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "set_yaml_boolean_content"
+  ],
+  "cases": 307,
+  "matched": 307,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 6.388471529368532,
+  "bench": [
+    {
+      "fn": "set_yaml_boolean_content",
+      "cases": 307,
+      "original_ns": 7463.58965040333,
+      "rust_ns": 1168.290351783264,
+      "speedup": 6.388471529368533
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "kept": [
+    {
+      "name": "get_yaml_boolean_value",
+      "file": "src/utils/yaml/yaml_values.py",
+      "line": 132,
+      "reason": "filesystem"
+    },
+    {
+      "name": "update_yaml_boolean_value",
+      "file": "src/utils/yaml/yaml_values.py",
+      "line": 221,
+      "reason": "filesystem"
+    }
+  ],
+  "checked": {
+    "gate": "not_run",
+    "verdict": "The gate has not run for this version of the port. Run `rust-anything gate rust/yaml-values-rs`.",
+    "claims": [],
+    "rests_on": [],
+    "not_known": [
+      {
+        "what": "new inputs, the static rules and everything else the gate checks",
+        "why": "no gate result for this version",
+        "command": "rust-anything gate rust/yaml-values-rs",
+        "then": "make this report again"
+      }
+    ]
+  },
+  "data": {
+    "cases": 307,
+    "generated": 307,
+    "supplied": 0,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/yaml-values-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/yaml-values-rs/report/card.svg"
+}

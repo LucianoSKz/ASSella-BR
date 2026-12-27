@@ -1,0 +1,252 @@
+{
+  "unit": "src/utils/i18n.py",
+  "files": 1,
+  "fingerprint": "256a98a186660d4c",
+  "file_sha256": {
+    "src/utils/i18n.py": "d984ca74d983c035ab28b6720546cd0a06dae2476d09b5652110f806c403e4c9"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 214,
+  "cases_hash": "06898cc3bf59b4f2",
+  "coverage": {
+    "lines": 109,
+    "reached": 28,
+    "files": [
+      {
+        "file": "src/utils/i18n.py",
+        "lines": 109,
+        "reached": 28,
+        "missed": "25-26, 28-30, 35-38, 46-60, 64-68, 73-77, 79-88, 90-105, 110-121, 125, 129, 134-140"
+      }
+    ]
+  },
+  "generated": 214,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 45,
+    "reached": 0,
+    "unreached": [
+      {
+        "file": "src/utils/i18n.py",
+        "line": 29,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 37,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 82,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 92,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 96,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 116,
+        "column": 9,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 138,
+        "column": 9,
+        "condition": "except (IndexError, KeyError, ValueError)",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/i18n.py",
+        "line": 46,
+        "column": 12,
+        "condition": "code",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 49,
+        "column": 12,
+        "condition": "code",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 49,
+        "column": 20,
+        "condition": "code in (\"C\", \"POSIX\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 52,
+        "column": 8,
+        "condition": "\"_\" in code",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 54,
+        "column": 8,
+        "condition": "\"-\" in code",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 58,
+        "column": 8,
+        "condition": "base == \"pt\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 66,
+        "column": 12,
+        "condition": "variant in available",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 73,
+        "column": 8,
+        "condition": "explicit",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 80,
+        "column": 12,
+        "condition": "saved",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 80,
+        "column": 22,
+        "condition": "str(saved).lower() not in (\"auto\", \"system\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 85,
+        "column": 12,
+        "condition": "os.environ.get(env)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 90,
+        "column": 12,
+        "condition": "QCoreApplication.instance() is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 95,
+        "column": 27,
+        "condition": "locale.getlocale()[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 99,
+        "column": 12,
+        "condition": "os.environ.get(env)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 103,
+        "column": 12,
+        "condition": "resolved != \"en\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 110,
+        "column": 34,
+        "condition": "lang",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 112,
+        "column": 8,
+        "condition": "resolved != \"en\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 135,
+        "column": 16,
+        "condition": "kwargs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/i18n.py",
+        "line": 135,
+        "column": 8,
+        "condition": "args",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/i18n-rs"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/sls_lua_config.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "sls-lua-config-rs",
+  "exports": [
+    {
+      "name": "escape_lua_string",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 66,
+      "params": [
+        {
+          "name": "val",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_valid_hubcap_key",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 219,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "get_sls_config_dir",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 25,
+      "reason": "filesystem, env and logger"
+    },
+    {
+      "name": "get_lobster_conf_path",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 43,
+      "reason": "filesystem path"
+    },
+    {
+      "name": "get_hubcap_key_conf_path",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 48,
+      "reason": "filesystem path"
+    },
+    {
+      "name": "read_lobster_conf",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 129,
+      "reason": "file IO"
+    },
+    {
+      "name": "write_lobster_conf",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 150,
+      "reason": "file IO"
+    },
+    {
+      "name": "generate_hubcap_timestamp",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 181,
+      "reason": "clock time"
+    },
+    {
+      "name": "sync_hubcap_api_key",
+      "file": "src/utils/sls_lua_config.py",
+      "line": 229,
+      "reason": "settings, files and timestamp IO"
+    }
+  ]
+}

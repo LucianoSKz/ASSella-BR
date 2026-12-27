@@ -1,0 +1,245 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/ui/dialogs/depot_selection/selection_policy.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "selection-policy-rs",
+  "exports": [
+    {
+      "name": "counts_toward_select_all",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 43,
+      "params": [
+        {
+          "name": "role",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "hidden",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "depot_data",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 56,
+      "params": [
+        {
+          "name": "depots",
+          "ts_type": "Dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depot_id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "dict",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_dlc_row",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 90,
+      "params": [
+        {
+          "name": "depot_id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "desc",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "config_text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "app_id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "platform_label",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 201,
+      "params": [
+        {
+          "name": "platform",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "edition_clean_name",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 206,
+      "params": [
+        {
+          "name": "edition",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "edition_button_text",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 213,
+      "params": [
+        {
+          "name": "edition",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "multi_platform",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False",
+          "keyword_only": true,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "edition_button_tooltip",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 228,
+      "params": [
+        {
+          "name": "edition",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "DepotRowFacts",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 70,
+      "reason": "class: decorated with `@dataclass`, public class attribute `config_text`, public class attribute `data`, public class attribute `depot_id`, public class attribute `desc`, public class attribute `size`"
+    },
+    {
+      "name": "DlcAutoSelection",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 81,
+      "reason": "class: decorated with `@dataclass`, public class attribute `bypass_size_limit`, public class attribute `dlc_count`, public class attribute `ids`, public class attribute `os_conflict`"
+    },
+    {
+      "name": "EditionChoice",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 236,
+      "reason": "class: decorated with `@dataclass`, public class attribute `checked`, public class attribute `edition`, public class attribute `name`"
+    },
+    {
+      "name": "EditionMenuGroup",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 245,
+      "reason": "class: decorated with `@dataclass`, public class attribute `choices`, public class attribute `label`"
+    },
+    {
+      "name": "dlc_auto_selection",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 113,
+      "reason": "returns DepotRowFacts/DlcAutoSelection dataclasses"
+    },
+    {
+      "name": "recommended_depots",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 168,
+      "reason": "delegates to steam_package_info and rules"
+    },
+    {
+      "name": "edition_menu",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 252,
+      "reason": "returns EditionMenuGroup/EditionChoice dataclasses"
+    },
+    {
+      "name": "tr",
+      "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+      "line": 23,
+      "reason": "exported in a way `bridge` does not read"
+    }
+  ]
+}

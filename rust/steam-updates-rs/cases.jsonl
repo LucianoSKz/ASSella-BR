@@ -1,0 +1,10 @@
+{"fn": "is_blocking", "args": [{"$path": "/"}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": "/tmp/report.tar.gz"}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": "dir/"}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": ""}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": "a/../b/./c.txt"}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": "src/main.py"}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": "my docs/ünïcödé 文件.md"}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": "notes.txt"}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": ".hidden"}], "ok": false, "post": true}
+{"fn": "is_blocking", "args": [{"$path": "."}], "ok": false, "post": true}

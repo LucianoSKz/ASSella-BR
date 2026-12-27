@@ -1,0 +1,659 @@
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "n"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ab", "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a", "ns:key.path"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["Hello World", "😀"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "İstanbula.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [".leadingline1\nline2", "ns:key.path"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ab", "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["o", "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello", "ΣΊΣΥΦΟΣhello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["﻿", "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["aİstanbul", "S"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a.b.c", "key_name-1a..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "ab"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a😀b😀cstraße"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["HELLO", "a..b./x/**/*.json"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["straßehello", "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [":", "hello world"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "/a/b."], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["﻿bom", "é"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["line1\nline2{name} has {count} items", "a..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", ".leading"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ns:key.path", "ns:key.pathab"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["INE", "line1\nline2"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["", "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["abc", "é"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ns:key.path😀", "😀key_name-1"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["abca", "tab\tseparated"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["{name} has {count} itemstab\tseparated", "ünïcödéstraße"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["﻿bom", "emoji 👍🏽 mix﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [".leading", ":ünïcödé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["emoji 👍🏽 mixtab\tseparated", "D"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["key_name-1", "﻿boma:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["", "ab"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [":hello world", "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["y.pathkey_", "ns:key.pathkey_name-1"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, ":"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["trailing.", "akey_name-1"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "**/"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "{name} has {count} items"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["trailing.", "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ünïcödé", "ö"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "straßeHELLO"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "HELLO"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΣΊΣΥΦΟΣline1\nline2", "{name} has {count} items"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["tab\tseparated", "RA"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["tab\tseparatedemoji 👍🏽 mix", "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["Hello World", "Hello World"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["HELLO", "LL"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["  padded  ", "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["b.c", "a.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello world", "日本語のテキスト"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["😀", "😀"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello", "Hello World"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["trailing.ünïcödé", "ailing.ünïc"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["trailing.", ".leading  padded  "], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["tab\tseparated", "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ab", "日本語のテキストé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["Hello World", "hello worldstraße"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, ""], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "hello world{name} has {count} items"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["😀", "hello world"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "İstanbul"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "line1\nline2"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a..bé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΣΊΣΥΦΟΣ", ".leading"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "tab\tseparated"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΣΊΣΥΦΟΣ", "straße.leading"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["h", "ns:key.path"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a:b:c", "a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a:b:c", "ab"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["emoji 👍🏽 mix", "  padded  "], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["line1\nline2", "ΣΊΣΥΦΟΣé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["  padded  ", "DED "], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["É", "é"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a.b.c", "日本語のテキスト"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, ".leading"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["trailing.", "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["y_name-", "hello worldkey_name-1"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [".leading", ":"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["A", "a😀b😀c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "key_name-1"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΦΟ", "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ünïcödéa..b", "日本語のテキストsrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "😀straße"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "  padded  "], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "straße"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["B", "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "HELLOa..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["é", "ns:key.path"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [".leading", "eading"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello", "a.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a..b", "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ab", "HELLO"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [":", "İstanbul"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["  padded  ", "ünïcödé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["HELLO", "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["tab\tseparated", "line1\nline2"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["  padded  ", "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["o worl", "hello world"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello", "😀"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a:b:c", "  padded  "], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ga.b.c", ".leadinga.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["key_name-1", "é"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["öd", "ünïcödé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ab", "trailing."], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a😀b😀c", "日本語のテキストa.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["İstanbul", "  padded  "], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["", "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["  padded  ", "hello world😀"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [" 👍🏽 m", "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [".B.", "a.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [".leading", "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ab", "b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["name} has", "{name} has {count} items"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["{name} has {count} items.leading", "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["trailing.", "RAILIN"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a.b.c", "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "é"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "Hello World"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ab", "B"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["  padded  ", "a.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["key_name-1﻿bom", "ab"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts:", "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a:b:c", "İstanbul"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello worlda..b", "abc"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["abc", ".leading"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["B", "a..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello world", "ELL"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["tab\tseparatedHELLO", "ELLO"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["", "{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["oji 👍🏽", "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["Hello World", "hello world"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a", "{name} has {count} items"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [":a:b:c", "c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["tab\ts", "tab\tseparated"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [":", "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["key_name-1", "ünïcödé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello", "ns:key.path"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["tab\tseparated", "a..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["he", "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "key_name-1é"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "hello"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "Hello Worldns:key.path"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["Hello World", "a..btrailing."], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.jsonemoji 👍🏽 mix", "  padded  a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a", "a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a.b.c", "ab"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["trailing.", ".leading"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["{name} has {count} items", "line1\nline2"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΣΊΣΥΦΟΣ", "a..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a:b:c", "a..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["straße", "a.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["key_name-1  padded  ", "key_name-1"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello", "HELLO"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["日本語のテキストab", "a😀b😀cemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a:b:c", "a.b.c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ns:key.path", "a..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a..b", "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a.b.c", "a:b:cline1\nline2"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΣΊΣΥΦΟΣ", "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [":", ":"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["key_name-1ΣΊΣΥΦΟΣ", "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a.b.c", "a.b.ctrailing."], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["Hello World", "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["😀", ":line1\nline2"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a", "abc"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["{name} has {count} items", "İstanbul"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "key_name-1a"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["hello world", "a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["emoji 👍🏽 mix", "abc"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["b", "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["trailing.", "helloa..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [".leading", ""], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΣΊΣΥΦΟΣ", "trailing."], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ne1\nlin", "line1\nline2"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ünïcödé", "😀😀"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["日本語のテキスト", "ünïcödéé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "HELLO日本語のテキスト"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["tab\tseparateda😀b😀c", ""], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a😀b😀c", "﻿bomHello World"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "tab\tseparatedünïcödé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "ünïcödé"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ld", "Hello World"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΣΊΣΥΦΟΣa..b", "  padded  "], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "ns:key.patha..b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["{name} has {count} items", "abhello world"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a.b.c", "tab\tseparatedstraße"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["emoji 👍🏽 mix", "a"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "ΣΊΣΥΦΟΣ./x/**/*.json"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["héllo wörld", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["👍🏽 thumbs", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["日本語", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["é", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["İstanbul", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["straße", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ılık ırmak", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["👨‍👩‍👧 family", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a b", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["ΣΊΣΥΦΟΣ", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a😀b", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["﻿bom", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a²b x½ y①", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["aⅠb Ⅻ", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["a𐐀b 𝐀bc", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": ["कि ٣٤", "trailing.a:b:c"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "héllo wörld"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "👍🏽 thumbs"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "日本語"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "ılık ırmak"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "👨‍👩‍👧 family"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a😀b"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "﻿bom"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a²b x½ y①"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "aⅠb Ⅻ"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "a𐐀b 𝐀bc"], "ok": null, "post": true}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "कि ٣٤"], "ok": null, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, {"$undefined": true}], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "é"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "hello", "2": "hello world", "10": "straße"}, "straße"], "ok": {"$tuple": [{"title": "hello", "2": "hello world", "10": "straße"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "a😀b😀c", "b": "", "a.b": "a:b:c"}, "a.b.c"], "ok": {"$tuple": [{"a": "a😀b😀c", "b": "", "a.b": "a:b:c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "İstanbul", "2": "src/a/b.ts", "a.b": "ünïcödé"}, "ns:key.path"], "ok": {"$tuple": [{"title": "İstanbul", "2": "src/a/b.ts", "a.b": "ünïcödé"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [true, "é"], "ok": {"$tuple": [true, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "line1\nline2", "home": "ab", "b": "a..b"}, {"$undefined": true}], "ok": {"$tuple": [{"a": "line1\nline2", "home": "ab", "b": "a..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "a..b", "10": "ünïcödéa"}, {"$undefined": true}], "ok": {"$tuple": [{"2": "a..b", "10": "ünïcödéa"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "日本語のテキスト😀"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [null, {"$undefined": true}], "ok": {"$tuple": [null, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "a..b"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "emoji 👍🏽 mix{name} has {count} items"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "  padded  "], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "﻿bom"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "tab\tseparated"}, {"$undefined": true}], "ok": {"$tuple": [{"a.b": "tab\tseparated"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, ".leading"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "a:b:c"}, {"$undefined": true}], "ok": {"$tuple": [{"a.b": "a:b:c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "日本語のテキストa😀b😀c", "ünï": "src/a/b.ts", "2": "ΣΊΣΥΦΟΣ"}, "src/a/b.ts"], "ok": {"$tuple": [{"a.b": "日本語のテキストa😀b😀c", "ünï": "src/a/b.ts", "2": "ΣΊΣΥΦΟΣ"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": ["x", "./x/**/*.json﻿bom"], "ok": {"$tuple": ["x", false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "key_name-1"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": ".leading"}, "hello"], "ok": {"$tuple": [{"2": ".leading"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "straße"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "straße"}, "a😀b😀c"], "ok": {"$tuple": [{"nav": "straße"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": ".leading"}, {"$undefined": true}], "ok": {"$tuple": [{"😀": ".leading"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "straßeİstanbul", "title": "line1\nline2", "10": "a"}, "é"], "ok": {"$tuple": [{"a": "straßeİstanbul", "title": "line1\nline2", "10": "a"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "HELLO"}, {"$undefined": true}], "ok": {"$tuple": [{"10": "HELLO"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "éabc", "b": "abc"}, "key_name-1日本語のテキスト"], "ok": {"$tuple": [{"10": "éabc", "b": "abc"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, {"$undefined": true}], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "{name} has {count} items"}, "a"], "ok": {"$tuple": [{"title": "{name} has {count} items"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [null, "😀"], "ok": {"$tuple": [null, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "ns:key.path"}, "hello"], "ok": {"$tuple": [{"b": "ns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": ".leading", "ünï": "﻿boma..b"}, {"$undefined": true}], "ok": {"$tuple": [{"a.b": ".leading", "ünï": "﻿boma..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "emoji 👍🏽 mix", "home": "日本語のテキスト", "title": "abHELLO"}, "key_name-1"], "ok": {"$tuple": [{"b": "emoji 👍🏽 mix", "home": "日本語のテキスト", "title": "abHELLO"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "a.b.c", "2": ".leading😀", "10": "  padded  "}, "ünïcödé"], "ok": {"$tuple": [{"home": "a.b.c", "2": ".leading😀", "10": "  padded  "}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "hello"}, ":"], "ok": {"$tuple": [{"10": "hello"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "straßeemoji 👍🏽 mix", "2": ".leading"}, "İstanbul"], "ok": {"$tuple": [{"nav": "straßeemoji 👍🏽 mix", "2": ".leading"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "ab"}, "emoji 👍🏽 mix"], "ok": {"$tuple": [{"a.b": "ab"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "ünïcödé", "b": "ab"}, {"$undefined": true}], "ok": {"$tuple": [{"10": "ünïcödé", "b": "ab"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "./x/**/*.json  padded  ", "b": "ünïcödé", "a.b": "src/a/b.ts"}, "./x/**/*.jsona..b"], "ok": {"$tuple": [{"😀": "./x/**/*.json  padded  ", "b": "ünïcödé", "a.b": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "abc", "b": ".leading"}, "src/a/b.tssrc/a/b.ts"], "ok": {"$tuple": [{"10": "abc", "b": ".leading"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "ΣΊΣΥΦΟΣ", "home": "src/a/b.ts", "a": "key_name-1"}, "日本語のテキスト"], "ok": {"$tuple": [{"title": "ΣΊΣΥΦΟΣ", "home": "src/a/b.ts", "a": "key_name-1"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": ".leading"}, {"$undefined": true}], "ok": {"$tuple": [{"nav": ".leading"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "İstanbul", "home": "straße"}, {"$undefined": true}], "ok": {"$tuple": [{"😀": "İstanbul", "home": "straße"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "line1\nline2", "a.b": "abc"}, "emoji 👍🏽 mix"], "ok": {"$tuple": [{"title": "line1\nline2", "a.b": "abc"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "a"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "a.b.c"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "hello worlda😀b😀c"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "ns:key.path", "nav": "  padded  {name} has {count} items"}, "ab"], "ok": {"$tuple": [{"title": "ns:key.path", "nav": "  padded  {name} has {count} items"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "a:b:ckey_name-1"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "a", "nav": ":"}, {"$undefined": true}], "ok": {"$tuple": [{"😀": "a", "nav": ":"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "Hello World", "title": "key_name-1straße", "nav": "a"}, "trailing."], "ok": {"$tuple": [{"home": "Hello World", "title": "key_name-1straße", "nav": "a"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": ".leading", "home": "ab", "ünï": "İstanbul"}, {"$undefined": true}], "ok": {"$tuple": [{"a.b": ".leading", "home": "ab", "ünï": "İstanbul"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "a😀b😀c", "10": "a.b.c.leading"}, "Hello World.leading"], "ok": {"$tuple": [{"title": "a😀b😀c", "10": "a.b.c.leading"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "hello"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "é", "😀": "straße"}, {"$undefined": true}], "ok": {"$tuple": [{"b": "é", "😀": "straße"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "İstanbul"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "src/a/b.ts", "title": "a:b:c  padded  ", "b": "./x/**/*.json"}, ".leading"], "ok": {"$tuple": [{"ünï": "src/a/b.ts", "title": "a:b:c  padded  ", "b": "./x/**/*.json"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "line1\nline2"}, "a.b.ctab\tseparated"], "ok": {"$tuple": [{"😀": "line1\nline2"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "a..b", "ünï": "é"}, {"$undefined": true}], "ok": {"$tuple": [{"10": "a..b", "ünï": "é"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "key_name-1"}, "a😀b😀c"], "ok": {"$tuple": [{"title": "key_name-1"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [[], {"$undefined": true}], "ok": {"$tuple": [[], false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "tab\tseparated", "nav": "emoji 👍🏽 mixHello World"}, "abhello"], "ok": {"$tuple": [{"a.b": "tab\tseparated", "nav": "emoji 👍🏽 mixHello World"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "./x/**/*.json"}, "ΣΊΣΥΦΟΣ"], "ok": {"$tuple": [{"10": "./x/**/*.json"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "hello world", "nav": "ab", "title": ":src/a/b.ts"}, {"$undefined": true}], "ok": {"$tuple": [{"2": "hello world", "nav": "ab", "title": ":src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "é", "10": "é", "title": "abc"}, "src/a/b.ts"], "ok": {"$tuple": [{"a": "é", "10": "é", "title": "abc"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "Hello World", "😀": "ünïcödé"}, "﻿bom"], "ok": {"$tuple": [{"home": "Hello World", "😀": "ünïcödé"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "a..b"}, "./x/**/*.json"], "ok": {"$tuple": [{"b": "a..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "b"}, "ünïcödé"], "ok": {"$tuple": [{"a": "b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "ünïcödé", "b": "é"}, "  padded  ns:key.path"], "ok": {"$tuple": [{"title": "ünïcödé", "b": "é"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "a..b"}, "ΣΊΣΥΦΟΣ"], "ok": {"$tuple": [{"home": "a..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [["a", 1], ".leading"], "ok": {"$tuple": [["a", 1], false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "😀", "nav": "./x/**/*.json"}, "ΣΊΣΥΦΟΣ"], "ok": {"$tuple": [{"😀": "😀", "nav": "./x/**/*.json"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "hello world", "nav": "HELLO", "10": "HELLO"}, "{name} has {count} items"], "ok": {"$tuple": [{"a.b": "hello world", "nav": "HELLO", "10": "HELLO"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "emoji 👍🏽 mix"}, "a:b:c"], "ok": {"$tuple": [{"title": "emoji 👍🏽 mix"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [true, "HELLO"], "ok": {"$tuple": [true, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "日本語のテキスト"}, "key_name-1"], "ok": {"$tuple": [{"😀": "日本語のテキスト"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "a..b", "2": "ns:key.path"}, "a:b:c"], "ok": {"$tuple": [{"title": "a..b", "2": "ns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "emoji 👍🏽 mix", "😀": "Hello World", "10": "a.b.c"}, "HELLO"], "ok": {"$tuple": [{"a.b": "emoji 👍🏽 mix", "😀": "Hello World", "10": "a.b.c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "straßeé", "a.b": "😀"}, {"$undefined": true}], "ok": {"$tuple": [{"10": "straßeé", "a.b": "😀"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "a😀b😀c", "10": "tab\tseparatedünïcödé"}, "{name} has {count} itemskey_name-1"], "ok": {"$tuple": [{"b": "a😀b😀c", "10": "tab\tseparatedünïcödé"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "emoji 👍🏽 mix"}, ""], "ok": {"$tuple": [{"title": "emoji 👍🏽 mix"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "😀", "😀": "helloΣΊΣΥΦΟΣ"}, {"$undefined": true}], "ok": {"$tuple": [{"title": "😀", "😀": "helloΣΊΣΥΦΟΣ"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "src/a/b.ts"}, "﻿bom"], "ok": {"$tuple": [{"10": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "a:b:c"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": ["x", "ΣΊΣΥΦΟΣ"], "ok": {"$tuple": ["x", false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": ["x", ":"], "ok": {"$tuple": ["x", false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "ΣΊΣΥΦΟΣ"}, "straße"], "ok": {"$tuple": [{"title": "ΣΊΣΥΦΟΣ"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "ns:key.path", "a.b": "ns:key.patha", "title": "a..b﻿bom"}, "src/a/b.ts"], "ok": {"$tuple": [{"a": "ns:key.path", "a.b": "ns:key.patha", "title": "a..b﻿bom"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "abcİstanbul"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "src/a/b.ts"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "abc", "2": "ns:key.pathhello"}, {"$undefined": true}], "ok": {"$tuple": [{"ünï": "abc", "2": "ns:key.pathhello"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "日本語のテキスト", "nav": ":"}, "😀"], "ok": {"$tuple": [{"2": "日本語のテキスト", "nav": ":"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "日本語のテキスト", "a.b": "  padded  İstanbul", "home": "hello world"}, {"$undefined": true}], "ok": {"$tuple": [{"nav": "日本語のテキスト", "a.b": "  padded  İstanbul", "home": "hello world"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "a..bünïcödé"}, {"$undefined": true}], "ok": {"$tuple": [{"2": "a..bünïcödé"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "a😀b😀c日本語のテキスト"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": ""}, {"$undefined": true}], "ok": {"$tuple": [{"a.b": ""}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "ns:key.path"}, "abc"], "ok": {"$tuple": [{"2": "ns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "﻿bomsrc/a/b.ts"}, {"$undefined": true}], "ok": {"$tuple": [{"b": "﻿bomsrc/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": ":", "nav": "./x/**/*.json"}, "a"], "ok": {"$tuple": [{"10": ":", "nav": "./x/**/*.json"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [["a", 1], {"$undefined": true}], "ok": {"$tuple": [["a", 1], false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "emoji 👍🏽 mix", "nav": ".leadinga:b:c"}, "{name} has {count} items"], "ok": {"$tuple": [{"a.b": "emoji 👍🏽 mix", "nav": ".leadinga:b:c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "a..b"}, ""], "ok": {"$tuple": [{"a.b": "a..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "a😀b😀c"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "", "title": "a:b:c"}, "line1\nline2﻿bom"], "ok": {"$tuple": [{"b": "", "title": "a:b:c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [[], "ab"], "ok": {"$tuple": [[], false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "日本語のテキスト"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "ab"}, "a😀b😀c"], "ok": {"$tuple": [{"title": "ab"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": ".leadingünïcödé"}, "straße"], "ok": {"$tuple": [{"home": ".leadingünïcödé"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "HELLO", "2": "Hello Worldab", "ünï": "a:b:c"}, "ns:key.path"], "ok": {"$tuple": [{"a": "HELLO", "2": "Hello Worldab", "ünï": "a:b:c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "tab\tseparated", "10": "a..b", "title": "hello"}, "日本語のテキスト"], "ok": {"$tuple": [{"😀": "tab\tseparated", "10": "a..b", "title": "hello"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "a..b"}, "emoji 👍🏽 mix"], "ok": {"$tuple": [{"b": "a..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "tab\tseparated"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "ns:key.path"}, "src/a/b.ts"], "ok": {"$tuple": [{"nav": "ns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "line1\nline2", "a.b": "emoji 👍🏽 mix"}, {"$undefined": true}], "ok": {"$tuple": [{"b": "line1\nline2", "a.b": "emoji 👍🏽 mix"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "ns:key.path"}, {"$undefined": true}], "ok": {"$tuple": [{"a": "ns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "a", "2": "a😀b😀c"}, {"$undefined": true}], "ok": {"$tuple": [{"10": "a", "2": "a😀b😀c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "a:b:c"}, "hello world"], "ok": {"$tuple": [{"a.b": "a:b:c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": ".leading"}, "{name} has {count} items"], "ok": {"$tuple": [{"2": ".leading"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [[], "HELLO"], "ok": {"$tuple": [[], false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": ".leading"}, "{name} has {count} itemsé"], "ok": {"$tuple": [{"ünï": ".leading"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "key_name-1a..b", "title": ":"}, "ns:key.pathé"], "ok": {"$tuple": [{"b": "key_name-1a..b", "title": ":"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "b"}, "﻿bom"], "ok": {"$tuple": [{"a": "b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "é", "ünï": "abc"}, "key_name-1"], "ok": {"$tuple": [{"😀": "é", "ünï": "abc"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [["a", 1], "hello"], "ok": {"$tuple": [["a", 1], false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "abcé", "nav": "abc"}, "İstanbul"], "ok": {"$tuple": [{"10": "abcé", "nav": "abc"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "é"}, {"$undefined": true}], "ok": {"$tuple": [{"😀": "é"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "hello", "ünï": "straßetab\tseparated"}, "abc"], "ok": {"$tuple": [{"nav": "hello", "ünï": "straßetab\tseparated"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "key_name-1"}, "ünïcödé"], "ok": {"$tuple": [{"a.b": "key_name-1"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "﻿bom", "ünï": "ΣΊΣΥΦΟΣ﻿bom", "nav": "ab"}, "ΣΊΣΥΦΟΣa😀b😀c"], "ok": {"$tuple": [{"a.b": "﻿bom", "ünï": "ΣΊΣΥΦΟΣ﻿bom", "nav": "ab"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "straßens:key.path"}, "  padded  "], "ok": {"$tuple": [{"😀": "straßens:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [["a", 1], ":"], "ok": {"$tuple": [["a", 1], false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "ünïcödé"}, "a😀b😀c"], "ok": {"$tuple": [{"a": "ünïcödé"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "ns:key.path", "b": "a😀b😀c"}, "HELLO"], "ok": {"$tuple": [{"title": "ns:key.path", "b": "a😀b😀c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "HELLOns:key.path", "title": "İstanbul", "😀": "hello world"}, "straßeline1\nline2"], "ok": {"$tuple": [{"ünï": "HELLOns:key.path", "title": "İstanbul", "😀": "hello world"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "trailing.", "ünï": "ns:key.path", "home": "src/a/b.ts"}, "tab\tseparateda"], "ok": {"$tuple": [{"a.b": "trailing.", "ünï": "ns:key.path", "home": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "Hello World", "title": "ünïcödé"}, {"$undefined": true}], "ok": {"$tuple": [{"b": "Hello World", "title": "ünïcödé"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "😀", "b": "éstraße", "home": "ab"}, {"$undefined": true}], "ok": {"$tuple": [{"a": "😀", "b": "éstraße", "home": "ab"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [null, "{name} has {count} items"], "ok": {"$tuple": [null, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": "a..b日本語のテキスト", "a": "src/a/b.ts"}, ""], "ok": {"$tuple": [{"a.b": "a..b日本語のテキスト", "a": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "abc", "home": "ns:key.path"}, ""], "ok": {"$tuple": [{"a": "abc", "home": "ns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "line1\nline2a😀b😀c", "ünï": "﻿bom"}, "﻿bom"], "ok": {"$tuple": [{"home": "line1\nline2a😀b😀c", "ünï": "﻿bom"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "ns:key.path"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [0, "./x/**/*.jsonline1\nline2"], "ok": {"$tuple": [0, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, ":"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "asrc/a/b.ts"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "b"}, ".leading"], "ok": {"$tuple": [{"a": "b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": ".leading", "nav": "line1\nline2"}, "a.b.c  padded  "], "ok": {"$tuple": [{"10": ".leading", "nav": "line1\nline2"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "日本語のテキスト", "b": "hello"}, "HELLOab"], "ok": {"$tuple": [{"😀": "日本語のテキスト", "b": "hello"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "src/a/b.ts"}, {"$undefined": true}], "ok": {"$tuple": [{"a": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": {"b": "c"}}, {"$undefined": true}], "ok": {"$tuple": [{"a": {"b": "c"}}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "straße"}, {"$undefined": true}], "ok": {"$tuple": [{"2": "straße"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [null, "ünïcödé"], "ok": {"$tuple": [null, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "  padded  ", "b": "Hello World"}, "hello"], "ok": {"$tuple": [{"home": "  padded  ", "b": "Hello World"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [["a", 1], "ΣΊΣΥΦΟΣ"], "ok": {"$tuple": [["a", 1], false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "Hello World", "10": "﻿bom"}, "straße"], "ok": {"$tuple": [{"title": "Hello World", "10": "﻿bom"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "ns:key.path", "nav": "a..b"}, {"$undefined": true}], "ok": {"$tuple": [{"ünï": "ns:key.path", "nav": "a..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [0, "{name} has {count} items"], "ok": {"$tuple": [0, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": ["x", {"$undefined": true}], "ok": {"$tuple": ["x", false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "é", "2": "line1\nline2", "10": "emoji 👍🏽 mix"}, "tab\tseparated"], "ok": {"$tuple": [{"ünï": "é", "2": "line1\nline2", "10": "emoji 👍🏽 mix"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "HELLO", "title": "İstanbulhello world"}, "😀"], "ok": {"$tuple": [{"b": "HELLO", "title": "İstanbulhello world"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "hello world", "10": "line1\nline2"}, {"$undefined": true}], "ok": {"$tuple": [{"title": "hello world", "10": "line1\nline2"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "./x/**/*.jsonΣΊΣΥΦΟΣ"}, "ünïcödé"], "ok": {"$tuple": [{"nav": "./x/**/*.jsonΣΊΣΥΦΟΣ"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a.b": ".leading", "title": "src/a/b.ts", "2": "straße"}, {"$undefined": true}], "ok": {"$tuple": [{"a.b": ".leading", "title": "src/a/b.ts", "2": "straße"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "key_name-1", "a": "./x/**/*.json"}, "﻿bomhello"], "ok": {"$tuple": [{"nav": "key_name-1", "a": "./x/**/*.json"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "a:b:cline1\nline2", "b": "ns:key.path"}, "a..b"], "ok": {"$tuple": [{"ünï": "a:b:cline1\nline2", "b": "ns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "hello world"}, "emoji 👍🏽 mix"], "ok": {"$tuple": [{"home": "hello world"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"10": "é"}, "abc"], "ok": {"$tuple": [{"10": "é"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "ab"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "hello world", "ünï": "tab\tseparatedabc"}, "HELLO"], "ok": {"$tuple": [{"2": "hello world", "ünï": "tab\tseparatedabc"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "line1\nline2", "10": "İstanbul"}, ":"], "ok": {"$tuple": [{"home": "line1\nline2", "10": "İstanbul"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "日本語のテキストünïcödé", "home": "key_name-1"}, "line1\nline2"], "ok": {"$tuple": [{"title": "日本語のテキストünïcödé", "home": "key_name-1"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "a.b.c:"}, "key_name-1"], "ok": {"$tuple": [{"title": "a.b.c:"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [0, "src/a/b.tsa..b"], "ok": {"$tuple": [0, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": ":"}, "a😀b😀c"], "ok": {"$tuple": [{"title": ":"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "abc.leading", "10": "ab", "ünï": "a😀b😀c"}, {"$undefined": true}], "ok": {"$tuple": [{"a": "abc.leading", "10": "ab", "ünï": "a😀b😀c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "trailing..leading", "home": "a..b"}, {"$undefined": true}], "ok": {"$tuple": [{"ünï": "trailing..leading", "home": "a..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "HELLO"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": ".leadingns:key.path"}, ".leading"], "ok": {"$tuple": [{"2": ".leadingns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": ["x", "asrc/a/b.ts"], "ok": {"$tuple": ["x", false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"home": "HELLO", "b": "Hello World"}, "a"], "ok": {"$tuple": [{"home": "HELLO", "b": "Hello World"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "key_name-1ünïcödé", "a.b": "ns:key.path"}, "日本語のテキスト"], "ok": {"$tuple": [{"nav": "key_name-1ünïcödé", "a.b": "ns:key.path"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": ""}, "emoji 👍🏽 mixtab\tseparated"], "ok": {"$tuple": [{"b": ""}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "ünïcödé"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "abcline1\nline2", "😀": ":"}, "  padded  "], "ok": {"$tuple": [{"2": "abcline1\nline2", "😀": ":"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "a..b"}, {"$undefined": true}], "ok": {"$tuple": [{"title": "a..b"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [true, "a.b.c"], "ok": {"$tuple": [true, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "trailing.tab\tseparated"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "src/a/b.tstab\tseparated", "title": "emoji 👍🏽 mix"}, {"$undefined": true}], "ok": {"$tuple": [{"b": "src/a/b.tstab\tseparated", "title": "emoji 👍🏽 mix"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"2": "é", "b": "aHELLO"}, {"$undefined": true}], "ok": {"$tuple": [{"2": "é", "b": "aHELLO"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "Hello World"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"a": "hello", "title": "tab\tseparated", "10": "😀"}, "straße"], "ok": {"$tuple": [{"a": "hello", "title": "tab\tseparated", "10": "😀"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"😀": "😀", "home": "a"}, {"$undefined": true}], "ok": {"$tuple": [{"😀": "😀", "home": "a"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "absrc/a/b.ts"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "", "title": "İstanbul﻿bom"}, {"$undefined": true}], "ok": {"$tuple": [{"ünï": "", "title": "İstanbul﻿bom"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [0, "İstanbula.b.c"], "ok": {"$tuple": [0, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "éa:b:c", "b": ".leading", "a": "hello"}, "😀日本語のテキスト"], "ok": {"$tuple": [{"title": "éa:b:c", "b": ".leading", "a": "hello"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{}, "ΣΊΣΥΦΟΣ"], "ok": {"$tuple": [{}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"title": "abctrailing."}, {"$undefined": true}], "ok": {"$tuple": [{"title": "abctrailing."}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"ünï": "hello world", "10": "tab\tseparated", "a": "a:b:c"}, "a😀b😀c"], "ok": {"$tuple": [{"ünï": "hello world", "10": "tab\tseparated", "a": "a:b:c"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"b": "tab\tseparated", "10": "hello", "a.b": "Hello World"}, "a.b.c"], "ok": {"$tuple": [{"b": "tab\tseparated", "10": "hello", "a.b": "Hello World"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "héllo wörld"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "👍🏽 thumbs"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "日本語"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, ""], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "é"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "İstanbul"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "straße"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "ılık ırmak"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "👨‍👩‍👧 family"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "a b"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "ΣΊΣΥΦΟΣ"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "a😀b"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "﻿bom"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "a²b x½ y①"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "aⅠb Ⅻ"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "a𐐀b 𝐀bc"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "कि ٣٤"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/a", "100"], "ok": "222", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/a", "200"], "ok": "333", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/a", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/a", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/a", ""], "ok": null, "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/a", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/b", "100"], "ok": "555", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/b", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/b", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/b", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/b", ""], "ok": null, "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/b", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/c", "100"], "ok": "777", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/c", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/c", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/c", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/c", ""], "ok": null, "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/c", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/d", "100"], "ok": null, "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/d", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/d", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/d", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/d", ""], "ok": null, "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/d", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/e", "100"], "ok": null, "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/e", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/e", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/e", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/e", ""], "ok": null, "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/e", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/f", "100"], "ok": "abc_x", "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/f", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/f", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/f", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/f", ""], "ok": "x", "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/f", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/g", "100"], "ok": "man", "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/g", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/g", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/g", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/g", ""], "ok": null, "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/g", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/h", "100"], "ok": null, "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/h", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":44,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/h", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":45,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/h", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":46,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/h", ""], "ok": null, "post": true,"from":{"source":"inputs","line":47,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/h", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":48,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/file_not_dir", "100"], "ok": null, "post": true,"from":{"source":"inputs","line":49,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/file_not_dir", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":50,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/file_not_dir", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":51,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/file_not_dir", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":52,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/file_not_dir", ""], "ok": null, "post": true,"from":{"source":"inputs","line":53,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/tmp/opencode/depot_reconcile_fixtures/file_not_dir", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":54,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["", "100"], "ok": null, "post": true,"from":{"source":"inputs","line":55,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":56,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":57,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":58,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["", ""], "ok": null, "post": true,"from":{"source":"inputs","line":59,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":60,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/nonexistent/x", "100"], "ok": null, "post": true,"from":{"source":"inputs","line":61,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/nonexistent/x", "200"], "ok": null, "post": true,"from":{"source":"inputs","line":62,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/nonexistent/x", "999"], "ok": null, "post": true,"from":{"source":"inputs","line":63,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/nonexistent/x", "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":64,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/nonexistent/x", ""], "ok": null, "post": true,"from":{"source":"inputs","line":65,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["/nonexistent/x", "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":66,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": [null, "100"], "ok": null, "post": true,"from":{"source":"inputs","line":67,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": [null, "200"], "ok": null, "post": true,"from":{"source":"inputs","line":68,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": [null, "999"], "ok": null, "post": true,"from":{"source":"inputs","line":69,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": [null, "abc"], "ok": null, "post": true,"from":{"source":"inputs","line":70,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": [null, ""], "ok": null, "post": true,"from":{"source":"inputs","line":71,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": [null, "100_"], "ok": null, "post": true,"from":{"source":"inputs","line":72,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{"100": "222", "200": "333"}, true]}, "post": true,"from":{"source":"inputs","line":73,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{"100": "222"}, true]}, "post": true,"from":{"source":"inputs","line":74,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{"100": "222", "200": "333"}, true]}, "post": true,"from":{"source":"inputs","line":75,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{"100": "222"}, true]}, "post": true,"from":{"source":"inputs","line":76,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":77,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{"100": "222", "200": "333"}, true]}, "post": true,"from":{"source":"inputs","line":78,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":79,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/b"], "ok": {"$tuple": [{"100": "555", "200": "other"}, true]}, "post": true,"from":{"source":"inputs","line":80,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/b"], "ok": {"$tuple": [{"100": "555"}, true]}, "post": true,"from":{"source":"inputs","line":81,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/b"], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":82,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/b"], "ok": {"$tuple": [{"100": "555"}, true]}, "post": true,"from":{"source":"inputs","line":83,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/b"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":84,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/b"], "ok": {"$tuple": [{"100": "555", "200": "222", "300": "333"}, true]}, "post": true,"from":{"source":"inputs","line":85,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/b"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":86,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/c"], "ok": {"$tuple": [{"100": "777", "200": "other"}, true]}, "post": true,"from":{"source":"inputs","line":87,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/c"], "ok": {"$tuple": [{"100": "777"}, true]}, "post": true,"from":{"source":"inputs","line":88,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/c"], "ok": {"$tuple": [{"100": "777", "200": "x"}, true]}, "post": true,"from":{"source":"inputs","line":89,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/c"], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":90,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/c"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":91,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/c"], "ok": {"$tuple": [{"100": "777", "200": "222", "300": "333"}, true]}, "post": true,"from":{"source":"inputs","line":92,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/c"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":93,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/d"], "ok": {"$tuple": [{"100": "old", "200": "other"}, false]}, "post": true,"from":{"source":"inputs","line":94,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/d"], "ok": {"$tuple": [{"100": "111"}, false]}, "post": true,"from":{"source":"inputs","line":95,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/d"], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":96,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/d"], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":97,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/d"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":98,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/d"], "ok": {"$tuple": [{"100": "111", "200": "222", "300": "333"}, false]}, "post": true,"from":{"source":"inputs","line":99,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/d"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":100,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/e"], "ok": {"$tuple": [{"100": "old", "200": "other"}, false]}, "post": true,"from":{"source":"inputs","line":101,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/e"], "ok": {"$tuple": [{"100": "111"}, false]}, "post": true,"from":{"source":"inputs","line":102,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/e"], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":103,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/e"], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":104,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/e"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":105,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/e"], "ok": {"$tuple": [{"100": "111", "200": "222", "300": "333"}, false]}, "post": true,"from":{"source":"inputs","line":106,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/e"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":107,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/f"], "ok": {"$tuple": [{"100": "abc_x", "200": "other"}, true]}, "post": true,"from":{"source":"inputs","line":108,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/f"], "ok": {"$tuple": [{"100": "abc_x"}, true]}, "post": true,"from":{"source":"inputs","line":109,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/f"], "ok": {"$tuple": [{"100": "abc_x", "200": "x"}, true]}, "post": true,"from":{"source":"inputs","line":110,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/f"], "ok": {"$tuple": [{"100": "abc_x"}, true]}, "post": true,"from":{"source":"inputs","line":111,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/f"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":112,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/f"], "ok": {"$tuple": [{"100": "abc_x", "200": "222", "300": "333"}, true]}, "post": true,"from":{"source":"inputs","line":113,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/f"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":114,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/g"], "ok": {"$tuple": [{"100": "man", "200": "other"}, true]}, "post": true,"from":{"source":"inputs","line":115,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/g"], "ok": {"$tuple": [{"100": "man"}, true]}, "post": true,"from":{"source":"inputs","line":116,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/g"], "ok": {"$tuple": [{"100": "man", "200": "x"}, true]}, "post": true,"from":{"source":"inputs","line":117,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/g"], "ok": {"$tuple": [{"100": "man"}, true]}, "post": true,"from":{"source":"inputs","line":118,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/g"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":119,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/g"], "ok": {"$tuple": [{"100": "man", "200": "222"}, true]}, "post": true,"from":{"source":"inputs","line":120,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/g"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":121,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/h"], "ok": {"$tuple": [{"100": "old", "200": "other"}, false]}, "post": true,"from":{"source":"inputs","line":122,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/h"], "ok": {"$tuple": [{"100": "111"}, false]}, "post": true,"from":{"source":"inputs","line":123,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/h"], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":124,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/h"], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":125,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/h"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":126,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/h"], "ok": {"$tuple": [{"100": "111", "200": "222", "300": "333"}, false]}, "post": true,"from":{"source":"inputs","line":127,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/h"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":128,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/tmp/opencode/depot_reconcile_fixtures/file_not_dir"], "ok": {"$tuple": [{"100": "old", "200": "other"}, false]}, "post": true,"from":{"source":"inputs","line":129,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/tmp/opencode/depot_reconcile_fixtures/file_not_dir"], "ok": {"$tuple": [{"100": "111"}, false]}, "post": true,"from":{"source":"inputs","line":130,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/tmp/opencode/depot_reconcile_fixtures/file_not_dir"], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":131,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/tmp/opencode/depot_reconcile_fixtures/file_not_dir"], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":132,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/tmp/opencode/depot_reconcile_fixtures/file_not_dir"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":133,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/file_not_dir"], "ok": {"$tuple": [{"100": "111", "200": "222", "300": "333"}, false]}, "post": true,"from":{"source":"inputs","line":134,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/tmp/opencode/depot_reconcile_fixtures/file_not_dir"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":135,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, ""], "ok": {"$tuple": [{"100": "old", "200": "other"}, false]}, "post": true,"from":{"source":"inputs","line":136,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, ""], "ok": {"$tuple": [{"100": "111"}, false]}, "post": true,"from":{"source":"inputs","line":137,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, ""], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":138,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, ""], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":139,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, ""], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":140,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, ""], "ok": {"$tuple": [{"100": "111", "200": "222", "300": "333"}, false]}, "post": true,"from":{"source":"inputs","line":141,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, ""], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":142,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "/nonexistent/x"], "ok": {"$tuple": [{"100": "old", "200": "other"}, false]}, "post": true,"from":{"source":"inputs","line":143,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "/nonexistent/x"], "ok": {"$tuple": [{"100": "111"}, false]}, "post": true,"from":{"source":"inputs","line":144,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "/nonexistent/x"], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":145,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "/nonexistent/x"], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":146,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "/nonexistent/x"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":147,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "/nonexistent/x"], "ok": {"$tuple": [{"100": "111", "200": "222", "300": "333"}, false]}, "post": true,"from":{"source":"inputs","line":148,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "/nonexistent/x"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":149,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, null], "ok": {"$tuple": [{"100": "old", "200": "other"}, false]}, "post": true,"from":{"source":"inputs","line":150,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, null], "ok": {"$tuple": [{"100": "111"}, false]}, "post": true,"from":{"source":"inputs","line":151,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, null], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":152,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, null], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":153,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, null], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":154,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, null], "ok": {"$tuple": [{"100": "111", "200": "222", "300": "333"}, false]}, "post": true,"from":{"source":"inputs","line":155,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, null], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":156,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "old", "200": "other"}, "rel/path"], "ok": {"$tuple": [{"100": "old", "200": "other"}, false]}, "post": true,"from":{"source":"inputs","line":157,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111"}, "rel/path"], "ok": {"$tuple": [{"100": "111"}, false]}, "post": true,"from":{"source":"inputs","line":158,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "555", "200": "x"}, "rel/path"], "ok": {"$tuple": [{"100": "555", "200": "x"}, false]}, "post": true,"from":{"source":"inputs","line":159,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "777"}, "rel/path"], "ok": {"$tuple": [{"100": "777"}, false]}, "post": true,"from":{"source":"inputs","line":160,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "rel/path"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"inputs","line":161,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "222", "300": "333"}, "rel/path"], "ok": {"$tuple": [{"100": "111", "200": "222", "300": "333"}, false]}, "post": true,"from":{"source":"inputs","line":162,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "reconcile_saved_depots", "args": [{"999": "1"}, "rel/path"], "ok": {"$tuple": [{"999": "1"}, false]}, "post": true,"from":{"source":"inputs","line":163,"file":"/tmp/opencode/depot-reconcile-inputs.jsonl"}}
+{"fn": "installed_manifest_id", "args": ["aa", "trailing.a:b:c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["aaa", "trailing.a:b:c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["a", "trailing.a:b:c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "tr"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "tra"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "t"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["éé", "trailing.a:b:c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "éé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["é", "trailing.a:b:c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": [{"$undefined": true}, "é"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["./", "n"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["./x", "n"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": [".", "n"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "nn"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "nnn"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["", "n"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", ""], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["éé", "n"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "éé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["é", "n"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["./x/**/*.json", "é"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["sr", "hello"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["src", "hello"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["s", "hello"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "he"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "hel"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "h"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", ""], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["éé", "hello"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "éé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["é", "hello"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "installed_manifest_id", "args": ["src/a/b.ts", "é"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "aa"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "aaa"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "a"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "éé"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"nav": "src/a/b.ts"}, "é"], "ok": {"$tuple": [{"nav": "src/a/b.ts"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "aa"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "aaa"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "éé"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{}, "é"], "ok": {"$tuple": [{}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"title": "hello", "2": "hello world", "10": "straße"}, "aa"], "ok": {"$tuple": [{"title": "hello", "2": "hello world", "10": "straße"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"title": "hello", "2": "hello world", "10": "straße"}, "aaa"], "ok": {"$tuple": [{"title": "hello", "2": "hello world", "10": "straße"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"title": "hello", "2": "hello world", "10": "straße"}, "a"], "ok": {"$tuple": [{"title": "hello", "2": "hello world", "10": "straße"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"title": "hello", "2": "hello world", "10": "straße"}, ""], "ok": {"$tuple": [{"title": "hello", "2": "hello world", "10": "straße"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"title": "hello", "2": "hello world", "10": "straße"}, "éé"], "ok": {"$tuple": [{"title": "hello", "2": "hello world", "10": "straße"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"title": "hello", "2": "hello world", "10": "straße"}, "é"], "ok": {"$tuple": [{"title": "hello", "2": "hello world", "10": "straße"}, false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "111", "200": "x", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{"100": "222", "200": "333"}, true]}, "post": true,"from":{"source":"search"}}
+{"fn": "reconcile_saved_depots", "args": [{"100": "222", "200": "222", "300": "333"}, "/tmp/opencode/depot_reconcile_fixtures/a"], "ok": {"$tuple": [{"100": "222", "200": "333"}, true]}, "post": true,"from":{"source":"search"}}

@@ -1,0 +1,280 @@
+{"fn": "_install_dir_name", "args": [":"], "ok": ":", "post": true}
+{"fn": "_install_dir_name", "args": ["aba😀b😀c"], "ok": "Aba😀b😀c", "post": true}
+{"fn": "_install_dir_name", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "_install_dir_name", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "_install_dir_name", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "_install_dir_name", "args": ["a"], "ok": "A", "post": true}
+{"fn": "_install_dir_name", "args": ["./x/**/*.json"], "ok": "./x/**/*.json", "post": true}
+{"fn": "_install_dir_name", "args": ["a.b.c"], "ok": "A.b.c", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "_install_dir_name", "args": ["line1\nline2"], "ok": "Line1\nline2", "post": true}
+{"fn": "_install_dir_name", "args": ["trailing."], "ok": "Trailing.", "post": true}
+{"fn": "_install_dir_name", "args": ["abc"], "ok": "Abc", "post": true}
+{"fn": "_install_dir_name", "args": ["ns:key.path"], "ok": "Ns:key.path", "post": true}
+{"fn": "_install_dir_name", "args": ["ΣΊΣΥΦΟΣ"], "ok": "Σίσυφος", "post": true}
+{"fn": "_install_dir_name", "args": ["é"], "ok": "É", "post": true}
+{"fn": "_install_dir_name", "args": ["tab\tseparated"], "ok": "Tab\tseparated", "post": true}
+{"fn": "_install_dir_name", "args": ["hello world"], "ok": "Hello world", "post": true}
+{"fn": "_install_dir_name", "args": ["a😀b😀c"], "ok": "A😀b😀c", "post": true}
+{"fn": "_install_dir_name", "args": ["hellostraße"], "ok": "Hellostraße", "post": true}
+{"fn": "_install_dir_name", "args": ["a😀b😀ca:b:c"], "ok": "A😀b😀ca:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mix"], "ok": "Emoji 👍🏽 mix", "post": true}
+{"fn": "_install_dir_name", "args": ["HELLO"], "ok": "Hello", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  "], "ok": "  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  HELLO"], "ok": "  padded  hello", "post": true}
+{"fn": "_install_dir_name", "args": ["trailing.é"], "ok": "Trailing.é", "post": true}
+{"fn": "_install_dir_name", "args": ["İstanbul😀"], "ok": "İstanbul😀", "post": true}
+{"fn": "_install_dir_name", "args": [".leading  padded  "], "ok": ".leading  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  ünïcödé"], "ok": "  padded  ünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["straße"], "ok": "Straße", "post": true}
+{"fn": "_install_dir_name", "args": ["a:b:cΣΊΣΥΦΟΣ"], "ok": "A:b:cσίσυφος", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödé"], "ok": "Ünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["a:b:c"], "ok": "A:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["src/a/b.ts"], "ok": "Src/a/b.ts", "post": true}
+{"fn": "_install_dir_name", "args": ["a..b"], "ok": "A..b", "post": true}
+{"fn": "_install_dir_name", "args": ["ab"], "ok": "Ab", "post": true}
+{"fn": "_install_dir_name", "args": ["Hello World"], "ok": "Hello world", "post": true}
+{"fn": "_install_dir_name", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "_install_dir_name", "args": ["﻿bomHELLO"], "ok": "﻿bomhello", "post": true}
+{"fn": "_install_dir_name", "args": ["trailing.İstanbul"], "ok": "Trailing.i̇stanbul", "post": true}
+{"fn": "_install_dir_name", "args": ["line1\nline2a😀b😀c"], "ok": "Line1\nline2a😀b😀c", "post": true}
+{"fn": "_install_dir_name", "args": ["ab😀"], "ok": "Ab😀", "post": true}
+{"fn": "_install_dir_name", "args": ["key_name-1"], "ok": "Key_name-1", "post": true}
+{"fn": "_install_dir_name", "args": ["ab  padded  "], "ok": "Ab  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": [""], "ok": "", "post": true}
+{"fn": "_install_dir_name", "args": ["src/a/b.tsHello World"], "ok": "Src/a/b.tshello world", "post": true}
+{"fn": "_install_dir_name", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "_install_dir_name", "args": ["Hello Worldline1\nline2"], "ok": "Hello worldline1\nline2", "post": true}
+{"fn": "_install_dir_name", "args": ["hello worldHello World"], "ok": "Hello worldhello world", "post": true}
+{"fn": "_install_dir_name", "args": ["abckey_name-1"], "ok": "Abckey_name-1", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} items:"], "ok": "{name} has {count} items:", "post": true}
+{"fn": "_install_dir_name", "args": ["ns:key.pathΣΊΣΥΦΟΣ"], "ok": "Ns:key.pathσίσυφος", "post": true}
+{"fn": "_install_dir_name", "args": ["hello"], "ok": "Hello", "post": true}
+{"fn": "_install_dir_name", "args": ["tab\tseparatedns:key.path"], "ok": "Tab\tseparatedns:key.path", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} itemsstraße"], "ok": "{name} has {count} itemsstraße", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  ab"], "ok": "  padded  ab", "post": true}
+{"fn": "_install_dir_name", "args": ["ns:key.patha:b:c"], "ok": "Ns:key.patha:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["HELLOa:b:c"], "ok": "Helloa:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["hellohello world"], "ok": "Hellohello world", "post": true}
+{"fn": "_install_dir_name", "args": ["日本語のテキスト😀"], "ok": "日本語のテキスト😀", "post": true}
+{"fn": "_install_dir_name", "args": ["éHELLO"], "ok": "Éhello", "post": true}
+{"fn": "_install_dir_name", "args": ["abline1\nline2"], "ok": "Abline1\nline2", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} items日本語のテキスト"], "ok": "{name} has {count} items日本語のテキスト", "post": true}
+{"fn": "_install_dir_name", "args": [":ünïcödé"], "ok": ":ünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mix😀"], "ok": "Emoji 👍🏽 mix😀", "post": true}
+{"fn": "_install_dir_name", "args": ["./x/**/*.jsonünïcödé"], "ok": "./x/**/*.jsonünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} items{name} has {count} items"], "ok": "{name} has {count} items{name} has {count} items", "post": true}
+{"fn": "_install_dir_name", "args": ["éabc"], "ok": "Éabc", "post": true}
+{"fn": "_install_dir_name", "args": ["./x/**/*.jsonabc"], "ok": "./x/**/*.jsonabc", "post": true}
+{"fn": "_install_dir_name", "args": ["src/a/b.ts  padded  "], "ok": "Src/a/b.ts  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} itemsa😀b😀c"], "ok": "{name} has {count} itemsa😀b😀c", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödéünïcödé"], "ok": "Ünïcödéünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["a😀b😀chello"], "ok": "A😀b😀chello", "post": true}
+{"fn": "_install_dir_name", "args": ["İstanbul.leading"], "ok": "İstanbul.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} itemsünïcödé"], "ok": "{name} has {count} itemsünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["ns:key.pathkey_name-1"], "ok": "Ns:key.pathkey_name-1", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} items﻿bom"], "ok": "{name} has {count} items﻿bom", "post": true}
+{"fn": "_install_dir_name", "args": ["key_name-1a:b:c"], "ok": "Key_name-1a:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["hello worlda:b:c"], "ok": "Hello worlda:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["a..bhello world"], "ok": "A..bhello world", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} itemsa"], "ok": "{name} has {count} itemsa", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mixline1\nline2"], "ok": "Emoji 👍🏽 mixline1\nline2", "post": true}
+{"fn": "_install_dir_name", "args": ["ns:key.pathünïcödé"], "ok": "Ns:key.pathünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mix{name} has {count} items"], "ok": "Emoji 👍🏽 mix{name} has {count} items", "post": true}
+{"fn": "_install_dir_name", "args": [":./x/**/*.json"], "ok": ":./x/**/*.json", "post": true}
+{"fn": "_install_dir_name", "args": ["abcsrc/a/b.ts"], "ok": "Abcsrc/a/b.ts", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mixstraße"], "ok": "Emoji 👍🏽 mixstraße", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  hello"], "ok": "  padded  hello", "post": true}
+{"fn": "_install_dir_name", "args": ["./x/**/*.jsona.b.c"], "ok": "./x/**/*.jsona.b.c", "post": true}
+{"fn": "_install_dir_name", "args": ["trailing.hello world"], "ok": "Trailing.hello world", "post": true}
+{"fn": "_install_dir_name", "args": ["a:b:c日本語のテキスト"], "ok": "A:b:c日本語のテキスト", "post": true}
+{"fn": "_install_dir_name", "args": ["HELLO😀"], "ok": "Hello😀", "post": true}
+{"fn": "_install_dir_name", "args": ["abcΣΊΣΥΦΟΣ"], "ok": "Abcσίσυφος", "post": true}
+{"fn": "_install_dir_name", "args": ["a.b.ckey_name-1"], "ok": "A.b.ckey_name-1", "post": true}
+{"fn": "_install_dir_name", "args": ["tab\tseparateda..b"], "ok": "Tab\tseparateda..b", "post": true}
+{"fn": "_install_dir_name", "args": ["key_name-1.leading"], "ok": "Key_name-1.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödéHello World"], "ok": "Ünïcödéhello world", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} itemsHELLO"], "ok": "{name} has {count} itemshello", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  Hello World"], "ok": "  padded  hello world", "post": true}
+{"fn": "_install_dir_name", "args": ["ab﻿bom"], "ok": "Ab﻿bom", "post": true}
+{"fn": "_install_dir_name", "args": ["﻿boma..b"], "ok": "﻿boma..b", "post": true}
+{"fn": "_install_dir_name", "args": ["a:b:ca:b:c"], "ok": "A:b:ca:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["aab"], "ok": "Aab", "post": true}
+{"fn": "_install_dir_name", "args": ["line1\nline2hello world"], "ok": "Line1\nline2hello world", "post": true}
+{"fn": "_install_dir_name", "args": ["abca:b:c"], "ok": "Abca:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["./x/**/*.json  padded  "], "ok": "./x/**/*.json  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": ["a.b.cünïcödé"], "ok": "A.b.cünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["aba..b"], "ok": "Aba..b", "post": true}
+{"fn": "_install_dir_name", "args": ["a:b:cns:key.path"], "ok": "A:b:cns:key.path", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödéHELLO"], "ok": "Ünïcödéhello", "post": true}
+{"fn": "_install_dir_name", "args": ["trailing.a.b.c"], "ok": "Trailing.a.b.c", "post": true}
+{"fn": "_install_dir_name", "args": ["Hello Worlda😀b😀c"], "ok": "Hello worlda😀b😀c", "post": true}
+{"fn": "_install_dir_name", "args": ["ns:key.pathİstanbul"], "ok": "Ns:key.pathi̇stanbul", "post": true}
+{"fn": "_install_dir_name", "args": ["a:"], "ok": "A:", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mix.leading"], "ok": "Emoji 👍🏽 mix.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  abc"], "ok": "  padded  abc", "post": true}
+{"fn": "_install_dir_name", "args": ["é.leading"], "ok": "É.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["helloemoji 👍🏽 mix"], "ok": "Helloemoji 👍🏽 mix", "post": true}
+{"fn": "_install_dir_name", "args": ["hello worldHELLO"], "ok": "Hello worldhello", "post": true}
+{"fn": "_install_dir_name", "args": ["line1\nline2日本語のテキスト"], "ok": "Line1\nline2日本語のテキスト", "post": true}
+{"fn": "_install_dir_name", "args": ["src/a/b.tssrc/a/b.ts"], "ok": "Src/a/b.tssrc/a/b.ts", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  ns:key.path"], "ok": "  padded  ns:key.path", "post": true}
+{"fn": "_install_dir_name", "args": ["a.b.ctab\tseparated"], "ok": "A.b.ctab\tseparated", "post": true}
+{"fn": "_install_dir_name", "args": ["a..bab"], "ok": "A..bab", "post": true}
+{"fn": "_install_dir_name", "args": ["😀a.b.c"], "ok": "😀a.b.c", "post": true}
+{"fn": "_install_dir_name", "args": ["Hello Worldstraße"], "ok": "Hello worldstraße", "post": true}
+{"fn": "_install_dir_name", "args": [".leading😀"], "ok": ".leading😀", "post": true}
+{"fn": "_install_dir_name", "args": ["helloa..b"], "ok": "Helloa..b", "post": true}
+{"fn": "_install_dir_name", "args": ["é  padded  "], "ok": "É  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": ["HELLO.leading"], "ok": "Hello.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödéab"], "ok": "Ünïcödéab", "post": true}
+{"fn": "_install_dir_name", "args": ["line1\nline2hello"], "ok": "Line1\nline2hello", "post": true}
+{"fn": "_install_dir_name", "args": [".leadinghello"], "ok": ".leadinghello", "post": true}
+{"fn": "_install_dir_name", "args": ["hello world😀"], "ok": "Hello world😀", "post": true}
+{"fn": "_install_dir_name", "args": ["key_name-1:"], "ok": "Key_name-1:", "post": true}
+{"fn": "_install_dir_name", "args": ["😀src/a/b.ts"], "ok": "😀src/a/b.ts", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} itemshello"], "ok": "{name} has {count} itemshello", "post": true}
+{"fn": "_install_dir_name", "args": ["a😀b😀cünïcödé"], "ok": "A😀b😀cünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["line1\nline2line1\nline2"], "ok": "Line1\nline2line1\nline2", "post": true}
+{"fn": "_install_dir_name", "args": ["abtab\tseparated"], "ok": "Abtab\tseparated", "post": true}
+{"fn": "_install_dir_name", "args": [".leadingab"], "ok": ".leadingab", "post": true}
+{"fn": "_install_dir_name", "args": ["ababc"], "ok": "Ababc", "post": true}
+{"fn": "_install_dir_name", "args": ["trailing.ΣΊΣΥΦΟΣ"], "ok": "Trailing.σίσυφος", "post": true}
+{"fn": "_install_dir_name", "args": ["a.b.c{name} has {count} items"], "ok": "A.b.c{name} has {count} items", "post": true}
+{"fn": "_install_dir_name", "args": ["src/a/b.tsa:b:c"], "ok": "Src/a/b.tsa:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["tab\tseparateda.b.c"], "ok": "Tab\tseparateda.b.c", "post": true}
+{"fn": "_install_dir_name", "args": ["a😀b😀ckey_name-1"], "ok": "A😀b😀ckey_name-1", "post": true}
+{"fn": "_install_dir_name", "args": ["a:b:c😀"], "ok": "A:b:c😀", "post": true}
+{"fn": "_install_dir_name", "args": ["a..bHello World"], "ok": "A..bhello world", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mix./x/**/*.json"], "ok": "Emoji 👍🏽 mix./x/**/*.json", "post": true}
+{"fn": "_install_dir_name", "args": ["a..ba:b:c"], "ok": "A..ba:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["a😀b😀ca.b.c"], "ok": "A😀b😀ca.b.c", "post": true}
+{"fn": "_install_dir_name", "args": ["Hello WorldHELLO"], "ok": "Hello worldhello", "post": true}
+{"fn": "_install_dir_name", "args": ["日本語のテキストhello world"], "ok": "日本語のテキストhello world", "post": true}
+{"fn": "_install_dir_name", "args": ["helloünïcödé"], "ok": "Helloünïcödé", "post": true}
+{"fn": "_install_dir_name", "args": ["a..bhello"], "ok": "A..bhello", "post": true}
+{"fn": "_install_dir_name", "args": ["ns:key.patha..b"], "ok": "Ns:key.patha..b", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} items.leading"], "ok": "{name} has {count} items.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["key_name-1ns:key.path"], "ok": "Key_name-1ns:key.path", "post": true}
+{"fn": "_install_dir_name", "args": ["{name} has {count} items./x/**/*.json"], "ok": "{name} has {count} items./x/**/*.json", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödé{name} has {count} items"], "ok": "Ünïcödé{name} has {count} items", "post": true}
+{"fn": "_install_dir_name", "args": ["a..bİstanbul"], "ok": "A..bi̇stanbul", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödé./x/**/*.json"], "ok": "Ünïcödé./x/**/*.json", "post": true}
+{"fn": "_install_dir_name", "args": ["a..b{name} has {count} items"], "ok": "A..b{name} has {count} items", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödéa"], "ok": "Ünïcödéa", "post": true}
+{"fn": "_install_dir_name", "args": ["ünïcödétab\tseparated"], "ok": "Ünïcödétab\tseparated", "post": true}
+{"fn": "_install_dir_name", "args": ["hello日本語のテキスト"], "ok": "Hello日本語のテキスト", "post": true}
+{"fn": "_install_dir_name", "args": ["line1\nline2straße"], "ok": "Line1\nline2straße", "post": true}
+{"fn": "_install_dir_name", "args": ["a😀b😀ca..b"], "ok": "A😀b😀ca..b", "post": true}
+{"fn": "_install_dir_name", "args": ["./x/**/*.jsonhello"], "ok": "./x/**/*.jsonhello", "post": true}
+{"fn": "_install_dir_name", "args": ["abca😀b😀c"], "ok": "Abca😀b😀c", "post": true}
+{"fn": "_install_dir_name", "args": ["key_name-1日本語のテキスト"], "ok": "Key_name-1日本語のテキスト", "post": true}
+{"fn": "_install_dir_name", "args": ["HELLOa.b.c"], "ok": "Helloa.b.c", "post": true}
+{"fn": "_install_dir_name", "args": ["ΣΊΣΥΦΟΣhello world"], "ok": "Σίσυφοσhello world", "post": true}
+{"fn": "_install_dir_name", "args": ["hello  padded  "], "ok": "Hello  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": ["abcabc"], "ok": "Abcabc", "post": true}
+{"fn": "_install_dir_name", "args": ["src/a/b.ts.leading"], "ok": "Src/a/b.ts.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mixkey_name-1"], "ok": "Emoji 👍🏽 mixkey_name-1", "post": true}
+{"fn": "_install_dir_name", "args": ["HELLOHello World"], "ok": "Hellohello world", "post": true}
+{"fn": "_install_dir_name", "args": [".leading./x/**/*.json"], "ok": ".leading./x/**/*.json", "post": true}
+{"fn": "_install_dir_name", "args": ["a.b.cabc"], "ok": "A.b.cabc", "post": true}
+{"fn": "_install_dir_name", "args": ["ns:key.pathabc"], "ok": "Ns:key.pathabc", "post": true}
+{"fn": "_install_dir_name", "args": ["key_name-1src/a/b.ts"], "ok": "Key_name-1src/a/b.ts", "post": true}
+{"fn": "_install_dir_name", "args": ["a.b.c:"], "ok": "A.b.c:", "post": true}
+{"fn": "_install_dir_name", "args": ["Hello Worldİstanbul"], "ok": "Hello worldi̇stanbul", "post": true}
+{"fn": "_install_dir_name", "args": ["abstraße"], "ok": "Abstraße", "post": true}
+{"fn": "_install_dir_name", "args": ["  padded  a:b:c"], "ok": "  padded  a:b:c", "post": true}
+{"fn": "_install_dir_name", "args": ["emoji 👍🏽 mixHELLO"], "ok": "Emoji 👍🏽 mixhello", "post": true}
+{"fn": "_install_dir_name", "args": ["hello worldkey_name-1"], "ok": "Hello worldkey_name-1", "post": true}
+{"fn": "_install_dir_name", "args": ["abc.leading"], "ok": "Abc.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["İstanbulhello"], "ok": "İstanbulhello", "post": true}
+{"fn": "_install_dir_name", "args": [".leading.leading"], "ok": ".leading.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["a.b.cstraße"], "ok": "A.b.cstraße", "post": true}
+{"fn": "_install_dir_name", "args": ["a:b:ctab\tseparated"], "ok": "A:b:ctab\tseparated", "post": true}
+{"fn": "_install_dir_name", "args": ["İstanbulHELLO"], "ok": "İstanbulhello", "post": true}
+{"fn": "_install_dir_name", "args": [":  padded  "], "ok": ":  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": ["日本語のテキストİstanbul"], "ok": "日本語のテキストi̇stanbul", "post": true}
+{"fn": "_install_dir_name", "args": ["src/a/b.tsa..b"], "ok": "Src/a/b.tsa..b", "post": true}
+{"fn": "_install_dir_name", "args": ["hellohello"], "ok": "Hellohello", "post": true}
+{"fn": "_install_dir_name", "args": ["key_name-1  padded  "], "ok": "Key_name-1  padded  ", "post": true}
+{"fn": "_install_dir_name", "args": ["ab.leading"], "ok": "Ab.leading", "post": true}
+{"fn": "_install_dir_name", "args": ["héllo wörld"], "ok": "Héllo wörld", "post": true}
+{"fn": "_install_dir_name", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "_install_dir_name", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "_install_dir_name", "args": ["ılık ırmak"], "ok": "Ilık ırmak", "post": true}
+{"fn": "_install_dir_name", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "_install_dir_name", "args": ["a b"], "ok": "A b", "post": true}
+{"fn": "_install_dir_name", "args": ["a😀b"], "ok": "A😀b", "post": true}
+{"fn": "_install_dir_name", "args": ["a²b x½ y①"], "ok": "A²b x½ y①", "post": true}
+{"fn": "_install_dir_name", "args": ["aⅠb Ⅻ"], "ok": "Aⅰb ⅻ", "post": true}
+{"fn": "_install_dir_name", "args": ["a𐐀b 𝐀bc"], "ok": "A𐐨b 𝐀bc", "post": true}
+{"fn": "_install_dir_name", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "_install_dir_name", "args": [""], "ok": "", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["a"], "ok": "A", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["A"], "ok": "A", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ß"], "ok": "Ss", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ßx"], "ok": "Ssx", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ǆx"], "ok": "ǅx", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["Σ"], "ok": "Σ", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ΑΣ"], "ok": "Ας", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ΟΣ"], "ok": "Ος", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ΣΣ"], "ok": "Σς", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["aΣ"], "ok": "Aς", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ΑΣΑ"], "ok": "Ασα", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ǅ"], "ok": "ǅ", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ᾀ"], "ok": "ᾈ", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ﬀ"], "ok": "Ff", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["և"], "ok": "Եւ", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["xᲉᲊꟋꟌꟍ꟎꟏꟒ꟓ꟔ꟕꟚꟛꟜ꟝꟢ꭋꭌ꭬꭭𐵐𐵰𖺠𖺻𝽀𝽁𝾕"], "ok": "XᲉᲊꟋꟌꟍ꟎꟏꟒ꟓ꟔ꟕꟚꟛꟜ꟝꟢ꭋꭌ꭬꭭𐵐𐵰𖺠𖺻𝽀𝽁𝾕", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ᲉᲊꟋꟌꟍ꟎꟏꟒ꟓ꟔ꟕꟚꟛꟜ꟝꟢ꭋꭌ꭬꭭𐵐𐵰𖺠𖺻𝽀𝽁𝾕"], "ok": "ᲉᲊꟋꟌꟍ꟎꟏꟒ꟓ꟔ꟕꟚꟛꟜ꟝꟢ꭋꭌ꭬꭭𐵐𐵰𖺠𖺻𝽀𝽁𝾕", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["İx"], "ok": "İx", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["i̇"], "ok": "İ", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ǰ"], "ok": "J̌", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["ΐ"], "ok": "Ϊ́", "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["goldberg"], "ok": "Goldberg", "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["steamless"], "ok": "Steamless", "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["slscheevo"], "ok": "SLScheevo", "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["Goldberg"], "ok": "Goldberg", "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["Foo"], "ok": "Foo", "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": ["FOO"], "ok": "Foo", "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/cm-inputs.jsonl"}}
+{"fn": "_install_dir_name", "args": [":::::::::::::::"], "ok": ":::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["::::::::::::::::"], "ok": "::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["::::::::::::::"], "ok": "::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["::"], "ok": "::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": [":::"], "ok": ":::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": [":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": ":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": [":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": ":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": [":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": ":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": [":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": ":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": [":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"], "ok": ":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["::::::::::::::::::::::::::::::"], "ok": "::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": [":::::::::::::::::::::::::::::::"], "ok": ":::::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": [":::::::::::::::::::::::::::::"], "ok": ":::::::::::::::::::::::::::::", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["ééééééééééééééé"], "ok": "Ééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["éé"], "ok": "Éé", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["é"], "ok": "É", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "Éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "Ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": "Éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["éééééééééééééééééééééééééééééé"], "ok": "Éééééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aa"], "ok": "Aa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaa"], "ok": "Aaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "_install_dir_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}

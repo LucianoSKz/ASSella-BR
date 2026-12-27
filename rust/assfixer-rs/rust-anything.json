@@ -1,0 +1,322 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/assfixer.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "assfixer-rs",
+  "exports": [
+    {
+      "name": "extract_template_yaml",
+      "file": "src/utils/assfixer.py",
+      "line": 105,
+      "params": [
+        {
+          "name": "raw_text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sanitize_title",
+      "file": "src/utils/assfixer.py",
+      "line": 192,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "infer_key_types",
+      "file": "src/utils/assfixer.py",
+      "line": 375,
+      "params": [
+        {
+          "name": "raw_hpp",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "dict",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "dedup_list",
+      "file": "src/utils/assfixer.py",
+      "line": 797,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "unknown[]",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "dedup_map",
+      "file": "src/utils/assfixer.py",
+      "line": 815,
+      "params": [
+        {
+          "name": "mapping",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "dict",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_generic_or_missing_comment",
+      "file": "src/utils/assfixer.py",
+      "line": 886,
+      "params": [
+        {
+          "name": "raw_value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "merge_config",
+      "file": "src/utils/assfixer.py",
+      "line": 1206,
+      "params": [
+        {
+          "name": "template_yaml",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "user_data",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "key_types",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ConfigEntry",
+      "file": "src/utils/assfixer.py",
+      "line": 431,
+      "reason": "class: dataclass with special methods"
+    },
+    {
+      "name": "SimpleYAMLReader",
+      "file": "src/utils/assfixer.py",
+      "line": 454,
+      "reason": "class: class with state"
+    },
+    {
+      "name": "info",
+      "file": "src/utils/assfixer.py",
+      "line": 158,
+      "reason": "logs and prints"
+    },
+    {
+      "name": "ok",
+      "file": "src/utils/assfixer.py",
+      "line": 165,
+      "reason": "logs and prints"
+    },
+    {
+      "name": "warn",
+      "file": "src/utils/assfixer.py",
+      "line": 172,
+      "reason": "logs and prints"
+    },
+    {
+      "name": "error",
+      "file": "src/utils/assfixer.py",
+      "line": 179,
+      "reason": "logs and prints"
+    },
+    {
+      "name": "get_bundled_or_cached_template",
+      "file": "src/utils/assfixer.py",
+      "line": 218,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_boot_template",
+      "file": "src/utils/assfixer.py",
+      "line": 261,
+      "reason": "filesystem"
+    },
+    {
+      "name": "fetch_template",
+      "file": "src/utils/assfixer.py",
+      "line": 290,
+      "reason": "network and filesystem"
+    },
+    {
+      "name": "get_app_details",
+      "file": "src/utils/assfixer.py",
+      "line": 827,
+      "reason": "network and module globals"
+    },
+    {
+      "name": "get_formatted_name",
+      "file": "src/utils/assfixer.py",
+      "line": 868,
+      "reason": "network"
+    },
+    {
+      "name": "get_depot_to_app_map",
+      "file": "src/utils/assfixer.py",
+      "line": 897,
+      "reason": "filesystem and db"
+    },
+    {
+      "name": "resolve_missing_names",
+      "file": "src/utils/assfixer.py",
+      "line": 939,
+      "reason": "mutates config and network"
+    },
+    {
+      "name": "fetch_raw_app_info",
+      "file": "src/utils/assfixer.py",
+      "line": 1011,
+      "reason": "network"
+    },
+    {
+      "name": "resolve_and_print_manifests",
+      "file": "src/utils/assfixer.py",
+      "line": 1024,
+      "reason": "network and prints"
+    },
+    {
+      "name": "validate_config",
+      "file": "src/utils/assfixer.py",
+      "line": 1109,
+      "reason": "filesystem"
+    },
+    {
+      "name": "make_backup_with_rotation",
+      "file": "src/utils/assfixer.py",
+      "line": 1327,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_latest_backup_path",
+      "file": "src/utils/assfixer.py",
+      "line": 1348,
+      "reason": "filesystem"
+    },
+    {
+      "name": "restore_latest_backup",
+      "file": "src/utils/assfixer.py",
+      "line": 1368,
+      "reason": "filesystem"
+    },
+    {
+      "name": "run_boot_config_check",
+      "file": "src/utils/assfixer.py",
+      "line": 1391,
+      "reason": "filesystem and network"
+    },
+    {
+      "name": "check_config_status",
+      "file": "src/utils/assfixer.py",
+      "line": 1452,
+      "reason": "filesystem and network"
+    },
+    {
+      "name": "repair_and_sync_config",
+      "file": "src/utils/assfixer.py",
+      "line": 1562,
+      "reason": "filesystem and network"
+    },
+    {
+      "name": "restore_config_backup",
+      "file": "src/utils/assfixer.py",
+      "line": 1673,
+      "reason": "filesystem"
+    },
+    {
+      "name": "has_config_backup",
+      "file": "src/utils/assfixer.py",
+      "line": 1684,
+      "reason": "filesystem"
+    },
+    {
+      "name": "run_asshead_migration",
+      "file": "src/utils/assfixer.py",
+      "line": 1695,
+      "reason": "filesystem and network"
+    },
+    {
+      "name": "main",
+      "file": "src/utils/assfixer.py",
+      "line": 1705,
+      "reason": "cli and network"
+    },
+    {
+      "name": "DEFAULT_CONFIG_PATH",
+      "file": "src/utils/assfixer.py",
+      "line": 83,
+      "reason": "environment"
+    }
+  ]
+}

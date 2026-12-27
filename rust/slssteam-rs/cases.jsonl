@@ -1,0 +1,45 @@
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "notes.txt"}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "."}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": ""}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "my docs/ünïcödé 文件.md"}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [], "kwargs": {"enable": false}, "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [], "kwargs": {"enable": true}, "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "a/../b/./c.txt"}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "."}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": ".hidden"}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "notes.txt"}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "/"}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "my docs/ünïcödé 文件.md"}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "src/main.py"}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "."}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$undefined": true}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "/"}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "/tmp/report.tar.gz"}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "dir/"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": ".hidden"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "notes.txt"}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "a/../b/./c.txt"}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": ""}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "dir/"}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "my docs/ünïcödé 文件.md"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "dir/"}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": ""}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "."}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": ".hidden"}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "src/main.py"}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": ".hidden"}, true], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "/tmp/report.tar.gz"}, false], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "a/../b/./c.txt"}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "/tmp/report.tar.gz"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "/"}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "src/main.py"}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "/"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "notes.txt"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "src/main.py"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "dir/"}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "/tmp/report.tar.gz"}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": ""}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "a/../b/./c.txt"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "ensure_smart_tickets_enabled", "args": [{"$path": "my docs/ünïcödé 文件.md"}], "ok": true, "post": true}

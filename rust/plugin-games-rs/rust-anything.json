@@ -1,0 +1,269 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/plugin_games.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "plugin-games-rs",
+  "exports": [
+    {
+      "name": "build_depot_comment",
+      "file": "src/utils/plugin_games.py",
+      "line": 201,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depot_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depot_name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "appid",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "build_key_comment",
+      "file": "src/utils/plugin_games.py",
+      "line": 214,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depot_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depot_name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "appid",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "comment_has_owner_tag",
+      "file": "src/utils/plugin_games.py",
+      "line": 229,
+      "params": [
+        {
+          "name": "comment",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "appid",
+          "ts_type": "string | int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "PluginLibraryCorruptError",
+      "file": "src/utils/plugin_games.py",
+      "line": 47,
+      "reason": "class: inherits from RuntimeError"
+    },
+    {
+      "name": "get_plugin_library_path",
+      "file": "src/utils/plugin_games.py",
+      "line": 51,
+      "reason": "filesystem and env"
+    },
+    {
+      "name": "load_plugin_library",
+      "file": "src/utils/plugin_games.py",
+      "line": 57,
+      "reason": "uses state outside its arguments (`global`): a port would own a second copy"
+    },
+    {
+      "name": "save_plugin_library",
+      "file": "src/utils/plugin_games.py",
+      "line": 110,
+      "reason": "reads the environment (`os.getpid`): the recording would hold this machine's value"
+    },
+    {
+      "name": "is_valid_plugin_record",
+      "file": "src/utils/plugin_games.py",
+      "line": 144,
+      "reason": "takes dict"
+    },
+    {
+      "name": "get_plugin_game",
+      "file": "src/utils/plugin_games.py",
+      "line": 153,
+      "reason": "calls load_plugin_library"
+    },
+    {
+      "name": "is_plugin_game",
+      "file": "src/utils/plugin_games.py",
+      "line": 162,
+      "reason": "calls get_plugin_game"
+    },
+    {
+      "name": "get_all_plugin_games",
+      "file": "src/utils/plugin_games.py",
+      "line": 167,
+      "reason": "calls load_plugin_library"
+    },
+    {
+      "name": "get_game_for_depot",
+      "file": "src/utils/plugin_games.py",
+      "line": 175,
+      "reason": "calls load_plugin_library"
+    },
+    {
+      "name": "build_dlc_reverse_map",
+      "file": "src/utils/plugin_games.py",
+      "line": 185,
+      "reason": "calls load_plugin_library"
+    },
+    {
+      "name": "register_plugin_game",
+      "file": "src/utils/plugin_games.py",
+      "line": 244,
+      "reason": "calls `save_plugin_library`, which reads the environment (`os.getpid`): the recording would hold this machine's value"
+    },
+    {
+      "name": "unregister_plugin_game",
+      "file": "src/utils/plugin_games.py",
+      "line": 575,
+      "reason": "calls `save_plugin_library`, which reads the environment (`os.getpid`): the recording would hold this machine's value"
+    },
+    {
+      "name": "convert_plugin_game_to_accela",
+      "file": "src/utils/plugin_games.py",
+      "line": 733,
+      "reason": "calls `unregister_plugin_game`, which calls `save_plugin_library`, which reads the environment (`os.getpid`): the recording would hold this machine's value"
+    },
+    {
+      "name": "sync_plugin_game_to_config",
+      "file": "src/utils/plugin_games.py",
+      "line": 744,
+      "reason": "filesystem"
+    },
+    {
+      "name": "sync_all_plugin_games_to_config",
+      "file": "src/utils/plugin_games.py",
+      "line": 753,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "get_atom_game_install_info",
+      "file": "src/utils/plugin_games.py",
+      "line": 803,
+      "reason": "reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_atom_game_install_path",
+      "file": "src/utils/plugin_games.py",
+      "line": 915,
+      "reason": "calls `get_atom_game_install_info`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "collect_game_depots_and_keys",
+      "file": "src/utils/plugin_games.py",
+      "line": 923,
+      "reason": "reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "revert_goldberg_if_applied",
+      "file": "src/utils/plugin_games.py",
+      "line": 1201,
+      "reason": "filesystem"
+    },
+    {
+      "name": "revert_eos_proxy_if_applied",
+      "file": "src/utils/plugin_games.py",
+      "line": 1258,
+      "reason": "filesystem"
+    },
+    {
+      "name": "detect_migration_complications",
+      "file": "src/utils/plugin_games.py",
+      "line": 1276,
+      "reason": "calls `_resolve_install_path`, which calls `get_atom_game_install_info`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "can_use_atom_mode",
+      "file": "src/utils/plugin_games.py",
+      "line": 1427,
+      "reason": "filesystem and env"
+    },
+    {
+      "name": "refetch_missing_keys",
+      "file": "src/utils/plugin_games.py",
+      "line": 1474,
+      "reason": "network and filesystem"
+    },
+    {
+      "name": "migrate_game_to_atom",
+      "file": "src/utils/plugin_games.py",
+      "line": 1522,
+      "reason": "calls `_resolve_install_path`, which calls `get_atom_game_install_info`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "batch_convert_games_to_atom",
+      "file": "src/utils/plugin_games.py",
+      "line": 1774,
+      "reason": "takes or returns a function"
+    }
+  ]
+}

@@ -1,0 +1,2926 @@
+{
+  "unit": "src/utils/plugin_manager.py",
+  "files": 1,
+  "fingerprint": "fcd5cd5093fc25e3",
+  "file_sha256": {
+    "src/utils/plugin_manager.py": "f84c0910accb115a69e20225f86c61d15a5fd99807139fc7e22b08117c76df86"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 533,
+  "cases_hash": "360054a878aca338",
+  "coverage": {
+    "lines": 1056,
+    "reached": 181,
+    "files": [
+      {
+        "file": "src/utils/plugin_manager.py",
+        "lines": 1056,
+        "reached": 181,
+        "missed": "183-188, 193-200, 204-214, 219-226, 235-245, 250-252, 256, 260, 264, 268-270, 284-286, 288-300, 302-303, 305-314, 316-323, 325, 333-343, 349-375, 380-391, 395-403, 407-413, 419-428, 432-433, 438-466, 468-470, 472-482, 497-498, 501-502, 506-513, 522-531, 535-544, 548-550, 561-569, 571-575, 577-581, 589, 593-596, 601-611, 616-625, 648-649, 655-658, 661, 663, 669-677, 681-686, 691-703, 708-710, 714, 719-726, 735, 743-745, 748, 751, 754-756, 763-777, 785-798, 810-813, 815-835, 837, 843-853, 862-877, 882-885, 889-898, 907-933, 938, 943-953, 961-966, 968-970, 975-988, 999-1019, 1026-1030, 1048, 1050-1052, 1054-1055, 1057, 1059-1060, 1062-1065, 1067-1069, 1071-1073, 1075-1077, 1079-1080, 1082-1084, 1086-1094, 1096-1105, 1107-1119, 1121, 1123-1127, 1129-1130, 1132-1137, 1139-1141, 1148-1151, 1153-1161, 1163-1165, 1170-1174, 1179-1189, 1194-1205, 1222-1224, 1226, 1228-1231, 1233-1235, 1237-1253, 1259, 1264, 1268, 1280-1287, 1289-1298, 1300, 1302-1319, 1321-1326, 1329-1344, 1346-1355, 1359-1360, 1365-1369, 1374-1383, 1385-1387, 1393-1397, 1399-1400, 1410-1424, 1429, 1434-1443, 1448-1449, 1452-1467, 1470-1481, 1484-1489, 1491, 1503-1510, 1512-1514, 1516-1520, 1522-1523, 1525-1530, 1532-1540"
+      }
+    ]
+  },
+  "generated": 533,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 779,
+    "reached": 28,
+    "unreached": [
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 243,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 295,
+        "column": 5,
+        "condition": "except urllib.error.HTTPError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 299,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 311,
+        "column": 5,
+        "condition": "except FileNotFoundError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 313,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 322,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 341,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 356,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 363,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 370,
+        "column": 9,
+        "condition": "except InvalidSignature as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 373,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 385,
+        "column": 5,
+        "condition": "except (TypeError, ValueError) as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 390,
+        "column": 5,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 411,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 427,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 445,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 450,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 459,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 478,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 511,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 643,
+        "column": 87,
+        "condition": "content_or_path.is_file()",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 648,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 652,
+        "column": 70,
+        "condition": "line.lstrip().startswith(\"--\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 653,
+        "column": 9,
+        "condition": "_KATAMARI_BLOCK_RE.search(content)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 654,
+        "column": 8,
+        "condition": "m",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 659,
+        "column": 12,
+        "condition": "meta[\"role\"]",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 660,
+        "column": 12,
+        "condition": "re.search(r\"[hidden]\", content)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 662,
+        "column": 14,
+        "condition": "\"[hidden]\" in content",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 674,
+        "column": 9,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 733,
+        "column": 20,
+        "condition": "content_or_path.is_file()",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 741,
+        "column": 13,
+        "condition": "re.search(r'[hidden]', content, re.IGNORECASE)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 742,
+        "column": 12,
+        "condition": "m",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 746,
+        "column": 14,
+        "condition": "re.search(r'[hidden]', content, re.MULTILINE | re.IGNORECASE...",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 747,
+        "column": 12,
+        "condition": "m2",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 749,
+        "column": 14,
+        "condition": "re.search(r'[hidden]', content, re.MULTILINE | re.IGNORECASE...",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 750,
+        "column": 12,
+        "condition": "m3",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 752,
+        "column": 14,
+        "condition": "re.search(r'[hidden]', content, re.MULTILINE | re.IGNORECASE...",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 753,
+        "column": 12,
+        "condition": "m4",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 755,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 775,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 788,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 796,
+        "column": 9,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 821,
+        "column": 13,
+        "condition": "except FileNotFoundError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 825,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 869,
+        "column": 5,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 884,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 896,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 951,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1009,
+        "column": 9,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1029,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1101,
+        "column": 21,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1118,
+        "column": 21,
+        "condition": "except Exception as bak_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1126,
+        "column": 9,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1136,
+        "column": 9,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1160,
+        "column": 9,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1173,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1188,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1203,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1286,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1293,
+        "column": 5,
+        "condition": "except (TypeError, ValueError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1466,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1480,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1488,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1509,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1528,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 183,
+        "column": 21,
+        "condition": "manifest is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 184,
+        "column": 16,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 185,
+        "column": 45,
+        "condition": "entries",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 185,
+        "column": 12,
+        "condition": "isinstance(entries, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 188,
+        "column": 35,
+        "condition": "n not in retired",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 193,
+        "column": 21,
+        "condition": "manifest is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 194,
+        "column": 26,
+        "condition": "(m or {}).get(\"default_interceptor\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 194,
+        "column": 27,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 197,
+        "column": 44,
+        "condition": "is_interceptor_plugin(n)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 197,
+        "column": 12,
+        "condition": "n != active_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 198,
+        "column": 16,
+        "condition": "plugin_policy(n) == POLICY_REQUIRED",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 205,
+        "column": 12,
+        "condition": "deployable",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 208,
+        "column": 8,
+        "condition": "meta is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 209,
+        "column": 35,
+        "condition": "filename in FALLBACK_REQUIRED_PLUGINS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 210,
+        "column": 8,
+        "condition": "meta.get(\"required\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 212,
+        "column": 8,
+        "condition": "meta.get(\"default_on\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 220,
+        "column": 8,
+        "condition": "policy == POLICY_REQUIRED",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 222,
+        "column": 8,
+        "condition": "policy == POLICY_DEFAULT_ON",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 224,
+        "column": 8,
+        "condition": "policy == POLICY_OPTIONAL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 235,
+        "column": 12,
+        "condition": "file_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 240,
+        "column": 19,
+        "condition": "chunk := f.read(65536)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 285,
+        "column": 8,
+        "condition": "headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 292,
+        "column": 16,
+        "condition": "resp.status == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 296,
+        "column": 12,
+        "condition": "e.code == 404",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 306,
+        "column": 37,
+        "condition": "r.content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 306,
+        "column": 12,
+        "condition": "r.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 308,
+        "column": 12,
+        "condition": "r.status_code == 404",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 319,
+        "column": 36,
+        "condition": "res.stdout",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 319,
+        "column": 12,
+        "condition": "res.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 335,
+        "column": 16,
+        "condition": "k",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 335,
+        "column": 21,
+        "condition": "k.startswith(\"__\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 339,
+        "column": 16,
+        "condition": "len(raw) == 32",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 350,
+        "column": 24,
+        "condition": "signature",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 350,
+        "column": 12,
+        "condition": "keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 353,
+        "column": 8,
+        "condition": "len(sig) != 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 358,
+        "column": 8,
+        "condition": "len(sig) != 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 380,
+        "column": 12,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 383,
+        "column": 12,
+        "condition": "data.get(\"serial\") is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 387,
+        "column": 36,
+        "condition": "data.get(\"updated_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 389,
+        "column": 36,
+        "condition": "digits",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 395,
+        "column": 42,
+        "condition": "isinstance(data.get(\"plugins\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 395,
+        "column": 12,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 398,
+        "column": 16,
+        "condition": "isinstance(entry, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 398,
+        "column": 47,
+        "condition": "str(fname).endswith(\".lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 400,
+        "column": 19,
+        "condition": "entry.get(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 401,
+        "column": 16,
+        "condition": "re.fullmatch(r\"[hidden]\", sha)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 410,
+        "column": 24,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 421,
+        "column": 22,
+        "condition": "_read_json(path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 422,
+        "column": 23,
+        "condition": "data.get(\"plugins\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 423,
+        "column": 23,
+        "condition": "entry.get(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 424,
+        "column": 16,
+        "condition": "sha",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 432,
+        "column": 12,
+        "condition": "_read_json(_known_shas_path())",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 439,
+        "column": 60,
+        "condition": "cached.get(\"_verified\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 439,
+        "column": 49,
+        "condition": "cached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 453,
+        "column": 16,
+        "condition": "verify_manifest_signature(raw, sig)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 462,
+        "column": 16,
+        "condition": "_valid_manifest_shape(data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 466,
+        "column": 12,
+        "condition": "cached_serial",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 466,
+        "column": 30,
+        "condition": "serial < cached_serial",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 508,
+        "column": 36,
+        "condition": "bundled.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 509,
+        "column": 18,
+        "condition": "isinstance(b.get(\"plugins\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 509,
+        "column": 12,
+        "condition": "b",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 523,
+        "column": 35,
+        "condition": "_valid_manifest_shape(cached)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 523,
+        "column": 24,
+        "condition": "cached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 525,
+        "column": 19,
+        "condition": "bundled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 525,
+        "column": 8,
+        "condition": "cached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 526,
+        "column": 40,
+        "condition": "_manifest_serial(bundled) > _manifest_serial(cached)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 527,
+        "column": 8,
+        "condition": "cached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 529,
+        "column": 8,
+        "condition": "bundled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 535,
+        "column": 8,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 537,
+        "column": 12,
+        "condition": "isinstance(plugins, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 539,
+        "column": 20,
+        "condition": "isinstance(entry, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 542,
+        "column": 28,
+        "condition": "val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 548,
+        "column": 8,
+        "condition": "_memo[\"data\"] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 561,
+        "column": 8,
+        "condition": "getattr(_offline, \"depth\", 0) > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 565,
+        "column": 16,
+        "condition": "force_refresh",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 566,
+        "column": 16,
+        "condition": "_memo[\"data\"] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 566,
+        "column": 46,
+        "condition": "_memo[\"source\"] == \"remote\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 566,
+        "column": 78,
+        "condition": "now - _memo[\"at\"] < MANIFEST_MEMO_TTL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 568,
+        "column": 16,
+        "condition": "_memo[\"data\"] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 568,
+        "column": 46,
+        "condition": "now - _memo[\"unreachable_at\"] < UNREACHABLE_MEMO_TTL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 572,
+        "column": 12,
+        "condition": "data is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 594,
+        "column": 21,
+        "condition": "isinstance(manifest.get(\"plugins\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 594,
+        "column": 8,
+        "condition": "manifest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 602,
+        "column": 37,
+        "condition": "_read_json(get_cached_manifest_path())",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 602,
+        "column": 16,
+        "condition": "_memo.get(\"data\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 603,
+        "column": 40,
+        "condition": "isinstance(manifest, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 604,
+        "column": 8,
+        "condition": "isinstance(extra, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 606,
+        "column": 47,
+        "condition": "isinstance(info, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 606,
+        "column": 76,
+        "condition": "info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 607,
+        "column": 47,
+        "condition": "repl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 608,
+        "column": 10,
+        "condition": "isinstance(extra, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 616,
+        "column": 8,
+        "condition": "filename in get_retired_plugins()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 618,
+        "column": 70,
+        "condition": "repl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 620,
+        "column": 8,
+        "condition": "meta is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 620,
+        "column": 29,
+        "condition": "meta.get(\"deployable\") is False",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 621,
+        "column": 22,
+        "condition": "meta.get(\"disabled_reason\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 623,
+        "column": 8,
+        "condition": "filename in HELD_UNTIL_ENABLED",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 623,
+        "column": 48,
+        "condition": "meta",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 623,
+        "column": 57,
+        "condition": "meta.get(\"deployable\") is True",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 655,
+        "column": 22,
+        "condition": "m.group(1)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 656,
+        "column": 13,
+        "condition": "re.search(r\"[hidden]\", m.group(3))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 657,
+        "column": 12,
+        "condition": "r",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 672,
+        "column": 16,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 672,
+        "column": 32,
+        "condition": "p.stat().st_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 683,
+        "column": 12,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 683,
+        "column": 28,
+        "condition": "p.stat().st_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 686,
+        "column": 17,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 692,
+        "column": 8,
+        "condition": "path is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 694,
+        "column": 12,
+        "condition": "role",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 696,
+        "column": 12,
+        "condition": "get_manifest_plugin_info(filename)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 697,
+        "column": 8,
+        "condition": "meta.get(\"role\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 699,
+        "column": 8,
+        "condition": "meta.get(\"category\") == \"interceptor\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 701,
+        "column": 8,
+        "condition": "meta.get(\"category\") == \"companion\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 708,
+        "column": 8,
+        "condition": "filename.endswith(\".bak\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 708,
+        "column": 37,
+        "condition": "filename.startswith(\".\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 708,
+        "column": 69,
+        "condition": "filename.endswith(\".lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 710,
+        "column": 12,
+        "condition": "get_plugin_role(filename) in INTERCEPTOR_ROLES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 714,
+        "column": 12,
+        "condition": "get_plugin_role(filename) in TICKET_ROLES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 720,
+        "column": 16,
+        "condition": "_memo.get(\"data\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 721,
+        "column": 26,
+        "condition": "manifest.get(\"plugins\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 722,
+        "column": 12,
+        "condition": "isinstance(entry, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 724,
+        "column": 17,
+        "condition": "role",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 724,
+        "column": 26,
+        "condition": "role not in INTERCEPTOR_ROLES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 724,
+        "column": 60,
+        "condition": "entry.get(\"category\") == \"companion\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 743,
+        "column": 19,
+        "condition": "re.search(r'[hidden]', m.group(1))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 744,
+        "column": 16,
+        "condition": "sem",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 764,
+        "column": 8,
+        "condition": "path is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 766,
+        "column": 12,
+        "condition": "v",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 769,
+        "column": 17,
+        "condition": "info.get(\"version\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 769,
+        "column": 8,
+        "condition": "info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 773,
+        "column": 12,
+        "condition": "bundled.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 793,
+        "column": 16,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 793,
+        "column": 32,
+        "condition": "p not in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 811,
+        "column": 16,
+        "condition": "(expected_sha256 or \"\").lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 811,
+        "column": 17,
+        "condition": "expected_sha256",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 812,
+        "column": 12,
+        "condition": "get_manifest_plugin_info(filename)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 813,
+        "column": 20,
+        "condition": "meta.get(\"path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 816,
+        "column": 8,
+        "condition": "expected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 830,
+        "column": 16,
+        "condition": "got != expected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 844,
+        "column": 12,
+        "condition": "expected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 844,
+        "column": 25,
+        "condition": "calculate_sha256(cand) != expected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 846,
+        "column": 12,
+        "condition": "cand != cache_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 848,
+        "column": 47,
+        "condition": "unreachable",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 851,
+        "column": 12,
+        "condition": "unreachable",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 863,
+        "column": 12,
+        "condition": "target_dirs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 867,
+        "column": 16,
+        "condition": "primary_file.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 867,
+        "column": 42,
+        "condition": "primary_file.stat().st_size == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 871,
+        "column": 8,
+        "condition": "expected_sha256 is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 873,
+        "column": 12,
+        "condition": "info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 873,
+        "column": 21,
+        "condition": "\"[hidden]\" in info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 875,
+        "column": 8,
+        "condition": "expected_sha256",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 876,
+        "column": 16,
+        "condition": "calculate_sha256(primary_file) == str(expected_sha256).lower...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 891,
+        "column": 12,
+        "condition": "bak.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 907,
+        "column": 8,
+        "condition": "is_plugin_check_bypassed()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 911,
+        "column": 37,
+        "condition": "_read_json(get_cached_manifest_path())",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 911,
+        "column": 16,
+        "condition": "_memo.get(\"data\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 912,
+        "column": 15,
+        "condition": "manifest.get(\"plugins\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 915,
+        "column": 16,
+        "condition": "tdir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 918,
+        "column": 20,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 920,
+        "column": 16,
+        "condition": "p.name in retired",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 921,
+        "column": 20,
+        "condition": "_archive(p, \"Archived retired plugin\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 923,
+        "column": 24,
+        "condition": "retired[p.name]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 925,
+        "column": 18,
+        "condition": "isinstance(entries.get(p.name), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 925,
+        "column": 60,
+        "condition": "entries[p.name].get(\"deployable\") is False",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 926,
+        "column": 20,
+        "condition": "_archive(p, \"Archived plugin disabled by the manifest\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 928,
+        "column": 8,
+        "condition": "deploy_replacements",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 931,
+        "column": 68,
+        "condition": "is_plugin_user_disabled(repl)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 931,
+        "column": 16,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 931,
+        "column": 23,
+        "condition": "get_plugin_status(repl) == \"missing\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 946,
+        "column": 20,
+        "condition": "tdir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 949,
+        "column": 62,
+        "condition": "is_interceptor_plugin(p.name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 949,
+        "column": 20,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 949,
+        "column": 36,
+        "condition": "p.name not in retired",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 961,
+        "column": 30,
+        "condition": "is_plugin_check_bypassed()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 961,
+        "column": 12,
+        "condition": "ignore_bypass",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 965,
+        "column": 12,
+        "condition": "get_settings().value(\"selected_download_plugin\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 964,
+        "column": 9,
+        "condition": "get_active_interceptor_filename()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 968,
+        "column": 12,
+        "condition": "is_plugin_installed_and_valid(active_interceptor)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 970,
+        "column": 12,
+        "condition": "is_plugin_installed_and_valid(\"styx.lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 975,
+        "column": 30,
+        "condition": "is_plugin_check_bypassed()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 975,
+        "column": 12,
+        "condition": "ignore_bypass",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 979,
+        "column": 16,
+        "condition": "tdir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 982,
+        "column": 16,
+        "condition": "p.name.startswith(\".\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 984,
+        "column": 16,
+        "condition": "is_ticket_splicer(p.name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 986,
+        "column": 18,
+        "condition": "is_interceptor_plugin(p.name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 988,
+        "column": 12,
+        "condition": "has_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1000,
+        "column": 12,
+        "condition": "deployable",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1006,
+        "column": 16,
+        "condition": "candidate.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1006,
+        "column": 40,
+        "condition": "candidate.stat().st_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1012,
+        "column": 12,
+        "condition": "found_file",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1015,
+        "column": 12,
+        "condition": "info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1015,
+        "column": 20,
+        "condition": "\"[hidden]\" not in info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1017,
+        "column": 8,
+        "condition": "(calculate_sha256(found_file) or \"\").lower() == str(info[\"[h...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1017,
+        "column": 9,
+        "condition": "calculate_sha256(found_file)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1051,
+        "column": 12,
+        "condition": "deployable",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1054,
+        "column": 59,
+        "condition": "is_ticket_splicer(filename)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1054,
+        "column": 8,
+        "condition": "filename in (\"spliced-tickets.lua\", \"styx.lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1059,
+        "column": 8,
+        "condition": "only_if_missing",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1059,
+        "column": 28,
+        "condition": "get_plugin_status(filename) != \"missing\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1063,
+        "column": 24,
+        "condition": "meta",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1064,
+        "column": 8,
+        "condition": "meta is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1064,
+        "column": 25,
+        "condition": "get_manifest_source() == \"remote\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1068,
+        "column": 12,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1068,
+        "column": 18,
+        "condition": "cache_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1072,
+        "column": 12,
+        "condition": "src_hash",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1076,
+        "column": 12,
+        "condition": "target_dirs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1079,
+        "column": 22,
+        "condition": "get_plugin_role(filename) in INTERCEPTOR_ROLES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1080,
+        "column": 9,
+        "condition": "(meta or {}).get(\"category\") == \"interceptor\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1080,
+        "column": 10,
+        "condition": "meta",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1082,
+        "column": 70,
+        "condition": "new == filename",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1083,
+        "column": 8,
+        "condition": "filename == \"styx.lua\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1093,
+        "column": 20,
+        "condition": "old_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1096,
+        "column": 16,
+        "condition": "is_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1098,
+        "column": 20,
+        "condition": "stale_bak.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1104,
+        "column": 77,
+        "condition": "is_interceptor_plugin(existing.name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1104,
+        "column": 54,
+        "condition": "existing.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1104,
+        "column": 24,
+        "condition": "existing.name != filename",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1108,
+        "column": 16,
+        "condition": "dst_file.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1109,
+        "column": 20,
+        "condition": "dst_file.stat().st_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1110,
+        "column": 24,
+        "condition": "calculate_sha256(dst_file) == src_hash",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1114,
+        "column": 28,
+        "condition": "bak_file.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1129,
+        "column": 8,
+        "condition": "errors",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1133,
+        "column": 8,
+        "condition": "is_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1139,
+        "column": 12,
+        "condition": "any_deployed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1150,
+        "column": 12,
+        "condition": "target_dirs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1157,
+        "column": 16,
+        "condition": "target_file.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1163,
+        "column": 8,
+        "condition": "errors",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1172,
+        "column": 16,
+        "condition": "filename in (disabled_list or [])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1172,
+        "column": 29,
+        "condition": "disabled_list",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1181,
+        "column": 30,
+        "condition": "settings.value(\"disabled_plugins\", [], type=list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1182,
+        "column": 12,
+        "condition": "disabled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1182,
+        "column": 25,
+        "condition": "filename not in disabled_list",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1184,
+        "column": 18,
+        "condition": "disabled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1184,
+        "column": 31,
+        "condition": "filename in disabled_list",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1185,
+        "column": 58,
+        "condition": "f != filename",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1196,
+        "column": 12,
+        "condition": "manifest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1197,
+        "column": 16,
+        "condition": "manifest.get(\"default_interceptor\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1199,
+        "column": 34,
+        "condition": "manifest.get(\"plugins\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1200,
+        "column": 20,
+        "condition": "isinstance(pdata, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1200,
+        "column": 49,
+        "condition": "pdata.get(\"role\") in INTERCEPTOR_ROLES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1200,
+        "column": 91,
+        "condition": "pdata.get(\"category\") == \"interceptor\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1201,
+        "column": 75,
+        "condition": "pdata.get(\"required\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1201,
+        "column": 51,
+        "condition": "pdata.get(\"default\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1201,
+        "column": 24,
+        "condition": "pdata.get(\"is_default\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1224,
+        "column": 12,
+        "condition": "only_if_missing",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1229,
+        "column": 63,
+        "condition": "get_settings().value(\"selected_download_plugin\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1229,
+        "column": 26,
+        "condition": "get_active_interceptor_filename()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1230,
+        "column": 71,
+        "condition": "is_plugin_deployable(active_interceptor)[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1230,
+        "column": 12,
+        "condition": "active_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1230,
+        "column": 34,
+        "condition": "active_interceptor in retired",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1235,
+        "column": 44,
+        "condition": "is_interceptor_plugin(n)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1235,
+        "column": 12,
+        "condition": "n != active_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1240,
+        "column": 21,
+        "condition": "name == active_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1240,
+        "column": 51,
+        "condition": "plugin_policy(name) == POLICY_REQUIRED",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1241,
+        "column": 35,
+        "condition": "essential",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1241,
+        "column": 12,
+        "condition": "essential_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1244,
+        "column": 34,
+        "condition": "is_plugin_wanted(name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1244,
+        "column": 16,
+        "condition": "essential",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1249,
+        "column": 23,
+        "condition": "essential",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1249,
+        "column": 16,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1251,
+        "column": 18,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1268,
+        "column": 12,
+        "condition": "str(settings.value(f\"[hidden]\", \"\") or \"\") == fingerprint",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1268,
+        "column": 16,
+        "condition": "settings.value(f\"[hidden]\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1280,
+        "column": 8,
+        "condition": "is_plugin_check_bypassed()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1284,
+        "column": 16,
+        "condition": "is_at0m_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1292,
+        "column": 22,
+        "condition": "settings.value(\"plugin_manifest_last_check\", 0)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1295,
+        "column": 8,
+        "condition": "force",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1295,
+        "column": 17,
+        "condition": "now - last >= BACKGROUND_CHECK_INTERVAL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1297,
+        "column": 12,
+        "condition": "get_manifest_source() == \"remote\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1304,
+        "column": 16,
+        "condition": "_memo.get(\"data\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1305,
+        "column": 15,
+        "condition": "manifest.get(\"plugins\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1308,
+        "column": 16,
+        "condition": "tdir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1311,
+        "column": 20,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1311,
+        "column": 35,
+        "condition": "p.name in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1314,
+        "column": 16,
+        "condition": "p.name in retired",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1318,
+        "column": 106,
+        "condition": "repl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1321,
+        "column": 18,
+        "condition": "isinstance(entries.get(p.name), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1321,
+        "column": 60,
+        "condition": "entries[p.name].get(\"deployable\") is False",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1325,
+        "column": 35,
+        "condition": "entries[p.name].get(\"disabled_reason\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1330,
+        "column": 26,
+        "condition": "get_active_interceptor_filename()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1331,
+        "column": 39,
+        "condition": "manifest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1332,
+        "column": 16,
+        "condition": "is_plugin_deployable(name)[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1334,
+        "column": 12,
+        "condition": "is_interceptor_plugin(name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1334,
+        "column": 44,
+        "condition": "name != active_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1337,
+        "column": 16,
+        "condition": "entries.get(name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1339,
+        "column": 18,
+        "condition": "name == active_interceptor",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1340,
+        "column": 36,
+        "condition": "wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1340,
+        "column": 12,
+        "condition": "status == \"missing\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1343,
+        "column": 51,
+        "condition": "info.get('name')",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1343,
+        "column": 93,
+        "condition": "ver",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1344,
+        "column": 31,
+        "condition": "info.get(\"description\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1346,
+        "column": 14,
+        "condition": "status == \"outdated\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1346,
+        "column": 39,
+        "condition": "get_manifest_source() == \"remote\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1348,
+        "column": 67,
+        "condition": "path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1348,
+        "column": 26,
+        "condition": "calculate_sha256(path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1349,
+        "column": 28,
+        "condition": "settings.value(f\"[hidden]\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1350,
+        "column": 27,
+        "condition": "local_sha",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1350,
+        "column": 42,
+        "condition": "local_sha in published",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1350,
+        "column": 68,
+        "condition": "local_sha == recorded",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1353,
+        "column": 50,
+        "condition": "info.get('name')",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1353,
+        "column": 108,
+        "condition": "ver",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1354,
+        "column": 67,
+        "condition": "edited",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1359,
+        "column": 49,
+        "condition": "manifest.get(\"updated_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1359,
+        "column": 23,
+        "condition": "manifest.get(\"serial\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1360,
+        "column": 39,
+        "condition": "_snoozed(settings, a[\"id\"], fingerprint)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1366,
+        "column": 16,
+        "condition": "_memo.get(\"data\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1367,
+        "column": 49,
+        "condition": "manifest.get(\"updated_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1367,
+        "column": 23,
+        "condition": "manifest.get(\"serial\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1377,
+        "column": 12,
+        "condition": "a[\"kind\"] == \"archive\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1381,
+        "column": 36,
+        "condition": "_archive(p, \"Archived on request\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1381,
+        "column": 20,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1383,
+        "column": 56,
+        "condition": "done",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1393,
+        "column": 67,
+        "condition": "a[\"default\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1396,
+        "column": 12,
+        "condition": "a[\"kind\"] == \"archive\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1410,
+        "column": 8,
+        "condition": "is_plugin_check_bypassed()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1417,
+        "column": 16,
+        "condition": "tdir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1420,
+        "column": 20,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1420,
+        "column": 35,
+        "condition": "p.name.startswith(\".\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1420,
+        "column": 61,
+        "condition": "p.name in known",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1420,
+        "column": 80,
+        "condition": "p.name in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1434,
+        "column": 28,
+        "condition": "names is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1437,
+        "column": 16,
+        "condition": "tdir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1441,
+        "column": 32,
+        "condition": "_archive(p, \"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1441,
+        "column": 16,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1453,
+        "column": 16,
+        "condition": "tdir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1456,
+        "column": 20,
+        "condition": "p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1456,
+        "column": 35,
+        "condition": "p.name.endswith(\".bak\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1456,
+        "column": 62,
+        "condition": "p.name.startswith(\".\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1458,
+        "column": 16,
+        "condition": "p.name not in KATAMARI_FAMILY_PLUGINS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1461,
+        "column": 24,
+        "condition": "bak_p.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1472,
+        "column": 36,
+        "condition": "spliced_file.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1472,
+        "column": 12,
+        "condition": "styx_file.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1475,
+        "column": 20,
+        "condition": "spliced_bak.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1486,
+        "column": 12,
+        "condition": "KatamariConfigManager.archive_legacy_mrc_config()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1503,
+        "column": 8,
+        "condition": "is_plugin_check_bypassed()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1507,
+        "column": 16,
+        "condition": "is_at0m_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1513,
+        "column": 12,
+        "condition": "unlisted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1519,
+        "column": 12,
+        "condition": "force",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1519,
+        "column": 22,
+        "condition": "str(settings.value(\"unlisted_plugins_answered\", \"\") or \"\") =...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1519,
+        "column": 26,
+        "condition": "settings.value(\"unlisted_plugins_answered\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1525,
+        "column": 22,
+        "condition": "settings.value(\"accent_color\", \"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1532,
+        "column": 8,
+        "condition": "dlg.choice == \"disable\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/plugin_manager.py",
+        "line": 1536,
+        "column": 10,
+        "condition": "dlg.choice == \"custom\"",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 39,
+    "kept": 2
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/plugin-manager-rs"
+    ],
+    "cwd": "../.."
+  }
+}

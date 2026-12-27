@@ -1,0 +1,247 @@
+{
+  "unit": "src/ui/dialogs/depot_selection/executable_probe.py",
+  "files": 1,
+  "fingerprint": "642a0814edc94426",
+  "file_sha256": {
+    "src/ui/dialogs/depot_selection/executable_probe.py": "d238a8d7d05fa7ed12666e66e527864ced296c48250b2ec5c5af5c8f3fd6c510"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 132,
+  "cases_hash": "833429511bd285a5",
+  "coverage": {
+    "lines": 105,
+    "reached": 18,
+    "files": [
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "lines": 105,
+        "reached": 18,
+        "missed": "29-33, 43-46, 56-59, 61-71, 76-91, 96, 98-101, 107, 109-111, 121-122, 124, 126-127, 129-131, 133, 137, 139-152, 156-169"
+      }
+    ]
+  },
+  "generated": 132,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 48,
+    "reached": 2,
+    "unreached": [
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 58,
+        "column": 5,
+        "condition": "except (TypeError, ValueError)",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 69,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 150,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 167,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 29,
+        "column": 8,
+        "condition": "isinstance(game_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 30,
+        "column": 20,
+        "condition": "game_data.get(\"executable\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 31,
+        "column": 12,
+        "condition": "exe_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 62,
+        "column": 30,
+        "condition": "paths is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 64,
+        "column": 20,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 67,
+        "column": 16,
+        "condition": "exe_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 80,
+        "column": 16,
+        "condition": "len(buf) < 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 83,
+        "column": 16,
+        "condition": "aid == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 88,
+        "column": 16,
+        "condition": "aid == appid_num",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 89,
+        "column": 21,
+        "condition": "re.search(rb\"[hidden]\", vdf_data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 90,
+        "column": 20,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 121,
+        "column": 12,
+        "condition": "exe_filename",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 127,
+        "column": 17,
+        "condition": "zips is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 129,
+        "column": 12,
+        "condition": "depot",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 131,
+        "column": 21,
+        "condition": "dirs is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 141,
+        "column": 16,
+        "condition": "z_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 146,
+        "column": 24,
+        "condition": "mf.endswith(\".manifest\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 148,
+        "column": 28,
+        "condition": "target_bytes in raw.lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 158,
+        "column": 16,
+        "condition": "m_dir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 163,
+        "column": 20,
+        "condition": "len(parts) >= 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+        "line": 165,
+        "column": 24,
+        "condition": "target_bytes in raw.lower()",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 77,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/executable-probe-rs",
+      "--inputs",
+      "/tmp/opencode/ep-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

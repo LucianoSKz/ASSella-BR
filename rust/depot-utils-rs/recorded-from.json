@@ -1,0 +1,989 @@
+{
+  "unit": "src/utils/depot_utils.py",
+  "files": 1,
+  "fingerprint": "a069d6d9020f3dac",
+  "file_sha256": {
+    "src/utils/depot_utils.py": "f45484e447e62096287bd99c1b09e0714f9c11c3f76e34a6825c989760a8ca6a"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 1563,
+  "cases_hash": "691c149bfa25383d",
+  "coverage": {
+    "lines": 449,
+    "reached": 163,
+    "files": [
+      {
+        "file": "src/utils/depot_utils.py",
+        "lines": 449,
+        "reached": 163,
+        "missed": "25-26, 167, 254-255, 258-265, 268-278, 280-285, 287-288, 291-298, 300-303, 305-310, 314-318, 328-330, 332-349, 351-353, 355-356, 358, 363-365, 367-373, 377-379, 381-395, 397-403, 405-411, 421-423, 425-426, 428-441, 443-451, 453-455, 457-460, 462-470, 472-490, 492-494, 497-505, 507-510, 512-513, 515-524, 534-535, 537-550, 552-557, 562-579, 581-588, 590-591, 593, 596-601, 603, 611-621, 623-624"
+      }
+    ]
+  },
+  "generated": 1563,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 382,
+    "reached": 128,
+    "unreached": [
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 25,
+        "column": 1,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 66,
+        "column": 72,
+        "condition": "depot_from_app in (\"[hidden]\", \"[hidden]\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 94,
+        "column": 20,
+        "condition": "s_int > 0",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 263,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 391,
+        "column": 13,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 440,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 450,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 545,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 254,
+        "column": 41,
+        "condition": "app_id is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 255,
+        "column": 23,
+        "condition": "branch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 269,
+        "column": 8,
+        "condition": "isinstance(zip_depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 272,
+        "column": 20,
+        "condition": "did_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 272,
+        "column": 42,
+        "condition": "app_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 272,
+        "column": 57,
+        "condition": "did_str == app_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 274,
+        "column": 16,
+        "condition": "isinstance(v, (str, int))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 276,
+        "column": 18,
+        "condition": "isinstance(v, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 277,
+        "column": 21,
+        "condition": "v.get(\"manifest_id\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 278,
+        "column": 65,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 281,
+        "column": 10,
+        "condition": "isinstance(zip_depots, (list, set, tuple))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 284,
+        "column": 16,
+        "condition": "did_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 284,
+        "column": 43,
+        "condition": "app_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 284,
+        "column": 57,
+        "condition": "did_str != app_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 291,
+        "column": 8,
+        "condition": "isinstance(api_depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 293,
+        "column": 20,
+        "condition": "local_mid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 295,
+        "column": 21,
+        "condition": "api_depots.get(did)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 296,
+        "column": 26,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 296,
+        "column": 16,
+        "condition": "dinfo",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 300,
+        "column": 20,
+        "condition": "current_mid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 300,
+        "column": 36,
+        "condition": "str(local_mid) != str(current_mid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 301,
+        "column": 29,
+        "condition": "dinfo.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 315,
+        "column": 41,
+        "condition": "api_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 315,
+        "column": 8,
+        "condition": "isinstance(api_depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 317,
+        "column": 16,
+        "condition": "did not in api_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 317,
+        "column": 47,
+        "condition": "did.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 317,
+        "column": 64,
+        "condition": "int(did) not in api_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 330,
+        "column": 10,
+        "condition": "isinstance(base_languages, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 329,
+        "column": 26,
+        "condition": "base_languages",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 329,
+        "column": 60,
+        "condition": "str(d).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 333,
+        "column": 8,
+        "condition": "isinstance(api_depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 336,
+        "column": 20,
+        "condition": "did_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 336,
+        "column": 41,
+        "condition": "did_str in NON_DEPOT_KEYS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 338,
+        "column": 16,
+        "condition": "app_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 338,
+        "column": 31,
+        "condition": "did_str == app_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 340,
+        "column": 16,
+        "condition": "did_str in language_depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 342,
+        "column": 16,
+        "condition": "is_redist_or_dependency(dinfo, did_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 344,
+        "column": 16,
+        "condition": "is_zero_byte_depot(dinfo, branch=b_key)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 346,
+        "column": 16,
+        "condition": "is_os_filtered(dinfo, hide_macos, hide_android)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 348,
+        "column": 16,
+        "condition": "_is_not_in_branch(dinfo, b_key)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 353,
+        "column": 74,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 355,
+        "column": 20,
+        "condition": "current_mid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 358,
+        "column": 69,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 363,
+        "column": 8,
+        "condition": "len(relevant_content_depots) <= 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 365,
+        "column": 117,
+        "condition": "app_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 382,
+        "column": 12,
+        "condition": "did_str in local_manifest_map",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 385,
+        "column": 16,
+        "condition": "dname",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 385,
+        "column": 25,
+        "condition": "dname.lower().startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 389,
+        "column": 20,
+        "condition": "did_str in ini_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 393,
+        "column": 16,
+        "condition": "dname",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 397,
+        "column": 16,
+        "condition": "dinfo.get(\"size\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 399,
+        "column": 16,
+        "condition": "extracted_sz",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 421,
+        "column": 37,
+        "condition": "appid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 425,
+        "column": 8,
+        "condition": "isinstance(game_depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 426,
+        "column": 45,
+        "condition": "game_depots.get(int(did_str) if did_str.isdigit() else 0)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 426,
+        "column": 17,
+        "condition": "game_depots.get(did_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 426,
+        "column": 77,
+        "condition": "did_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 428,
+        "column": 12,
+        "condition": "dinfo",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 428,
+        "column": 22,
+        "condition": "aid_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 436,
+        "column": 28,
+        "condition": "row[\"depots_json\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 436,
+        "column": 20,
+        "condition": "row",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 438,
+        "column": 35,
+        "condition": "isinstance(decomp, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 438,
+        "column": 24,
+        "condition": "decomp",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 439,
+        "column": 33,
+        "condition": "decomp.get(did_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 443,
+        "column": 17,
+        "condition": "dinfo.get(\"name\") if isinstance(dinfo, dict) else \"\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 443,
+        "column": 38,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 444,
+        "column": 12,
+        "condition": "raw_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 444,
+        "column": 24,
+        "condition": "raw_name.lower().startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 448,
+        "column": 16,
+        "condition": "did_str in ini_map",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 454,
+        "column": 8,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 455,
+        "column": 22,
+        "condition": "dinfo.get(\"oslist\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 463,
+        "column": 8,
+        "condition": "\"windows\" in oslist",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 463,
+        "column": 31,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 463,
+        "column": 60,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 463,
+        "column": 85,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 465,
+        "column": 8,
+        "condition": "\"linux\" in oslist",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 465,
+        "column": 29,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 467,
+        "column": 8,
+        "condition": "oslist in (\"macos\", \"macosx\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 467,
+        "column": 41,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 467,
+        "column": 68,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 467,
+        "column": 96,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 469,
+        "column": 8,
+        "condition": "\"android\" in oslist",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 469,
+        "column": 31,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 472,
+        "column": 8,
+        "condition": "len(supported_oses) > 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 475,
+        "column": 12,
+        "condition": "\"windows\" in supported_oses",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 477,
+        "column": 12,
+        "condition": "\"linux\" in supported_oses",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 479,
+        "column": 12,
+        "condition": "\"macos\" in supported_oses",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 481,
+        "column": 12,
+        "condition": "\"android\" in supported_oses",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 485,
+        "column": 10,
+        "condition": "len(supported_oses) == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 500,
+        "column": 12,
+        "condition": "tag.lower() in clean_name.lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 504,
+        "column": 12,
+        "condition": "clean_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 507,
+        "column": 21,
+        "condition": "\"soundtrack\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 507,
+        "column": 51,
+        "condition": "\"[hidden]\" in name_lower",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 509,
+        "column": 62,
+        "condition": "dinfo.get(\"dlcappid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 509,
+        "column": 10,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 509,
+        "column": 39,
+        "condition": "dinfo.get(\"is_dlc\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 510,
+        "column": 12,
+        "condition": "\"[hidden]\" in raw_name.lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 512,
+        "column": 8,
+        "condition": "is_dlc",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 512,
+        "column": 19,
+        "condition": "os_type in (\"all\", \"shared\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 534,
+        "column": 12,
+        "condition": "depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 555,
+        "column": 35,
+        "condition": "isinstance(info, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 563,
+        "column": 12,
+        "condition": "supported",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 566,
+        "column": 46,
+        "condition": "hide_windows",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 566,
+        "column": 20,
+        "condition": "plat == \"windows\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 569,
+        "column": 46,
+        "condition": "hide_linux",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 569,
+        "column": 22,
+        "condition": "plat == \"linux\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 572,
+        "column": 46,
+        "condition": "hide_macos",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 572,
+        "column": 22,
+        "condition": "plat == \"macos\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 575,
+        "column": 48,
+        "condition": "hide_android",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 575,
+        "column": 22,
+        "condition": "plat == \"android\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 578,
+        "column": 16,
+        "condition": "is_all_hidden",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 581,
+        "column": 16,
+        "condition": "hide_macos",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 581,
+        "column": 31,
+        "condition": "details[\"os\"] == \"macos\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 583,
+        "column": 16,
+        "condition": "hide_android",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 583,
+        "column": 33,
+        "condition": "details[\"os\"] == \"android\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 585,
+        "column": 16,
+        "condition": "hide_windows",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 585,
+        "column": 33,
+        "condition": "details[\"os\"] == \"windows\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 587,
+        "column": 16,
+        "condition": "hide_linux",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 587,
+        "column": 31,
+        "condition": "details[\"os\"] == \"linux\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 590,
+        "column": 35,
+        "condition": "details[\"is_soundtrack\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 590,
+        "column": 12,
+        "condition": "filter_soundtracks",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 596,
+        "column": 12,
+        "condition": "filtered",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_utils.py",
+        "line": 599,
+        "column": 39,
+        "condition": "isinstance(info, dict)",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1731,
+    "kept": 62
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/depot-utils-rs",
+      "--inputs",
+      "/tmp/opencode/du-all.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

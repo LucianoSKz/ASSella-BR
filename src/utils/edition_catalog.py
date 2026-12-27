@@ -602,3 +602,29 @@ def fetch_package_apps_batch(
             if apps:
                 result[str(pid)] = set(apps)
     return result
+# >>> rust-anything: edition-catalog-rs is on. `rust-anything disable ../../rust/edition-catalog-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_edition_catalog_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_EDITION_CATALOG") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/edition-catalog-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("edition_catalog_rs")
+        missing = [name for name in ["is_currency_option"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["is_currency_option"]})
+
+
+_rust_anything_edition_catalog_rs()
+del _rust_anything_edition_catalog_rs
+# <<< rust-anything: edition-catalog-rs

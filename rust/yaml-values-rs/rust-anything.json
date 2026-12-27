@@ -1,0 +1,58 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/yaml/yaml_values.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "yaml-values-rs",
+  "exports": [
+    {
+      "name": "set_yaml_boolean_content",
+      "file": "src/utils/yaml/yaml_values.py",
+      "line": 151,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "value_key",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "get_yaml_boolean_value",
+      "file": "src/utils/yaml/yaml_values.py",
+      "line": 132,
+      "reason": "filesystem"
+    },
+    {
+      "name": "update_yaml_boolean_value",
+      "file": "src/utils/yaml/yaml_values.py",
+      "line": 221,
+      "reason": "filesystem"
+    }
+  ]
+}

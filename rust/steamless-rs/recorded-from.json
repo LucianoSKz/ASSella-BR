@@ -1,0 +1,1716 @@
+{
+  "unit": "src/deps/steamless.py",
+  "files": 1,
+  "fingerprint": "089986df64417574",
+  "file_sha256": {
+    "src/deps/steamless.py": "9e9f7e938b34e62b90f5b5b5b32c767841892da7656499a39df2afa396242593"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 1627,
+  "cases_hash": "634d696fded05602",
+  "coverage": {
+    "lines": 1229,
+    "reached": 205,
+    "files": [
+      {
+        "file": "src/deps/steamless.py",
+        "lines": 1229,
+        "reached": 205,
+        "missed": "10-17, 22-23, 71-72, 86-98, 101-102, 104-105, 107-108, 123, 126, 129-151, 153-163, 165, 167, 169, 171, 174, 177, 180-182, 185-186, 188, 191, 194, 197, 200, 203, 206, 209, 211-214, 216-217, 219-223, 225-228, 230-233, 235, 237, 240-247, 249-264, 266-267, 269-283, 285-335, 337-339, 341-342, 344-352, 367-373, 375-413, 418-423, 425-463, 465-485, 490-495, 497-515, 517-520, 522-544, 546-590, 592-620, 626-631, 640-648, 650-694, 696-701, 703-752, 761-769, 771-817, 819-820, 822-827, 829-903, 905, 907-912, 920-964, 966, 974-1020, 1022-1023, 1029-1051, 1054-1062, 1064-1066, 1069-1075, 1077-1085, 1087-1097, 1099-1102, 1104-1113, 1115-1116, 1119-1182, 1192-1198, 1200-1226, 1228-1230, 1232-1244, 1246-1247, 1250-1270, 1272"
+      }
+    ]
+  },
+  "generated": 1627,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 473,
+    "reached": 15,
+    "unreached": [
+      {
+        "file": "src/deps/steamless.py",
+        "line": 10,
+        "column": 1,
+        "condition": "except ImportError",
+        "never": "run"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 13,
+        "column": 5,
+        "condition": "except ImportError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 22,
+        "column": 1,
+        "condition": "except ImportError",
+        "never": "run"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 48,
+        "column": 13,
+        "condition": "t == '??'",
+        "never": "true"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 49,
+        "column": 23,
+        "condition": "m",
+        "never": "true"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 54,
+        "column": 20,
+        "condition": "mask[j]",
+        "never": "true"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 54,
+        "column": 32,
+        "condition": "buf[i + j] != bytes_pat[j]",
+        "never": "false"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 338,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1142,
+        "column": 13,
+        "condition": "except UnicodeDecodeError",
+        "never": "run"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1236,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1268,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1271,
+        "column": 4,
+        "condition": "__name__ == '[hidden]'",
+        "never": "true"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/deps/steamless.py",
+        "line": 90,
+        "column": 11,
+        "condition": "x + 8 <= size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 137,
+        "column": 12,
+        "condition": "sig != 17744",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 146,
+        "column": 12,
+        "condition": "magic == IMAGE_NT_OPTIONAL_HDR32_MAGIC",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 149,
+        "column": 14,
+        "condition": "magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 161,
+        "column": 42,
+        "condition": "s.size_of_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 161,
+        "column": 16,
+        "condition": "s.pointer_to_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 180,
+        "column": 12,
+        "condition": "self.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 185,
+        "column": 12,
+        "condition": "self.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 209,
+        "column": 37,
+        "condition": "self.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 211,
+        "column": 24,
+        "condition": "self.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 216,
+        "column": 24,
+        "condition": "self.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 221,
+        "column": 16,
+        "condition": "s.name.rstrip(b'[hidden]') == target",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 226,
+        "column": 16,
+        "condition": "s.virtual_address <= rva < s.virtual_address + max(s.virtual...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 231,
+        "column": 12,
+        "condition": "s is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 241,
+        "column": 12,
+        "condition": "tls_va == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 241,
+        "column": 27,
+        "condition": "tls_sz == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 244,
+        "column": 12,
+        "condition": "tls_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 246,
+        "column": 12,
+        "condition": "self.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 250,
+        "column": 12,
+        "condition": "cb_va == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 253,
+        "column": 12,
+        "condition": "cb_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 256,
+        "column": 21,
+        "condition": "self.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 257,
+        "column": 23,
+        "condition": "self.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 258,
+        "column": 15,
+        "condition": "cb_off + step <= len(self.file_data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 260,
+        "column": 16,
+        "condition": "v == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 269,
+        "column": 16,
+        "condition": "self.sections",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 278,
+        "column": 69,
+        "condition": "s.virtual_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 279,
+        "column": 78,
+        "condition": "s.size_of_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 280,
+        "column": 16,
+        "condition": "s.size_of_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 280,
+        "column": 39,
+        "condition": "len(s.raw) < s.size_of_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 288,
+        "column": 12,
+        "condition": "zero_dos_stub",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 299,
+        "column": 84,
+        "condition": "s.pointer_to_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 300,
+        "column": 28,
+        "condition": "sorted_secs[0].pointer_to_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 300,
+        "column": 12,
+        "condition": "sorted_secs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 302,
+        "column": 16,
+        "condition": "len(headers) < first_prd",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 304,
+        "column": 18,
+        "condition": "len(headers) > first_prd",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 308,
+        "column": 42,
+        "condition": "s.size_of_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 308,
+        "column": 16,
+        "condition": "s.pointer_to_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 310,
+        "column": 20,
+        "condition": "end > max_end",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 315,
+        "column": 42,
+        "condition": "s.size_of_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 315,
+        "column": 16,
+        "condition": "s.pointer_to_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 317,
+        "column": 20,
+        "condition": "len(data) < s.size_of_raw_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 322,
+        "column": 12,
+        "condition": "recalc_checksum",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 332,
+        "column": 20,
+        "condition": "ret == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 341,
+        "column": 12,
+        "condition": "HAVE_CAPSTONE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 349,
+        "column": 8,
+        "condition": "ep_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 367,
+        "column": 12,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 370,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 373,
+        "column": 16,
+        "condition": "pattern_find(bytes(bind.raw), pat) != -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 376,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 380,
+        "column": 12,
+        "condition": "off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 386,
+        "column": 12,
+        "condition": "header_off_in_bind < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 386,
+        "column": 38,
+        "condition": "header_off_in_bind + header_size > len(bind_bytes)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 395,
+        "column": 16,
+        "condition": "struct.unpack_from('<I', header, dw_off)[0] == expected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 398,
+        "column": 16,
+        "condition": "found",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 403,
+        "column": 12,
+        "condition": "oep_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 409,
+        "column": 16,
+        "condition": "opts.keep_bind_section",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 411,
+        "column": 16,
+        "condition": "opts.dont_realign_sections",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 418,
+        "column": 12,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 421,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 423,
+        "column": 16,
+        "condition": "pattern_find(bytes(bind.raw), '[hidden]') != -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 426,
+        "column": 12,
+        "condition": "ep_off < 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 429,
+        "column": 12,
+        "condition": "sig != STEAMSTUB_V3_0_SIGNATURE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 436,
+        "column": 16,
+        "condition": "ins.mnemonic == 'mov'",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 436,
+        "column": 42,
+        "condition": "len(ins.operands) == 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 436,
+        "column": 70,
+        "condition": "ins.operands[1].type == X86_OP_IMM",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 438,
+        "column": 20,
+        "condition": "struct_offset is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 440,
+        "column": 22,
+        "condition": "struct_size is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 443,
+        "column": 12,
+        "condition": "struct_offset is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 443,
+        "column": 37,
+        "condition": "struct_size is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 447,
+        "column": 12,
+        "condition": "header_file_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 451,
+        "column": 12,
+        "condition": "len(header) not in (856, 884, 952)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 454,
+        "column": 12,
+        "condition": "len(header) == 856",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 459,
+        "column": 14,
+        "condition": "len(header) == 884",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 470,
+        "column": 12,
+        "condition": "flags & 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 472,
+        "column": 16,
+        "condition": "code_file_off >= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 472,
+        "column": 39,
+        "condition": "code_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 476,
+        "column": 20,
+        "condition": "owner",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 481,
+        "column": 26,
+        "condition": "opts.keep_bind_section",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 481,
+        "column": 12,
+        "condition": "bind",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 483,
+        "column": 16,
+        "condition": "opts.dont_realign_sections",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 490,
+        "column": 12,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 493,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 495,
+        "column": 16,
+        "condition": "pattern_find(bytes(bind.raw), '[hidden]') != -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 507,
+        "column": 50,
+        "condition": "struct_xor_key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 507,
+        "column": 34,
+        "condition": "struct_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 507,
+        "column": 16,
+        "condition": "struct_offset",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 509,
+        "column": 16,
+        "condition": "ins.mnemonic == 'mov'",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 509,
+        "column": 42,
+        "condition": "len(ins.operands) == 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 511,
+        "column": 20,
+        "condition": "o1.type == X86_OP_IMM",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 513,
+        "column": 24,
+        "condition": "o0.type == X86_OP_MEM",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 514,
+        "column": 28,
+        "condition": "struct_offset == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 518,
+        "column": 26,
+        "condition": "o0.type == X86_OP_REG",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 523,
+        "column": 12,
+        "condition": "ep_off < 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 526,
+        "column": 12,
+        "condition": "sig != STEAMSTUB_V3_0_SIGNATURE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 530,
+        "column": 12,
+        "condition": "struct_offset is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 534,
+        "column": 12,
+        "condition": "header_file_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 538,
+        "column": 17,
+        "condition": "struct_size // 4 == 208",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 539,
+        "column": 12,
+        "condition": "is_d0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 557,
+        "column": 12,
+        "condition": "payload_addr < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 562,
+        "column": 12,
+        "condition": "opts.dump_payload",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 571,
+        "column": 15,
+        "condition": "p + 4 <= len(payload)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 575,
+        "column": 12,
+        "condition": "opts.dump_drmp",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 580,
+        "column": 12,
+        "condition": "drmp_block == -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 582,
+        "column": 16,
+        "condition": "drmp_block == -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 584,
+        "column": 20,
+        "condition": "drmp_block == -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 589,
+        "column": 12,
+        "condition": "use_fallback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 600,
+        "column": 16,
+        "condition": "flags & STUB_FLAG_NO_ENCRYPTION",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 600,
+        "column": 52,
+        "condition": "code_section is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 616,
+        "column": 26,
+        "condition": "opts.keep_bind_section",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 616,
+        "column": 12,
+        "condition": "bind",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 618,
+        "column": 16,
+        "condition": "opts.dont_realign_sections",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 628,
+        "column": 12,
+        "condition": "off >= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 640,
+        "column": 12,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 643,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 645,
+        "column": 12,
+        "condition": "pattern_find(bytes(bind.raw), cls.BIND_PATTERN) == -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 648,
+        "column": 16,
+        "condition": "hs in cls.HEADER_SIZES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 697,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 700,
+        "column": 12,
+        "condition": "self.__class__.HEADER_SIZES == (240,)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 704,
+        "column": 16,
+        "condition": "header_size not in self.HEADER_SIZES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 707,
+        "column": 12,
+        "condition": "ep_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 713,
+        "column": 12,
+        "condition": "hdr['Signature'] != self.SIGNATURE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 719,
+        "column": 12,
+        "condition": "payload_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 722,
+        "column": 12,
+        "condition": "len(payload)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 724,
+        "column": 16,
+        "condition": "opts.dump_payload",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 729,
+        "column": 16,
+        "condition": "opts.dump_drmp",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 732,
+        "column": 59,
+        "condition": "hdr['[hidden]']",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 732,
+        "column": 16,
+        "condition": "hdr['Flags'] & STUB_FLAG_NO_ENCRYPTION",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 736,
+        "column": 16,
+        "condition": "code_file_off >= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 744,
+        "column": 20,
+        "condition": "owner",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 748,
+        "column": 26,
+        "condition": "opts.keep_bind_section",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 748,
+        "column": 12,
+        "condition": "bind",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 750,
+        "column": 16,
+        "condition": "opts.dont_realign_sections",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 761,
+        "column": 16,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 764,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 766,
+        "column": 12,
+        "condition": "pattern_find(bytes(bind.raw), cls.BIND_PATTERN) == -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 769,
+        "column": 16,
+        "condition": "hs in cls.HEADER_SIZES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 815,
+        "column": 12,
+        "condition": "off + 4 <= len(header)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 823,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 826,
+        "column": 12,
+        "condition": "self.__class__.HEADER_SIZES == (240,)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 830,
+        "column": 16,
+        "condition": "header_size not in self.HEADER_SIZES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 839,
+        "column": 16,
+        "condition": "loc_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 839,
+        "column": 31,
+        "condition": "loc_off - header_size < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 844,
+        "column": 16,
+        "condition": "hd['Signature'] == self.SIGNATURE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 845,
+        "column": 20,
+        "condition": "loc_rva != pe.address_of_entry_point",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 852,
+        "column": 12,
+        "condition": "hdr is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 856,
+        "column": 37,
+        "condition": "tls_as_oep_rva is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 859,
+        "column": 12,
+        "condition": "payload_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 862,
+        "column": 12,
+        "condition": "len(payload)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 864,
+        "column": 16,
+        "condition": "opts.dump_payload",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 869,
+        "column": 16,
+        "condition": "opts.dump_drmp",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 872,
+        "column": 59,
+        "condition": "hdr['[hidden]']",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 872,
+        "column": 16,
+        "condition": "hdr['Flags'] & STUB_FLAG_NO_ENCRYPTION",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 876,
+        "column": 16,
+        "condition": "code_file_off >= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 884,
+        "column": 20,
+        "condition": "owner",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 887,
+        "column": 78,
+        "condition": "pe.tls_callbacks",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 887,
+        "column": 12,
+        "condition": "tls_as_oep_rva is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 887,
+        "column": 43,
+        "condition": "hdr.get('[hidden]') == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 893,
+        "column": 16,
+        "condition": "cb_owner is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 900,
+        "column": 16,
+        "condition": "res != -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 908,
+        "column": 26,
+        "condition": "opts.keep_bind_section",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 908,
+        "column": 12,
+        "condition": "bind",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 910,
+        "column": 16,
+        "condition": "opts.dont_realign_sections",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1018,
+        "column": 12,
+        "condition": "off + 4 <= len(header)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1029,
+        "column": 12,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1031,
+        "column": 12,
+        "condition": "pe.get_section_by_name('.dsstext') is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1034,
+        "column": 12,
+        "condition": "dos_key == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1038,
+        "column": 12,
+        "condition": "ep_sec is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1038,
+        "column": 30,
+        "condition": "ep_sec.section_name != '.dsstext'",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1041,
+        "column": 12,
+        "condition": "ep_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1048,
+        "column": 12,
+        "condition": "match != -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1056,
+        "column": 12,
+        "condition": "info['bind_section'] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1060,
+        "column": 12,
+        "condition": "info['xor_const'] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1070,
+        "column": 12,
+        "condition": "bind is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1074,
+        "column": 12,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1079,
+        "column": 12,
+        "condition": "stub_off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1084,
+        "column": 16,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1089,
+        "column": 12,
+        "condition": "hs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1091,
+        "column": 16,
+        "condition": "hdr_off >= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1091,
+        "column": 33,
+        "condition": "hdr_off + hs <= len(bind_bytes)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1095,
+        "column": 24,
+        "condition": "pe.is_64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1101,
+        "column": 20,
+        "condition": "sig == STEAMSTUB_V3_0_SIGNATURE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1109,
+        "column": 12,
+        "condition": "dsstext is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1110,
+        "column": 21,
+        "condition": "getattr(opts, 'strip_dsstext', False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1111,
+        "column": 16,
+        "condition": "strip",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1120,
+        "column": 12,
+        "condition": "rdata is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1124,
+        "column": 12,
+        "condition": "iat_rva == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1124,
+        "column": 28,
+        "condition": "iat_size == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1130,
+        "column": 16,
+        "condition": "off < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1130,
+        "column": 27,
+        "condition": "off + n > len(rdata.raw)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1135,
+        "column": 20,
+        "condition": "b",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1138,
+        "column": 16,
+        "condition": "nul < 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1151,
+        "column": 19,
+        "condition": "p + DESC_SIZE <= len(rd)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1153,
+        "column": 20,
+        "condition": "oft == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1153,
+        "column": 33,
+        "condition": "tds == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1153,
+        "column": 47,
+        "condition": "fc == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1153,
+        "column": 61,
+        "condition": "nm == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1153,
+        "column": 75,
+        "condition": "ft == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1155,
+        "column": 20,
+        "condition": "tds != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1155,
+        "column": 32,
+        "condition": "fc != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1158,
+        "column": 24,
+        "condition": "iat_lo <= ft < iat_hi",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1161,
+        "column": 24,
+        "condition": "rd_base <= nm < rd_base + len(rd)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1165,
+        "column": 24,
+        "condition": "name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1165,
+        "column": 36,
+        "condition": "name.lower().endswith('.dll')",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1168,
+        "column": 20,
+        "condition": "oft",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1168,
+        "column": 33,
+        "condition": "rd_base <= oft < rd_base + len(rd)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1173,
+        "column": 16,
+        "condition": "len(names) >= 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1173,
+        "column": 36,
+        "condition": "len(names) > best[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1175,
+        "column": 12,
+        "condition": "best[0] < 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1194,
+        "column": 19,
+        "condition": "dss_info is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1195,
+        "column": 8,
+        "condition": "dss_present",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1197,
+        "column": 12,
+        "condition": "DSSProtector.try_unwrap(pe, dss_info, opts)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1205,
+        "column": 16,
+        "condition": "variant.detect(pe)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1209,
+        "column": 12,
+        "condition": "cls in attempted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1215,
+        "column": 16,
+        "condition": "dss_present",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1217,
+        "column": 48,
+        "condition": "DSSProtector.try_unwrap(pe_try, dss_info_try, opts)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1217,
+        "column": 20,
+        "condition": "dss_info_try is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1221,
+        "column": 16,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1222,
+        "column": 20,
+        "condition": "in_place",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1224,
+        "column": 28,
+        "condition": "os.path.exists(backup)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1232,
+        "column": 27,
+        "condition": "out_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1238,
+        "column": 16,
+        "condition": "opts.use_experimental",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1242,
+        "column": 8,
+        "condition": "found_variant",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/deps/steamless.py",
+        "line": 1264,
+        "column": 16,
+        "condition": "args.output is None",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0,
+    "stopped": "it took more than 20 seconds, so another run may keep other inputs (RUST_ANYTHING_SEARCH_TIME sets the limit)"
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/steamless-rs"
+    ],
+    "cwd": "../.."
+  }
+}

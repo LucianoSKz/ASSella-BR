@@ -1,0 +1,18 @@
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222", "size": 100}, "beta": {"gid": "333", "size": 50}}}, "beta", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222", "size": 100}}}, "beta", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222", "size": 100}, "beta": {}}}, "beta", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": "222", "beta": "333"}}, "beta", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": "222"}}, "beta", true]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": "222"}}, "beta", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "222", "manifests": {"public": {"gid": "0", "size": 0}}}, "public", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "", "manifests": {"public": {"gid": "222", "size": 100}}}, "public", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "0", "manifests": {"public": "222"}}, "public", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222"}, "beta": {"gid": "0"}}}, "beta", true]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"BETA": {"gid": "333"}}}, "beta", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {}}, "public", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "", "size": 0}}}, "public", true]}
+{"fn": "resolve_branch_manifest_gid", "args": [{}, "beta", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [null, "public", false]}
+{"fn": "resolve_branch_manifest_gid", "args": ["not-a-dict", "beta", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": null, "manifests": {"public": {"gid": "222"}}}, "", false]}
+{"fn": "resolve_branch_manifest_gid", "args": [{"manifest_id": "111", "manifests": {"public": {"gid": "222"}, "beta": null}}, "beta", false]}

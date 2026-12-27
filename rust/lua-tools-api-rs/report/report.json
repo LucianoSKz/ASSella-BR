@@ -1,0 +1,111 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-27T11:26:23Z",
+  "port": "920aca501d986330",
+  "crate_name": "lua-tools-api-rs",
+  "unit": "src/core/lua_tools_api.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "_base64url"
+  ],
+  "cases": 213,
+  "matched": 213,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "notes": [
+    "error messages not compared: 10 recorded errors checked by class only (`record --messages` compares the text too)"
+  ],
+  "speedup": 1.5702264301701074,
+  "bench": [
+    {
+      "fn": "_base64url",
+      "cases": 213,
+      "original_ns": 433.83910048675955,
+      "rust_ns": 276.2907897555644,
+      "speedup": 1.5702264301701074
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-27T00:42:19Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-27.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 213,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "error-messages-not-compared:10"
+        ]
+      },
+      {
+        "id": "canary",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "the replay with 8 changed answers",
+        "inputs": {
+          "count": 8,
+          "source": "recorded, answer changed",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "error-messages-not-compared:10"
+        ]
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 49,
+          "source": "fresh",
+          "seed": 784744607
+        },
+        "reason": null,
+        "rests_on": [
+          "error-messages-not-compared:10"
+        ]
+      }
+    ],
+    "rests_on": [
+      "10 error messages not compared"
+    ],
+    "not_known": [
+      {
+        "what": "207 condition outcomes (such as src/core/lua_tools_api.py:93:9 `except Exception as e` never ran)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      },
+      {
+        "what": "what 10 recorded errors said, compared by class only",
+        "then": "compare again"
+      }
+    ]
+  },
+  "data": {
+    "cases": 213,
+    "generated": 203,
+    "supplied": 10,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/lua-tools-api-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/lua-tools-api-rs/report/card.svg"
+}

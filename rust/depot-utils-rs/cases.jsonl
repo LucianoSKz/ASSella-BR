@@ -1,0 +1,1563 @@
+{"fn": "extract_depot_ids", "args": [[]], "ok": {"$set": []}, "post": true}
+{"fn": "extract_depot_ids", "args": [["a", 1]], "ok": {"$set": ["1", "a"]}, "post": true}
+{"fn": "extract_depot_ids", "args": [0], "ok": {"$set": []}, "post": true}
+{"fn": "extract_depot_ids", "args": [{"a": {"b": "c"}}], "ok": {"$set": ["a"]}, "post": true}
+{"fn": "extract_depot_ids", "args": [{"a": "b"}], "ok": {"$set": ["a"]}, "post": true}
+{"fn": "extract_depot_ids", "args": ["x"], "ok": {"$set": []}, "post": true}
+{"fn": "extract_depot_ids", "args": [null], "ok": {"$set": []}, "post": true}
+{"fn": "extract_depot_ids", "args": [true], "ok": {"$set": []}, "post": true}
+{"fn": "extract_depot_ids", "args": [{}], "ok": {"$set": []}, "post": true}
+{"fn": "extract_depot_ids", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": {"$set": ["10", "2", "Apple", "é", "apple", "zebra"]}, "post": true}
+{"fn": "extract_depot_ids", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": {"$set": ["f", "n", "neg", "t"]}, "post": true}
+{"fn": "extract_depot_ids", "args": [{"extra": {"keep": "v1"}}], "ok": {"$set": ["extra"]}, "post": true}
+{"fn": "extract_depot_ids", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": {"$set": ["extra", "value"]}, "post": true}
+{"fn": "extract_depot_ids", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": {"$set": ["extra", "value"]}, "post": true}
+{"fn": "extract_depot_ids", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": {"$set": ["extra", "value"]}, "post": true}
+{"fn": "extract_depot_ids", "args": [[3, 1, 2]], "ok": {"$set": ["1", "2", "3"]}, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "HELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "é"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "Hello World"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "x"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, ":  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "Hello World"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["stanbul", "İstanbul"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "a:b:c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a..b"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "é"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "ΣΊΣΥΦΟΣa..b"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "hello world"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "é"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "İstanbul"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "trailing."], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "abc"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "key_name-1"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "straße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "abca:b:c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "ns:key.patha.b.c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "ns:key.pathünïcödé"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "İstanbul"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "é"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "src/a/b.ts./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "a:b:c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "X"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "HELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "hello world"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, ""], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, ".leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "a:b:c  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "a.b.c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, ".leading  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "Hello World"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "a"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "HELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "abc"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "./x/**/*.json.leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a.b.c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "﻿bom"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", ".leading.leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "hello"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "hello"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "abc"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", ".leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "hello"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "helloa:b:c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "Hello World"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "Hello World"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "trailing."], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, ""], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "src/a/b.tshello"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "line1\nline2.leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "HELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "a.b.c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "a"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "﻿bom"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "a.b.c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "  padded  emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "a.b.ctrailing."], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "hello world"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, ".leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "ab"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "src/a/b.ts﻿bom"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "ab"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "İstanbul"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "😀"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "a..b"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], ".leadingtrailing."], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "emoji 👍🏽 mix  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "a:b:c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "a.b.chello world"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "HELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "ns:key.pathsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "é"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "a..ba"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "İstanbul"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, ":"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "HELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "é日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "line1\nline2  padded  "], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "key_name-1"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", ""], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "a:b:cabc"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [".c", "a.b.c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "HELLOsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "{name} has {count} items.leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "İstanbul"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "  padded  İstanbul"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "hello"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "abHELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "emoji 👍🏽 mixé"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "straße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "a..b"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "ab"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["/*.JS", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "é"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "﻿bom"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "abc"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "a"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "İstanbulHELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "Hello World"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "a.b.c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "a"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, ""], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "abchello world"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "{name} has {count} itemshello"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "trailing."], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "ünïcödéHELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "straße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "a:b:c{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "a.b.c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "ab"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "ns:key.patha"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "日本語のテキストtrailing."], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "a:b:cünïcödé"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a:b:c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "hello"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "a:b:c{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "Hello World.leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, ".leadingHello World"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "aa😀b😀c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "src/a/b.tsstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "a..b"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "HELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "ünïcödéa..b"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "straße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], ".leading"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "İstanbul"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "ΣΊΣΥΦΟΣtab\tseparated"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "ΣΊΣΥΦΟΣstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "key_name-1"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "key_name-1{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": {"b": "c"}}, "trailing."], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "﻿bomhello world"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "a"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "ab"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [null, "key_name-1"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["x", "ns:key.pathab"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": ["oj", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"a": "b"}, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [true, "éΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "éHELLO"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [0, "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [["a", 1], "key_name-1"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"extra": {"keep": "v1"}}, "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"extra": {"keep": "v1"}, "value": null}, "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"extra": {"keep": "v1"}, "value": false}, "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{"extra": {"keep": "v1"}, "value": 0}, "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[3, 1, 2], "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [{}, "日本語のテキストstraße"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "héllo wörld"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "日本語"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], ""], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "ılık ırmak"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a b"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a😀b"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "﻿bom"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a²b x½ y①"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "कि ٣٤"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "Iı İi"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "K K k"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "ſ s S"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "x‍y 👨‍👩‍👧"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "a b c　d"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "١٢٣ ٤٥"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "𝟘𝟙 ²³"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "snake_case foo-bar o'neil"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "ǅungla Ǆ"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "one\r\ntwo threefour"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "café café"], "ok": false, "post": true}
+{"fn": "is_redist_or_dependency", "args": [[], "ΣΑΣ σας ς"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "key_name-1"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "é:"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "﻿bom"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, ""], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "abc"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "﻿bom"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "a😀b😀c日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "﻿bomsrc/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "a.b.c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, ""], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "hello"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "ab"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "HELLO"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "key_name-1"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "ΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "HELLO"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "./x/**/*.jsona:b:c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "line1\nline2"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "./x/**/*.jsonab"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "src/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "😀"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "HELLO"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "a:b:cünïcödé"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "  padded  "], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "key_name-1"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "İstanbul"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "😀"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1]], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, ":ns:key.path"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "İstanbul"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "abc"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "src/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[]], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "﻿bom"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "﻿bom"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "hello world"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, ".leadingemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "a:b:chello world"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "Hello World"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], ":"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "hello"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "trailing.  padded  "], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "trailing../x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "﻿bom./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "abc"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "ünïcödé"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "a😀b😀c"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "line1\nline2"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "HELLO"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "日本語のテキストemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "hello"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "HELLO"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "é"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "İstanbul"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "trailing."], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "😀"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "line1\nline2Hello World"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "ns:key.path"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "  padded  "], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "  padded  "], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "abca.b.c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "a.b.c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "a😀b😀c./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "ns:key.patha.b.c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "ab"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "ab"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "ahello"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "a😀b😀cHELLO"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "hello world"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "a"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "emoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "  padded  "], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "abc"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "key_name-1.leading"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, {"$undefined": true}], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "a..b"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, ".leading"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "ΣΊΣΥΦΟΣa.b.c"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "hello world"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "abc"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "tab\tseparatedab"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "😀"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "é"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "hello world"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "  padded  a:b:c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "İstanbul"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "é"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "HELLO{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "straßesrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "a.b.c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "Hello World"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "éhello world"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "hello world"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "key_name-1"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "a:b:chello"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "a..btab\tseparated"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "😀"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "straße"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "{name} has {count} itemstrailing."], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "a..b"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "tab\tseparatedemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "HELLO.leading"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "./x/**/*.jsonΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "日本語のテキストline1\nline2"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "a😀b😀cemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "straße"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "ΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "trailing."], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "straße"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "tab\tseparated"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "a"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "hello"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "abc"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "é:"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, ":"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "a:b:c"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "ab"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "key_name-1"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "a:b:c"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "a.b.c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": "b"}, "tab\tseparated"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "﻿bom"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], {"$undefined": true}], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "a.b.chello world"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "é"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "﻿bom"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "😀"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{}, "{name} has {count} items{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "tab\tseparateda..b"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], ""], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "é"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "﻿bom"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "Hello World"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "hello"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [[], "key_name-1"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "ab"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "key_name-1"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "a"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "Hello World"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "é"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [null, "İstanbul"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "  padded  "], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": ["x", "a"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [{"a": {"b": "c"}}, "ns:key.pathline1\nline2"], "ok": true, "post": true}
+{"fn": "is_zero_byte_depot", "args": [["a", 1], "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [0, "  padded  ünïcödé"], "ok": false, "post": true}
+{"fn": "is_zero_byte_depot", "args": [true, "a..b"], "ok": false, "post": true}
+{"fn": "extract_depot_size", "args": [[], "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "İstanbul"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "abc"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "tab\tseparated"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "{name} has {count} items.leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "ΣΊΣΥΦΟΣa"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "hello worldab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["ab", "ab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "a"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "a..b"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "abc"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "😀"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "😀"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "a.b.c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "straße"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "ünïcödé日本語のテキスト"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "key_name-1"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "emoji 👍🏽 mixns:key.path"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "a:b:c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "HELLO"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "abc.leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "Hello World"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "İstanbul"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "ns:key.path"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, ""], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "İstanbula..b"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "a:b:ca.b.c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "x"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "é"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "HELLO"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "日本語のテキスト"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "tab\tseparated"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "hello"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "  padded  "], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "ünïcödé"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "key_name-1"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "  padded  "], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[]], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "﻿bom"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "é"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "a"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "İstanbul"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1]], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, ":"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, ""], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "a:b:c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "aabc"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, ""], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", ".leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], ".leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "hello"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "hello world"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "Hello World"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "a..b"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "hello worldhello"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "  padded  Hello World"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, ".leading.leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "a:b:c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "hello world"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, ".leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "éΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "  padded  "], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "😀"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", ""], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "a.b.c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "tab\tseparatedns:key.path"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "trailing.😀"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "a"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "tab\tseparated"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "ns:key.path"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, ":"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "line1\nline2"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "日本語のテキスト"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "HELLO"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "trailing."], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "ünïcödé"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "ΣΊΣΥΦΟΣ日本語のテキスト"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "İstanbul"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "HELLO"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["A", "a"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "abc"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "tab\tseparated"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "line1\nline2tab\tseparated"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "a..b"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "a:b:cHELLO"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "./x/**/*.json"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "abc"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "İstanbulline1\nline2"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "straße"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "HELLO"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "tab\tseparated"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "ab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "ab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "tab\tseparatedİstanbul"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "a"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "hello world"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "a:b:c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, {"$undefined": true}], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "a.b.c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "abünïcödé"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "é"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "hello"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "a..b  padded  "], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "straße"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "straße"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, ":"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "a..bHELLO"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "X"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, ":"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["😀", "😀"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "ab😀"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "a:b:c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "tab\tseparated"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "  padded  .leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "é"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "hello worldünïcödé"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "a..b"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "日本語のテキスト"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "日本語のテキスト"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], ""], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "{name} has {count} items"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "key_name-1"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "Hello World"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "abchello"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "ünïcödé"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "éstraße"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, ".leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "hello world"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "ab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "helloa..b"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "emoji 👍🏽 mixΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "Hello Worlda.b.c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "abca😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "trailing."], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "ns:key.path"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "straßeab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "hello world"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "abc.leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "a:b:c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], ":"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "a"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "src/a/b.tshello world"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "ab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "  padded  "], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "a:b:c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "abc"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "😀src/a/b.ts"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "HELLOline1\nline2"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, ":"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "Hello World"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [null, "key_name-1:"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "HELLO"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "straße"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "éstraße"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "{name} has {count} items"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "ns:key.path"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [true, "{name} has {count} items"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "{name} has {count} itemsé"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": ["x", "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "﻿bom"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "hellokey_name-1"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "a.b.c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "日本語のテキストab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "key_name-1İstanbul"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "ab"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [["a", 1], "line1\nline2"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, ".leading"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{}, "ns:key.path"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": "b"}, "helloé"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [0, "src/a/b.ts"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"extra": {"keep": "v1"}}, "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"extra": {"keep": "v1"}, "value": null}, "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"extra": {"keep": "v1"}, "value": false}, "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [{"extra": {"keep": "v1"}, "value": 0}, "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[3, 1, 2], "a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "héllo wörld"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "👍🏽 thumbs"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "日本語"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "é"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "İstanbul"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "ılık ırmak"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "👨‍👩‍👧 family"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "a b"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "a😀b"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "﻿bom"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "a²b x½ y①"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "aⅠb Ⅻ"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "a𐐀b 𝐀bc"], "ok": null, "post": true}
+{"fn": "extract_depot_size", "args": [[], "कि ٣٤"], "ok": null, "post": true}
+{"fn": "is_os_filtered", "args": [{"a": "b"}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [0, true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"a": {"b": "c"}}, true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"a": "b"}, false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [true, true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"a": "b"}, true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [["a", 1], true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": ["x", true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"a": {"b": "c"}}, false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [true, false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{}, true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [true, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [null, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [0, false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": ["x", false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [null, true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": ["x", true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"a": "b"}, false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [null, false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{}, false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [[], true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [[], false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": ["x", false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{}, false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"a": {"b": "c"}}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [["a", 1], false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [["a", 1], false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [[], true, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [null, false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"a": {"b": "c"}}, false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [true, false, true], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [["a", 1], true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [0, false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [[], false, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [0, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"extra": {"keep": "v1"}}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"extra": {"keep": "v1"}, "value": null}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"extra": {"keep": "v1"}, "value": false}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [{"extra": {"keep": "v1"}, "value": 0}, true, false], "ok": false, "post": true}
+{"fn": "is_os_filtered", "args": [[3, 1, 2], true, false], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "trailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "trailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "hello"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "trailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", ".leading"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "abc"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "a..b﻿bom"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, ""], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "a.b.c  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "straße"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "hello world"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "src/a/b.ts  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "HELLO"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, ":"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "straße"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "ünïcödé😀"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, ":"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "a"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, ":"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "line1\nline2key_name-1"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["ELL", "HELLO"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "line1\nline2"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "a.b.ctrailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "😀straße"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "straße"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, ":./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], ":"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "trailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "ünïcödé"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "﻿bomkey_name-1"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "İstanbul"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "a:b:c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "./x/**/*.jsoné"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "X"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "hello world"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "./x/**/*.json日本語のテキスト"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "a..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "İstanbul"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "Hello Worldns:key.path"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "x"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "a..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "Hello World"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "a.b.c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "Hello World"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "HELLO"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "İstanbul"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "é"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "a:b:c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "line1\nline2"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "abc"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "﻿bom"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "Hello World"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "hello"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "😀.leading"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "a"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, ".leading"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "key_name-1"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "a:b:ctrailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "﻿bom"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "﻿bom"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "line1\nline2"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "a..b./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "😀"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "tab\tseparated"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "ünïcödé"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "a"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "a😀b😀c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "a😀b😀c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "asrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["G", ".leading"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "HELLOhello"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "straße"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "hello world"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "é"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "a😀"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "a"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "a.b.c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "abc"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, ".leading"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "ünïcödé"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "trailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "İstanbul"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, ":"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, ".leading"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "é"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "HELLOa:b:c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "HELLO"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x/**/*.json", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "Hello Worldemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "ab"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "ab"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "😀"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "trailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], ".leadingemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "HELLO"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "a:b:c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "İstanbul"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "é./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "日本語のテキスト{name} has {count} items"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "😀"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "key_name-1"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "a.b.c{name} has {count} items"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "ab"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "straßeline1\nline2"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, ".leading"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "ab"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "key_name-1"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "éemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "a:b:c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "key_name-1HELLO"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "ns:key.path"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "hello world"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "a..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "😀{name} has {count} items"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "﻿bomline1\nline2"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "a..bab"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "ΣΊΣΥΦΟΣ  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "abstraße"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "a:b:ckey_name-1"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "aba.b.c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "HELLO"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["é", "ünïcödé"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "ns:key.path  padded  "], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "a:b:c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "hello world{name} has {count} items"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "😀"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "HELLO"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [0, "straße"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "key_name-1"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "hello world"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "é"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "  padded  a:b:c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "Hello World"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "asrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "a.b.c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "key_name-1"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "  padded  ﻿bom"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "abc"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], "trailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "😀src/a/b.ts"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "{name} has {count} itemsstraße"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "ΣΊΣΥΦΟΣa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["́", "é"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "a..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [["a", 1], ""], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "Hello World"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "Hello World"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "trailing."], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "ünïcödé"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "a:b:c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "😀"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": "b"}, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, ""], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[], "ns:key.path"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [null, "tab\tseparateda😀b😀c"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, ":"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, "src/a/b.tssrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": ["x", "ab"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"a": {"b": "c"}}, ""], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"extra": {"keep": "v1"}}, "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"extra": {"keep": "v1"}, "value": null}, "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"extra": {"keep": "v1"}, "value": false}, "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{"extra": {"keep": "v1"}, "value": 0}, "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [[3, 1, 2], "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [{}, "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "héllo wörld"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "日本語"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, ""], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "ılık ırmak"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "a b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "a😀b"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "a²b x½ y①"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "कि ٣٤"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "Iı İi"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "K K k"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "ſ s S"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "x‍y 👨‍👩‍👧"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "a b c　d"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "١٢٣ ٤٥"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "𝟘𝟙 ²³"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "snake_case foo-bar o'neil"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "ǅungla Ǆ"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "one\r\ntwo threefour"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "café café"], "ok": false, "post": true}
+{"fn": "_is_not_in_branch", "args": [true, "ΣΑΣ σας ς"], "ok": false, "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "abc"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, ":"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "line1\nline2"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "ünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], ":./x/**/*.json"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "{name} has {count} items"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "{name} has {count} items"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "x"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "src/a/b.ts"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "ΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "  padded  "], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "key_name-1"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "hello world"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "hello"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "ab"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "{name} has {count} items"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "é"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, ".leadingstraße"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "a.b.ctrailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "key_name-1"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], ":HELLO"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "hello world"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "Hello World"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "hello"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "line1\nline2emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "a"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "hello"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, ""], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "line1\nline2"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "ab"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "a..b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "line1\nline2a.b.c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "HELLOab"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "Hello World"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "abc"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "./x/**/*.jsonkey_name-1"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "./x/**/*.json.leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, ""], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "straße"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "﻿bom"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "ΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "./x/**/*.jsonab"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "  padded  "], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "key_name-1a"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "tab\tseparated"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "İstanbul"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "ünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "abİstanbul"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "line1\nline2"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "a..b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "Hello Worldünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "src/a/b.tskey_name-1"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "ünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "a.b.c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", ".leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "key_name-1"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "{name} has {count} items"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "İstanbul"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "trailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "a..b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "a.b.ca..b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "ünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "abchello world"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "ΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", ":"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "a.b.c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "a:b:c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "X"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "﻿bom"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "hello"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["d ", "  padded  "], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "line1\nline2"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "﻿bomab"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "abc"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "{name} has {count} itemshello"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "ns:key.path"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "trailing.trailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "./x/**/*.json😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "./x/**/*.jsonkey_name-1"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "  padded  .leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "a"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", ".leadingsrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "./x/**/*.json"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "src/a/b.ts"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "a:b:c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "./x/**/*.jsonhello world"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "./x/**/*.jsonline1\nline2"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "key_name-1"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "éabc"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "./x/**/*.json"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "é"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "Hello World"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "hello"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "éa:b:c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "a./x/**/*.json"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "src/a/b.tsé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "trailing.a"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, ":a😀b😀c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "trailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "emoji 👍🏽 mix  padded  "], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1]], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "😀HELLO"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "{name} has {count} itemsemoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "a😀b😀c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "a:b:c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "abé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "hello worldünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "İstanbul"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "İstanbul"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "{name} has {count} itemsHELLO"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "./x/**/*.json{name} has {count} items"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "Hello World.leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "é"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "hello world"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "日本語のテキスト"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "a"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "é"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, ":hello"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "tab\tseparated"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "a:b:c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "trailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "Hello World"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "﻿bomsrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "a😀b😀c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, ".leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "😀.leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "a😀b😀c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "a..b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, ":"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "Hello Worldns:key.path"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "日本語のテキスト"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "  padded  "], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "trailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "abc"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, ".leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "Hello World./x/**/*.json"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "ünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "ünïcödé  padded  "], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "trailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["A.", "éa..b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "é"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "a.b.c﻿bom"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "trailing.ünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "ünïcödé"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "a:b:c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "é"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, ".leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "a"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "straße"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "a"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "src/a/b.ts  padded  "], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "日本語のテキスト"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, ".leadinga.b.c"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, ""], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "trailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "﻿bom"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "日本語のテキスト"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[]], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "key_name-1"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [["a", 1], "HELLO"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "ans:key.path"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "hellosrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[], "./x/**/*.json.leading"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "emoji 👍🏽 mixtrailing."], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "src/a/b.ts"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "straße"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "hello world"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "a"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "日本語のテキスト"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "日本語のテキスト"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "tab\tseparated"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [true, "line1\nline2"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "日本語のテキストa..b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "ns:key.path"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [0, "﻿bom"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "HELLO"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"extra": {"keep": "v1"}}, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"extra": {"keep": "v1"}, "value": null}, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"extra": {"keep": "v1"}, "value": false}, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{"extra": {"keep": "v1"}, "value": 0}, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [[3, 1, 2], "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [{}, "😀"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "héllo wörld"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "👍🏽 thumbs"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "日本語"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, ""], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "İstanbul"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "ılık ırmak"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "👨‍👩‍👧 family"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "a b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "a😀b"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "a²b x½ y①"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "aⅠb Ⅻ"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "a𐐀b 𝐀bc"], "ok": [], "post": true}
+{"fn": "iter_depot_manifest_gids", "args": [null, "कि ٣٤"], "ok": [], "post": true}
+{"fn": "extract_depot_ids", "args": [null], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [{}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [[]], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [{"100": {}, " 200 ": {}, "": "x"}], "ok": {"$set": ["100", "200"]}, "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [["100", " 200 ", ""]], "ok": {"$set": ["100", "200"]}, "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [["100", 200]], "ok": {"$set": ["100", "200"]}, "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [123], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": ["abc"], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [{"12": {"a": 1}, "13": {}}], "ok": {"$set": ["12", "13"]}, "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"name": "My DirectX Redist"}, "1"], "ok": true, "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"sharedinstall": "True"}, "1"], "ok": true, "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"sharedinstall": "0"}, "1"], "ok": false, "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"system": 1}, "1"], "ok": true, "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"system": true}, "1"], "ok": true, "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"system": "1"}, "1"], "ok": true, "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"system": 2}, "1"], "ok": false, "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"depotfromapp": "228980"}, "1"], "ok": true, "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"depotfromapp": "228981"}, "1"], "ok": true, "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"name": "Something"}, "228980"], "ok": true, "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": ["not dict", "1"], "ok": false, "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{}, "1"], "ok": false, "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_redist_or_dependency", "args": [{"name": null}, "1"], "ok": false, "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"size": "0"}, "public"], "ok": true, "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"size": "5"}, "public"], "ok": false, "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"size": "x"}, "public"], "ok": false, "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"download": "0"}, "public"], "ok": true, "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"public": {"size": "0"}}}, "public"], "ok": true, "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"branch": {"download": "0"}}}, "branch"], "ok": true, "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"public": {"size": "10"}}}, "public"], "ok": false, "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{}, "public"], "ok": true, "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {}}, "public"], "ok": true, "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"size": "0", "download": "10"}, "public"], "ok": true, "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": [{"size": "10", "download": "0"}, "public"], "ok": false, "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_zero_byte_depot", "args": ["x", "public"], "ok": false, "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": [{"size": "5"}, "public"], "ok": 5, "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": [{"size": "0", "maxsize": "7"}, "public"], "ok": 7, "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": [{"size": "0", "download": "3"}, "public"], "ok": null, "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"public": {"size": "22"}}}, "public"], "ok": 22, "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"b": {"size": "0", "download": "9"}}}, "b"], "ok": 9, "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"x": {"size": "4"}}}, "public"], "ok": 4, "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": [{}, "public"], "ok": null, "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": ["x", "public"], "ok": null, "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_size", "args": [{"size": "abc"}, "public"], "ok": null, "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "macos"}, true, false], "ok": true, "post": true,"from":{"source":"inputs","line":44,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "macos"}, false, false], "ok": false, "post": true,"from":{"source":"inputs","line":45,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "macosx"}, true, false], "ok": true, "post": true,"from":{"source":"inputs","line":46,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "android"}, false, true], "ok": true, "post": true,"from":{"source":"inputs","line":47,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "ANDROID "}, false, true], "ok": true, "post": true,"from":{"source":"inputs","line":48,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "windows"}, true, true], "ok": false, "post": true,"from":{"source":"inputs","line":49,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_os_filtered", "args": [{"oslist": null}, true, true], "ok": false, "post": true,"from":{"source":"inputs","line":50,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "is_os_filtered", "args": ["x", true, true], "ok": false, "post": true,"from":{"source":"inputs","line":51,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"public": {"gid": "1"}}}, "beta"], "ok": true, "post": true,"from":{"source":"inputs","line":52,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"public": {"gid": "1"}}}, "public"], "ok": false, "post": true,"from":{"source":"inputs","line":53,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {}}, "beta"], "ok": false, "post": true,"from":{"source":"inputs","line":54,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"beta": {"gid": "1"}}}, "beta"], "ok": false, "post": true,"from":{"source":"inputs","line":55,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"public": {"gid": "1"}}, "from_dlc_app": 1}, "beta"], "ok": false, "post": true,"from":{"source":"inputs","line":56,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"public": {"gid": "1"}}, "from_dlc_app": 0}, "beta"], "ok": true, "post": true,"from":{"source":"inputs","line":57,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": ["x", "beta"], "ok": false, "post": true,"from":{"source":"inputs","line":58,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": [{}, "beta"], "ok": false, "post": true,"from":{"source":"inputs","line":59,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": "x"}, "beta"], "ok": false, "post": true,"from":{"source":"inputs","line":60,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": "12"}, "public"], "ok": ["12"], "post": true,"from":{"source":"inputs","line":61,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": " 12 "}, "public"], "ok": ["12"], "post": true,"from":{"source":"inputs","line":62,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": "abc"}, "public"], "ok": [], "post": true,"from":{"source":"inputs","line":63,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": 12}, "public"], "ok": ["12"], "post": true,"from":{"source":"inputs","line":64,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": 0}, "public"], "ok": ["0"], "post": true,"from":{"source":"inputs","line":65,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": "12", "manifests": {"beta": {"gid": "34"}}}, "beta"], "ok": ["12", "34"], "post": true,"from":{"source":"inputs","line":66,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": "12", "manifests": {"beta": {"gid": "34"}}}, "public"], "ok": ["12", "34"], "post": true,"from":{"source":"inputs","line":67,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"gid": "34"}, "beta": "56"}}, "public"], "ok": ["34"], "post": true,"from":{"source":"inputs","line":68,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"gid": "34"}, "beta": "56"}}, "gamma"], "ok": ["34", "56"], "post": true,"from":{"source":"inputs","line":69,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"manifest_id": "34"}}}, "public"], "ok": ["34"], "post": true,"from":{"source":"inputs","line":70,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"gid": null}}}, "public"], "ok": [], "post": true,"from":{"source":"inputs","line":71,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"gid": 0}}}, "public"], "ok": [], "post": true,"from":{"source":"inputs","line":72,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"gid": " 7 "}}}, "public"], "ok": ["7"], "post": true,"from":{"source":"inputs","line":73,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"beta": null}}, "beta"], "ok": [], "post": true,"from":{"source":"inputs","line":74,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {}}, "public"], "ok": [], "post": true,"from":{"source":"inputs","line":75,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": "x"}, "public"], "ok": [], "post": true,"from":{"source":"inputs","line":76,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": ["x", "public"], "ok": [], "post": true,"from":{"source":"inputs","line":77,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "iter_depot_manifest_gids", "args": [{}], "ok": [], "post": true,"from":{"source":"inputs","line":78,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [{"100": {"name": "test"}, "200": {}, "": null}], "ok": {"$set": ["100", "200"]}, "post": true,"from":{"source":"inputs","line":79,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [{"null": 1, "true": 2, "3.5": 4, "5": 6}], "ok": {"$set": ["3.5", "5", "null", "true"]}, "post": true,"from":{"source":"inputs","line":80,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [{"1": 2}], "ok": {"$set": ["1"]}, "post": true,"from":{"source":"inputs","line":81,"file":"/tmp/opencode/du-all.jsonl"}}
+{"fn": "extract_depot_ids", "args": [1.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [2.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [0.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": ["a"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": ["aa"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [""], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [[1]], "ok": {"$set": ["1"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [[1, 1]], "ok": {"$set": ["1"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [-1.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [1.0000000000000002], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [0.9999999999999999], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": ["é"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [5e-324], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [-5e-324], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_ids", "args": [["a"]], "ok": {"$set": ["a"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [1.0, "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [2.0, "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [0.0, "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["a", "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["aa", "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["", "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [[1], "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [[1, 1], "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [[], "aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [-1.0, "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [1.0000000000000002, "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [0.9999999999999999, "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["é", "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [[], "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [5e-324, "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [-5e-324, "日本語のテキストstraße"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [1.0, "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [2.0, "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [0.0, "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["xx", "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["", "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["x", "H"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["x", "HE"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [-1.0, "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [1.0000000000000002, "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [0.9999999999999999, "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["é", "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["x", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [5e-324, "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [-5e-324, "HELLO"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [1.0, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [2.0, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [0.0, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["a", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["aa", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [[1], "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [[1, 1], "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [-1.0, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [1.0000000000000002, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [0.9999999999999999, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": ["é", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [5e-324, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_redist_or_dependency", "args": [-5e-324, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [2.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [0.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["xx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["x", "aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["x", ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [-1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [1.0000000000000002], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [0.9999999999999999], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["x", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [5e-324], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [-5e-324], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [1.0, "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [2.0, "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [0.0, "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["xx", "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["", "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["x", "k"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["x", "ke"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [-1.0, "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [1.0000000000000002, "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [0.9999999999999999, "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["é", "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [5e-324, "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [-5e-324, "key_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [1.0, "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [2.0, "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [0.0, "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["a", "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["aa", "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["", "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [null, "a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [null, "aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [null, ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [-1.0, "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [1.0000000000000002, "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [0.9999999999999999, "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": ["é", "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [null, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [5e-324, "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_zero_byte_depot", "args": [-5e-324, "é:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [1.0, "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [2.0, "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [0.0, "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["a", "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["aa", "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["", "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [[1], "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [[1, 1], "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [[], "aa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [-1.0, "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [1.0000000000000002, "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [0.9999999999999999, "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["é", "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [[], "é"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [5e-324, "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [-5e-324, "a😀b😀c"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [1.0, {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [2.0, {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [0.0, {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["a", {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["aa", {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["", {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [{}, "aa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [-1.0, {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [1.0000000000000002, {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [0.9999999999999999, {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["é", {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [{}, "é"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [5e-324, {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [-5e-324, {"$undefined": true}], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [1.0, "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [2.0, "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [0.0, "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["a", "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["aa", "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["", "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "."], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "./"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [-1.0, "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [1.0000000000000002, "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [0.9999999999999999, "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": ["é", "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [{"a": {"b": "c"}}, "é"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [5e-324, "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [-5e-324, "./x/**/*.json"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [1.0, true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [2.0, true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [0.0, true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": ["a", true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": ["aa", true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": ["", true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [-1.0, true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [1.0000000000000002, true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [0.9999999999999999, true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": ["é", true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [5e-324, true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [-5e-324, true, false], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [1.0, true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [2.0, true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [0.0, true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": ["a", true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": ["aa", true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": ["", true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [-1.0, true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [1.0000000000000002, true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [0.9999999999999999, true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": ["é", true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [5e-324, true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_os_filtered", "args": [-5e-324, true, true], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [1.0, "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [2.0, "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [0.0, "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["a", "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["aa", "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["", "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [true, "{"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [true, "{n"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [-1.0, "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [1.0000000000000002, "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [0.9999999999999999, "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["é", "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [true, "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [5e-324, "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [-5e-324, "{name} has {count} itemsa..b"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [1.0, "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [2.0, "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [0.0, "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["xx", "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["", "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["x", "t"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["x", "tr"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["x", ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [-1.0, "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [1.0000000000000002, "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [0.9999999999999999, "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["é", "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["x", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [5e-324, "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [-5e-324, "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["a", "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": ["aa", "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [[1], "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [[1, 1], "trailing."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [[], "t"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [[], "tr"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [[], ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "_is_not_in_branch", "args": [[], "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [1.0, "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [2.0, "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [0.0, "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["a", "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["aa", "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["", "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [null, "aa"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [-1.0, "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [1.0000000000000002, "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [0.9999999999999999, "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["é", "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [null, "é"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [5e-324, "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [-5e-324, "😀"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [1.0, "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [2.0, "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [0.0, "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["a", "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["aa", "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["", "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "a"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "ab"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [-1.0, "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [1.0000000000000002, "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [0.9999999999999999, "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["é", "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": "b"}, "é"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [5e-324, "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [-5e-324, "abc"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [1.0, {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [2.0, {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [0.0, {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["a", {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["aa", {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["", {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "a"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "aa"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [-1.0, {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [1.0000000000000002, {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [0.9999999999999999, {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": ["é", {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"a": {"b": "c"}}, "é"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [5e-324, {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "iter_depot_manifest_gids", "args": [-5e-324, {"$undefined": true}], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_depot_size", "args": [{"size": "5"}, "5"], "ok": 5, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"size": "x"}, "é"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {}}, ":"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "macos"}, true, true], "ok": true, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {}}, "﻿bom"], "ok": true, "post": true,"from":{"source":"search"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "macos"}, false, true], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"size": "public"}, "public"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "android"}, true, true], "ok": true, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"size": "public"}, "public"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "macosx"}, false, false], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "windows"}, true, false], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_os_filtered", "args": [{"oslist": "windows"}, false, true], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_redist_or_dependency", "args": [{"depotfromapp": "1"}, "1"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {}}, "hello world"], "ok": true, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"size": "0", "maxsize": "7"}, "0"], "ok": 7, "post": true,"from":{"source":"search"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"gid": "1"}}, "beta"], "ok": true, "post": true,"from":{"source":"search"}}
+{"fn": "is_redist_or_dependency", "args": [{"depotfromapp": "228981"}, ""], "ok": true, "post": true,"from":{"source":"search"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": -1}, "public"], "ok": [], "post": true,"from":{"source":"search"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifest_id": "abc"}, "abc"], "ok": [], "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"size": "0"}}, "public"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"size": "4"}}, "public"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"size": "10"}}, "public"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"size": "22"}}, "public"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"x": {"size": "4"}}}, "4"], "ok": 4, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"x": {"size": "4"}}}, "a"], "ok": 4, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"public": {"size": "10"}}}], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"gid": 0}}, "public"], "ok": ["0"], "post": true,"from":{"source":"search"}}
+{"fn": "is_redist_or_dependency", "args": [{"depotfromapp": "228980"}, "228980"], "ok": true, "post": true,"from":{"source":"search"}}
+{"fn": "is_redist_or_dependency", "args": [{"depotfromapp": "228981"}, "228981"], "ok": true, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"download": "0"}}, "branch"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"size": "public", "maxsize": "7"}, "public"], "ok": 7, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"x": {"size": null}}}, "public"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"public": {"size": "22"}}}, "22"], "ok": 22, "post": true,"from":{"source":"search"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"beta": {"gid": "beta"}}}, "beta"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"size": "0", "download": "9"}}, "b"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"x": {"size": "public"}}}, "public"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"public": {"size": null}}}, "public"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"public": {"size": null}}}, "public"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"gid": "1"}, "from_dlc_app": 1}, "beta"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"beta": {"beta": {"gid": "1"}}}}, "beta"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"gid": -1}}}, "public"], "ok": [], "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"branch": {"download": null}}}, "branch"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"public": {"size": "public"}}}, "public"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"b": {"size": "0", "download": "b"}}}, "b"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"b": {"size": "0", "download": "9"}}}, "9"], "ok": 9, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"b": {"size": "b", "download": "9"}}}, "b"], "ok": 9, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"b": {"size": "0", "download": "9"}}}, "0"], "ok": 9, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"b": {"size": "0", "download": "0"}}}, "b"], "ok": null, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_size", "args": [{"manifests": {"b": {"size": null, "download": "9"}}}, "b"], "ok": 9, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_ids", "args": [{"100": {}, " 200 ": {"100": {}, " 200 ": {}, "": "x"}, "": "x"}], "ok": {"$set": ["100", "200"]}, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"branch": {"download": "branch"}}}, "branch"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"gid": "public"}}}, "public"], "ok": [], "post": true,"from":{"source":"search"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {"public": {"gid": "1"}}, "from_dlc_app": 1}, "1"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "iter_depot_manifest_gids", "args": [{"manifests": {"public": {"manifest_id": "public"}}}, "public"], "ok": [], "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"download": "branch"}, "branch"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_redist_or_dependency", "args": [{"depotfromapp": "é"}, "é"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_redist_or_dependency", "args": [{"depotfromapp": "1"}, "HELLO"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"public": {"size": null}}}], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"manifests": {"public": {"size": null}}}, "0"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "_is_not_in_branch", "args": [{"manifests": {}}, "ΣΑΣ σας ς"], "ok": false, "post": true,"from":{"source":"search"}}
+{"fn": "extract_depot_ids", "args": [[0, 1, ""]], "ok": {"$set": ["0", "1"]}, "post": true,"from":{"source":"search"}}
+{"fn": "is_zero_byte_depot", "args": [{"download": "branch"}, "é"], "ok": false, "post": true,"from":{"source":"search"}}

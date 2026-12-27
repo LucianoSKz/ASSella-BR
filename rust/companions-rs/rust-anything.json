@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/companions.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "companions-rs",
+  "exports": [
+    {
+      "name": "_version_tuple",
+      "file": "src/utils/companions.py",
+      "line": 245,
+      "params": [
+        {
+          "name": "v",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

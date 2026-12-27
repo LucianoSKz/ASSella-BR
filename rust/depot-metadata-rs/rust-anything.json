@@ -1,0 +1,127 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/ui/dialogs/depot_selection/depot_metadata.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "depot-metadata-rs",
+  "exports": [
+    {
+      "name": "is_placeholder_desc",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 32,
+      "params": [
+        {
+          "name": "desc",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "needs_name",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 37,
+      "params": [
+        {
+          "name": "depot",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "needs_size",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 45,
+      "params": [
+        {
+          "name": "depot",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "manifest_size",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 59,
+      "params": [
+        {
+          "name": "depot",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "branch",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\"",
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "merge_enrichments",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 91,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "load_ini_names",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 149,
+      "reason": "imports core.ini_parser and reads the bundled ini"
+    },
+    {
+      "name": "resolve_missing_metadata",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 159,
+      "reason": "calls load_ini_names when ini_names is None"
+    },
+    {
+      "name": "manifest_dirs",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 212,
+      "reason": "reads tempfile and get_base_path"
+    },
+    {
+      "name": "manifest_on_disk",
+      "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+      "line": 222,
+      "reason": "checks Path.exists on disk"
+    }
+  ]
+}

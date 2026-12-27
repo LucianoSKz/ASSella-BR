@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/ui/dialogs/depot_selection/executable_probe.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "executable-probe-rs",
+  "exports": [
+    {
+      "name": "executable_filename",
+      "file": "src/ui/dialogs/depot_selection/executable_probe.py",
+      "line": 38,
+      "params": [
+        {
+          "name": "exe_name",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

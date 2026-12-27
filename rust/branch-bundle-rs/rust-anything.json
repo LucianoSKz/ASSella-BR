@@ -1,0 +1,52 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/core/branch_bundle.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "branch-bundle-rs",
+  "exports": [
+    {
+      "name": "_rewrite_lua",
+      "file": "src/core/branch_bundle.py",
+      "line": 45,
+      "params": [
+        {
+          "name": "lua",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "new_gids",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "new_sizes",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "dropped",
+          "ts_type": "set",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

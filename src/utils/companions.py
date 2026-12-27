@@ -697,3 +697,29 @@ def revoke_paired_device(device_id: str) -> bool:
     if len(kept) == len(devices):
         return False
     return update_companion_settings({"paired_devices": kept})
+# >>> rust-anything: companions-rs is on. `rust-anything disable ../../rust/companions-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_companions_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_COMPANIONS") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/companions-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("companions_rs")
+        missing = [name for name in ["_version_tuple"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["_version_tuple"]})
+
+
+_rust_anything_companions_rs()
+del _rust_anything_companions_rs
+# <<< rust-anything: companions-rs

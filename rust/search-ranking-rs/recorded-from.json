@@ -1,0 +1,217 @@
+{
+  "unit": "src/utils/search_ranking.py",
+  "files": 1,
+  "fingerprint": "678794cadbd52b0e",
+  "file_sha256": {
+    "src/utils/search_ranking.py": "b4c569e3dc2cc02a2bd0ce8a9c664514fb8042250737246362b59c680501ecd2"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 3386,
+  "cases_hash": "278fadff6c1c7232",
+  "coverage": {
+    "lines": 179,
+    "reached": 160,
+    "files": [
+      {
+        "file": "src/utils/search_ranking.py",
+        "lines": 179,
+        "reached": 160,
+        "missed": "114-116, 126-127, 142, 148, 153, 155-156, 161, 176-177, 179-181, 183, 185, 223"
+      }
+    ]
+  },
+  "generated": 3386,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 91,
+    "reached": 60,
+    "unreached": [
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 112,
+        "column": 12,
+        "condition": "value is None",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 125,
+        "column": 20,
+        "condition": "game.get(\"manifest_size\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 126,
+        "column": 5,
+        "condition": "except (TypeError, ValueError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 141,
+        "column": 12,
+        "condition": "bool(game.get(flag_key))",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 147,
+        "column": 12,
+        "condition": "isinstance(value, str)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 152,
+        "column": 12,
+        "condition": "isinstance(value, str)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 154,
+        "column": 14,
+        "condition": "isinstance(value, (list, tuple, set))",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 160,
+        "column": 8,
+        "condition": "meta_text",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 173,
+        "column": 8,
+        "condition": "size <= 0",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 222,
+        "column": 8,
+        "condition": "size > 0",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 262,
+        "column": 13,
+        "condition": "g.get(\"manifest_available\", True) is not False",
+        "never": "false"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 115,
+        "column": 12,
+        "condition": "app_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 147,
+        "column": 39,
+        "condition": "value",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 156,
+        "column": 56,
+        "condition": "item is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 160,
+        "column": 22,
+        "condition": "any(token in meta_text for token in _BLACKLIST_META_TOKENS)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 160,
+        "column": 26,
+        "condition": "token in meta_text",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 176,
+        "column": 8,
+        "condition": "size <= 5000",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 176,
+        "column": 25,
+        "condition": "_LANGUAGE_VARIANT_RE.search(name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 179,
+        "column": 25,
+        "condition": "any( token in name for token in (\"[hidden]\", \"[hidden]\", \"[h...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 179,
+        "column": 8,
+        "condition": "size <= 2000",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 180,
+        "column": 9,
+        "condition": "token in name",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 6000,
+    "kept": 16
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/search-ranking-rs"
+    ],
+    "cwd": "../.."
+  }
+}

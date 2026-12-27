@@ -1,0 +1,42 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/cef_store_injector.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "cef-store-injector-rs",
+  "exports": [
+    {
+      "name": "_extract_appid",
+      "file": "src/utils/cef_store_injector.py",
+      "line": 28,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_build_inject_script",
+      "file": "src/utils/cef_store_injector.py",
+      "line": 33,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

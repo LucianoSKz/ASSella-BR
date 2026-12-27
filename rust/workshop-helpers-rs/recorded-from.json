@@ -1,0 +1,1001 @@
+{
+  "unit": "src/utils/workshop_helpers.py",
+  "files": 1,
+  "fingerprint": "09efdd10d2b60042",
+  "file_sha256": {
+    "src/utils/workshop_helpers.py": "35c2ed4a49c36c188d17cb430b9f96139f5b38d7af40794d520a6c3e37b7c412"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 805,
+  "cases_hash": "4c540c6dc10370c7",
+  "coverage": {
+    "lines": 353,
+    "reached": 46,
+    "files": [
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "lines": 353,
+        "reached": 46,
+        "missed": "37-38, 40, 43-50, 52-54, 57-60, 62-75, 77-80, 83, 88-89, 91-94, 97-103, 105-112, 115-117, 119-120, 122, 134-135, 137, 140-145, 148-158, 161-166, 168-172, 175-180, 182-184, 187-191, 193-195, 197-201, 203-204, 207-219, 221, 226-251, 262-263, 265-269, 272-278, 280-282, 291-300, 302-304, 312, 334, 337-341, 344-357, 360-370, 372, 388-390, 393-394, 397-416, 419-421, 423-433, 436-445, 448-456, 459-471, 474-486, 488"
+      }
+    ]
+  },
+  "generated": 805,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 260,
+    "reached": 18,
+    "unreached": [
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 47,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 79,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 111,
+        "column": 17,
+        "condition": "except Exception as acf_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 119,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 144,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 157,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 171,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 200,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 218,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 238,
+        "column": 17,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 247,
+        "column": 17,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 249,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 275,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 294,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 299,
+        "column": 13,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 310,
+        "column": 9,
+        "condition": "re.search(r\"[hidden]\", raw)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 311,
+        "column": 8,
+        "condition": "m",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 340,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 356,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 369,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 413,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 455,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 470,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 485,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 37,
+        "column": 12,
+        "condition": "publishedfileids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 52,
+        "column": 44,
+        "condition": "w not in cached_results",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 53,
+        "column": 12,
+        "condition": "missing_wids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 65,
+        "column": 12,
+        "condition": "res.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 70,
+        "column": 20,
+        "condition": "wid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 73,
+        "column": 34,
+        "condition": "raw_title",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 77,
+        "column": 30,
+        "condition": "fresh_results",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 77,
+        "column": 16,
+        "condition": "cache_mgr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 91,
+        "column": 25,
+        "condition": "os.path.exists(mod_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 91,
+        "column": 12,
+        "condition": "mod_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 100,
+        "column": 16,
+        "condition": "os.path.exists(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 107,
+        "column": 24,
+        "condition": "new_content != content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 116,
+        "column": 16,
+        "condition": "os.path.exists(dl_dir)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 134,
+        "column": 12,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 134,
+        "column": 21,
+        "condition": "str(appid) in (\"0\", \"N/A\", \"unknown\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 142,
+        "column": 12,
+        "condition": "is_dlc_only_mode(appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 152,
+        "column": 42,
+        "condition": "os.listdir(ws_dir)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 152,
+        "column": 16,
+        "condition": "os.path.isdir(ws_dir)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 155,
+        "column": 16,
+        "condition": "os.path.exists(acf_file)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 166,
+        "column": 12,
+        "condition": "cached is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 168,
+        "column": 16,
+        "condition": "isinstance(cached, bool)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 170,
+        "column": 20,
+        "condition": "str(cached).lower() in (\"true\", \"1\", \"yes\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 175,
+        "column": 22,
+        "condition": "isinstance(game_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 175,
+        "column": 8,
+        "condition": "game_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 180,
+        "column": 16,
+        "condition": "depots.get(\"workshop_visible\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 177,
+        "column": 12,
+        "condition": "isinstance(depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 178,
+        "column": 13,
+        "condition": "\"workshopdepot\" in depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 179,
+        "column": 16,
+        "condition": "\"workshopdepots\" in depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 182,
+        "column": 16,
+        "condition": "settings",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 190,
+        "column": 25,
+        "condition": "isinstance(app_info.get(\"depots\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 190,
+        "column": 12,
+        "condition": "app_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 195,
+        "column": 20,
+        "condition": "depots.get(\"workshop_visible\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 193,
+        "column": 17,
+        "condition": "\"workshopdepot\" in depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 194,
+        "column": 20,
+        "condition": "\"workshopdepots\" in depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 197,
+        "column": 20,
+        "condition": "settings",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 203,
+        "column": 12,
+        "condition": "allow_network",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 210,
+        "column": 12,
+        "condition": "res.status_code == 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 212,
+        "column": 16,
+        "condition": "data.get(\"success\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 214,
+        "column": 30,
+        "condition": "cat.get(\"id\") == 30",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 215,
+        "column": 20,
+        "condition": "settings",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 226,
+        "column": 12,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 226,
+        "column": 21,
+        "condition": "str(appid) in (\"0\", \"N/A\", \"unknown\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 233,
+        "column": 16,
+        "condition": "os.path.isdir(ws_dir)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 235,
+        "column": 69,
+        "condition": "e.startswith(\".\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 236,
+        "column": 24,
+        "condition": "entries",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 241,
+        "column": 16,
+        "condition": "os.path.isfile(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 241,
+        "column": 45,
+        "condition": "os.path.getsize(acf_path) > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 245,
+        "column": 24,
+        "condition": "'[hidden]' in content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 245,
+        "column": 63,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 266,
+        "column": 20,
+        "condition": "has_content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 267,
+        "column": 20,
+        "condition": "callback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 273,
+        "column": 16,
+        "condition": "callback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 274,
+        "column": 31,
+        "condition": "has_content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 277,
+        "column": 16,
+        "condition": "callback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 296,
+        "column": 12,
+        "condition": "callback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 347,
+        "column": 12,
+        "condition": "ws_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 351,
+        "column": 24,
+        "condition": "len(parts) >= 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 354,
+        "column": 28,
+        "condition": "len(key_val) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 364,
+        "column": 25,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 364,
+        "column": 12,
+        "condition": "cfg_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 367,
+        "column": 20,
+        "condition": "key_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 367,
+        "column": 32,
+        "condition": "len(str(key_val).strip()) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 388,
+        "column": 12,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 388,
+        "column": 21,
+        "condition": "str(appid) in (\"0\", \"N/A\", \"unknown\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 393,
+        "column": 12,
+        "condition": "check_game_has_workshop(appid_str, game_data=game_data, allo...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 399,
+        "column": 22,
+        "condition": "isinstance(game_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 399,
+        "column": 8,
+        "condition": "game_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 401,
+        "column": 12,
+        "condition": "isinstance(depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 403,
+        "column": 16,
+        "condition": "raw_ws",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 403,
+        "column": 27,
+        "condition": "str(raw_ws).strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 405,
+        "column": 12,
+        "condition": "ws_depot_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 409,
+        "column": 29,
+        "condition": "isinstance(app_info.get(\"depots\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 409,
+        "column": 16,
+        "condition": "app_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 411,
+        "column": 20,
+        "condition": "raw_ws",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 411,
+        "column": 31,
+        "condition": "str(raw_ws).strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 415,
+        "column": 8,
+        "condition": "ws_depot_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 419,
+        "column": 8,
+        "condition": "prewarmed_keys is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 420,
+        "column": 12,
+        "condition": "any(cid in prewarmed_keys for cid in cand_ids)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 420,
+        "column": 16,
+        "condition": "cid in prewarmed_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 423,
+        "column": 26,
+        "condition": "isinstance(game_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 423,
+        "column": 12,
+        "condition": "game_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 425,
+        "column": 23,
+        "condition": "isinstance(ak, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 425,
+        "column": 16,
+        "condition": "ak",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 425,
+        "column": 47,
+        "condition": "len(ak.strip()) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 428,
+        "column": 16,
+        "condition": "isinstance(keys_dict, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 431,
+        "column": 30,
+        "condition": "isinstance(k, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 431,
+        "column": 24,
+        "condition": "k",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 431,
+        "column": 53,
+        "condition": "len(k.strip()) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 436,
+        "column": 22,
+        "condition": "isinstance(game_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 436,
+        "column": 8,
+        "condition": "game_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 438,
+        "column": 19,
+        "condition": "isinstance(ak, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 438,
+        "column": 12,
+        "condition": "ak",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 438,
+        "column": 43,
+        "condition": "len(ak.strip()) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 441,
+        "column": 12,
+        "condition": "isinstance(keys_dict, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 444,
+        "column": 26,
+        "condition": "isinstance(k, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 444,
+        "column": 20,
+        "condition": "k",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 444,
+        "column": 49,
+        "condition": "len(k.strip()) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 453,
+        "column": 22,
+        "condition": "isinstance(k, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 453,
+        "column": 16,
+        "condition": "k",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 453,
+        "column": 45,
+        "condition": "len(k.strip()) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 462,
+        "column": 12,
+        "condition": "ws_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 466,
+        "column": 24,
+        "condition": "len(parts) >= 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 466,
+        "column": 44,
+        "condition": "parts[0].strip() in cand_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 468,
+        "column": 28,
+        "condition": "len(key_val) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 478,
+        "column": 25,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 478,
+        "column": 12,
+        "condition": "cfg_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 481,
+        "column": 20,
+        "condition": "cid in live_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 483,
+        "column": 24,
+        "condition": "key_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/workshop_helpers.py",
+        "line": 483,
+        "column": 36,
+        "condition": "len(key_val.strip()) == 64",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/workshop-helpers-rs"
+    ],
+    "cwd": "../.."
+  }
+}

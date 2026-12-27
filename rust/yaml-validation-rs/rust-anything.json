@@ -1,0 +1,76 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/yaml/validation.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "yaml-validation-rs",
+  "exports": [
+    {
+      "name": "_sanitize_comment",
+      "file": "src/utils/yaml/validation.py",
+      "line": 95,
+      "params": [
+        {
+          "name": "comment",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_sanitize_id",
+      "file": "src/utils/yaml/validation.py",
+      "line": 102,
+      "params": [
+        {
+          "name": "item_id",
+          "ts_type": "string | int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_is_valid_hex64",
+      "file": "src/utils/yaml/validation.py",
+      "line": 109,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "_validate_yaml_content",
+      "file": "src/utils/yaml/validation.py",
+      "line": 33,
+      "reason": "uses PyYAML yaml.safe_load/compose_all to validate the document"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/kuroko/profiles.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "kuroko-profiles-rs",
+  "exports": [
+    {
+      "name": "validate_wireguard_config",
+      "file": "src/utils/kuroko/profiles.py",
+      "line": 16,
+      "params": [
+        {
+          "name": "config_text_or_path",
+          "ts_type": "string | pypath",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "WireguardProfileManager",
+      "file": "src/utils/kuroko/profiles.py",
+      "line": 46,
+      "reason": "class: reads, copies and deletes WireGuard profile files"
+    }
+  ]
+}

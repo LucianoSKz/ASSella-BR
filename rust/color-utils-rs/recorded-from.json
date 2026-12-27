@@ -1,0 +1,497 @@
+{
+  "unit": "src/utils/color_utils.py",
+  "files": 1,
+  "fingerprint": "84daf83ad5500003",
+  "file_sha256": {
+    "src/utils/color_utils.py": "8544e00353d832dcc21ee23eae019c3a5fa2511ccafa577a9eeeec0194b83cb4"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 512,
+  "cases_hash": "1e931e1fcc0159bd",
+  "coverage": {
+    "lines": 324,
+    "reached": 68,
+    "files": [
+      {
+        "file": "src/utils/color_utils.py",
+        "lines": 324,
+        "reached": 68,
+        "missed": "21-22, 27-41, 46-49, 54, 56-60, 62-67, 72-81, 84-86, 88-89, 91-96, 100-103, 114-115, 117-120, 122, 124-127, 129-130, 132-133, 137-138, 140-144, 148-149, 152, 155-162, 165, 167-173, 175, 177, 179-186, 188-189, 191, 247-253, 262-265, 275-279, 289, 308-321, 330-332, 335-336, 338-342, 351-353, 356-357, 359-362, 364-368, 370-376, 386-393, 410-413, 418-421, 423-433, 435-438, 441-442, 444, 446-456, 466-468, 470-485, 490-491, 493-501, 503-509"
+      }
+    ]
+  },
+  "generated": 512,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 119,
+    "reached": 8,
+    "unreached": [
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 40,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 95,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 188,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 251,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 277,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 340,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 370,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 391,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 437,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 453,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 483,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 27,
+        "column": 8,
+        "condition": "_DISK_CACHE_LOADED",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 32,
+        "column": 12,
+        "condition": "cache_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 34,
+        "column": 16,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 36,
+        "column": 24,
+        "condition": "isinstance(hex_str, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 36,
+        "column": 53,
+        "condition": "hex_str.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 38,
+        "column": 28,
+        "condition": "col.isValid()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 38,
+        "column": 46,
+        "condition": "aid not in _THUMBNAIL_COLOR_CACHE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 46,
+        "column": 12,
+        "condition": "app_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 56,
+        "column": 12,
+        "condition": "_HOOK_REGISTERED",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 58,
+        "column": 12,
+        "condition": "app",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 62,
+        "column": 8,
+        "condition": "_SAVE_TIMER is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 72,
+        "column": 12,
+        "condition": "_DIRTY",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 81,
+        "column": 42,
+        "condition": "v.isValid()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 81,
+        "column": 16,
+        "condition": "isinstance(v, QColor)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 84,
+        "column": 12,
+        "condition": "len(data) > 1500",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 101,
+        "column": 8,
+        "condition": "col.isValid()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 114,
+        "column": 22,
+        "condition": "pixmap.isNull()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 114,
+        "column": 12,
+        "condition": "pixmap",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 117,
+        "column": 8,
+        "condition": "app_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 119,
+        "column": 12,
+        "condition": "str(app_id) in _THUMBNAIL_COLOR_CACHE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 129,
+        "column": 12,
+        "condition": "img.isNull()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 148,
+        "column": 20,
+        "condition": "v < 38",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 148,
+        "column": 31,
+        "condition": "v > 240",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 148,
+        "column": 43,
+        "condition": "s < 30",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 148,
+        "column": 54,
+        "condition": "s < 35",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 168,
+        "column": 12,
+        "condition": "best_bucket[0] > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 168,
+        "column": 35,
+        "condition": "best_bucket[4] > 1.0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 173,
+        "column": 14,
+        "condition": "all_candidates",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 177,
+        "column": 29,
+        "condition": "result_color.isValid()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 177,
+        "column": 12,
+        "condition": "result_color",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 180,
+        "column": 53,
+        "condition": "s > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 183,
+        "column": 16,
+        "condition": "app_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 250,
+        "column": 31,
+        "condition": "ratio_light >= ratio_dark",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 262,
+        "column": 12,
+        "condition": "isinstance(surface_hex, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 265,
+        "column": 28,
+        "condition": "color.isValid()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 276,
+        "column": 16,
+        "condition": "get_relative_luminance(_surface_hex(color_hex)) > 0.5",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 289,
+        "column": 25,
+        "condition": "is_light_color(surface_hex)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 335,
+        "column": 45,
+        "condition": "s > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 356,
+        "column": 41,
+        "condition": "s > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 421,
+        "column": 16,
+        "condition": "c_stripped.lower().startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 428,
+        "column": 18,
+        "condition": "c_stripped.lower().startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 436,
+        "column": 42,
+        "condition": "qc.isValid()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 470,
+        "column": 29,
+        "condition": "height is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 471,
+        "column": 35,
+        "condition": "dpr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 475,
+        "column": 16,
+        "condition": "renderer.isValid()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 495,
+        "column": 8,
+        "condition": "svg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 498,
+        "column": 20,
+        "condition": "px.isNull()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 500,
+        "column": 16,
+        "condition": "icon.isNull()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 505,
+        "column": 12,
+        "condition": "fallback.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/color_utils.py",
+        "line": 507,
+        "column": 20,
+        "condition": "icon.isNull()",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1234,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/color-utils-rs"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "unit": "src/ui/text_menus.py",
+  "files": 1,
+  "fingerprint": "9255b6967b7cc07b",
+  "file_sha256": {
+    "src/ui/text_menus.py": "e2f5d0d8dd6ef0b048246cdfe1b0058e2346996994caf0b4719399bb68fdd92e"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 2370,
+  "cases_hash": "348433075e5f5afd",
+  "coverage": {
+    "lines": 446,
+    "reached": 158,
+    "files": [
+      {
+        "file": "src/ui/text_menus.py",
+        "lines": 446,
+        "reached": 158,
+        "missed": "184-185, 187-188, 191-195, 197, 199-206, 208-211, 214-217, 219, 221-225, 227-233, 235-242, 244-248, 250-251, 255-259, 261-266, 268-270, 272-274, 276-281, 283-286, 302-303, 305-306, 308-311, 314-318, 320-322, 324-326, 328-331, 335-337, 339-344, 346-348, 350-352, 354-360, 378-379, 381-382, 384-385, 388-390, 393-397, 399, 401-405, 407-411, 413-418, 420-423, 426-428, 430-435, 437-439, 441-451, 453-460, 462, 478-479, 481-483, 485-486, 488-492, 494-495, 497-498, 500-502, 504-506, 508-513, 515-517, 519-528, 545, 547-548, 550-551, 553-556, 558-559, 561-565, 567-569, 571-576, 578, 589-591, 594, 601-603, 616-620, 623, 630-631, 634, 641-643, 646, 653-654, 657, 664-665, 668, 673-674"
+      }
+    ]
+  },
+  "generated": 2370,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 185,
+    "reached": 72,
+    "unreached": [
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 132,
+        "column": 68,
+        "condition": "t.strip()",
+        "never": "false"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 204,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 268,
+        "column": 9,
+        "condition": "except (EOFError, KeyboardInterrupt)",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 285,
+        "column": 9,
+        "condition": "except ValueError as err",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 346,
+        "column": 9,
+        "condition": "except (EOFError, KeyboardInterrupt)",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 359,
+        "column": 9,
+        "condition": "except ValueError as err",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 437,
+        "column": 9,
+        "condition": "except (EOFError, KeyboardInterrupt)",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 448,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 457,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 515,
+        "column": 9,
+        "condition": "except (EOFError, KeyboardInterrupt)",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 567,
+        "column": 5,
+        "condition": "except (EOFError, KeyboardInterrupt)",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 184,
+        "column": 12,
+        "condition": "depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 187,
+        "column": 8,
+        "condition": "console is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 191,
+        "column": 8,
+        "condition": "len(depots) == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 199,
+        "column": 8,
+        "condition": "recommended is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 202,
+        "column": 31,
+        "condition": "sys.platform == \"linux\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 208,
+        "column": 48,
+        "condition": "recommended",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 211,
+        "column": 12,
+        "condition": "str(did) in rec_set",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 215,
+        "column": 8,
+        "condition": "rec_indices",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 216,
+        "column": 12,
+        "condition": "len(rec_indices) == len(sorted_depots)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 236,
+        "column": 20,
+        "condition": "depot_data.get(\"desc\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 238,
+        "column": 24,
+        "condition": "depot_data.get(\"language\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 240,
+        "column": 18,
+        "condition": "str(depot_id) in rec_set",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 241,
+        "column": 54,
+        "condition": "is_rec",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 246,
+        "column": 8,
+        "condition": "rec_indices",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 246,
+        "column": 24,
+        "condition": "default_prompt != \"all\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 255,
+        "column": 12,
+        "condition": "sys.stdin.isatty()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 257,
+        "column": 12,
+        "condition": "rec_indices",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 274,
+        "column": 83,
+        "condition": "rec_indices",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 276,
+        "column": 16,
+        "condition": "indices is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 280,
+        "column": 20,
+        "condition": "selected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 302,
+        "column": 12,
+        "condition": "dlcs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 305,
+        "column": 8,
+        "condition": "console is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 310,
+        "column": 12,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 335,
+        "column": 12,
+        "condition": "sys.stdin.isatty()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 354,
+        "column": 16,
+        "condition": "indices is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 378,
+        "column": 12,
+        "condition": "branches",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 381,
+        "column": 8,
+        "condition": "len(branches) == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 384,
+        "column": 8,
+        "condition": "console is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 390,
+        "column": 29,
+        "condition": "k.lower() == \"public\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 395,
+        "column": 21,
+        "condition": "settings.value(f\"[hidden]\", \"public\", type=str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 396,
+        "column": 8,
+        "condition": "saved_branch not in sorted_branches",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 415,
+        "column": 49,
+        "condition": "isinstance(bdata, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 416,
+        "column": 53,
+        "condition": "isinstance(bdata, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 417,
+        "column": 66,
+        "condition": "bname == saved_branch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 426,
+        "column": 12,
+        "condition": "sys.stdin.isatty()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 442,
+        "column": 12,
+        "condition": "val.lower() in (\"q\", \"quit\", \"cancel\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 444,
+        "column": 12,
+        "condition": "val.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 444,
+        "column": 30,
+        "condition": "1 <= int(val) <= len(sorted_branches)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 454,
+        "column": 16,
+        "condition": "b.lower() == val.lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 478,
+        "column": 12,
+        "condition": "library_paths",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 481,
+        "column": 8,
+        "condition": "len(library_paths) == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 485,
+        "column": 8,
+        "condition": "console is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 504,
+        "column": 12,
+        "condition": "sys.stdin.isatty()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 520,
+        "column": 12,
+        "condition": "val in (\"q\", \"quit\", \"exit\", \"cancel\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 523,
+        "column": 12,
+        "condition": "val.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 525,
+        "column": 16,
+        "condition": "1 <= idx <= len(library_paths)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 545,
+        "column": 24,
+        "condition": "default_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 547,
+        "column": 12,
+        "condition": "sys.stdin.isatty()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 550,
+        "column": 8,
+        "condition": "console is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 572,
+        "column": 8,
+        "condition": "val.lower() in (\"q\", \"quit\", \"exit\", \"cancel\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/text_menus.py",
+        "line": 575,
+        "column": 12,
+        "condition": "val",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 639,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/text-menus-rs",
+      "--inputs",
+      "/tmp/opencode/tm-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

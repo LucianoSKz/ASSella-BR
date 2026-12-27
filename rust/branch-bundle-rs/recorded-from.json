@@ -1,0 +1,289 @@
+{
+  "unit": "src/core/branch_bundle.py",
+  "files": 1,
+  "fingerprint": "974dce9ef5ee3d1c",
+  "file_sha256": {
+    "src/core/branch_bundle.py": "bb022f9a5069bed99242802426ccc59dd83329981c0921015f066248925e9396"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 321,
+  "cases_hash": "1de6241585497028",
+  "coverage": {
+    "lines": 131,
+    "reached": 33,
+    "files": [
+      {
+        "file": "src/core/branch_bundle.py",
+        "lines": 131,
+        "reached": 33,
+        "missed": "77-79, 81-84, 86-87, 90-98, 100-101, 103-105, 108-113, 115-116, 118, 121-130, 133-136, 140-146, 148-150, 152-163, 165-166, 169-174, 178-179, 182-191, 193-197, 199-201, 203-204"
+      }
+    ]
+  },
+  "generated": 321,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 69,
+    "reached": 10,
+    "unreached": [
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 100,
+        "column": 5,
+        "condition": "except (OSError, zipfile.BadZipFile) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 123,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 196,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 82,
+        "column": 14,
+        "condition": "branch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 86,
+        "column": 8,
+        "condition": "branch == \"public\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 92,
+        "column": 54,
+        "condition": "n.endswith(\".lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 93,
+        "column": 20,
+        "condition": "lua_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 98,
+        "column": 57,
+        "condition": "n.endswith(\".manifest\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 111,
+        "column": 12,
+        "condition": "len(parts) == 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 115,
+        "column": 12,
+        "condition": "lua_gids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 126,
+        "column": 18,
+        "condition": "(api_data or {}).get(\"depots\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 126,
+        "column": 19,
+        "condition": "api_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 127,
+        "column": 16,
+        "condition": "(api_data or {}).get(\"branches\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 127,
+        "column": 17,
+        "condition": "api_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 128,
+        "column": 12,
+        "condition": "api_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 133,
+        "column": 39,
+        "condition": "branches",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 133,
+        "column": 8,
+        "condition": "isinstance(branches, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 133,
+        "column": 52,
+        "condition": "branch not in branches",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 146,
+        "column": 47,
+        "condition": "isinstance(dinfo.get(\"manifests\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 146,
+        "column": 16,
+        "condition": "isinstance(dinfo, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 152,
+        "column": 16,
+        "condition": "gid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 155,
+        "column": 12,
+        "condition": "gid == str(public_gid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 159,
+        "column": 12,
+        "condition": "isinstance(entry, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 160,
+        "column": 20,
+        "condition": "entry.get(\"size\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 161,
+        "column": 16,
+        "condition": "size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 166,
+        "column": 244,
+        "condition": "dropped",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 173,
+        "column": 24,
+        "condition": "err",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 173,
+        "column": 12,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 187,
+        "column": 16,
+        "condition": "depot_id in dropped",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 187,
+        "column": 39,
+        "condition": "depot_id in new_gids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/branch_bundle.py",
+        "line": 199,
+        "column": 8,
+        "condition": "failed",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 957,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/branch-bundle-rs",
+      "--inputs",
+      "/tmp/opencode/branch-bundle-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/edition_helpers.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "edition-helpers-rs",
+  "exports": [
+    {
+      "name": "clean_package_name",
+      "file": "src/utils/edition_helpers.py",
+      "line": 25,
+      "params": [
+        {
+          "name": "raw_text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "make_short_edition_name",
+      "file": "src/utils/edition_helpers.py",
+      "line": 44,
+      "params": [
+        {
+          "name": "full_name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "fallback",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"Edition\"",
+          "positional_only": false
+        },
+        {
+          "name": "max_len",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "30",
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "match_selection_to_edition",
+      "file": "src/utils/edition_helpers.py",
+      "line": 655,
+      "params": [
+        {
+          "name": "selected_depots",
+          "ts_type": "Set",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "multi_platform_editions",
+          "ts_type": "Record<string, Record<string, unknown>[]>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Record<string, unknown> | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "get_available_platforms",
+      "file": "src/utils/edition_helpers.py",
+      "line": 87,
+      "reason": "uses edition_catalog network and settings"
+    },
+    {
+      "name": "get_default_platform",
+      "file": "src/utils/edition_helpers.py",
+      "line": 163,
+      "reason": "calls get_available_platforms"
+    },
+    {
+      "name": "fetch_store_packages",
+      "file": "src/utils/edition_helpers.py",
+      "line": 179,
+      "reason": "network, disk cache and module globals"
+    },
+    {
+      "name": "fetch_package_contents_batch",
+      "file": "src/utils/edition_helpers.py",
+      "line": 201,
+      "reason": "uses steam worker and module globals"
+    },
+    {
+      "name": "resolve_edition_depots",
+      "file": "src/utils/edition_helpers.py",
+      "line": 304,
+      "reason": "uses Qt helpers and dlc_helpers"
+    },
+    {
+      "name": "resolve_multi_platform_editions",
+      "file": "src/utils/edition_helpers.py",
+      "line": 618,
+      "reason": "calls get_available_platforms and resolve_edition_depots"
+    }
+  ]
+}

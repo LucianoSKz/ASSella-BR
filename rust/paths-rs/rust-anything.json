@@ -1,0 +1,69 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/paths.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "paths-rs",
+  "exports": [
+    {
+      "name": "is_blacklisted_system_path",
+      "file": "src/utils/paths.py",
+      "line": 122,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_valid_download_directory",
+      "file": "src/utils/paths.py",
+      "line": 179,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "Paths",
+      "file": "src/utils/paths.py",
+      "line": 9,
+      "reason": "class: `@classmethod` method `absolute`, `@classmethod` method `base`, `@classmethod` method `depot_downloader_dll`, `@classmethod` method `deps`, `@classmethod` method `icon`, `@classmethod` method `resource`, `@classmethod` method `workshop_keys`, public class attribute `BASE_DIR`, public class attribute `DEPS`, public class attribute `RES`"
+    },
+    {
+      "name": "get_jumpscare_gif",
+      "file": "src/utils/paths.py",
+      "line": 109,
+      "reason": "reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "normalize_to_library_root",
+      "file": "src/utils/paths.py",
+      "line": 157,
+      "reason": "reads the environment (`os.path.expanduser`): the recording would hold this machine's value"
+    }
+  ]
+}

@@ -181,3 +181,29 @@ def remove_app_token(config_path: Path, app_id: str) -> bool:
         f"Removed AppID '{app_id}' from AppTokens in {config_path}",
         f"Failed to remove AppToken for '{app_id}': {{e}}",
     )
+# >>> rust-anything: yaml-tokens-rs is on. `rust-anything disable ../../../rust/yaml-tokens-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_yaml_tokens_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_YAML_TOKENS") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../rust/yaml-tokens-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("yaml_tokens_rs")
+        missing = [name for name in ["_get_app_tokens_section", "_fix_app_tokens_indentation"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["_get_app_tokens_section", "_fix_app_tokens_indentation"]})
+
+
+_rust_anything_yaml_tokens_rs()
+del _rust_anything_yaml_tokens_rs
+# <<< rust-anything: yaml-tokens-rs

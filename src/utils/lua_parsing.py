@@ -368,3 +368,29 @@ def has_live_token(content: str, appid: Optional[object] = None) -> bool:
                 is not None
             )
     return find_live(content, r"addtoken\s*\(\s*[0-9]+", re.IGNORECASE) is not None
+# >>> rust-anything: lua-parsing-rs is on. `rust-anything disable ../../rust/lua-parsing-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_lua_parsing_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_LUA_PARSING") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/lua-parsing-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("lua_parsing_rs")
+        missing = [name for name in ["comment_spans", "is_placeholder_key", "is_real_key", "smart_merge_lua", "coerce_depot_id", "coerce_manifest_gid", "extract_token", "extract_all_tokens"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["comment_spans", "is_placeholder_key", "is_real_key", "smart_merge_lua", "coerce_depot_id", "coerce_manifest_gid", "extract_token", "extract_all_tokens"]})
+
+
+_rust_anything_lua_parsing_rs()
+del _rust_anything_lua_parsing_rs
+# <<< rust-anything: lua-parsing-rs

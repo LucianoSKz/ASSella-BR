@@ -225,3 +225,29 @@ def manifest_on_disk(did: str, mid: str, dirs: Optional[Iterable] = None) -> boo
         if (Path(search_dir) / f"{did}_{mid}.manifest").exists():
             return True
     return False
+# >>> rust-anything: depot-metadata-rs is on. `rust-anything disable ../../../../rust/depot-metadata-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_depot_metadata_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_DEPOT_METADATA") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../rust/depot-metadata-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("depot_metadata_rs")
+        missing = [name for name in ["is_placeholder_desc", "needs_name", "needs_size", "manifest_size"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["is_placeholder_desc", "needs_name", "needs_size", "manifest_size"]})
+
+
+_rust_anything_depot_metadata_rs()
+del _rust_anything_depot_metadata_rs
+# <<< rust-anything: depot-metadata-rs

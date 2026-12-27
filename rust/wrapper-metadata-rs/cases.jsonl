@@ -1,0 +1,234 @@
+{"fn": "load_selected_dlcs", "args": [{"$path": "notes.txt"}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": "my docs/ünïcödé 文件.md"}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": "src/main.py"}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": ".hidden"}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{"a": {"b": "c"}}], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": ""}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [[]], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": "."}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..b"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": "a/../b/./c.txt"}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [0], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'", "post": true}
+{"fn": "load_selected_dlcs", "args": [null], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'", "post": true}
+{"fn": "load_selected_dlcs", "args": ["﻿bom"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["日本語のテキスト"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["Hello World"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["./x/**/*.json"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  "], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{"a": "b"}], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": "/tmp/report.tar.gz"}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [":a😀b😀c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ns:key.path"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": "/"}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a.b.c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a.b.ctab\tseparated"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["HELLO"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ab"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [":"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hello"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{"$path": "dir/"}], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["key_name-1"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a.b.cns:key.path"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [""], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [["a", 1]], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true}
+{"fn": "load_selected_dlcs", "args": ["tab\tseparated"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["x"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["abc"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [{}], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'", "post": true}
+{"fn": "load_selected_dlcs", "args": ["é"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["😀ab"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [":Hello World"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["straße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [".leadinga..b"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["line1\nline2"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["Hello Worlda"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [".leadingabc"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["😀:"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a:b:c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ΣΊΣΥΦΟΣa😀b😀c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀cab"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [true], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'bool'", "post": true}
+{"fn": "load_selected_dlcs", "args": ["日本語のテキストstraße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["İstanbul"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["{name} has {count} itemsa.b.c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ünïcödé"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a.b.cemoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [":hello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.ts﻿bom"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["{name} has {count} itemsHello World"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ns:key.pathhello"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [".leading./x/**/*.json"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ünïcödé  padded  "], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["key_name-1:"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [".leading"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.ts😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["{name} has {count} itemshello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["trailing."], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hellosrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["Hello Worldtrailing."], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.ts:"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [":emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ékey_name-1"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ünïcödéa😀b😀c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["./x/**/*.jsonab"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["trailing.İstanbul"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a.b.cHELLO"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["{name} has {count} items.leading"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ΣΊΣΥΦΟΣtab\tseparated"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ns:key.pathHELLO"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..b﻿bom"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["{name} has {count} items"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["﻿bomHello World"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["abemoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀ca😀b😀c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["trailing.hello"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["abc{name} has {count} items"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀ca..b"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["﻿bomabc"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.tsΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["İstanbula.b.c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.tsemoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [".leadinghello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["abcΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ünïcödé😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ΣΊΣΥΦΟΣa"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  emoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["﻿bomsrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["İstanbula..b"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  :"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [".leadinga:b:c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["tab\tseparated😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["trailing.😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  ab"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["日本語のテキストa"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["trailing.日本語のテキスト"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..bhello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["straßeemoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["éstraße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ahello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.tsstraße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["tab\tseparated  padded  "], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.tshello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  .leading"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["trailing.a😀b😀c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["{name} has {count} itemssrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["{name} has {count} itemsa"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["straßehello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀chello"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["line1\nline2key_name-1"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["key_name-1straße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["abkey_name-1"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["./x/**/*.json日本語のテキスト"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hello world.leading"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hello world  padded  "], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["abca😀b😀c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["atab\tseparated"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [".leadingns:key.path"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["{name} has {count} itemsünïcödé"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..bemoji 👍🏽 mix"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["tab\tseparateda"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["﻿bomİstanbul"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..ba"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ns:key.pathstraße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["./x/**/*.jsonİstanbul"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["éline1\nline2"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hello😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀c😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["😀  padded  "], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["straße./x/**/*.json"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀cé"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀ckey_name-1"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a:b:cHello World"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["HELLOHello World"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["abHello World"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a:b:c:"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["src/a/b.tssrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["日本語のテキスト.leading"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["日本語のテキストa..b"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["Hello World{name} has {count} items"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["﻿bomΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hello world😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a.b.cé"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["tab\tseparateda.b.c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["emoji 👍🏽 mix😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": [":HELLO"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..bns:key.path"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  ΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["emoji 👍🏽 mixhello"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["trailing.line1\nline2"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ünïcödéab"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  straße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["İstanbulHELLO"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a.b.cabc"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["Hello World./x/**/*.json"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["emoji 👍🏽 mixtrailing."], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["Hello Worldstraße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ΣΊΣΥΦΟΣsrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["İstanbulünïcödé"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..bé"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a😀b😀chello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["key_name-1HELLO"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ns:key.path😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hello worldsrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["key_name-1src/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["aabc"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a:b:c./x/**/*.json"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..btrailing."], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  trailing."], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["line1\nline2ΣΊΣΥΦΟΣ"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["  padded  hello world"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a..b  padded  "], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["straßekey_name-1"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["./x/**/*.jsonabc"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a:b:ca:b:c"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["ns:key.pathsrc/a/b.ts"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["éa..b"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["hellotrailing."], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["abckey_name-1"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["astraße"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["a:b:c😀"], "ok": [], "post": true}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/missing"], "ok": [], "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/no_metadata"], "ok": [], "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": [{"$path": "/tmp/opencode/wrapper_metadata_fixtures/missing"}], "ok": [], "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/ok_basic"], "ok": ["100", "200"], "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/ok_dupes"], "ok": ["100", "200"], "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/ok_empty"], "ok": [], "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/ok_missing_key"], "ok": [], "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/ok_types"], "ok": ["100", "200.5", "True", "False", "None", "[1, 2]", "{'a': 1}"], "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/ok_unicode"], "ok": ["100", "200", "1 2"], "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/ok_extra_keys"], "ok": ["5"], "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/ok_nested_str"], "ok": ["a'b", "a\"b", "a'b\"c", "x\u0001y"], "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/not_dict_list"], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/not_dict_str"], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/not_dict_int"], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/not_dict_none"], "error": "AttributeError: 'NoneType' object has no attribute 'get'", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/sel_not_list_str"], "ok": [], "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/sel_not_list_dict"], "ok": [], "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/sel_not_list_int"], "ok": [], "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/bad_json"], "ok": [], "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/empty_file"], "ok": [], "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/raw_ok_json"], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/bad_utf8"], "ok": [], "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/bad_utf8"], "ok": [], "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/is_dir"], "ok": [], "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["/tmp/opencode/wrapper_metadata_fixtures/a_file"], "ok": [], "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": [null], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'", "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": [123], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'int'", "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": [["x"]], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": [{"$bytes": [47, 116, 109, 112, 47, 120]}], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'bytes'", "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": [1.5], "error": "TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'float'", "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": [{"$path": "/tmp/opencode/wrapper_metadata_fixtures/missing"}], "ok": [], "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/wrapper-metadata-inputs.jsonl"}}
+{"fn": "load_selected_dlcs", "args": ["aa"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "load_selected_dlcs", "args": ["aaa"], "ok": [], "post": true,"from":{"source":"boundary"}}
+{"fn": "load_selected_dlcs", "args": ["éé"], "ok": [], "post": true,"from":{"source":"boundary"}}

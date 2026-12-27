@@ -1,0 +1,245 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/deps/steamless.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "steamless-rs",
+  "exports": [
+    {
+      "name": "align_up",
+      "file": "src/deps/steamless.py",
+      "line": 41,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "alignment",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "pattern_find",
+      "file": "src/deps/steamless.py",
+      "line": 45,
+      "params": [
+        {
+          "name": "buf",
+          "ts_type": "pybytes",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "pattern",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "start",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "0",
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "steam_xor",
+      "file": "src/deps/steamless.py",
+      "line": 60,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "pybytes",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "size",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "key",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "0",
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "xtea_decrypt_pass2",
+      "file": "src/deps/steamless.py",
+      "line": 74,
+      "params": [
+        {
+          "name": "keys",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "v1",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "v2",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "rounds",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "32",
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "AesHelper",
+      "file": "src/deps/steamless.py",
+      "line": 99,
+      "reason": "class: public attribute `iv` set by `__init__`, public attribute `iv` set by `rebuild_iv`, public attribute `key` set by `__init__`"
+    },
+    {
+      "name": "Section",
+      "file": "src/deps/steamless.py",
+      "line": 110,
+      "reason": "class: `@property` method `section_name`, decorated with `@dataclass`, public class attribute `characteristics`, public class attribute `name`, public class attribute `number_of_linenumbers`, public class attribute `number_of_relocations`, public class attribute `pointer_to_linenumbers`, public class attribute `pointer_to_raw_data`, public class attribute `pointer_to_relocations`, public class attribute `raw`, public class attribute `size_of_raw_data`, public class attribute `virtual_address`, public class attribute `virtual_size`"
+    },
+    {
+      "name": "PEFile",
+      "file": "src/deps/steamless.py",
+      "line": 127,
+      "reason": "class: `@address_of_entry_point.setter` method `address_of_entry_point`, `@checksum.setter` method `checksum`, `@image_base.setter` method `image_base`, `@property` method `address_of_entry_point`, `@property` method `checksum`, `@property` method `file_alignment`, `@property` method `image_base`, `@property` method `number_of_rva_and_sizes`, `@property` method `section_alignment`, `@property` method `size_of_image`, `@property` method `tls_callbacks`, `@size_of_image.setter` method `size_of_image`, public attribute `checksum` set by `write`, public attribute `dos_header` set by `__init__`, public attribute `dos_stub_data` set by `__init__`, public attribute `e_lfanew` set by `__init__`, public attribute `file_data` set by `__init__`, public attribute `file_header` set by `__init__`, public attribute `is_64` set by `__init__`, public attribute `machine` set by `__init__`, public attribute `num_sections` set by `__init__`, public attribute `opt_size` set by `__init__`, public attribute `optional_header` set by `__init__`, public attribute `path` set by `__init__`, public attribute `sections` set by `__init__`, public attribute `size_of_image` set by `rebuild_sections`, public attribute `size_of_optional_header` set by `__init__`"
+    },
+    {
+      "name": "Options",
+      "file": "src/deps/steamless.py",
+      "line": 354,
+      "reason": "class: decorated with `@dataclass`, public class attribute `dont_realign_sections`, public class attribute `dump_drmp`, public class attribute `dump_payload`, public class attribute `keep_bind_section`, public class attribute `recalculate_checksum`, public class attribute `strip_dsstext`, public class attribute `use_experimental`, public class attribute `zero_dos_stub`"
+    },
+    {
+      "name": "Variant10x86",
+      "file": "src/deps/steamless.py",
+      "line": 363,
+      "reason": "class: `@staticmethod` method `detect`, public class attribute `name`"
+    },
+    {
+      "name": "Variant20x86",
+      "file": "src/deps/steamless.py",
+      "line": 414,
+      "reason": "class: `@staticmethod` method `detect`, public class attribute `name`"
+    },
+    {
+      "name": "Variant21x86",
+      "file": "src/deps/steamless.py",
+      "line": 486,
+      "reason": "class: `@staticmethod` method `detect`, public class attribute `name`"
+    },
+    {
+      "name": "Variant30x86",
+      "file": "src/deps/steamless.py",
+      "line": 632,
+      "reason": "class: `@classmethod` method `detect`, public class attribute `BIND_PATTERN`, public class attribute `HEADER_SIZES`, public class attribute `HEADER_SIZE_PATTERNS`, public class attribute `SIGNATURE`, public class attribute `name`"
+    },
+    {
+      "name": "Variant30x64",
+      "file": "src/deps/steamless.py",
+      "line": 753,
+      "reason": "class: `@classmethod` method `detect`, public class attribute `BIND_PATTERN`, public class attribute `HEADER_SIZES`, public class attribute `HEADER_SIZE_PATTERNS`, public class attribute `SIGNATURE`, public class attribute `name`"
+    },
+    {
+      "name": "Variant31x86",
+      "file": "src/deps/steamless.py",
+      "line": 913,
+      "reason": "class: inherits from Variant30x86, public class attribute `BIND_PATTERN`, public class attribute `HEADER_SIZES`, public class attribute `HEADER_SIZE_PATTERNS`, public class attribute `SIGNATURE`, public class attribute `name`"
+    },
+    {
+      "name": "Variant31x64",
+      "file": "src/deps/steamless.py",
+      "line": 967,
+      "reason": "class: inherits from Variant30x64, public class attribute `BIND_PATTERN`, public class attribute `HEADER_SIZES`, public class attribute `HEADER_SIZE_PATTERNS`, public class attribute `SIGNATURE`, public class attribute `name`"
+    },
+    {
+      "name": "DSSProtector",
+      "file": "src/deps/steamless.py",
+      "line": 1024,
+      "reason": "class: `@classmethod` method `detect`, `@classmethod` method `report`, `@classmethod` method `try_unwrap`, public class attribute `EP_XOR_PATTERN`, public class attribute `name`"
+    },
+    {
+      "name": "xtea_decrypt_pass1",
+      "file": "src/deps/steamless.py",
+      "line": 85,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "unpack",
+      "file": "src/deps/steamless.py",
+      "line": 1184,
+      "reason": "depends on Python-only PEFile/DSSProtector/VARIANTS"
+    },
+    {
+      "name": "main",
+      "file": "src/deps/steamless.py",
+      "line": 1249,
+      "reason": "a command-line entry point: it stays in Python, and `app front-door` takes the command line over when the whole app moves"
+    },
+    {
+      "name": "VARIANTS",
+      "file": "src/deps/steamless.py",
+      "line": 1183,
+      "reason": "a collection that can hold functions"
+    }
+  ],
+  "end_state": "bindings"
+}

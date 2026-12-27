@@ -1,0 +1,588 @@
+{
+  "unit": "src/utils/yaml/sls_settings.py",
+  "files": 1,
+  "fingerprint": "57d925b9f62d006b",
+  "file_sha256": {
+    "src/utils/yaml/sls_settings.py": "e002e6aff81e1cd00e2f6048b70171860db35980cbfd54dc0e999afc6449198b"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 282,
+  "cases_hash": "ddcfbfa28f25bcc6",
+  "coverage": {
+    "lines": 244,
+    "reached": 73,
+    "files": [
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "lines": 244,
+        "reached": 73,
+        "missed": "102-107, 111, 115, 117-118, 122-126, 131-139, 148-160, 167, 169, 171, 174, 181-188, 194-195, 198, 205-208, 210-219, 224-229, 235-236, 238, 240-243, 248-249, 251, 254-257, 260-265, 270-272, 274-281, 286-287, 289, 291-296, 298-301, 303, 305-308, 310-312, 321-325, 327-333, 335-337, 339-349, 351-355, 357-361, 365-375"
+      }
+    ]
+  },
+  "generated": 282,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 144,
+    "reached": 7,
+    "unreached": [
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 105,
+        "column": 5,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 136,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 166,
+        "column": 8,
+        "condition": "setting.kind == \"bool\"",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 168,
+        "column": 8,
+        "condition": "setting.kind == \"int\"",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 170,
+        "column": 8,
+        "condition": "setting.kind == \"hex\"",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 173,
+        "column": 8,
+        "condition": "\"\\n\" in text",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 173,
+        "column": 24,
+        "condition": "\"\\r\" in text",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 324,
+        "column": 5,
+        "condition": "except (TypeError, ValueError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 332,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 344,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 373,
+        "column": 9,
+        "condition": "except (TypeError, ValueError)",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 118,
+        "column": 20,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 122,
+        "column": 8,
+        "condition": "\".\" in key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 125,
+        "column": 36,
+        "condition": "isinstance(block, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 132,
+        "column": 8,
+        "condition": "content is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 148,
+        "column": 15,
+        "condition": "_read(path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 153,
+        "column": 12,
+        "condition": "s.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 156,
+        "column": 13,
+        "condition": "re.match(r\"[hidden]\", line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 157,
+        "column": 18,
+        "condition": "comment",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 157,
+        "column": 12,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 158,
+        "column": 72,
+        "condition": "c",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 167,
+        "column": 25,
+        "condition": "bool(value)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 181,
+        "column": 8,
+        "condition": "setting.kind == \"bool\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 183,
+        "column": 8,
+        "condition": "setting.kind in (\"int\", \"hex\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 185,
+        "column": 16,
+        "condition": "setting.minimum <= v <= setting.maximum",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 188,
+        "column": 18,
+        "condition": "value is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 205,
+        "column": 9,
+        "condition": "re.search( r\"[hidden]\" + re.escape(parent) + r\"[hidden]\", co...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 210,
+        "column": 12,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 213,
+        "column": 8,
+        "condition": "content.startswith(\"\\r\", start)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 215,
+        "column": 8,
+        "condition": "content.startswith(\"\\n\", start)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 217,
+        "column": 11,
+        "condition": "re.compile(r\"[hidden]\", re.MULTILINE).search(content, start)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 218,
+        "column": 26,
+        "condition": "nxt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 224,
+        "column": 8,
+        "condition": "\".\" not in setting.key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 226,
+        "column": 13,
+        "condition": "rx.search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 227,
+        "column": 12,
+        "condition": "m is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 240,
+        "column": 14,
+        "condition": "key_pattern.search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 241,
+        "column": 12,
+        "condition": "km is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 242,
+        "column": 25,
+        "condition": "km.group(\"val\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 243,
+        "column": 16,
+        "condition": "\"#\" in existing",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 243,
+        "column": 40,
+        "condition": "existing.startswith(('\"', \"'\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 254,
+        "column": 21,
+        "condition": "km.group(\"tail\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 262,
+        "column": 8,
+        "condition": "bounds is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 270,
+        "column": 12,
+        "condition": "parent_line.search(content) is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 270,
+        "column": 12,
+        "condition": "parent_line.search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 278,
+        "column": 16,
+        "condition": "re.search(r\"[hidden]\", block, re.MULTILINE)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 279,
+        "column": 35,
+        "condition": "indent_m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 280,
+        "column": 9,
+        "condition": "_value_regex(child, indent).search(block)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 281,
+        "column": 8,
+        "condition": "m is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 291,
+        "column": 14,
+        "condition": "child_pattern.search(block)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 292,
+        "column": 12,
+        "condition": "cm is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 293,
+        "column": 25,
+        "condition": "cm.group(\"val\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 294,
+        "column": 16,
+        "condition": "\"#\" in existing",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 294,
+        "column": 40,
+        "condition": "existing.startswith(('\"', \"'\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 299,
+        "column": 21,
+        "condition": "cm.group(\"tail\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 308,
+        "column": 78,
+        "condition": "last",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 308,
+        "column": 43,
+        "condition": "block[:last].endswith(\"\\n\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 328,
+        "column": 8,
+        "condition": "content is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 336,
+        "column": 32,
+        "condition": "_same(setting, current, wanted)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 336,
+        "column": 8,
+        "condition": "current is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 340,
+        "column": 8,
+        "condition": "new_content is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 347,
+        "column": 12,
+        "condition": "_same(setting, _get(after, setting.key), wanted)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 353,
+        "column": 12,
+        "condition": "k != top",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 353,
+        "column": 25,
+        "condition": "before.get(k) != after.get(k)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 358,
+        "column": 12,
+        "condition": "_atomic_write(path, new_content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 365,
+        "column": 8,
+        "condition": "setting.kind == \"bool\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 366,
+        "column": 12,
+        "condition": "isinstance(current, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 368,
+        "column": 31,
+        "condition": "low in _TRUE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 368,
+        "column": 58,
+        "condition": "low in _FALSE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 369,
+        "column": 16,
+        "condition": "current is wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 369,
+        "column": 37,
+        "condition": "current == wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 370,
+        "column": 8,
+        "condition": "setting.kind in (\"int\", \"hex\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 372,
+        "column": 20,
+        "condition": "int(current) == wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 375,
+        "column": 12,
+        "condition": "(\"\" if current is None else str(current)) == wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/sls_settings.py",
+        "line": 375,
+        "column": 19,
+        "condition": "current is None",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1270,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/sls-settings-rs"
+    ],
+    "cwd": "../.."
+  }
+}

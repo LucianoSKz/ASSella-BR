@@ -1,0 +1,213 @@
+{"fn": "_base64url", "args": [{"$bytes": [16, 61, 253, 207]}], "ok": "ED39zw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [42, 37, 255, 150, 43]}], "ok": "KiX_lis", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [3, 151, 91, 12, 13]}], "ok": "A5dbDA0", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": []}], "ok": "", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [222, 3, 149, 145, 207]}], "ok": "3gOVkc8", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [196, 217]}], "ok": "xNk", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [98, 46, 51]}], "ok": "Yi4z", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [134, 190, 87, 142, 29]}], "ok": "hr5Xjh0", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [70, 113]}], "ok": "RnE", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [254, 158, 228, 247]}], "ok": "_p7k9w", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [109, 37]}], "ok": "bSU", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [9, 32, 111]}], "ok": "CSBv", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [35, 139, 3]}], "ok": "I4sD", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [16]}], "ok": "EA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [192, 97]}], "ok": "wGE", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [166, 225, 160, 74]}], "ok": "puGgSg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [232, 142, 56, 45, 27]}], "ok": "6I44LRs", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [129]}], "ok": "gQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [81, 219, 130]}], "ok": "UduC", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [33, 202, 209, 21, 60]}], "ok": "IcrRFTw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [205, 139, 187]}], "ok": "zYu7", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [152, 140, 81, 161, 227]}], "ok": "mIxRoeM", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [143, 220, 45]}], "ok": "j9wt", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [136, 155, 177, 209, 148]}], "ok": "iJux0ZQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [159, 148, 243, 165, 149]}], "ok": "n5TzpZU", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [193, 101]}], "ok": "wWU", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [40, 165, 151]}], "ok": "KKWX", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [201, 202, 126]}], "ok": "ycp-", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [111, 129, 70, 161, 121]}], "ok": "b4FGoXk", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [219, 32]}], "ok": "2yA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [160, 116, 149]}], "ok": "oHSV", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [134, 137, 233, 208, 166]}], "ok": "honp0KY", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [226, 37]}], "ok": "4iU", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [84]}], "ok": "VA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [255, 118, 192]}], "ok": "_3bA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [114, 223, 196, 181]}], "ok": "ct_EtQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [137, 254, 225]}], "ok": "if7h", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [4]}], "ok": "BA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [237]}], "ok": "7Q", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [189, 128, 233]}], "ok": "vYDp", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [127, 125, 80]}], "ok": "f31Q", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [238, 106]}], "ok": "7mo", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [176, 53, 227]}], "ok": "sDXj", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [48, 227, 182, 33]}], "ok": "MOO2IQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [210]}], "ok": "0g", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [33, 14, 120]}], "ok": "IQ54", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [21]}], "ok": "FQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [151]}], "ok": "lw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [34]}], "ok": "Ig", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [77, 61, 127, 22]}], "ok": "TT1_Fg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [173, 54, 158, 208]}], "ok": "rTae0A", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [3, 126]}], "ok": "A34", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [228, 54, 217, 187, 181]}], "ok": "5DbZu7U", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [140]}], "ok": "jA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [104, 79, 118, 41]}], "ok": "aE92KQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [56, 96, 5]}], "ok": "OGAF", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [52, 72, 133, 133, 82]}], "ok": "NEiFhVI", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [189]}], "ok": "vQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [72, 31]}], "ok": "SB8", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [13, 61, 233, 153]}], "ok": "DT3pmQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [214, 144]}], "ok": "1pA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [145, 145, 74]}], "ok": "kZFK", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [122, 40]}], "ok": "eig", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [147, 48, 70]}], "ok": "kzBG", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [232, 143]}], "ok": "6I8", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [246, 17]}], "ok": "9hE", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [101, 99]}], "ok": "ZWM", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [28]}], "ok": "HA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [217, 253, 104]}], "ok": "2f1o", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [227, 17, 94, 140]}], "ok": "4xFejA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [92, 234, 250]}], "ok": "XOr6", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [205, 18]}], "ok": "zRI", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [194, 108, 126, 67, 19]}], "ok": "wmx-QxM", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [249]}], "ok": "-Q", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [87, 82, 48, 100, 212]}], "ok": "V1IwZNQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [110, 208]}], "ok": "btA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [191, 234]}], "ok": "v-o", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [45, 129, 176]}], "ok": "LYGw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [46, 167, 22, 196, 9]}], "ok": "LqcWxAk", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [179, 35, 100, 121, 190]}], "ok": "syNkeb4", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [27, 135, 192, 65, 14]}], "ok": "G4fAQQ4", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [247, 39, 223, 247]}], "ok": "9yff9w", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [27, 197, 219, 105]}], "ok": "G8XbaQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [156, 43, 50, 140]}], "ok": "nCsyjA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [238, 224, 186, 103]}], "ok": "7uC6Zw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [150, 190]}], "ok": "lr4", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [229, 76]}], "ok": "5Uw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [245, 157, 246, 208, 162]}], "ok": "9Z320KI", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [72, 193, 216]}], "ok": "SMHY", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [218, 160, 174]}], "ok": "2qCu", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [72]}], "ok": "SA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [112, 70, 237, 115, 42]}], "ok": "cEbtcyo", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [238]}], "ok": "7g", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [76, 218, 244]}], "ok": "TNr0", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [176, 203, 95]}], "ok": "sMtf", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [192]}], "ok": "wA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [174, 206, 225, 46, 47]}], "ok": "rs7hLi8", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [171, 143]}], "ok": "q48", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [223, 102]}], "ok": "32Y", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [220, 126, 100, 160]}], "ok": "3H5koA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [68, 195]}], "ok": "RMM", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [254, 34, 66]}], "ok": "_iJC", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [139, 23]}], "ok": "ixc", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [155, 98, 1, 36]}], "ok": "m2IBJA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [45, 106, 237, 240]}], "ok": "LWrt8A", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [128, 206, 34, 30]}], "ok": "gM4iHg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [21, 180]}], "ok": "FbQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [208, 232, 85, 33, 133]}], "ok": "0OhVIYU", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [106, 34, 37, 113]}], "ok": "aiIlcQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [252]}], "ok": "_A", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [147, 44]}], "ok": "kyw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [135, 86, 77, 232]}], "ok": "h1ZN6A", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [114]}], "ok": "cg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [110, 211, 172, 112, 162]}], "ok": "btOscKI", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [102, 70, 60, 43]}], "ok": "ZkY8Kw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [133, 128, 54, 56]}], "ok": "hYA2OA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [98, 82]}], "ok": "YlI", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [97, 171, 59]}], "ok": "Yas7", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [132, 2, 139]}], "ok": "hAKL", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [31, 31, 67]}], "ok": "Hx9D", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [158, 205, 133]}], "ok": "ns2F", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [27, 123]}], "ok": "G3s", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [0, 92]}], "ok": "AFw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [222, 79, 202, 76]}], "ok": "3k_KTA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [194, 215]}], "ok": "wtc", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [191, 1]}], "ok": "vwE", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [148]}], "ok": "lA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [76, 112]}], "ok": "THA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [31, 8, 153, 44]}], "ok": "HwiZLA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [185, 174, 138, 212, 93]}], "ok": "ua6K1F0", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [240, 109]}], "ok": "8G0", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [253, 159, 141, 102]}], "ok": "_Z-NZg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [57, 201, 92]}], "ok": "Oclc", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [161, 224, 57]}], "ok": "oeA5", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [234, 210, 189, 110]}], "ok": "6tK9bg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [128, 216, 142, 176, 8]}], "ok": "gNiOsAg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [35, 105, 178, 82]}], "ok": "I2myUg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [24]}], "ok": "GA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [16, 242, 82]}], "ok": "EPJS", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [34, 19, 223, 126]}], "ok": "IhPffg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [115, 110, 67]}], "ok": "c25D", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [184, 187]}], "ok": "uLs", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [227, 109, 49, 125]}], "ok": "420xfQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [35, 93, 151, 201, 124]}], "ok": "I12XyXw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [234, 83, 102, 83]}], "ok": "6lNmUw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [121, 148]}], "ok": "eZQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [200, 245, 199]}], "ok": "yPXH", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [101, 47, 151]}], "ok": "ZS-X", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [41, 205, 101, 221]}], "ok": "Kc1l3Q", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [184]}], "ok": "uA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [224, 117, 217, 68]}], "ok": "4HXZRA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [42, 36, 30, 219]}], "ok": "KiQe2w", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [189, 181, 187]}], "ok": "vbW7", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [170, 76]}], "ok": "qkw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [255, 196, 164]}], "ok": "_8Sk", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [19, 17, 217, 71]}], "ok": "ExHZRw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [88, 80, 55, 27]}], "ok": "WFA3Gw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [164]}], "ok": "pA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [106, 148]}], "ok": "apQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [28, 168, 18, 49, 161]}], "ok": "HKgSMaE", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [142, 191, 161]}], "ok": "jr-h", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [38, 79]}], "ok": "Jk8", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [108, 54, 164, 24, 90]}], "ok": "bDakGFo", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [253, 233, 184, 238]}], "ok": "_em47g", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [97, 41, 116, 1]}], "ok": "YSl0AQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [137, 132, 242, 255]}], "ok": "iYTy_w", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [17, 231, 251, 45, 51]}], "ok": "Eef7LTM", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [163, 5]}], "ok": "owU", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [98, 155, 214, 169]}], "ok": "YpvWqQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [52, 59, 171]}], "ok": "NDur", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [72, 167]}], "ok": "SKc", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [157]}], "ok": "nQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [12]}], "ok": "DA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [106, 25, 86, 0, 193]}], "ok": "ahlWAME", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [232, 137]}], "ok": "6Ik", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [161, 218, 106, 156, 192]}], "ok": "odpqnMA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [240, 46, 8, 14]}], "ok": "8C4IDg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [62, 250, 255]}], "ok": "Pvr_", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [1, 125, 58, 98]}], "ok": "AX06Yg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [24, 64, 38, 161, 65]}], "ok": "GEAmoUE", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [46, 125, 153]}], "ok": "Ln2Z", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [156, 28, 111, 24, 172]}], "ok": "nBxvGKw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [105, 97, 109, 171, 101]}], "ok": "aWFtq2U", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [63, 57, 168, 157]}], "ok": "PzmonQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [5, 121, 189, 242]}], "ok": "BXm98g", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [207, 222]}], "ok": "z94", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [72, 111, 175, 152, 101]}], "ok": "SG-vmGU", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [74, 8, 43, 155, 204]}], "ok": "Sggrm8w", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [100, 154, 93, 234]}], "ok": "ZJpd6g", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [196, 215, 105]}], "ok": "xNdp", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [91, 19, 40]}], "ok": "WxMo", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [228, 221, 16, 235, 92]}], "ok": "5N0Q61w", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [56, 17, 204, 13]}], "ok": "OBHMDQ", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [32, 125, 56, 41, 117]}], "ok": "IH04KXU", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [210, 144, 63, 229]}], "ok": "0pA_5Q", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [99, 59, 63]}], "ok": "Yzs_", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [118, 190, 126]}], "ok": "dr5-", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [10, 141, 98, 83]}], "ok": "Co1iUw", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [85, 56, 158, 70]}], "ok": "VTieRg", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [173, 133, 170, 156]}], "ok": "rYWqnA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [0]}], "ok": "AA", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [0, 1, 255]}], "ok": "AAH_", "post": true}
+{"fn": "_base64url", "args": [{"$bytes": [104, 101, 108, 108, 111]}], "ok": "aGVsbG8", "post": true}
+{"fn": "_base64url", "args": [""], "error": "TypeError: a bytes-like object is required, not 'str'", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[97]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[97, 98]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[97, 98, 99]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[97, 98, 99, 100]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[0]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[0, 0]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[255, 255, 255]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/lta-inputs.jsonl"}}
+{"fn": "_base64url", "args": [[104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100]], "error": "TypeError: a bytes-like object is required, not 'list'", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/lta-inputs.jsonl"}}

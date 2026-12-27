@@ -1,0 +1,392 @@
+{
+  "unit": "src/utils/yaml/slssteam.py",
+  "files": 1,
+  "fingerprint": "edae0287354204ef",
+  "file_sha256": {
+    "src/utils/yaml/slssteam.py": "a8a8a811c3da926b4d27e244f4ccf28e4d083198df43d13d50cf3bb432c32c0e"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 45,
+  "cases_hash": "d4f8fe4e7ed15d77",
+  "coverage": {
+    "lines": 173,
+    "reached": 24,
+    "files": [
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "lines": 173,
+        "reached": 24,
+        "missed": "29-35, 46-51, 53-56, 58-59, 62-64, 66-70, 72-74, 76-78, 81-83, 85-89, 91-92, 94-95, 98-100, 102-106, 108-110, 112-114, 117-120, 122-123, 125-126, 128-129, 131-132, 134-136, 145-146, 148-149, 151-153, 155-161, 174-178, 188-196, 198-205, 207-208, 224-225, 227-229, 231-233, 235-238, 240-243, 245-248, 250-253, 255, 258-269"
+      }
+    ]
+  },
+  "generated": 45,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 86,
+    "reached": 0,
+    "unreached": [
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 77,
+        "column": 13,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 113,
+        "column": 13,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 134,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 159,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 177,
+        "column": 5,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 267,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 29,
+        "column": 12,
+        "condition": "is_slssteam_mode_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 32,
+        "column": 12,
+        "condition": "is_slssteam_config_management_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 46,
+        "column": 12,
+        "condition": "is_slssteam_mode_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 49,
+        "column": 12,
+        "condition": "is_slssteam_config_management_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 54,
+        "column": 16,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 66,
+        "column": 21,
+        "condition": "pattern_new.search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 67,
+        "column": 12,
+        "condition": "match_new",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 73,
+        "column": 20,
+        "condition": "raw_val.lower().startswith(\"0x\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 81,
+        "column": 16,
+        "condition": "(current_val & 0x2) != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 87,
+        "column": 52,
+        "condition": "comment.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 91,
+        "column": 20,
+        "condition": "_atomic_write(config_path, new_content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 102,
+        "column": 21,
+        "condition": "pattern_old.search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 103,
+        "column": 12,
+        "condition": "match_old",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 109,
+        "column": 20,
+        "condition": "raw_val.lower().startswith(\"0x\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 117,
+        "column": 16,
+        "condition": "current_val != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 118,
+        "column": 56,
+        "condition": "comment.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 122,
+        "column": 24,
+        "condition": "_atomic_write(config_path, new_content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 145,
+        "column": 8,
+        "condition": "config_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 148,
+        "column": 12,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 155,
+        "column": 17,
+        "condition": "re.search(r\"[hidden]\", content, re.MULTILINE)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 156,
+        "column": 12,
+        "condition": "match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 158,
+        "column": 20,
+        "condition": "raw in (\"0x1\", \"1\", \"yes\", \"true\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 176,
+        "column": 36,
+        "condition": "raw_val.lower().startswith(\"0x\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 188,
+        "column": 13,
+        "condition": "_LOG_LEVELS_PATTERN.search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 189,
+        "column": 8,
+        "condition": "match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 191,
+        "column": 12,
+        "condition": "current & 0x2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 194,
+        "column": 48,
+        "condition": "comment.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 198,
+        "column": 13,
+        "condition": "_LOG_LEVEL_PATTERN.search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 199,
+        "column": 8,
+        "condition": "match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 200,
+        "column": 12,
+        "condition": "_parse_level(match.group(2)) == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 203,
+        "column": 48,
+        "condition": "comment.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 224,
+        "column": 8,
+        "condition": "config_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 227,
+        "column": 12,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 231,
+        "column": 12,
+        "condition": "is_slssteam_config_management_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 241,
+        "column": 16,
+        "condition": "new_content is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 246,
+        "column": 16,
+        "condition": "new_content is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 251,
+        "column": 16,
+        "condition": "new_content is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 255,
+        "column": 16,
+        "condition": "changed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 261,
+        "column": 16,
+        "condition": "editor.committed_successfully",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 264,
+        "column": 12,
+        "condition": "changed",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 2,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/slssteam-rs"
+    ],
+    "cwd": "../.."
+  }
+}

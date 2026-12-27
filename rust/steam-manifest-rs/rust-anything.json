@@ -1,0 +1,81 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/steam_manifest.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "steam-manifest-rs",
+  "exports": [
+    {
+      "name": "sanitize_game_name",
+      "file": "src/utils/steam_manifest.py",
+      "line": 15,
+      "params": [
+        {
+          "name": "game_name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "get_install_folder_name",
+      "file": "src/utils/steam_manifest.py",
+      "line": 19,
+      "params": [
+        {
+          "name": "game_data",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "get_game_directory",
+      "file": "src/utils/steam_manifest.py",
+      "line": 27,
+      "reason": "filesystem/game_modes resolution"
+    },
+    {
+      "name": "build_acf_content",
+      "file": "src/utils/steam_manifest.py",
+      "line": 138,
+      "reason": "reads Steam user filesystem via _get_active_steam_id"
+    },
+    {
+      "name": "write_acf_file",
+      "file": "src/utils/steam_manifest.py",
+      "line": 214,
+      "reason": "filesystem writes and zip/manifest side effects"
+    },
+    {
+      "name": "tolerant_read_zip_member",
+      "file": "src/utils/steam_manifest.py",
+      "line": 306,
+      "reason": "zip I/O"
+    },
+    {
+      "name": "safe_extract_zip",
+      "file": "src/utils/steam_manifest.py",
+      "line": 324,
+      "reason": "filesystem extraction"
+    }
+  ]
+}

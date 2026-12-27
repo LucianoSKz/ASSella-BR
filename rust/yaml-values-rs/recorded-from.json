@@ -1,0 +1,301 @@
+{
+  "unit": "src/utils/yaml/yaml_values.py",
+  "files": 1,
+  "fingerprint": "a68e7738da1daa89",
+  "file_sha256": {
+    "src/utils/yaml/yaml_values.py": "2dd1305eba708ddbc9361dcada48d7f3c8cd37b76479e6035b996ba3e5855919"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 307,
+  "cases_hash": "c8afebe91f3535bf",
+  "coverage": {
+    "lines": 122,
+    "reached": 52,
+    "files": [
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "lines": 122,
+        "reached": 52,
+        "missed": "94, 109-114, 125-129, 134-136, 138-139, 141-149, 170-171, 173, 187-188, 194-198, 200, 206-207, 211-218, 229-232, 234-236, 238-239, 241-245, 247-248, 250-253, 255-257"
+      }
+    ]
+  },
+  "generated": 307,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 75,
+    "reached": 19,
+    "unreached": [
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 85,
+        "column": 12,
+        "condition": "key_match.group(\"tail\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 90,
+        "column": 23,
+        "condition": "key_part[-1:] in (\" \", \"\\t\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 91,
+        "column": 8,
+        "condition": "tail.startswith(\"\\t\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 127,
+        "column": 5,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 147,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 161,
+        "column": 13,
+        "condition": "_bool_pattern(key).search(content)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 165,
+        "column": 77,
+        "condition": "match",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 168,
+        "column": 8,
+        "condition": "match",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 175,
+        "column": 12,
+        "condition": "match",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 255,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 110,
+        "column": 8,
+        "condition": "v in _TRUE_SPELLINGS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 112,
+        "column": 8,
+        "condition": "v in _FALSE_SPELLINGS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 135,
+        "column": 16,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 141,
+        "column": 17,
+        "condition": "_bool_pattern(key).search(content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 142,
+        "column": 12,
+        "condition": "match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 144,
+        "column": 16,
+        "condition": "parsed is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 168,
+        "column": 18,
+        "condition": "line_rest.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 168,
+        "column": 44,
+        "condition": "re.match(r\"[hidden]\", line_rest.replace(\"\\t\", \" \"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 187,
+        "column": 8,
+        "condition": "_spellings_to_bool(match.group(\"val\")) is value_key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 196,
+        "column": 12,
+        "condition": "re.fullmatch(r\"[hidden]\", after_value)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 212,
+        "column": 17,
+        "condition": "re.match(r\"[hidden]\", rest, re.DOTALL)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 213,
+        "column": 8,
+        "condition": "m_comment",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 214,
+        "column": 16,
+        "condition": "m_comment.group(1)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 215,
+        "column": 19,
+        "condition": "m_comment.group(2)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 216,
+        "column": 21,
+        "condition": "m_comment.group(3)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 230,
+        "column": 16,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 235,
+        "column": 12,
+        "condition": "memo is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 235,
+        "column": 33,
+        "condition": "memo in _ALREADY_CORRECT",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 242,
+        "column": 12,
+        "condition": "new_content is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 243,
+        "column": 16,
+        "condition": "memo is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 247,
+        "column": 16,
+        "condition": "_atomic_write(config_path, new_content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 250,
+        "column": 12,
+        "condition": "memo is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/yaml_values.py",
+        "line": 252,
+        "column": 76,
+        "condition": "value",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1477,
+    "kept": 5
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/yaml-values-rs"
+    ],
+    "cwd": "../.."
+  }
+}

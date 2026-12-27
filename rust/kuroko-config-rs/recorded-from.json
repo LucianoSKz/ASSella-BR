@@ -1,0 +1,254 @@
+{
+  "unit": "src/utils/kuroko/config.py",
+  "files": 1,
+  "fingerprint": "d3d790f24f558dee",
+  "file_sha256": {
+    "src/utils/kuroko/config.py": "d1dd44efce8ded1ccfd59e266f28a279a6df9eed3c9068b27d2ad17b524e900b"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 370,
+  "cases_hash": "eb340a6dbcc98871",
+  "coverage": {
+    "lines": 172,
+    "reached": 51,
+    "files": [
+      {
+        "file": "src/utils/kuroko/config.py",
+        "lines": 172,
+        "reached": 51,
+        "missed": "27-29, 31-32, 34-38, 40, 42-45, 47, 49-51, 54-63, 65-66, 79-84, 86-87, 89-96, 99-101, 103-109, 111, 114-123, 125-129, 131-134, 136-137, 139-141, 143-146, 150, 152, 155, 163-165, 176-181, 183-190, 192-196, 198-206, 208"
+      }
+    ]
+  },
+  "generated": 370,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 58,
+    "reached": 12,
+    "unreached": [
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 50,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 62,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 117,
+        "column": 5,
+        "condition": "except urllib.error.HTTPError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 121,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 189,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 205,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 55,
+        "column": 8,
+        "condition": "wg_bin",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 81,
+        "column": 8,
+        "condition": "keygen_fn is _DEFAULT_KEYGEN",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 81,
+        "column": 41,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 83,
+        "column": 12,
+        "condition": "pkg_fn is not _DEFAULT_KEYGEN",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 100,
+        "column": 8,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 132,
+        "column": 24,
+        "condition": "peers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 136,
+        "column": 33,
+        "condition": "peer_endpoint",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 136,
+        "column": 20,
+        "condition": "peer_pub",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 136,
+        "column": 13,
+        "condition": "v4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 140,
+        "column": 8,
+        "condition": "v6",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 178,
+        "column": 8,
+        "condition": "path_fn is _DEFAULT_GET_CACHED_PATH",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 178,
+        "column": 48,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 180,
+        "column": 12,
+        "condition": "pkg_path_fn is not _DEFAULT_GET_CACHED_PATH",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 184,
+        "column": 30,
+        "condition": "conf_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 184,
+        "column": 12,
+        "condition": "force_refresh",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 187,
+        "column": 16,
+        "condition": "\"[hidden]\" in content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 187,
+        "column": 45,
+        "condition": "\"[hidden]\" in content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 193,
+        "column": 8,
+        "condition": "gen_fn is _DEFAULT_GENERATE_WARP",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 193,
+        "column": 45,
+        "condition": "pkg is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/config.py",
+        "line": 195,
+        "column": 12,
+        "condition": "pkg_gen_fn is not _DEFAULT_GENERATE_WARP",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1119,
+    "kept": 3
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/kuroko-config-rs",
+      "--inputs",
+      "/tmp/opencode/kuroko-config-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

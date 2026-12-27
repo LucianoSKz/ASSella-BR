@@ -1,0 +1,62 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/steam_updates.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "steam-updates-rs",
+  "exports": [
+    {
+      "name": "is_blocking",
+      "file": "src/utils/steam_updates.py",
+      "line": 122,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "pypath",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "candidate_paths",
+      "file": "src/utils/steam_updates.py",
+      "line": 39,
+      "reason": "reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "find_steam_cfg",
+      "file": "src/utils/steam_updates.py",
+      "line": 66,
+      "reason": "calls `candidate_paths`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "target_steam_cfg",
+      "file": "src/utils/steam_updates.py",
+      "line": 77,
+      "reason": "reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "are_steam_updates_blocked",
+      "file": "src/utils/steam_updates.py",
+      "line": 130,
+      "reason": "calls `candidate_paths`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "set_steam_updates_blocked",
+      "file": "src/utils/steam_updates.py",
+      "line": 150,
+      "reason": "calls `_write_block`, which calls `target_steam_cfg`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    }
+  ]
+}

@@ -1,0 +1,1526 @@
+{
+  "unit": "src/utils/version.py",
+  "files": 1,
+  "fingerprint": "a2c19f3d73517c8d",
+  "file_sha256": {
+    "src/utils/version.py": "96ca7153473a931fbd515529982a0b10f4bf32796e4db8fc680f5198d7603ce7"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 1422,
+  "cases_hash": "488305ec059ceff5",
+  "coverage": {
+    "lines": 483,
+    "reached": 96,
+    "files": [
+      {
+        "file": "src/utils/version.py",
+        "lines": 483,
+        "reached": 96,
+        "missed": "37-38, 43-45, 63-67, 72-84, 86-96, 101, 111-116, 121-124, 138, 140, 142, 167-168, 170, 172-173, 176-180, 183-189, 191-194, 219-224, 226-236, 239-254, 256-258, 260-261, 263, 271, 273, 279-281, 283-284, 289-290, 295-301, 325-326, 328-333, 336-342, 344-347, 350-351, 355-357, 374-380, 382-384, 394-402, 404-405, 407-408, 410-411, 413-416, 418-423, 447-448, 450-459, 467-468, 481-482, 484-485, 487-489, 491-494, 497-498, 500, 502-507, 509-510, 512-515, 517, 527-529, 531-537, 539-541, 543-544, 546-547, 551-556, 559-563, 567-572, 575-579, 584-585, 590-595, 630-639, 642-651, 656-670, 675-689, 691-701, 703-711, 714-715, 717-720, 722-725, 728-739, 742-745, 747-757, 760-768"
+      }
+    ]
+  },
+  "generated": 1422,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 416,
+    "reached": 20,
+    "unreached": [
+      {
+        "file": "src/utils/version.py",
+        "line": 23,
+        "column": 19,
+        "condition": "val in VALID_UPDATE_SERVERS",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 28,
+        "column": 13,
+        "condition": "(channel or \"stable\").strip().lower()",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 36,
+        "column": 12,
+        "condition": "version_file.exists()",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 42,
+        "column": 20,
+        "condition": "f.read().strip()",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 43,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 78,
+        "column": 9,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 89,
+        "column": 5,
+        "condition": "except ValueError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 94,
+        "column": 9,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 136,
+        "column": 9,
+        "condition": "re.match(r'[hidden]', v, re.IGNORECASE)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 137,
+        "column": 8,
+        "condition": "m",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 139,
+        "column": 10,
+        "condition": "\"[hidden]\" in v",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 141,
+        "column": 10,
+        "condition": "\"[hidden]\" in v",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 193,
+        "column": 5,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 213,
+        "column": 9,
+        "condition": "re.match( r\"[hidden]\", v, re.IGNORECASE, )",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 218,
+        "column": 8,
+        "condition": "m",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 270,
+        "column": 8,
+        "condition": "_CANARY_TAG_RE.search(v)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 272,
+        "column": 10,
+        "condition": "_BETA_TAG_RE.search(v)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 649,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 666,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 687,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/version.py",
+        "line": 63,
+        "column": 9,
+        "condition": "re.match(r\"[hidden]\", (raw or \"\").strip())",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 63,
+        "column": 34,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 64,
+        "column": 12,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 72,
+        "column": 10,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 73,
+        "column": 12,
+        "condition": "s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 75,
+        "column": 8,
+        "condition": "len(s) == 10",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 75,
+        "column": 25,
+        "condition": "re.fullmatch(r\"[hidden]\", s)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 81,
+        "column": 36,
+        "condition": "s.endswith(\"Z\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 83,
+        "column": 12,
+        "condition": "dt.tzinfo is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 87,
+        "column": 21,
+        "condition": "\"T\" in s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 87,
+        "column": 33,
+        "condition": "\"t\" in s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 87,
+        "column": 45,
+        "condition": "\" \" in s",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 91,
+        "column": 8,
+        "condition": "len(s) >= 10",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 91,
+        "column": 25,
+        "condition": "re.fullmatch(r\"[hidden]\", s[:10])",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 101,
+        "column": 12,
+        "condition": "_stamp_date(version_str or app_version)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 101,
+        "column": 24,
+        "condition": "version_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 111,
+        "column": 27,
+        "condition": "version_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 112,
+        "column": 8,
+        "condition": "stamped",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 114,
+        "column": 8,
+        "condition": "BUILD_TIMESTAMP",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 114,
+        "column": 28,
+        "condition": "BUILD_DATE == BUILD_TIMESTAMP[:10]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 122,
+        "column": 8,
+        "condition": "len(parts) == 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 167,
+        "column": 12,
+        "condition": "num_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 167,
+        "column": 27,
+        "condition": "num_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 176,
+        "column": 8,
+        "condition": "len(s) == 9",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 178,
+        "column": 12,
+        "condition": "1 <= dd <= 31",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 178,
+        "column": 30,
+        "condition": "1 <= mm <= 12",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 179,
+        "column": 33,
+        "condition": "yy < 100",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 183,
+        "column": 8,
+        "condition": "len(s) == 8",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 185,
+        "column": 12,
+        "condition": "y1 >= 2020",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 185,
+        "column": 27,
+        "condition": "1 <= m1 <= 12",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 185,
+        "column": 45,
+        "condition": "1 <= d1 <= 31",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 188,
+        "column": 12,
+        "condition": "1 <= d2 <= 31",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 188,
+        "column": 30,
+        "condition": "1 <= m2 <= 12",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 188,
+        "column": 48,
+        "condition": "y2 >= 2020",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 219,
+        "column": 21,
+        "condition": "m.group(1)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 220,
+        "column": 21,
+        "condition": "m.group(2)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 221,
+        "column": 21,
+        "condition": "m.group(3)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 222,
+        "column": 21,
+        "condition": "m.group(4)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 223,
+        "column": 23,
+        "condition": "m.group(5)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 224,
+        "column": 22,
+        "condition": "m.group(6)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 239,
+        "column": 12,
+        "condition": "pre_type in pre_weights",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 241,
+        "column": 60,
+        "condition": "pre_num_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 242,
+        "column": 14,
+        "condition": "\"hotfix\" in pre_type",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 242,
+        "column": 38,
+        "condition": "\"hotfix\" in pre_extra",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 244,
+        "column": 18,
+        "condition": "re.search(r'\\d+', pre_type + pre_extra)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 245,
+        "column": 60,
+        "condition": "hm",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 246,
+        "column": 26,
+        "condition": "pre_extra",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 246,
+        "column": 14,
+        "condition": "pre_type",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 247,
+        "column": 16,
+        "condition": "_CANARY_TAG_RE.search(pre_extra)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 249,
+        "column": 18,
+        "condition": "re.search(r\"[hidden]\", pre_extra)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 251,
+        "column": 18,
+        "condition": "re.search(r\"[hidden]\", pre_extra)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 253,
+        "column": 18,
+        "condition": "re.search(r\"[hidden]\", pre_extra)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 257,
+        "column": 18,
+        "condition": "re.search(r'\\d+', pre_extra)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 258,
+        "column": 60,
+        "condition": "hm",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 279,
+        "column": 11,
+        "condition": "configured_channel",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 280,
+        "column": 8,
+        "condition": "ch in (\"stable\", \"beta\", \"canary\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 283,
+        "column": 38,
+        "condition": "current_version",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 284,
+        "column": 24,
+        "condition": "branch == \"main\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 289,
+        "column": 46,
+        "condition": "release.get(\"created_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 289,
+        "column": 15,
+        "condition": "release.get(\"published_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 290,
+        "column": 24,
+        "condition": "len(raw) >= 10",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 295,
+        "column": 46,
+        "condition": "release.get(\"created_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 295,
+        "column": 15,
+        "condition": "release.get(\"published_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 296,
+        "column": 8,
+        "condition": "len(raw) < 10",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 299,
+        "column": 8,
+        "condition": "dt is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 301,
+        "column": 49,
+        "condition": "has_time",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 325,
+        "column": 12,
+        "condition": "remote_version",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 325,
+        "column": 30,
+        "condition": "remote_version == local_version",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 330,
+        "column": 8,
+        "condition": "remote_parsed == local_parsed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 336,
+        "column": 22,
+        "condition": "str(channel or \"stable\").strip().lower() in (\"beta\", \"canary...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 336,
+        "column": 26,
+        "condition": "channel",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 337,
+        "column": 17,
+        "condition": "l_dt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 337,
+        "column": 8,
+        "condition": "r_dt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 338,
+        "column": 27,
+        "condition": "l_has_time",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 338,
+        "column": 12,
+        "condition": "r_has_time",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 339,
+        "column": 16,
+        "condition": "r_dt < l_dt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 341,
+        "column": 16,
+        "condition": "is_pub_ordered",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 341,
+        "column": 35,
+        "condition": "r_dt > l_dt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 344,
+        "column": 16,
+        "condition": "r_dt.date() < l_dt.date()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 346,
+        "column": 16,
+        "condition": "is_pub_ordered",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 346,
+        "column": 35,
+        "condition": "r_dt.date() > l_dt.date()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 350,
+        "column": 8,
+        "condition": "remote_parsed[:3] != local_parsed[:3]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 351,
+        "column": 16,
+        "condition": "remote_parsed[:3] > local_parsed[:3]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 355,
+        "column": 17,
+        "condition": "l_dt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 355,
+        "column": 8,
+        "condition": "r_dt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 355,
+        "column": 26,
+        "condition": "r_dt.date() != l_dt.date()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 356,
+        "column": 16,
+        "condition": "r_dt.date() > l_dt.date()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 357,
+        "column": 12,
+        "condition": "remote_parsed > local_parsed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 374,
+        "column": 15,
+        "condition": "target_commitish",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 375,
+        "column": 12,
+        "condition": "raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 377,
+        "column": 8,
+        "condition": "raw.startswith(\"refs/heads/\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 379,
+        "column": 8,
+        "condition": "raw in (\"main\", \"master\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 382,
+        "column": 8,
+        "condition": "len(raw) >= 7",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 382,
+        "column": 26,
+        "condition": "re.fullmatch(r\"[hidden]\", raw)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 394,
+        "column": 41,
+        "condition": "release.get(\"draft\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 394,
+        "column": 12,
+        "condition": "isinstance(release, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 396,
+        "column": 42,
+        "condition": "release.get(\"version\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 396,
+        "column": 15,
+        "condition": "release.get(\"tag_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 397,
+        "column": 12,
+        "condition": "tag",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 402,
+        "column": 28,
+        "condition": "release.get(\"channel\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 404,
+        "column": 27,
+        "condition": "_CANARY_TAG_RE.search(tag_lower)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 405,
+        "column": 20,
+        "condition": "bool(_BETA_TAG_RE.search(tag_lower))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 405,
+        "column": 25,
+        "condition": "_BETA_TAG_RE.search(tag_lower)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 407,
+        "column": 8,
+        "condition": "has_canary_tag",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 407,
+        "column": 26,
+        "condition": "target_branch == \"canary\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 407,
+        "column": 55,
+        "condition": "manifest_channel == \"canary\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 408,
+        "column": 28,
+        "condition": "prerelease",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 410,
+        "column": 8,
+        "condition": "has_beta_tag",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 410,
+        "column": 24,
+        "condition": "manifest_channel == \"beta\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 410,
+        "column": 55,
+        "condition": "prerelease",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 410,
+        "column": 70,
+        "condition": "target_branch in (\"\", \"beta\", \"main\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 413,
+        "column": 8,
+        "condition": "target_branch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 413,
+        "column": 26,
+        "condition": "target_branch != \"main\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 415,
+        "column": 8,
+        "condition": "manifest_channel",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 415,
+        "column": 29,
+        "condition": "manifest_channel not in (\"stable\", \"main\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 419,
+        "column": 28,
+        "condition": "re.match(r\"[hidden]\", clean_tag)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 420,
+        "column": 22,
+        "condition": "re.search(r\"[hidden]\", tag_lower)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 421,
+        "column": 27,
+        "condition": "is_hotfix",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 421,
+        "column": 8,
+        "condition": "is_clean_semver",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 447,
+        "column": 13,
+        "condition": "target_platform",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 448,
+        "column": 13,
+        "condition": "target_machine",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 450,
+        "column": 8,
+        "condition": "plat.startswith(\"linux\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 452,
+        "column": 12,
+        "condition": "target_machine is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 452,
+        "column": 39,
+        "condition": "os.environ.get(\"[hidden]\") in (\"1\", \"true\", \"True\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 454,
+        "column": 14,
+        "condition": "mach in (\"[hidden]\", \"[hidden]\", \"[hidden]\", \"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 456,
+        "column": 35,
+        "condition": "is_arm",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 457,
+        "column": 10,
+        "condition": "plat == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 481,
+        "column": 12,
+        "condition": "isinstance(release_dict, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 488,
+        "column": 12,
+        "condition": "isinstance(assets, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 494,
+        "column": 36,
+        "condition": "a.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 494,
+        "column": 12,
+        "condition": "isinstance(a, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 497,
+        "column": 8,
+        "condition": "plat_key == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 498,
+        "column": 16,
+        "condition": "\"[hidden]\" in available_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 498,
+        "column": 64,
+        "condition": "\"[hidden]\" in available_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 500,
+        "column": 8,
+        "condition": "plat_key == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 504,
+        "column": 16,
+        "condition": "low.endswith(\".zsync\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 504,
+        "column": 42,
+        "condition": "low.endswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 506,
+        "column": 16,
+        "condition": "name == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 507,
+        "column": 17,
+        "condition": "low.endswith(\".appimage\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 507,
+        "column": 51,
+        "condition": "low.endswith((\"[hidden]\", \"[hidden]\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 514,
+        "column": 12,
+        "condition": "req not in available_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 527,
+        "column": 24,
+        "condition": "channel",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 528,
+        "column": 8,
+        "condition": "norm_channel in (\"main\", \"master\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 533,
+        "column": 39,
+        "condition": "r.get(\"draft\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 533,
+        "column": 16,
+        "condition": "isinstance(r, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 535,
+        "column": 40,
+        "condition": "r.get(\"version\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 535,
+        "column": 19,
+        "condition": "r.get(\"tag_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 536,
+        "column": 16,
+        "condition": "tag",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 540,
+        "column": 12,
+        "condition": "release_channel != norm_channel",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 543,
+        "column": 16,
+        "condition": "release_has_matching_assets(r, target_platform=target_platfo...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 546,
+        "column": 49,
+        "condition": "_release_timestamp(r)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 561,
+        "column": 16,
+        "condition": "isinstance(data, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 577,
+        "column": 46,
+        "condition": "data.get(\"tag_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 577,
+        "column": 16,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 585,
+        "column": 30,
+        "condition": "dt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 592,
+        "column": 8,
+        "condition": "channel == \"stable\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 594,
+        "column": 27,
+        "condition": "channel == \"canary\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 594,
+        "column": 51,
+        "condition": "\"canary\" in cand[0].lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 630,
+        "column": 11,
+        "condition": "current_version",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 642,
+        "column": 8,
+        "condition": "server in (\"auto\", \"github\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 656,
+        "column": 12,
+        "condition": "candidates",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 656,
+        "column": 27,
+        "condition": "server in (\"auto\", \"r2\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 657,
+        "column": 12,
+        "condition": "channel in (\"stable\", \"beta\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 660,
+        "column": 20,
+        "condition": "isinstance(manifest, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 662,
+        "column": 44,
+        "condition": "r2_candidates",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 662,
+        "column": 28,
+        "condition": "gh_responded",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 669,
+        "column": 14,
+        "condition": "server == \"r2\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 675,
+        "column": 12,
+        "condition": "api_responded",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 675,
+        "column": 30,
+        "condition": "server in (\"auto\", \"github\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 675,
+        "column": 63,
+        "condition": "get_platform_key() != \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 685,
+        "column": 20,
+        "condition": "remote_ver",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 691,
+        "column": 12,
+        "condition": "candidates",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 692,
+        "column": 12,
+        "condition": "api_responded",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 711,
+        "column": 22,
+        "condition": "last_error",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 718,
+        "column": 23,
+        "condition": "local_branch == \"canary\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 719,
+        "column": 21,
+        "condition": "local_branch == \"beta\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 720,
+        "column": 23,
+        "condition": "local_branch == \"main\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 724,
+        "column": 39,
+        "condition": "is_local_beta",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 723,
+        "column": 38,
+        "condition": "is_local_stable",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 723,
+        "column": 10,
+        "condition": "channel == \"stable\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 724,
+        "column": 13,
+        "condition": "channel == \"beta\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 725,
+        "column": 13,
+        "condition": "channel == \"canary\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 728,
+        "column": 8,
+        "condition": "channel_mismatch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 729,
+        "column": 21,
+        "condition": "remote_clean == local_clean",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 729,
+        "column": 52,
+        "condition": "parse_version(remote_clean) == parse_version(local_clean)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 730,
+        "column": 16,
+        "condition": "same_ver",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 745,
+        "column": 16,
+        "condition": "_is_newer_release(c[0], c[1], local_clean, local_timestamp, ...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/version.py",
+        "line": 747,
+        "column": 12,
+        "condition": "offerable",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/version-rs"
+    ],
+    "cwd": "../.."
+  }
+}

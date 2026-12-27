@@ -1,0 +1,497 @@
+{
+  "unit": "src/utils/steam_manifest.py",
+  "files": 1,
+  "fingerprint": "727031302df5a49d",
+  "file_sha256": {
+    "src/utils/steam_manifest.py": "315ccff70f4155053c313874a481652d30f795298ff22d2c2de41aeeaeaf0c15"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 447,
+  "cases_hash": "13cb89c16ef995ae",
+  "coverage": {
+    "lines": 230,
+    "reached": 27,
+    "files": [
+      {
+        "file": "src/utils/steam_manifest.py",
+        "lines": 230,
+        "reached": 27,
+        "missed": "28-32, 36-40, 50-51, 53-56, 58-61, 63-68, 70-71, 73-76, 79-81, 88, 96-101, 103-105, 107-108, 111, 116-123, 125-128, 130-135, 147-152, 154-155, 157, 159-162, 165-167, 173-175, 177-178, 180, 182, 184, 187, 189-190, 197, 202-203, 205, 207-208, 210-211, 222-223, 225-227, 229, 231-243, 245-252, 258-261, 263-275, 277, 282-284, 286-298, 300-303, 308-318, 320-321, 336-337, 339-340, 342-345, 347-357, 359-361, 363, 365"
+      }
+    ]
+  },
+  "generated": 447,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 117,
+    "reached": 4,
+    "unreached": [
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 21,
+        "column": 27,
+        "condition": "game_data.get(\"installdir\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 22,
+        "column": 12,
+        "condition": "install_folder_name",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 38,
+        "column": 5,
+        "condition": "except AttributeError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 133,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 241,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 270,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 273,
+        "column": 13,
+        "condition": "except OSError as cleanup_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 311,
+        "column": 5,
+        "condition": "except zipfile.BadZipFile as bzf",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 354,
+        "column": 13,
+        "condition": "except zipfile.BadZipFile as bzf",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 28,
+        "column": 12,
+        "condition": "dest_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 37,
+        "column": 21,
+        "condition": "depot_info.get(\"oslist\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 40,
+        "column": 12,
+        "condition": "platform",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 58,
+        "column": 12,
+        "condition": "platform == \"windows\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 60,
+        "column": 14,
+        "condition": "platform == \"linux\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 64,
+        "column": 36,
+        "condition": "downloading_windows_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 64,
+        "column": 8,
+        "condition": "sys.platform == \"linux\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 65,
+        "column": 27,
+        "condition": "logger",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 65,
+        "column": 12,
+        "condition": "log_proton",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 70,
+        "column": 8,
+        "condition": "branch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 70,
+        "column": 19,
+        "condition": "branch != \"public\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 74,
+        "column": 8,
+        "condition": "user_config_lines",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 79,
+        "column": 36,
+        "condition": "downloading_windows_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 79,
+        "column": 8,
+        "condition": "sys.platform == \"linux\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 88,
+        "column": 35,
+        "condition": "sections",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 103,
+        "column": 12,
+        "condition": "manifest_gid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 119,
+        "column": 12,
+        "condition": "steam_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 121,
+        "column": 16,
+        "condition": "os.path.exists(loginusers_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 127,
+        "column": 28,
+        "condition": "'[hidden]' in block",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 127,
+        "column": 62,
+        "condition": "'[hidden]' in block",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 130,
+        "column": 25,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 131,
+        "column": 24,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 161,
+        "column": 31,
+        "condition": "depots_content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 161,
+        "column": 12,
+        "condition": "include_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 166,
+        "column": 8,
+        "condition": "existing_fields",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 174,
+        "column": 16,
+        "condition": "k not in ignored_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 202,
+        "column": 8,
+        "condition": "preserve_content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 207,
+        "column": 8,
+        "condition": "platform_config",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 222,
+        "column": 29,
+        "condition": "game_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 222,
+        "column": 12,
+        "condition": "dest_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 232,
+        "column": 8,
+        "condition": "os.path.exists(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 237,
+        "column": 25,
+        "condition": "re.match(r'[hidden]', line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 238,
+        "column": 20,
+        "condition": "match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 242,
+        "column": 16,
+        "condition": "logger",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 258,
+        "column": 8,
+        "condition": "os.path.exists(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 260,
+        "column": 16,
+        "condition": "atomic_write_acf(acf_path, acf_content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 290,
+        "column": 12,
+        "condition": "magic != b\"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 293,
+        "column": 30,
+        "condition": "csize",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 294,
+        "column": 12,
+        "condition": "method == 8",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 296,
+        "column": 14,
+        "condition": "method == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 300,
+        "column": 36,
+        "condition": "hasattr(source, \"read\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 300,
+        "column": 8,
+        "condition": "hasattr(source, \"seek\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 312,
+        "column": 12,
+        "condition": "\"[hidden]\" in str(bzf)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 313,
+        "column": 34,
+        "condition": "getattr(archive, \"filename\", None)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 313,
+        "column": 22,
+        "condition": "zip_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 314,
+        "column": 16,
+        "condition": "source",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 315,
+        "column": 51,
+        "condition": "isinstance(member, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 347,
+        "column": 16,
+        "condition": "name.startswith((\"/\", \"\\\\\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 347,
+        "column": 48,
+        "condition": "\":\" in name.split(\"/\")[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 350,
+        "column": 16,
+        "condition": "target != dest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 350,
+        "column": 35,
+        "condition": "dest not in target.parents",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_manifest.py",
+        "line": 355,
+        "column": 20,
+        "condition": "\"[hidden]\" in str(bzf)",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 260,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/steam-manifest-rs"
+    ],
+    "cwd": "../.."
+  }
+}

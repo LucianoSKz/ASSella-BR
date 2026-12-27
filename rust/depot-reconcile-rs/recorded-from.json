@@ -1,0 +1,107 @@
+{
+  "unit": "src/core/tasks/depot_reconcile.py",
+  "files": 1,
+  "fingerprint": "b5c15ae3e74f7b3a",
+  "file_sha256": {
+    "src/core/tasks/depot_reconcile.py": "2dca69140732939028f586daeb3d90d30d4fea6892d41862ee83ae0ee7cbe95b"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 659,
+  "cases_hash": "5eaa3511d2f35ede",
+  "coverage": {
+    "lines": 66,
+    "reached": 59,
+    "files": [
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "lines": 66,
+        "reached": 59,
+        "missed": "50-51, 104-107, 109"
+      }
+    ]
+  },
+  "generated": 659,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 38,
+    "reached": 32,
+    "unreached": [
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 39,
+        "column": 53,
+        "condition": "fname.endswith(\".manifest\")",
+        "never": "false"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 48,
+        "column": 16,
+        "condition": "len(parts) == 2",
+        "never": "false"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 50,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 66,
+        "column": 12,
+        "condition": "isinstance(selected, list)",
+        "never": "false"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 107,
+        "column": 62,
+        "condition": "x[0].isdigit()",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 577,
+    "kept": 2
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/depot-reconcile-rs",
+      "--inputs",
+      "/tmp/opencode/depot-reconcile-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

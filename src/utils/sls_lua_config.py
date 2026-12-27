@@ -269,3 +269,29 @@ def sync_hubcap_api_key(settings, conf_path: Optional[Path] = None) -> Tuple[boo
         return True, "Synced API key from ASSella to katamari.conf.lua"
 
     return False, "Already in sync"
+# >>> rust-anything: sls-lua-config-rs is on. `rust-anything disable ../../rust/sls-lua-config-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_sls_lua_config_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_SLS_LUA_CONFIG") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/sls-lua-config-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("sls_lua_config_rs")
+        missing = [name for name in ["escape_lua_string", "is_valid_hubcap_key"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["escape_lua_string", "is_valid_hubcap_key"]})
+
+
+_rust_anything_sls_lua_config_rs()
+del _rust_anything_sls_lua_config_rs
+# <<< rust-anything: sls-lua-config-rs

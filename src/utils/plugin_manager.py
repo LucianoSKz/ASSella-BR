@@ -1538,3 +1538,29 @@ def check_and_prompt_legacy_plugins(parent_window=None, force: bool = False) -> 
         settings.setValue("unlisted_plugins_answered", fingerprint)
     settings.sync()
     return True
+# >>> rust-anything: plugin-manager-rs is on. `rust-anything disable ../../rust/plugin-manager-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_plugin_manager_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_PLUGIN_MANAGER") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/plugin-manager-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("plugin_manager_rs")
+        missing = [name for name in ["read_plugin_meta", "extract_plugin_version"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["read_plugin_meta", "extract_plugin_version"]})
+
+
+_rust_anything_plugin_manager_rs()
+del _rust_anything_plugin_manager_rs
+# <<< rust-anything: plugin-manager-rs

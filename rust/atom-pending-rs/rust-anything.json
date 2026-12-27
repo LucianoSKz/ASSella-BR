@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/atom_pending.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "atom-pending-rs",
+  "exports": [
+    {
+      "name": "_read_acf",
+      "file": "src/utils/atom_pending.py",
+      "line": 29,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

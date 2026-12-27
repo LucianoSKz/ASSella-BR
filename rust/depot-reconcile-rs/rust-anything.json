@@ -1,0 +1,71 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/core/tasks/depot_reconcile.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "depot-reconcile-rs",
+  "exports": [
+    {
+      "name": "installed_manifest_id",
+      "file": "src/core/tasks/depot_reconcile.py",
+      "line": 29,
+      "params": [
+        {
+          "name": "install_path",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depot_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "reconcile_saved_depots",
+      "file": "src/core/tasks/depot_reconcile.py",
+      "line": 71,
+      "params": [
+        {
+          "name": "saved_depots",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "install_path",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "write_depot_file",
+      "file": "src/core/tasks/depot_reconcile.py",
+      "line": 102,
+      "reason": "writes the depot manifest file"
+    }
+  ]
+}

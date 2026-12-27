@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/core/lua_tools_api.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "lua-tools-api-rs",
+  "exports": [
+    {
+      "name": "_base64url",
+      "file": "src/core/lua_tools_api.py",
+      "line": 69,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "pybytes",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-27T11:26:33Z",
+  "port": "e135404e59855bca",
+  "crate_name": "depot-reconcile-rs",
+  "unit": "src/core/tasks/depot_reconcile.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "installed_manifest_id",
+    "reconcile_saved_depots"
+  ],
+  "cases": 659,
+  "matched": 659,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 1.7548269625340225,
+  "bench": [
+    {
+      "fn": "installed_manifest_id",
+      "cases": 334,
+      "original_ns": 2823.4964157363947,
+      "rust_ns": 1789.6097596071875,
+      "speedup": 1.5777162594129692
+    },
+    {
+      "fn": "reconcile_saved_depots",
+      "cases": 325,
+      "original_ns": 7440.980018459199,
+      "rust_ns": 3812.3296106991274,
+      "speedup": 1.951819695121962
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "kept": [
+    {
+      "name": "write_depot_file",
+      "file": "src/core/tasks/depot_reconcile.py",
+      "line": 102,
+      "reason": "writes the depot manifest file"
+    }
+  ],
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-27T00:57:58Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-27.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 659,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:1"
+        ]
+      },
+      {
+        "id": "canary",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "the replay with 7 changed answers",
+        "inputs": {
+          "count": 7,
+          "source": "recorded, answer changed",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:1"
+        ]
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 263,
+          "source": "fresh+boundary+perturbed",
+          "seed": 67406182
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:1"
+        ]
+      }
+    ],
+    "rests_on": [
+      "1 function kept in the original"
+    ],
+    "not_known": [
+      {
+        "what": "6 condition outcomes (such as src/core/tasks/depot_reconcile.py:39:53 `fname.endswith(\".manifest\")` was never false)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      }
+    ]
+  },
+  "data": {
+    "cases": 659,
+    "generated": 496,
+    "supplied": 163,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/depot-reconcile-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/depot-reconcile-rs/report/card.svg"
+}

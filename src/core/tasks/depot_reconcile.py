@@ -107,3 +107,29 @@ def write_depot_file(depot_file: Path, saved_depots: Dict[str, str]) -> None:
             saved_depots.items(), key=lambda x: int(x[0]) if x[0].isdigit() else x[0]
         ):
             f.write(f"{did}: {mid}\n")
+# >>> rust-anything: depot-reconcile-rs is on. `rust-anything disable ../../../rust/depot-reconcile-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_depot_reconcile_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_DEPOT_RECONCILE") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../rust/depot-reconcile-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("depot_reconcile_rs")
+        missing = [name for name in ["installed_manifest_id", "reconcile_saved_depots"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["installed_manifest_id", "reconcile_saved_depots"]})
+
+
+_rust_anything_depot_reconcile_rs()
+del _rust_anything_depot_reconcile_rs
+# <<< rust-anything: depot-reconcile-rs

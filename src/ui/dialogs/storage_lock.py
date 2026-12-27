@@ -146,3 +146,29 @@ def create_locked_storage_button(target_path, label_text, free_str=None,
     btn.setToolTip(tr('Storage location: {0}\n(Locked to installation directory)').format(target_path,))
     return btn
 
+# >>> rust-anything: storage-lock-rs is on. `rust-anything disable ../../../rust/storage-lock-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_storage_lock_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_STORAGE_LOCK") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../rust/storage-lock-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("storage_lock_rs")
+        missing = [name for name in ["_shorten_path"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["_shorten_path"]})
+
+
+_rust_anything_storage_lock_rs()
+del _rust_anything_storage_lock_rs
+# <<< rust-anything: storage-lock-rs

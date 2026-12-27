@@ -1,0 +1,74 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/i18n.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "i18n-rs",
+  "exports": [
+    {
+      "name": "language_name",
+      "file": "src/utils/i18n.py",
+      "line": 41,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "available_languages",
+      "file": "src/utils/i18n.py",
+      "line": 33,
+      "reason": "filesystem glob of i18n catalog"
+    },
+    {
+      "name": "detect_language",
+      "file": "src/utils/i18n.py",
+      "line": 71,
+      "reason": "reads environment and settings"
+    },
+    {
+      "name": "set_language",
+      "file": "src/utils/i18n.py",
+      "line": 108,
+      "reason": "module global state and filesystem"
+    },
+    {
+      "name": "init_i18n",
+      "file": "src/utils/i18n.py",
+      "line": 124,
+      "reason": "calls set_language"
+    },
+    {
+      "name": "current_language",
+      "file": "src/utils/i18n.py",
+      "line": 128,
+      "reason": "module global state"
+    },
+    {
+      "name": "tr",
+      "file": "src/utils/i18n.py",
+      "line": 132,
+      "reason": "takes **kwargs and reads catalog state"
+    },
+    {
+      "name": "t",
+      "file": "src/utils/i18n.py",
+      "line": 144,
+      "reason": "another name for `tr`"
+    }
+  ]
+}

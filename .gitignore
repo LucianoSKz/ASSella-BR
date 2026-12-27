@@ -70,3 +70,8 @@ Thumbs.db
 node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+
+# ── rust-anything state and builds ──────────────────────────────────────────
+.NeuroStrata/
+rust/*/target/
+rust/**/*.so

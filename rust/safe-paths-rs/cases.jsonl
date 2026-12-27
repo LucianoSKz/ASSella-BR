@@ -1,0 +1,436 @@
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "ÖDÉ", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "trailing.﻿bom", "max_len": 7}, "ok": "trailing.﻿bom_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": ".leading", "max_len": 1}, "ok": "_3cbc87c7681f", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": -1}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": "ns:key.pathtab\tseparated", "max_len": -1}, "ok": "_3cbc87c7681f", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": ".leading", "max_len": 255}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"max_len": -100}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "é", "max_len": 100}, "ok": "['a',_1]", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"max_len": 42}, "ok": "['a',_1]", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 255}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 255}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "İstanbul", "max_len": -1}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "src/a/b.ts", "max_len": 1}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"max_len": 255}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "  padded  a..b", "max_len": 9223372036854775807}, "ok": "['a',_1]", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 2147483647}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "ns:key.path﻿bom", "max_len": 0}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 9223372036854775807}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": "tab\tseparated", "max_len": 0}, "ok": "_3cbc87c7681f", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "HELLO", "max_len": 100}, "ok": "HELLO_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"max_len": 2}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "key_name-1", "max_len": -2147483648}, "ok": "_44136fa355b3", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "emoji 👍🏽 mix", "max_len": -100}, "ok": "_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "straße", "max_len": 255}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "﻿bom", "max_len": 2}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "ΣΊΣΥΦΟΣ"}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"max_len": 2}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "a😀b😀c"}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "HELLO", "max_len": 255}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"max_len": 1}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "ab"}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "./x/**/*.json", "max_len": 0}, "ok": "_44136fa355b3", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "İstanbul", "max_len": 100}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"max_len": 100}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "Hello World"}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"max_len": -2147483648}, "ok": "_44136fa355b3", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "trailing."}, "ok": "trailing._e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"max_len": 9223372036854775807}, "ok": "['a',_1]", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "a.b.c"}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"max_len": 2147483647}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "﻿bom"}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {}, "ok": "['a',_1]", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "﻿bomkey_name-1", "max_len": 2}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "ünïcödéhello", "max_len": 100}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "src/a/b.ts", "max_len": -2147483648}, "ok": "_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "./x/**/*.json", "max_len": 100}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "日本語のテキスト", "max_len": 0}, "ok": "_5feceb66ffc8", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "key_name-1", "max_len": 255}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 42}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "Hello World"}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": "a:b:c"}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "İstanbulé", "max_len": 0}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "a:b:c"}, "ok": "a:b:c_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "emoji 👍🏽 mix", "max_len": 255}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "line1\nline2"}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"max_len": 42}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "emoji 👍🏽 mix", "max_len": -2147483648}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 255}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "a..b"}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"max_len": -100}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": ["n"], "kwargs": {"fallback_prefix": ".leading"}, "ok": "n", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"max_len": 100}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {}, "ok": "['a',_1]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "tab\tseparated", "max_len": 0}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "tab\tseparated", "max_len": -1}, "ok": "_2d711642b726", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "src/a/b.tssrc/a/b.ts", "max_len": 7}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "a:b:c", "max_len": 1}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"max_len": 0}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "日本語のテキスト", "max_len": 9223372036854775807}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "İstanbul", "max_len": 1}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"max_len": -2147483648}, "ok": "_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "abHello World", "max_len": 0}, "ok": "abHello World_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "key_name-1", "max_len": -100}, "ok": "_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": "abns:key.path", "max_len": 7}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"max_len": 9223372036854775807}, "ok": "item_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "HELLO"}, "ok": "HELLO_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "hello world﻿bom", "max_len": 9223372036854775807}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": "a.b.c"}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "HELLO", "max_len": -1}, "ok": "HELLO_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 42}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": ":  padded  ", "max_len": -2147483648}, "ok": ":  padded  _e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "ΣΊΣΥΦΟΣ"}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "tab\tseparated", "max_len": 0}, "ok": "_5feceb66ffc8", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "日本語のテキスト", "max_len": -2147483648}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "emoji 👍🏽 mix", "max_len": 9223372036854775807}, "ok": "emoji 👍🏽 mix_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "a😀b😀c", "max_len": -2147483648}, "ok": "_44136fa355b3", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "éHello World", "max_len": 0}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "key_name-1", "max_len": -100}, "ok": "key_name-1_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "😀", "max_len": -2147483648}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "hello", "max_len": 1}, "ok": "_44136fa355b3", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": ":", "max_len": 2}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "İstanbul", "max_len": 1}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"max_len": 2147483647}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "hello world", "max_len": 100}, "ok": "hello world_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "tab\tseparated", "max_len": -1}, "ok": "_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "emoji 👍🏽 mix", "max_len": 42}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": ["A"], "kwargs": {"fallback_prefix": "emoji 👍🏽 mixns:key.path", "max_len": 2147483647}, "ok": "A", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "İstanbul"}, "ok": "İstanbul_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "hello worldemoji 👍🏽 mix", "max_len": 1}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "a.b.c./x/**/*.json", "max_len": 1}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "src/a/b.ts"}, "ok": "['a',_1]", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "", "max_len": 2147483647}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "key_name-1", "max_len": 255}, "ok": "key_name-1_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "straße", "max_len": -1}, "ok": "_5feceb66ffc8", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "hello", "max_len": 9223372036854775807}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "é", "max_len": 100}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "tab\tseparated", "max_len": -2147483648}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "ab", "max_len": 2147483647}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "straße", "max_len": 7}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "src/a/b.ts"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": ":", "max_len": 100}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "﻿bom", "max_len": 1}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "", "max_len": 255}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"max_len": 2147483647}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 0}, "ok": "_5feceb66ffc8", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "./x/**/*.json", "max_len": 2}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"max_len": 7}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "", "max_len": 42}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"max_len": -2147483648}, "ok": "_3cbc87c7681f", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "tab\tseparated", "max_len": 2}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "abc", "max_len": 7}, "ok": "{'a'__{_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"max_len": 2}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"max_len": 42}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "src/a/b.ts😀"}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "line1\nline2", "max_len": 255}, "ok": "line1\nline2_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"max_len": 100}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "a..b", "max_len": 100}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": ".leading", "max_len": 7}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "😀", "max_len": -1}, "ok": "_2d711642b726", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "hello world", "max_len": 0}, "ok": "_44136fa355b3", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "abc"}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": "😀", "max_len": 100}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": ["t"], "kwargs": {"fallback_prefix": "tab\tseparated"}, "ok": "t", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"max_len": 42}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "straße", "max_len": 255}, "ok": "straße_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "hellotrailing.", "max_len": -100}, "ok": "hellotrailing._e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "emoji 👍🏽 mix", "max_len": -2147483648}, "ok": "_5feceb66ffc8", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"max_len": -2147483648}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"max_len": 2}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "😀"}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"max_len": -1}, "ok": "_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "./x/**/*.jsonkey_name-1", "max_len": 100}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "straße"}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": ":", "max_len": 0}, "ok": "_3cbc87c7681f", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "abc", "max_len": 9223372036854775807}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "a..b", "max_len": 0}, "ok": "_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "HELLO"}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "tab\tseparated", "max_len": 9223372036854775807}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"max_len": 1}, "ok": "_1d80946614ee", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "a:b:cabc", "max_len": 2147483647}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "Hello World", "max_len": 7}, "ok": "Hello World_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": ""}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"max_len": -1}, "ok": "_2d711642b726", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "ab", "max_len": 0}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "ünïcödé"}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 2147483647}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": -100}, "ok": "_2d711642b726", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "  padded  İstanbul", "max_len": 2147483647}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "./x/**/*.json", "max_len": -100}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"max_len": 42}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "hello world", "max_len": 255}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "İstanbul", "max_len": 0}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "日本語のテキストa.b.c", "max_len": 2147483647}, "ok": "0", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "emoji 👍🏽 mix"}, "ok": "emoji 👍🏽 mix_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "a..b", "max_len": 42}, "ok": "{'a'__{'b'__'c'}}", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"fallback_prefix": ".leading", "max_len": 7}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [{"a": {"b": "c"}}], "kwargs": {"fallback_prefix": "ns:key.path", "max_len": 1}, "ok": "{_0c321ae193fe", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "tab\tseparateda:b:c", "max_len": 100}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "é", "max_len": 7}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {"max_len": 1}, "ok": "_3cbc87c7681f", "post": true}
+{"fn": "safe_path_component", "args": [0], "kwargs": {"fallback_prefix": "İstanbul", "max_len": -100}, "ok": "_5feceb66ffc8", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"max_len": 255}, "ok": "{'a'__'b'}", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "src/a/b.ts{name} has {count} items"}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"max_len": 7}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": [{"a": "b"}], "kwargs": {"fallback_prefix": "ésrc/a/b.ts", "max_len": -100}, "ok": "_786cd97a1aab", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"max_len": 2147483647}, "ok": "x", "post": true}
+{"fn": "safe_path_component", "args": ["x"], "kwargs": {"fallback_prefix": "hello world", "max_len": -1}, "ok": "_2d711642b726", "post": true}
+{"fn": "safe_path_component", "args": [true], "kwargs": {}, "ok": "True", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {}, "ok": "item_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "emoji 👍🏽 mixkey_name-1", "max_len": -1}, "ok": "emoji 👍🏽 mixkey_name-1_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"max_len": 7}, "ok": "item_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "src/a/b.ts", "max_len": -100}, "ok": "_44136fa355b3", "post": true}
+{"fn": "safe_path_component", "args": [null], "kwargs": {"fallback_prefix": "İstanbul"}, "ok": "İstanbul_e3b0c44298fc1c14", "post": true}
+{"fn": "safe_path_component", "args": [["a", 1]], "kwargs": {"fallback_prefix": "trailing.", "max_len": 42}, "ok": "['a',_1]", "post": true}
+{"fn": "safe_path_component", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "{'zebra'__1,_'apple'__2,_'10'__3,_'2'__4,_'é'__5,_'Apple'__6}", "post": true}
+{"fn": "safe_path_component", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "{'n'__9007199254740993,_'f'__1e+21,_'t'__0.1,_'neg'__-7}", "post": true}
+{"fn": "safe_path_component", "args": [{"extra": {"keep": "v1"}}], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "{'extra'__{'keep'__'v1'}}", "post": true}
+{"fn": "safe_path_component", "args": [{"extra": {"keep": "v1"}, "value": null}], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "{'extra'__{'keep'__'v1'},_'value'__None}", "post": true}
+{"fn": "safe_path_component", "args": [{"extra": {"keep": "v1"}, "value": false}], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "{'extra'__{'keep'__'v1'},_'value'__False}", "post": true}
+{"fn": "safe_path_component", "args": [{"extra": {"keep": "v1"}, "value": 0}], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "{'extra'__{'keep'__'v1'},_'value'__0}", "post": true}
+{"fn": "safe_path_component", "args": [[3, 1, 2]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[3,_1,_2]", "post": true}
+{"fn": "safe_path_component", "args": [{}], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "{}", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "héllo wörld"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "👍🏽 thumbs"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "日本語"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": ""}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "é"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "İstanbul"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "straße"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "ılık ırmak"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "👨‍👩‍👧 family"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "a b"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "ΣΊΣΥΦΟΣ"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "a😀b"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "﻿bom"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "a²b x½ y①"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "aⅠb Ⅻ"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "a𐐀b 𝐀bc"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "कि ٣٤"}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": -7}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": -1}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 0}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 2147483648}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": -2147483649}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 9007199254740993}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 9223372036854775807}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": -9223372036854775808}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": {"$int": "9223372036854775808"}}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": {"$int": "-9223372036854775809"}}, "ok": "_4f53cda18c2b", "post": true}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": {"$int": "18446744073709551616"}}, "ok": "[]", "post": true}
+{"fn": "safe_path_component", "args": [32.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "32.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [33.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "33.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [31.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "31.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [" "], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "_", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["!"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "!", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["\u001f"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "_", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": " "}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "!"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "\u001f"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 32}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 33}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 31}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [16.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "16.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [17.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "17.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [15.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "15.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {coun"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {cou"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 16}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 17}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 15}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [18.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "18.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count}"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 18}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [12.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "12.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [13.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "13.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [11.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "11.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {c"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has "}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 12}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 13}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 11}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [100.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "100.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [101.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "101.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [99.0], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "99.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_9d0793397991", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1_640f77d2c4ee", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1_11406ce152e7", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1_6265a2c7a046", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items{name} has {count} items{name} has {count} items{name} has {count} items{nam"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items{name} has {count} items{name} has {count} items{name} has {count} items{name"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items{name} has {count} items{name} has {count} items{name} has {count} items{na"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 100}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 101}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "{name} has {count} items", "max_len": 99}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [32.00000000000001], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "32.00000000000001", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [31.999999999999996], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "31.999999999999996", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [16.000000000000004], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "16.000000000000004", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [15.999999999999998], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "15.999999999999998", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["éééééééééééééééé"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "éééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "éééééééééééééééé"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [17.000000000000004], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "17.000000000000004", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [16.999999999999996], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "16.999999999999996", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ééééééééééééééééé"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "ééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "ééééééééééééééééé"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [12.000000000000002], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "12.000000000000002", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [11.999999999999998], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "11.999999999999998", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["éééééééééééé"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "éééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "éééééééééééé"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [100.00000000000001], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "100.00000000000001", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [99.99999999999999], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "99.99999999999999", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "kwargs": {"fallback_prefix": "{name} has {count} items"}, "ok": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [32.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "32.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [33.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "33.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [31.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "31.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [" "], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "_", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["!"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "!", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["\u001f"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "_", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": " ", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "!", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "\u001f", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 32}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 33}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 31}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [16.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "16.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [17.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "17.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [15.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "15.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aaaaaa_0c0beacef887", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aaaaaaa_b860666ee296", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aaaaa_ef2df0b539c6", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 16}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 17}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 15}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [18.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "18.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aaaaaaaa_c926defaaa3d", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 18}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [12.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "12.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [13.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "13.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [11.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "11.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aa_f24abc34b13f", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aaa_a689d786e813", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "a_28cb017dfc99", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 12}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 13}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 11}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [100.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "100.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [101.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "101.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [99.0], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "99.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_2816597888e4", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_9d0793397991", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_132844681d57", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 100}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 101}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 99}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [32.00000000000001], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "32.0000_ace466569873", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [31.999999999999996], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "31.99999_d5193306ba70", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [16.000000000000004], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "16.00000_1062d4f987aa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [15.999999999999998], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "15.99999_cdfe86162c9b", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["éééééééééééééééé"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "éééééé_50bf38cd3a4c", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "éééééééééééééééé", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [17.000000000000004], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "17.00000_4826cc13e8c1", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [16.999999999999996], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "16.99999_f8a76e2020a1", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ééééééééééééééééé"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "ééééééé_b9d7a28694bc", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "ééééééééééééééééé", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [12.000000000000002], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "12.00000_623e22150a40", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [11.999999999999998], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "11.99999_65e39fdea763", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["éééééééééééé"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "éé_ab9754c8412f", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "éééééééééééé", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [100.00000000000001], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "100.0000_d35d57ccafd0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [99.99999999999999], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "99.9999_cd7327957339", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "kwargs": {"fallback_prefix": "ünïcödé", "max_len": 7}, "ok": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé_f42ec48e1e4b", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["ÖDÉ"], "kwargs": {"fallback_prefix": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "max_len": 7}, "ok": "ÖDÉ", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [32.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "32.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [33.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "33.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [31.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "31.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [" "], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "_", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["!"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "!", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["\u001f"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "_", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 32}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 33}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 31}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [16.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "16.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [17.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "17.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [15.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "15.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "aaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "aaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "aaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded    padd"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded    padde"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded    pad"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 16}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 17}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 15}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [18.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "18.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "aaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded    padded"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 18}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [12.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "12.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [13.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "13.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [11.0], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "11.0", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "aaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaaaa"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "aaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": ["aaaaaaaaaaa"], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "aaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], "kwargs": {"fallback_prefix": "  padded  "}, "ok": "[1,_1,_1,_1,_1,_1,_1,_1,_1,_1,_1]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded    "}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded    p"}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded   "}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 12}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 13}, "ok": "[]", "post": true,"from":{"source":"boundary"}}
+{"fn": "safe_path_component", "args": [[]], "kwargs": {"fallback_prefix": "  padded  ", "max_len": 11}, "ok": "[]", "post": true,"from":{"source":"boundary"}}

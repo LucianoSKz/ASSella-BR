@@ -824,3 +824,29 @@ def execute_hubcap_request(
     # If all fallbacks failed, raise connection error
     connection_status = "Offline"
     raise requests.exceptions.ConnectionError(f"All ISP Bypass fallbacks (Direct, DoH, Wirecutter, Tor) failed for {url}.")
+# >>> rust-anything: isp-bypass-rs is on. `rust-anything disable ../../rust/isp-bypass-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_isp_bypass_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_ISP_BYPASS") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/isp-bypass-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("isp_bypass_rs")
+        missing = [name for name in ["get_default_wirecutter_endpoint"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["get_default_wirecutter_endpoint"]})
+
+
+_rust_anything_isp_bypass_rs()
+del _rust_anything_isp_bypass_rs
+# <<< rust-anything: isp-bypass-rs

@@ -1,0 +1,140 @@
+{"fn": "_extract_additional_apps_with_metadata", "args": [[]], "error": "AttributeError: 'list' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [true], "error": "AttributeError: 'bool' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["x"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [0], "error": "AttributeError: 'int' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"a": {"b": "c"}}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [null], "error": "AttributeError: 'NoneType' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"a": "b"}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [["a", 1]], "error": "AttributeError: 'list' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"extra": {"keep": "v1"}}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"extra": {"keep": "v1"}, "value": null}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"extra": {"keep": "v1"}, "value": false}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"extra": {"keep": "v1"}, "value": 0}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [[3, 1, 2]], "error": "AttributeError: 'list' object has no attribute 'exists'", "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [true], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": ["x"], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [[]], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [["a", 1]], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [null], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [0], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{"a": {"b": "c"}}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{"a": "b"}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{"extra": {"keep": "v1"}}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_dlc_data_appids", "args": [[3, 1, 2]], "ok": {"$set": []}, "post": true}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/full.yaml"}], "ok": {"$tuple": [["111", "222", "333", "444", "555", "666", "777"], {"111": "Game One", "333": "spaced comment", "444": "nospace", "666": "tabbed", "777": "padded"}, {"111": "Game One", "222": "Quoted Title", "333": "Single Quoted", "444": "Title", "555": "Mixed", "777": "777", "999": "Uma"}]}, "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/full.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/empty_sections.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/empty_sections.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/flow.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/flow.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/crlf.yaml"}], "ok": {"$tuple": [["111", "222"], {"111": "one"}, {"111": "One", "222": "Two"}]}, "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/crlf.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/unicode.yaml"}], "ok": {"$tuple": [["111", "222"], {"111": "jogo ação", "222": "日本語"}, {"111": "Jogo Ação", "222": "日本語", "333": "Título"}]}, "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/unicode.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/quoted_headers.yaml"}], "ok": {"$tuple": [["111"], {"111": "one"}, {"111": "One"}]}, "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/quoted_headers.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/indented_headers.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/indented_headers.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/trailing_comment_header.yaml"}], "ok": {"$tuple": [["111"], {"111": "x"}, {"111": "One"}]}, "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/trailing_comment_header.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/no_newline.yaml"}], "ok": {"$tuple": [["111"], {"111": "last"}, {}]}, "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/no_newline.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/duplicate_sections.yaml"}], "ok": {"$tuple": [["111"], {}, {}]}, "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/duplicate_sections.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc.yaml"}], "ok": {"$set": ["101", "102", "201", "202", "303", "401"]}, "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_flow.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_flow.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_empty.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_empty.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_unicode.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_unicode.yaml"}], "ok": {"$set": ["401"]}, "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_crlf.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_crlf.yaml"}], "ok": {"$set": ["101", "102"]}, "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_noeol.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_noeol.yaml"}], "ok": {"$set": ["101"]}, "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_linebreaks.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_linebreaks.yaml"}], "ok": {"$set": ["101", "102", "103", "104"]}, "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_quoted_header.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_quoted_header.yaml"}], "ok": {"$set": ["101"]}, "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_indented.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/dlc_indented.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/small.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/small.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/binary.bin"}], "ok": {"$tuple": [[], {}, {"111": "AB"}]}, "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/binary.bin"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/missing.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/not_a_dir/sub.yaml"}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":44,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": "/tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "error": {"$error": {"type": "OSError", "message": "[Errno 36] File name too long: '/tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'", "args": [36, "File name too long"], "filename": "/tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}, "post": true,"from":{"source":"inputs","line":45,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": ""}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":46,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["/tmp/opencode/assella_pending_fixtures/full.yaml"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"inputs","line":47,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [null], "error": "AttributeError: 'NoneType' object has no attribute 'exists'", "post": true,"from":{"source":"inputs","line":48,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [123], "error": "AttributeError: 'int' object has no attribute 'exists'", "post": true,"from":{"source":"inputs","line":49,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [["a"]], "error": "AttributeError: 'list' object has no attribute 'exists'", "post": true,"from":{"source":"inputs","line":50,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"a": 1}], "error": "AttributeError: 'dict' object has no attribute 'exists'", "post": true,"from":{"source":"inputs","line":51,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": {"$bytes": [47, 116, 109, 112]}}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":52,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [{"$path": {"$bytes": [102, 105]}}], "ok": {"$tuple": [[], {}, {}]}, "post": true,"from":{"source":"inputs","line":53,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/missing.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":54,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/opencode/assella_pending_fixtures/not_a_dir/sub.yaml"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":55,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": "/tmp/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":56,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": ""}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":57,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": ["/tmp/opencode/assella_pending_fixtures/full.yaml"], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":58,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [null], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":59,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [123], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":60,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [["a"]], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":61,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"a": 1}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":62,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": {"$bytes": [47, 116, 109, 112]}}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":63,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_dlc_data_appids", "args": [{"$path": {"$bytes": [102, 105]}}], "ok": {"$set": []}, "post": true,"from":{"source":"inputs","line":64,"file":"/tmp/opencode/assella-pending-inputs.jsonl"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [1.0], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [2.0], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [0.0], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["a"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["aa"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [""], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [[1]], "error": "AttributeError: 'list' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [[1, 1]], "error": "AttributeError: 'list' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [3.0], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["aaa"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [[1, 1, 1]], "error": "AttributeError: 'list' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [-1.0], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [1.0000000000000002], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [0.9999999999999999], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["é"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [2.0000000000000004], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [1.9999999999999998], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["éé"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [5e-324], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": [-5e-324], "error": "AttributeError: 'float' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["xx"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_additional_apps_with_metadata", "args": ["xxx"], "error": "AttributeError: 'str' object has no attribute 'exists'", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [1.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [2.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [0.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": ["a"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": ["aa"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [""], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [-1.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [3.0], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": ["aaa"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [1.0000000000000002], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [0.9999999999999999], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": ["é"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [5e-324], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [-5e-324], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [2.0000000000000004], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [1.9999999999999998], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": ["éé"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": ["xx"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": ["xxx"], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [[1]], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [[1, 1]], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_dlc_data_appids", "args": [[1, 1, 1]], "ok": {"$set": []}, "post": true,"from":{"source":"boundary"}}

@@ -1,0 +1,160 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/yaml/maintenance.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "maintenance-rs",
+  "exports": [
+    {
+      "name": "build_bypass_launch_command",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 384,
+      "params": [
+        {
+          "name": "relative_exe_path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extract_bypass_exe",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 416,
+      "params": [
+        {
+          "name": "launch_option_str",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_legacy_bypass",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 436,
+      "params": [
+        {
+          "name": "launch_option_str",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "backup_config_on_startup",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 39,
+      "reason": "filesystem"
+    },
+    {
+      "name": "harden_existing_config_permissions",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 43,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_denuvo_games",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 73,
+      "reason": "filesystem"
+    },
+    {
+      "name": "save_denuvo_games",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 116,
+      "reason": "filesystem"
+    },
+    {
+      "name": "clean_denuvo_games_section",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 120,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_netsock_tools_dir",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 149,
+      "reason": "filesystem and HOME"
+    },
+    {
+      "name": "find_existing_netsock_so",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 158,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_netsock_so_launch_path",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 189,
+      "reason": "filesystem and HOME"
+    },
+    {
+      "name": "ensure_netsock_binary",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 200,
+      "reason": "network and filesystem"
+    },
+    {
+      "name": "get_launch_option",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 286,
+      "reason": "filesystem"
+    },
+    {
+      "name": "add_launch_option",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 308,
+      "reason": "filesystem"
+    },
+    {
+      "name": "remove_launch_option",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 342,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_bypass_exe",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 442,
+      "reason": "filesystem"
+    },
+    {
+      "name": "set_bypass_exe",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 448,
+      "reason": "filesystem"
+    },
+    {
+      "name": "remove_bypass",
+      "file": "src/utils/yaml/maintenance.py",
+      "line": 454,
+      "reason": "filesystem"
+    }
+  ]
+}

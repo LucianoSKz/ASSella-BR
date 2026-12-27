@@ -1,0 +1,210 @@
+{
+  "unit": "src/utils/executable_scanner.py",
+  "files": 1,
+  "fingerprint": "6ba9a802b1fa91e2",
+  "file_sha256": {
+    "src/utils/executable_scanner.py": "ddb376f13416b073bbb78b188e4276bb2014dc912db23dbda02374d22a41a31e"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 254,
+  "cases_hash": "352552db9502ab54",
+  "coverage": {
+    "lines": 80,
+    "reached": 20,
+    "files": [
+      {
+        "file": "src/utils/executable_scanner.py",
+        "lines": 80,
+        "reached": 20,
+        "missed": "68, 81-82, 84-86, 88-89, 92-105, 107-108, 111-134, 136-137, 139-145, 147-149"
+      }
+    ]
+  },
+  "generated": 254,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 41,
+    "reached": 7,
+    "unreached": [
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 66,
+        "column": 12,
+        "condition": "lower.endswith(\".exe\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 97,
+        "column": 17,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 107,
+        "column": 5,
+        "condition": "except (PermissionError, OSError) as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 125,
+        "column": 21,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 136,
+        "column": 9,
+        "condition": "except (PermissionError, OSError) as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 144,
+        "column": 5,
+        "condition": "except (PermissionError, OSError) as _silent_err",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 68,
+        "column": 16,
+        "condition": "lower.startswith(p)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 81,
+        "column": 12,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 85,
+        "column": 12,
+        "condition": "p.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 94,
+        "column": 40,
+        "condition": "is_ignored_exe(entry.name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 94,
+        "column": 16,
+        "condition": "entry.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 112,
+        "column": 12,
+        "condition": "current_depth > max_depth",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 116,
+        "column": 20,
+        "condition": "item.name.startswith(\".\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 118,
+        "column": 20,
+        "condition": "item.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 119,
+        "column": 24,
+        "condition": "item.name.lower() in IGNORED_DIR_NAMES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 122,
+        "column": 45,
+        "condition": "is_ignored_exe(item.name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 122,
+        "column": 22,
+        "condition": "item.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 141,
+        "column": 16,
+        "condition": "entry.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 141,
+        "column": 39,
+        "condition": "entry.name.startswith(\".\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/executable_scanner.py",
+        "line": 142,
+        "column": 20,
+        "condition": "entry.name.lower() not in IGNORED_DIR_NAMES",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 48,
+    "kept": 4
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/executable-scanner-rs"
+    ],
+    "cwd": "../.."
+  }
+}

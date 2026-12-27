@@ -1,0 +1,483 @@
+{
+  "unit": "src/core/verify_flow.py",
+  "files": 1,
+  "fingerprint": "1785fbdba6293257",
+  "file_sha256": {
+    "src/core/verify_flow.py": "10fc6632b682e9625ae10a60de661b94d8fc75e17366707649fb2830030f823b"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 230,
+  "cases_hash": "2c78a27f03e2887a",
+  "coverage": {
+    "lines": 227,
+    "reached": 41,
+    "files": [
+      {
+        "file": "src/core/verify_flow.py",
+        "lines": 227,
+        "reached": 41,
+        "missed": "43-60, 62-87, 93-100, 105-114, 122-130, 148, 150-157, 159-161, 163-165, 167-170, 172, 174-181, 184, 186-190, 208, 210-227, 229-231, 233-240, 242-251, 253-254, 256-262, 264-271, 277-278, 280-287, 292-301, 303, 314-315, 317"
+      }
+    ]
+  },
+  "generated": 230,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 104,
+    "reached": 5,
+    "unreached": [
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 46,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 58,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 67,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 72,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 85,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 98,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 112,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 128,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 159,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 217,
+        "column": 13,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 223,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 240,
+        "column": 9,
+        "condition": "except TypeError",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 244,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 246,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 261,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 286,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 300,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 314,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 316,
+        "column": 12,
+        "condition": "gid",
+        "never": "true"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 48,
+        "column": 12,
+        "condition": "zp.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 53,
+        "column": 24,
+        "condition": "name.endswith(\".manifest\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 56,
+        "column": 20,
+        "condition": "len(parts) == 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 56,
+        "column": 40,
+        "condition": "parts[0].isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 56,
+        "column": 63,
+        "condition": "parts[1].isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 75,
+        "column": 12,
+        "condition": "base is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 78,
+        "column": 20,
+        "condition": "s_dir.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 82,
+        "column": 20,
+        "condition": "len(parts) == 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 82,
+        "column": 40,
+        "condition": "parts[0].isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 82,
+        "column": 63,
+        "condition": "parts[1].isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 83,
+        "column": 24,
+        "condition": "parts[0] in known",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 95,
+        "column": 12,
+        "condition": "stem.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 108,
+        "column": 49,
+        "condition": "n.endswith(\".lua\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 109,
+        "column": 16,
+        "condition": "luas",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 125,
+        "column": 80,
+        "condition": "data[\"depots\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 125,
+        "column": 39,
+        "condition": "isinstance(data.get(\"depots\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 125,
+        "column": 12,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 150,
+        "column": 30,
+        "condition": "isinstance(live_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 156,
+        "column": 20,
+        "condition": "branch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 163,
+        "column": 36,
+        "condition": "cached_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 169,
+        "column": 12,
+        "condition": "keys.get(did)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 172,
+        "column": 75,
+        "condition": "stale.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 176,
+        "column": 12,
+        "condition": "keys.get(did)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 181,
+        "column": 25,
+        "condition": "depot_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 184,
+        "column": 58,
+        "condition": "depot_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 186,
+        "column": 8,
+        "condition": "hubcap_needed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 188,
+        "column": 8,
+        "condition": "refreshable",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 210,
+        "column": 8,
+        "condition": "generate_fn is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 212,
+        "column": 8,
+        "condition": "key_lookup is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 219,
+        "column": 8,
+        "condition": "manifest_dirs is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 226,
+        "column": 12,
+        "condition": "base is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 236,
+        "column": 23,
+        "condition": "entry.get(\"cached_manifest_id\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 248,
+        "column": 12,
+        "condition": "raw_bytes",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 253,
+        "column": 33,
+        "condition": "gen_err",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 264,
+        "column": 8,
+        "condition": "new_files",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 277,
+        "column": 60,
+        "condition": "any( fname.startswith(f\"[hidden]\") for did in new_files )",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 277,
+        "column": 28,
+        "condition": "fname.endswith(\".manifest\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 278,
+        "column": 29,
+        "condition": "fname.startswith(f\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 293,
+        "column": 16,
+        "condition": "old_mid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/verify_flow.py",
+        "line": 298,
+        "column": 20,
+        "condition": "stale_copy.exists()",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 1405,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/verify-flow-rs"
+    ],
+    "cwd": "../.."
+  }
+}

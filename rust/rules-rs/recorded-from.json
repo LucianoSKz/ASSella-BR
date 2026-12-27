@@ -1,0 +1,177 @@
+{
+  "unit": "src/ui/dialogs/depot_selection/rules.py",
+  "files": 1,
+  "fingerprint": "edf43436886b176b",
+  "file_sha256": {
+    "src/ui/dialogs/depot_selection/rules.py": "1ff6fae2c00da54c25de8ae654b127924827acd67d97e7e3d8b3cb09e0aab6ec"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 729,
+  "cases_hash": "bd8ebdfaabee9e71",
+  "coverage": {
+    "lines": 164,
+    "reached": 141,
+    "files": [
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "lines": 164,
+        "reached": 141,
+        "missed": "216-219, 223-230, 233-240, 243-244, 246"
+      }
+    ]
+  },
+  "generated": 729,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 206,
+    "reached": 178,
+    "unreached": [
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 179,
+        "column": 63,
+        "condition": "f\"[hidden]\" not in desc",
+        "never": "false"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 229,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 216,
+        "column": 44,
+        "condition": "depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 216,
+        "column": 12,
+        "condition": "isinstance(depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 218,
+        "column": 8,
+        "condition": "missing_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 227,
+        "column": 12,
+        "condition": "show_hidden",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 228,
+        "column": 20,
+        "condition": "len(depots) == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 235,
+        "column": 16,
+        "condition": "isinstance(d_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 238,
+        "column": 68,
+        "condition": "is_bonus_or_media_depot(d_data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 238,
+        "column": 39,
+        "condition": "_depot_is_android(d_data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 238,
+        "column": 12,
+        "condition": "_depot_is_macos(d_data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 243,
+        "column": 30,
+        "condition": "depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 243,
+        "column": 12,
+        "condition": "active_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 244,
+        "column": 16,
+        "condition": "len(depots) == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/rules.py",
+        "line": 246,
+        "column": 12,
+        "condition": "len(active_depots) == 1",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 5059,
+    "kept": 32
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "--inputs",
+      "/tmp/opencode/rules-inputs.jsonl",
+      "rust/rules-rs"
+    ],
+    "cwd": "../.."
+  }
+}

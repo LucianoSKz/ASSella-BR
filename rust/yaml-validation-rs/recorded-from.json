@@ -1,0 +1,135 @@
+{
+  "unit": "src/utils/yaml/validation.py",
+  "files": 1,
+  "fingerprint": "8f7aa7cbd6b66fb6",
+  "file_sha256": {
+    "src/utils/yaml/validation.py": "95739fde2bc0c49a7dae6dee4a90edbaec668e2e1f0d80b082408d6f42a3a8a6"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 718,
+  "cases_hash": "2ea09f367705b295",
+  "coverage": {
+    "lines": 63,
+    "reached": 21,
+    "files": [
+      {
+        "file": "src/utils/yaml/validation.py",
+        "lines": 63,
+        "reached": 21,
+        "missed": "28-33, 35, 40-41, 43, 51-62, 64-72, 75-84, 86"
+      }
+    ]
+  },
+  "generated": 718,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 26,
+    "reached": 10,
+    "unreached": [
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 31,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 67,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 35,
+        "column": 8,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 51,
+        "column": 16,
+        "condition": "isinstance(node, yaml.MappingNode)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 56,
+        "column": 24,
+        "condition": "k in seen_here",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 60,
+        "column": 18,
+        "condition": "isinstance(node, yaml.SequenceNode)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 70,
+        "column": 12,
+        "condition": "counts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 79,
+        "column": 12,
+        "condition": "k in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/validation.py",
+        "line": 82,
+        "column": 8,
+        "condition": "dupes",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 7,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/yaml-validation-rs",
+      "--inputs",
+      "/tmp/opencode/yaml-validation-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

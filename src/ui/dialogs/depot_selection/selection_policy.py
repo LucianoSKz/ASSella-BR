@@ -276,3 +276,29 @@ def edition_menu(
 
     plat = platforms[0] if platforms else "windows"
     return (EditionMenuGroup(None, choices_for(plat)),)
+# >>> rust-anything: selection-policy-rs is on. `rust-anything disable ../../../../rust/selection-policy-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_selection_policy_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_SELECTION_POLICY") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../rust/selection-policy-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("selection_policy_rs")
+        missing = [name for name in ["counts_toward_select_all", "depot_data", "is_dlc_row", "platform_label", "edition_clean_name", "edition_button_text", "edition_button_tooltip"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["counts_toward_select_all", "depot_data", "is_dlc_row", "platform_label", "edition_clean_name", "edition_button_text", "edition_button_tooltip"]})
+
+
+_rust_anything_selection_policy_rs()
+del _rust_anything_selection_policy_rs
+# <<< rust-anything: selection-policy-rs

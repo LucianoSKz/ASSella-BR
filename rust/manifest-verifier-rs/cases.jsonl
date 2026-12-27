@@ -1,0 +1,773 @@
+{"fn": "parse_utc_timestamp", "args": [-2.5], "ok": {"$datetime": "1969-12-31T23:59:57.500000+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [{}], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["﻿bom"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [{"$undefined": true}], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [1.0], "ok": {"$datetime": "1970-01-01T00:00:01+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [42], "ok": {"$datetime": "1970-01-01T00:00:42+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["line1\nline2"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [0], "ok": {"$datetime": "1970-01-01T00:00:00+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [-100], "ok": {"$datetime": "1969-12-31T23:58:20+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [{"$num": "-Infinity"}], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [{"$num": "NaN"}], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [1000.0], "ok": {"$datetime": "1970-01-01T00:16:40+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["İstanbul"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [1000000.0], "ok": {"$datetime": "1970-01-12T13:46:40+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [{"a": {"b": "c"}}], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [255], "ok": {"$datetime": "1970-01-01T00:04:15+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [2], "ok": {"$datetime": "1970-01-01T00:00:02+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [1], "ok": {"$datetime": "1970-01-01T00:00:01+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [0.5], "ok": {"$datetime": "1970-01-01T00:00:00.500000+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [{"a": "b"}], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [-1.0], "ok": {"$datetime": "1969-12-31T23:59:59+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ünïcödé"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [-2147483648], "ok": {"$datetime": "1901-12-13T20:45:52+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [[]], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["straße"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a:b:c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [100], "ok": {"$datetime": "1970-01-01T00:01:40+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ns:key.path"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [7], "ok": {"$datetime": "1970-01-01T00:00:07+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [null], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a..bünïcödé"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [2147483647], "ok": {"$datetime": "2038-01-19T03:14:07+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello world"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["HELLO"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [".leading"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [-1], "ok": {"$datetime": "1969-12-31T23:59:59+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [2.0], "ok": {"$datetime": "1970-01-01T00:00:02+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [{"$num": "Infinity"}], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [true], "ok": {"$datetime": "1970-01-01T00:00:01+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["tab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a..bhello world"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [9223372036854775807], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [9007199254740992.0], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [["a", 1]], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [42.0], "ok": {"$datetime": "1970-01-01T00:00:42+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [{"$num": "-0"}], "ok": {"$datetime": "1970-01-01T00:00:00+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [2147483648.0], "ok": {"$datetime": "2038-01-19T03:14:08+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["x"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.ca.b.c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a:b:csrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [":"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [10.0], "ok": {"$datetime": "1970-01-01T00:00:10+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["  padded  "], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["emoji 👍🏽 mixab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ns:key.patha.b.c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [3.0], "ok": {"$datetime": "1970-01-01T00:00:03+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["İstanbula😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["Hello World"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["trailing."], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["src/a/b.ts"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["é"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [0.0], "ok": {"$datetime": "1970-01-01T00:00:00+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": [100.0], "ok": {"$datetime": "1970-01-01T00:01:40+00:00"}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["straßeab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["./x/**/*.json😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["aünïcödé"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a..b.leading"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["straße{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["Hello Worlda"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["helloİstanbul"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ahello world"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["line1\nline2straße"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["./x/**/*.jsonünïcödé"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["日本語のテキストtab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["tab\tseparatedsrc/a/b.ts"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [""], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["tab\tseparatedabc"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1:"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello world  padded  "], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["emoji 👍🏽 mixline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a..bkey_name-1"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["tab\tseparated{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.cab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["HELLO  padded  "], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["src/a/b.ts日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["日本語のテキストstraße"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["line1\nline2a:b:c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1src/a/b.ts"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["straßeHELLO"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["😀日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["trailing.abc"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["abca:b:c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ünïcödéa😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [".leadinga:b:c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ΣΊΣΥΦΟΣtab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ns:key.pathemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["abc"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.c😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["emoji 👍🏽 mixhello"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ünïcödéa..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1a.b.c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["  padded  a..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello worldab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [":trailing."], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["İstanbul😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["abHELLO"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ns:key.path﻿bom"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["abΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [":a:b:c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["src/a/b.tsstraße"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["line1\nline2İstanbul"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ünïcödé日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["src/a/b.tsline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [":Hello World"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello worlda😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["日本語のテキストab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["straßehello world"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.ca..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["trailing.a"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["straßetab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a😀b😀ca..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [".leading{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["tab\tseparated:"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["Hello Worldabc"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["  padded  a"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["straßea..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a:b:chello world"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.cns:key.path"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1hello world"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["atrailing."], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hellohello"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [".leadingΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["trailing.trailing."], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [".leadingemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["trailing.tab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a..ba:b:c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["Hello Worldhello"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [".leadinga..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ünïcödé{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["aemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["😀a"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a:b:c:"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello worldemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [":hello world"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello worldns:key.path"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["HELLO😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["abab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1HELLO"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["line1\nline2HELLO"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["{name} has {count} itemsa:b:c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ab😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["helloab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [":ab"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["HELLOline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ans:key.path"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["abc日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.c.leading"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.c./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["ab  padded  "], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["{name} has {count} itemsline1\nline2"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["{name} has {count} items﻿bom"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["😀hello"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["﻿bomünïcödé"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["  padded  日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [":😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["./x/**/*.jsonhello"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello worldtab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["line1\nline2😀"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": [":a..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["{name} has {count} itemsa..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a😀b😀ca😀b😀c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a:b:ctab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1trailing."], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["abctab\tseparated"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["hello./x/**/*.json"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a.b.c{name} has {count} items"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["a:b:ckey_name-1"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["key_name-1a:b:c"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["Hello World日本語のテキスト"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["trailing.line1\nline2"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["src/a/b.ts.leading"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["emoji 👍🏽 mixa..b"], "ok": null, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["abtab\tseparated"], "ok": null, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["日本語のテキスト﻿bom", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "日本語のテキスト﻿bom", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["i", {"$undefined": true}, ".leading"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "i", "raw_steam_timeupdated": ".leading"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["😀", {"title": {}, "😀": true}, "a😀b😀c"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "😀", "raw_steam_timeupdated": "a😀b😀c"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["emoji 👍🏽 mix", {"home": "x", "10": 0}, 100.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "emoji 👍🏽 mix", "hubcap_response": {"home": "x", "10": 0}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {"$undefined": true}, "x"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "  padded  ", "raw_steam_timeupdated": "x"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", {"$undefined": true}, {"$num": "-Infinity"}], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": ".leading", "raw_steam_timeupdated": {"$num": "-Infinity"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["line1\nline2abc", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "line1\nline2abc", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {}, ["a", 1]], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a.b.c", "raw_steam_timeupdated": ["a", 1]}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":", {"$undefined": true}, "日本語のテキストkey_name-1"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": ":", "raw_steam_timeupdated": "日本語のテキストkey_name-1"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {"😀": [], "ünï": {"a": "b"}, "2": []}, -1], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "  padded  ", "hubcap_response": {"😀": [], "ünï": {"a": "b"}, "2": []}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading﻿bom", {"$undefined": true}, 0.5], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": ".leading﻿bom", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ünïcödé", "x"], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ünïcödé", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["emoji 👍🏽 mix", {"2": ["a", 1], "home": 0}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "emoji 👍🏽 mix", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["日本語のテキスト", {"home": {}, "10": true}, 100.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "日本語のテキスト", "hubcap_response": {"home": {}, "10": true}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["emoji 👍🏽 mix", {"2": {"a": "b"}}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "emoji 👍🏽 mix", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["emoji 👍🏽 mix", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "emoji 👍🏽 mix", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["tab\tseparated", null], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "tab\tseparated", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["abc", {"$undefined": true}, {"a": "b"}], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "abc", "raw_steam_timeupdated": {"a": "b"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["", ["a", 1], 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["straßens:key.path", []], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "straßens:key.path", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"a.b": {"a": {"b": "c"}}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {"$undefined": true}, 0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "  padded  ", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["line1\nline2", {"10": 0}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "line1\nline2", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {}, -100], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "  padded  ", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["./x/**/*.json", {"home": 0, "a.b": {"a": {"b": "c"}}, "nav": {"a": {"b": "c"}}}, -1.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "./x/**/*.json", "hubcap_response": {"home": 0, "a.b": {"a": {"b": "c"}}, "nav": {"a": {"b": "c"}}}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ΣΊΣΥΦΟΣünïcödé", {}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ΣΊΣΥΦΟΣünïcödé", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["日本語のテキスト", {"$undefined": true}, "日本語のテキスト"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "日本語のテキスト", "raw_steam_timeupdated": "日本語のテキスト"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a..b", {}, "..b"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a..b", "raw_steam_timeupdated": "..b"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "hello", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["emoji 👍🏽 mix日本語のテキスト", {"$undefined": true}, "  padded  "], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "emoji 👍🏽 mix日本語のテキスト", "raw_steam_timeupdated": "  padded  "}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["Hello World", {}, "a..bns:key.path"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "Hello World", "raw_steam_timeupdated": "a..bns:key.path"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "a", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["tab\tseparated", {"$undefined": true}, {"$num": "Infinity"}], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "tab\tseparated", "raw_steam_timeupdated": {"$num": "Infinity"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["key_name-1", {"$undefined": true}, -100], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "key_name-1", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["./x/**/*.json", {"😀": {"a": "b"}, "ünï": 0, "a": 0}, 3.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "./x/**/*.json", "hubcap_response": {"😀": {"a": "b"}, "ünï": 0, "a": 0}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["key_name-1emoji 👍🏽 mix", {"$undefined": true}, "src/a/b.ts"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "key_name-1emoji 👍🏽 mix", "raw_steam_timeupdated": "src/a/b.ts"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.path", {"2": ["a", 1], "b": "x", "😀": "x"}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.path", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["HELLO", {"nav": null, "ünï": "x"}, {"$num": "-0"}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "HELLO", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ﻿bom", {}, -2.5], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "  padded  ﻿bom", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a", {"nav": "x", "home": "x"}, 1000000.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "a", "hubcap_response": {"nav": "x", "home": "x"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "a", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leadingline1\nline2", true, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": ".leadingline1\nline2", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello world", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "hello world", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["﻿bom", {"$undefined": true}, "ünïcödé"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "﻿bom", "raw_steam_timeupdated": "ünïcödé"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["{name} has {count} items", [], -100], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "{name} has {count} items", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["é", {}, "ns:key.path"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "é", "raw_steam_timeupdated": "ns:key.path"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", {"10": "x", "😀": {"a": "b"}}, -1], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": ".leading", "hubcap_response": {"10": "x", "😀": {"a": "b"}}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["", {}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":", null, ":"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": ":", "raw_steam_timeupdated": ":"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello world", 0, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "hello world", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathtrailing.", {"a": true, "nav": []}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.pathtrailing.", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["llo Wo", {"title": true, "b": {}}, "Hello World"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "llo Wo", "raw_steam_timeupdated": "Hello World"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["Hello World", "x", 100.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "Hello World", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ΣΊΣΥΦΟΣ", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ΣΊΣΥΦΟΣ", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["😀src/a/b.ts", {"$undefined": true}, []], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "😀src/a/b.ts", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", {}, 42], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": ".leading", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {"😀": {}, "a": {"a": "b"}}, "hello"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a.b.c", "raw_steam_timeupdated": "hello"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["é", 0, 0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "é", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", 0, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "İstanbul", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {"$undefined": true}, 1], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "  padded  ", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["line1\nline2a.b.c", {"b": null, "2": {"a": {"b": "c"}}}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "line1\nline2a.b.c", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello", {"$undefined": true}, "﻿bom"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "hello", "raw_steam_timeupdated": "﻿bom"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"😀": 0, "ünï": ["a", 1]}, 7], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"😀": 0, "ünï": ["a", 1]}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", {"$undefined": true}, 1000000.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": ".leading", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["", {}, {"$num": "Infinity"}], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "", "raw_steam_timeupdated": {"$num": "Infinity"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ab  padded  ", {"b": "x"}, {"a": {"b": "c"}}], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ab  padded  ", "raw_steam_timeupdated": {"a": {"b": "c"}}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a  padded  ", "x", 0.0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "a  padded  ", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "a.b.c", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["😀", {"$undefined": true}, "emoji 👍🏽 mix"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "😀", "raw_steam_timeupdated": "emoji 👍🏽 mix"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["./x/**/*.json", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "./x/**/*.json", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {"$undefined": true}, 9223372036854775807], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "  padded  ", "raw_steam_timeupdated": {"$int": "9223372036854775807"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": ".leading", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["line1\nline2", {"$undefined": true}, 2147483647], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "line1\nline2", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {}, 1.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "  padded  ", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["straße", {}, "tab\tseparated"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "straße", "raw_steam_timeupdated": "tab\tseparated"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathtab\tseparated", {"$undefined": true}, "a😀b😀c"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathtab\tseparated", "raw_steam_timeupdated": "a😀b😀c"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": ".leading", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["é", {}, -2147483648], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "é", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":", {"$undefined": true}, -1], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": ":", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", "x", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "  padded  ", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a", {"nav": [], "a.b": {"a": "b"}}, "a"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a", "raw_steam_timeupdated": "a"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {}, 7], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "  padded  ", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":Hello World", ["a", 1]], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": ":Hello World", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", {"b": ["a", 1]}, {"$num": "Infinity"}], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "İstanbul", "raw_steam_timeupdated": {"$num": "Infinity"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", {"$undefined": true}, 2147483647], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "İstanbul", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", 0, "src/a/b.tssrc/a/b.ts"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": ".leading", "raw_steam_timeupdated": "src/a/b.tssrc/a/b.ts"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.path", {"$undefined": true}, 0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.path", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "hello", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {"a": {"b": "c"}}, 2147483647], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "a.b.c", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["{name} has {count} itemsa", [], []], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "{name} has {count} itemsa", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":日本語のテキスト", null], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": ":日本語のテキスト", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["😀ünïcödé", {"a": {"b": "c"}}, "x"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "😀ünïcödé", "raw_steam_timeupdated": "x"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["HELLO", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "HELLO", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["tab\tseparatedΣΊΣΥΦΟΣ", {"title": 0, "b": "x"}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "tab\tseparatedΣΊΣΥΦΟΣ", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello worldsrc/a/b.ts", {}, null], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "hello worldsrc/a/b.ts", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.path", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.path", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["日本語のテキスト", {}, ["a", 1]], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "日本語のテキスト", "raw_steam_timeupdated": ["a", 1]}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["é", {}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "é", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":", {"a": {}, "😀": {"a": {"b": "c"}}}, "İstanbul"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": ":", "raw_steam_timeupdated": "İstanbul"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", {"😀": 0}, 2.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "İstanbul", "hubcap_response": {"😀": 0}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["{name} has {count} items", {"10": {"a": "b"}, "home": {"a": {"b": "c"}}}, "straße"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "{name} has {count} items", "raw_steam_timeupdated": "straße"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a:b:c", 0, 255], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "a:b:c", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ab", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ab", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a..b", {"a.b": true, "😀": ["a", 1]}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "a..b", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {"$undefined": true}, 2], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "a.b.c", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["straße", {}, "a:b:c"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "straße", "raw_steam_timeupdated": "a:b:c"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["HELLO", {}, -1.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "HELLO", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a..b", {}, {}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "a..b", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["HELLO", {"2": {"a": "b"}, "home": {}, "nav": null}, -2147483648], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "HELLO", "hubcap_response": {"2": {"a": "b"}, "home": {}, "nav": null}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["./x/**/*.json", {"nav": "x", "a": {}}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "./x/**/*.json", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["﻿bom", {"10": ["a", 1]}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "﻿bom", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a", {"$undefined": true}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["﻿bom", {"a.b": [], "10": ["a", 1], "😀": ["a", 1]}, {"a": "b"}], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "﻿bom", "raw_steam_timeupdated": {"a": "b"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello", {"$undefined": true}, null], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "hello", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a:b:c", {"😀": {"a": {"b": "c"}}}, "😀"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a:b:c", "raw_steam_timeupdated": "😀"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["abc:", {"a.b": true, "title": {"a": {"b": "c"}}}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "abc:", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", [], {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "İstanbul", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["Hello World./x/**/*.json", {"$undefined": true}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "Hello World./x/**/*.json", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathtrailing.", {"😀": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.pathtrailing.", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["😀", {"a.b": ["a", 1], "a": {}}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "😀", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["abc", {"a": "b"}, 42.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "abc", "hubcap_response": {"a": "b"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["Hello World", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "Hello World", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":", {"$undefined": true}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": ":", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["日本語のテキスト", {"a": {"b": "c"}}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "日本語のテキスト", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a:b:c", {"$undefined": true}, "x"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a:b:c", "raw_steam_timeupdated": "x"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["Hello World", {"$undefined": true}, 0.0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "Hello World", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["key_name-1", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "key_name-1", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["key_name-1﻿bom", {"$undefined": true}, "abc"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "key_name-1﻿bom", "raw_steam_timeupdated": "abc"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["﻿bom", {"$undefined": true}, "m"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "﻿bom", "raw_steam_timeupdated": "m"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["trailing.", {"$undefined": true}, {"$num": "NaN"}], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "trailing.", "raw_steam_timeupdated": {"$num": "NaN"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["HELLOa..b", {"$undefined": true}, true], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "HELLOa..b", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leadingΣΊΣΥΦΟΣ", {"$undefined": true}, 0.5], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": ".leadingΣΊΣΥΦΟΣ", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["😀﻿bom", {"a.b": {"a": "b"}}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "😀﻿bom", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a😀b😀c", [], 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a😀b😀c", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {"nav": {"a": "b"}, "b": 0}, 2147483648.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "a.b.c", "hubcap_response": {"nav": {"a": "b"}, "b": 0}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["Hello World", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "Hello World", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a", {"nav": [], "title": {"a": {"b": "c"}}}, 2147483647], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "a", "hubcap_response": {"nav": [], "title": {"a": {"b": "c"}}}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {}, -100], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "a.b.c", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["straße", {"$undefined": true}, 100], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "straße", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["key_name-1a:b:c", {"10": "x"}, "abcstraße"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "key_name-1a:b:c", "raw_steam_timeupdated": "abcstraße"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":", {"title": ["a", 1], "10": true, "b": []}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": ":", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a:b:c", ":", 2.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "a:b:c", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello world", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "hello world", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["aba..b", {"b": null, "title": {}, "a.b": {}}, 9223372036854775807], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "aba..b", "raw_steam_timeupdated": {"$int": "9223372036854775807"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["HELLO", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "HELLO", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello world", {"$undefined": true}, true], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "hello world", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ünïcödé", {"$undefined": true}, -1], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "ünïcödé", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", {"a": {"a": {"b": "c"}}, "10": 0, "title": 0}, {}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "İstanbul", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello world", {}, -2147483648], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "hello world", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", {"nav": "x", "title": "x"}, "emoji 👍🏽 mix"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "İstanbul", "raw_steam_timeupdated": "emoji 👍🏽 mix"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ΣΊΣΥΦΟΣ", {"a": ["a", 1], "b": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ΣΊΣΥΦΟΣ", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["emoji 👍🏽 mix./x/**/*.json", {"$undefined": true}, 0.5], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "emoji 👍🏽 mix./x/**/*.json", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello world", {}, []], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "hello world", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", null, -1], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": ".leading", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.path", {"nav": {"a": {"b": "c"}}}, 42.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.path", "hubcap_response": {"nav": {"a": {"b": "c"}}}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {"$undefined": true}, ["a", 1]], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a.b.c", "raw_steam_timeupdated": ["a", 1]}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ab", {}, 0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ab", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["{name} has {count} items", {"ünï": {}, "a": []}, 2], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "{name} has {count} items", "hubcap_response": {"ünï": {}, "a": []}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ünïcödé", {"$undefined": true}, 7], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "ünïcödé", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["./x/**/*.json", {"$undefined": true}, 255], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "./x/**/*.json", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["trailing.😀", {"😀": null, "nav": []}, 1], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "trailing.😀", "hubcap_response": {"😀": null, "nav": []}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["﻿bom", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "﻿bom", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [":a.b.c", {"a": {}, "10": {}, "a.b": ["a", 1]}, -100], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": ":a.b.c", "hubcap_response": {"a": {}, "10": {}, "a.b": ["a", 1]}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["line1\nline2", {"b": null, "nav": null}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "line1\nline2", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["﻿bomünïcödé", {"nav": 0}, "key_name-1"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "﻿bomünïcödé", "raw_steam_timeupdated": "key_name-1"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["日本語のテキストtab\tseparated", {}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "日本語のテキストtab\tseparated", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["HELLO", {"a": {"b": "c"}}, 0.0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "HELLO", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["line1\nline2", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "line1\nline2", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ΣΊΣΥΦΟΣ", {"$undefined": true}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ΣΊΣΥΦΟΣ", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["trailing.", {}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "trailing.", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a😀b😀c", {"$undefined": true}, {}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "a😀b😀c", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["trailing.", {"$undefined": true}, 7], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "trailing.", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"$undefined": true}, -100], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "src/a/b.ts", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["{name} has {count} items", [], "ns:key.path"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "{name} has {count} items", "raw_steam_timeupdated": "ns:key.path"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ünïcödé", {"$undefined": true}, "a..b"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ünïcödé", "raw_steam_timeupdated": "a..b"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {"10": {"a": "b"}, "ünï": 0}, 9223372036854775807], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a.b.c", "raw_steam_timeupdated": {"$int": "9223372036854775807"}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["hello", {"$undefined": true}, ["a", 1]], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "hello", "raw_steam_timeupdated": ["a", 1]}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.c", {"$undefined": true}, "tab\tseparatedab"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a.b.c", "raw_steam_timeupdated": "tab\tseparatedab"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["emoji 👍🏽 mix", {}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "emoji 👍🏽 mix", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ab", {"$undefined": true}, 2], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "ab", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  {name} has {count} items", {"$undefined": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "  padded  {name} has {count} items", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["  padded  ", {"title": {}, "nav": 0}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "  padded  ", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["é日本語のテキスト", {"😀": {}, "ünï": 0, "b": ["a", 1]}, 2147483648.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "é日本語のテキスト", "hubcap_response": {"😀": {}, "ünï": 0, "b": ["a", 1]}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a.b.ca.b.c", {"$undefined": true}, 0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "a.b.ca.b.c", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": [".leading", {"home": null}, "abc"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": ".leading", "raw_steam_timeupdated": "abc"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["./x/**/*.json", null, 42], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "./x/**/*.json", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a:b:ca😀b😀c", {"$undefined": true}, "Hello World"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a:b:ca😀b😀c", "raw_steam_timeupdated": "Hello World"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["emoji 👍🏽 mix", true, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "emoji 👍🏽 mix", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["straße", {"title": null, "a.b": {"a": "b"}}, 2.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "straße", "hubcap_response": {"title": null, "a.b": {"a": "b"}}}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["tab\tseparated", {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "tab\tseparated", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.path", {"b": [], "ünï": [], "😀": []}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.path", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", {}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "İstanbul", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["Hello World", {"a": "b"}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "Hello World", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.path", {}, -2147483648], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "ns:key.path", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["﻿bom", {}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "﻿bom", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.tsHello World", {"😀": {"a": {"b": "c"}}, "ünï": true, "2": "x"}, "RLD"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.tsHello World", "raw_steam_timeupdated": "RLD"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["é:", {"ünï": "x", "2": true}, {"$undefined": true}], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "é:", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["é", {"$undefined": true}, 0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "é", "reason": "missing_steam_timestamp"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["héllo wörld", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "héllo wörld", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["👍🏽 thumbs", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "👍🏽 thumbs", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["日本語", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "日本語", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["é", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "é", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["İstanbul", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "İstanbul", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["straße", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "straße", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ılık ırmak", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "ılık ırmak", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["👨‍👩‍👧 family", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "👨‍👩‍👧 family", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a b", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "a b", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["ΣΊΣΥΦΟΣ", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "ΣΊΣΥΦΟΣ", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a😀b", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "a😀b", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["﻿bom", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "﻿bom", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a²b x½ y①", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "a²b x½ y①", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["aⅠb Ⅻ", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "aⅠb Ⅻ", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["a𐐀b 𝐀bc", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "a𐐀b 𝐀bc", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_hubcap_freshness", "args": ["कि ٣٤", ["a", 1], 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap status data unavailable.", {"app_id": "कि ٣٤", "reason": "missing_hubcap_data"}]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["日本語のテキスト", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["X", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["İstanbul", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello world", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["", 0, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["emoji 👍🏽 mix😀", 0], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", true, true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ab", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["emoji 👍🏽 mix", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a:b:c", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["é", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", {}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["Hello World", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["./x/**/*.jsonhello", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["./x/**/*.json", null, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["日本語のテキスト", "x", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["./x/**/*.json", {"a": "b"}, {"$undefined": true}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["tab\tseparated", true, true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["./x/**/*.json", null, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["İstanbul", {}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["src/a/b.tstab\tseparated", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["Hello Worlda.b.c", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello world", {}, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["abc", {}, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["line1\nline2", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a😀b😀c", {}, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello", null, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["  padded  a..b", {"a": {"b": "c"}}, {"$undefined": true}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["straße", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["HELLO", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [":", null, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["tab\tseparated", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["  padded  ", {"a": {"b": "c"}}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["./x/**/*.json", 0, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["  padded  ", true, true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["trailing.", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [":", 0, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [".leading", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["abc", null], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["key_name-1日本語のテキスト", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["İstanbul", 0, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a.b.c", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["{name} has {count} items", {"a": {"b": "c"}}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["emoji 👍🏽 mix", true, {"$undefined": true}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["  padded  ", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["tab\tseparatedemoji 👍🏽 mix", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", 0, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ab", 0, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["key_name-1", {"a": {"b": "c"}}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["line1\nline2日本語のテキスト", 0, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["日本語のテキスト", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["straße", {}, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello", {"a": {"b": "c"}}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["{name} has {count} items", {}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["😀é", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["straße", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bom", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello", {}, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["./x/**/*.json", {"a": {"b": "c"}}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a", {}, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["line1\nline2", {}, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a:b:c", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["HELLO", "x", {"$undefined": true}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["😀", 0, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["straßeünïcödé", "ASSEÜNÏC", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["{name} has {count} items😀", "as {count", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["  padded  ", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["src/a/b.ts:", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["tab\tseparated", {"a": {"b": "c"}}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["./x/**/*.json", ["a", 1]], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a:b:ca.b.c", {"a": {"b": "c"}}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["İstanbul", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["HELLO", ["a", 1], {"$undefined": true}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bom", true, true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["😀abc", 0, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a.b.cemoji 👍🏽 mix", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["absrc/a/b.ts", {}, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["trailing.", {"a": {"b": "c"}}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a.b.cab", [], {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["HELLO", null, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["HELLO", {"a": {"b": "c"}}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["emoji 👍🏽 mix", null, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello world", "x", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["  padded  ", 0, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", {"a": {"b": "c"}}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a..bHello World", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["  padded  ", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["tab\tseparated", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["line1\nline2", {"a": {"b": "c"}}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["Hello Worlda😀b😀c", {"a": {"b": "c"}}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["İstanbul", {"a": {"b": "c"}}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["Hello World", "x", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bom", null, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["x", "x", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ΣΊΣΥΦΟΣ", 0, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a.b.cΣΊΣΥΦΟΣ", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["tab\tseparated", {}, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a", ["a", 1], true], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["  padded  ", {}, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", ["a", 1]], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["emoji 👍🏽 mix", {}, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [".leadingkey_name-1", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a:b:c", {}, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["", []], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bomemoji 👍🏽 mix", null, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a😀b😀c", null, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["./x/**/*.json", []], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ns:key.path😀", {}, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", 0], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello", 0], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a.b.c", ["a", 1], true], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a😀b😀c", {}, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [".leadingé", true, {"$undefined": true}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["日本語のテキスト", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["Hello World", ["a", 1], {"$undefined": true}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ns:key.pathns:key.path", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a:b:c", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [":", null], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a.b.c", 0, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["é", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["trailing.", "x", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a..b", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello", null, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ns:key.path:", null], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["abc", {"a": "b"}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [".leading", true, true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["İstanbul", {"a": {"b": "c"}}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["", true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a😀b😀c", ["a", 1], {"$undefined": true}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello world", {"a": {"b": "c"}}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["HELLO", {}, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["é", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a", null, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["{name} has {count} itemsé", true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a..b", 0, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ns:key.path", 0, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["HELLO", 0, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a😀b😀c", 0, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["x", "x"], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["abc", {}, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["straße", ["a", 1], {"$undefined": true}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ünïcödé", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bom", [], {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a", true, {"$undefined": true}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a:b:c", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [":", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a:b:c﻿bom", ["a", 1], true], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["", "x", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ΣΊΣΥΦΟΣ", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ΣΊΣΥΦΟΣa😀b😀c", []], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["Hello World", true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bom", true, {"$undefined": true}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["😀ünïcödé", {"a": {"b": "c"}}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["straße", "x"], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["abc", null, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a.leading", null, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [":", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["line1\nline2straße", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["abc", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bom", {"a": "b"}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["src/a/b.ts", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ab{name} has {count} items", true, false], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["emoji 👍🏽 mix", true, true], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["src/a/b.ts", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ΣΊΣΥΦΟΣ", null, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a😀b😀c", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["trailing.", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["{name} has {count} items", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["HELLOsrc/a/b.ts", {}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [":", true, {"$undefined": true}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["key_name-1", null, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["tab\tseparatedΣΊΣΥΦΟΣ", [], false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a", 0, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bomkey_name-1", {"a": "b"}, {"$undefined": true}], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["İstanbul", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello world", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [":straße", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["日本語のテキスト", {}, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello", null, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["straße", null, true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["line1\nline2ab", true, {"$undefined": true}], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["tab\tseparatedsrc/a/b.ts", {"a": {"b": "c"}}, false], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["trailing.", null, false], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["emoji 👍🏽 mix", {"a": "b"}, true], "ok": {"$tuple": [true, ""]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a😀b😀c", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["straße", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["😀", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["hello", [], {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a.b.c", 0, {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": [":日本語のテキスト", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["trailing.trailing.", ["a", 1], false], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bom", "﻿BOM", {"$undefined": true}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a..bkey_name-1", "x", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["héllo wörld", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["👍🏽 thumbs", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["日本語", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["ılık ırmak", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["👨‍👩‍👧 family", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a b", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a😀b", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["﻿bom", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a²b x½ y①", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["aⅠb Ⅻ", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["a𐐀b 𝐀bc", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["कि ٣٤", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "verify_extracted_zip_manifest", "args": ["日本語のテキスト", [], {"$undefined": true}], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true}
+{"fn": "parse_utc_timestamp", "args": ["aa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": ["aaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [3], "ok": {"$datetime": "1970-01-01T00:00:03+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [-2], "ok": {"$datetime": "1969-12-31T23:59:58+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [-2.0], "ok": {"$datetime": "1969-12-31T23:59:58+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [60], "ok": {"$datetime": "1970-01-01T00:01:00+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [61], "ok": {"$datetime": "1970-01-01T00:01:01+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [59], "ok": {"$datetime": "1970-01-01T00:00:59+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [60.0], "ok": {"$datetime": "1970-01-01T00:01:00+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [61.0], "ok": {"$datetime": "1970-01-01T00:01:01+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [59.0], "ok": {"$datetime": "1970-01-01T00:00:59+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": ["éé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [2.0000000000000004], "ok": {"$datetime": "1970-01-01T00:00:02+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [1.9999999999999998], "ok": {"$datetime": "1970-01-01T00:00:02+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [-0.9999999999999999], "ok": {"$datetime": "1969-12-31T23:59:59+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [-1.0000000000000002], "ok": {"$datetime": "1969-12-31T23:59:59+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [60.00000000000001], "ok": {"$datetime": "1970-01-01T00:01:00+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [59.99999999999999], "ok": {"$datetime": "1970-01-01T00:01:00+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": ["é"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [1.0000000000000002], "ok": {"$datetime": "1970-01-01T00:00:01+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "parse_utc_timestamp", "args": [0.9999999999999999], "ok": {"$datetime": "1970-01-01T00:00:01+00:00"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["sr", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "sr", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["s", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "s", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "aa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "aa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "aaa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "aaa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "a"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "a"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 2], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 3], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 1], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 2.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 3.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 1.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tss", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tss", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.t", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.tssrc/a/b.t", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 60], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 61], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 59], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 60.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 61.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 59.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, -1], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "src/a/b.ts", "reason": "missing_steam_timestamp"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, -2], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, -1.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 0.0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "src/a/b.ts", "reason": "missing_steam_timestamp"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, -2.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, ""], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "src/a/b.ts", "reason": "missing_steam_timestamp"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["éé", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "éé", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "éé"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "éé"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 2.0000000000000004], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 1.9999999999999998], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 60.00000000000001], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 59.99999999999999], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, -0.9999999999999999], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, -1.0000000000000002], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["é", {"ünï": 0, "b": {"a": {"b": "c"}}}, 10.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "é", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, "é"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "src/a/b.ts", "raw_steam_timeupdated": "é"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 1.0000000000000002], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["src/a/b.ts", {"ünï": 0, "b": {"a": {"b": "c"}}}, 0.9999999999999999], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "src/a/b.ts", "hubcap_response": {"ünï": 0, "b": {"a": {"b": "c"}}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["aa", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "aa", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["aaa", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "aaa", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["a", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "a", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "aa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "aa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "aaa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "aaa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "a"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "a"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 2], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 3], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 1], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 2.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 3.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 1.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 60], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 61], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 59], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 60.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 61.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 59.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, -1], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "reason": "missing_steam_timestamp"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, -2], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, -1.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 0.0], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "reason": "missing_steam_timestamp"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, -2.0], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, ""], "ok": {"$tuple": ["cannot_determine", "Steam release timestamp unavailable.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "reason": "missing_steam_timestamp"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["éé", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "éé", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "éé"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "éé"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 2.0000000000000004], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 1.9999999999999998], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 60.00000000000001], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 59.99999999999999], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, -0.9999999999999999], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, -1.0000000000000002], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["é", {"a": {"b": "c"}}, 9007199254740992.0], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "é", "raw_steam_timeupdated": {"$float": "9007199254740992.0"}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, "é"], "ok": {"$tuple": ["cannot_determine", "Invalid Steam timestamp.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "raw_steam_timeupdated": "é"}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 1.0000000000000002], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_hubcap_freshness", "args": ["ns:key.pathemoji 👍🏽 mix", {"a": {"b": "c"}}, 0.9999999999999999], "ok": {"$tuple": ["cannot_determine", "Hubcap file modification timestamp missing.", {"app_id": "ns:key.pathemoji 👍🏽 mix", "hubcap_response": {"a": {"b": "c"}}}]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aa", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aaa", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["a", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["éé", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["é", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", [], true], "ok": {"$tuple": [false, "Parsed zip data is empty or invalid."]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["XX", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["XXX", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["éé", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["é", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "x", false], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aa", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aaa", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["éé", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["é", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "verify_extracted_zip_manifest", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", {"a": "b"}, false], "ok": {"$tuple": [true, ""]}, "post": true,"from":{"source":"boundary"}}

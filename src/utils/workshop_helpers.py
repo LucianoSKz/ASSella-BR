@@ -486,3 +486,29 @@ def is_workshop_key_missing(
         logger.debug(tr('[Workshop] SLSsteam config keys read: {0}').format(e))
 
     return True
+# >>> rust-anything: workshop-helpers-rs is on. `rust-anything disable ../../rust/workshop-helpers-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_workshop_helpers_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_WORKSHOP_HELPERS") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/workshop-helpers-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("workshop_helpers_rs")
+        missing = [name for name in ["strip_emojis", "extract_workshop_id", "parse_workshop_ids"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["strip_emojis", "extract_workshop_id", "parse_workshop_ids"]})
+
+
+_rust_anything_workshop_helpers_rs()
+del _rust_anything_workshop_helpers_rs
+# <<< rust-anything: workshop-helpers-rs

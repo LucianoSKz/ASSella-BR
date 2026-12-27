@@ -1,0 +1,310 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-25T12:23:45Z",
+  "port": "44258ed8f24518e6",
+  "crate_name": "helpers-rs",
+  "unit": "src/utils/helpers.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "format_bytes"
+  ],
+  "cases": 31,
+  "matched": 31,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 1.3008743038368569,
+  "bench": [
+    {
+      "fn": "format_bytes",
+      "cases": 31,
+      "original_ns": 515.2504057472933,
+      "rust_ns": 396.08008569897237,
+      "speedup": 1.3008743038368569
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "kept": [
+    {
+      "name": "is_arm64",
+      "file": "src/utils/helpers.py",
+      "line": 74,
+      "reason": "reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "is_nixos",
+      "file": "src/utils/helpers.py",
+      "line": 89,
+      "reason": "reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "is_armada_os",
+      "file": "src/utils/helpers.py",
+      "line": 110,
+      "reason": "reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_dotnet_env",
+      "file": "src/utils/helpers.py",
+      "line": 148,
+      "reason": "reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_dotnet_path",
+      "file": "src/utils/helpers.py",
+      "line": 217,
+      "reason": "reads the environment (`shutil.which`): the recording would hold this machine's value"
+    },
+    {
+      "name": "install_dotnet_9",
+      "file": "src/utils/helpers.py",
+      "line": 299,
+      "reason": "calls `_install_dotnet_9_windows`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "ensure_dotnet_availability",
+      "file": "src/utils/helpers.py",
+      "line": 509,
+      "reason": "reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "resource_path",
+      "file": "src/utils/helpers.py",
+      "line": 544,
+      "reason": "reads the environment (`sys.argv`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_base_path",
+      "file": "src/utils/helpers.py",
+      "line": 559,
+      "reason": "reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_cache_dir",
+      "file": "src/utils/helpers.py",
+      "line": 611,
+      "reason": "calls `get_base_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_manifests_dir",
+      "file": "src/utils/helpers.py",
+      "line": 628,
+      "reason": "calls `get_base_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_data_dir",
+      "file": "src/utils/helpers.py",
+      "line": 645,
+      "reason": "calls `get_base_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_data_file_path",
+      "file": "src/utils/helpers.py",
+      "line": 673,
+      "reason": "calls `get_base_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "migrate_databases_to_db_folder",
+      "file": "src/utils/helpers.py",
+      "line": 699,
+      "reason": "calls `get_base_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_slscheevo_path",
+      "file": "src/utils/helpers.py",
+      "line": 788,
+      "reason": "reads environment and filesystem"
+    },
+    {
+      "name": "get_schema_grabber_path",
+      "file": "src/utils/helpers.py",
+      "line": 792,
+      "reason": "reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_slscheevo_save_path",
+      "file": "src/utils/helpers.py",
+      "line": 840,
+      "reason": "calls `_get_slscheevo_save_path`, which calls `get_base_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "is_running_in_pyinstaller",
+      "file": "src/utils/helpers.py",
+      "line": 844,
+      "reason": "reads sys globals"
+    },
+    {
+      "name": "check_venv",
+      "file": "src/utils/helpers.py",
+      "line": 849,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_venv_path",
+      "file": "src/utils/helpers.py",
+      "line": 865,
+      "reason": "reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_venv_python",
+      "file": "src/utils/helpers.py",
+      "line": 918,
+      "reason": "calls `get_venv_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_venv_activate",
+      "file": "src/utils/helpers.py",
+      "line": 934,
+      "reason": "calls `get_venv_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "add_gradient_border",
+      "file": "src/utils/helpers.py",
+      "line": 950,
+      "reason": "Qt widgets"
+    },
+    {
+      "name": "create_slider_setting",
+      "file": "src/utils/helpers.py",
+      "line": 989,
+      "reason": "Qt widgets"
+    },
+    {
+      "name": "create_checkbox_setting",
+      "file": "src/utils/helpers.py",
+      "line": 1038,
+      "reason": "Qt widgets"
+    },
+    {
+      "name": "create_text_setting",
+      "file": "src/utils/helpers.py",
+      "line": 1059,
+      "reason": "Qt widgets"
+    },
+    {
+      "name": "create_color_setting",
+      "file": "src/utils/helpers.py",
+      "line": 1093,
+      "reason": "Qt widgets"
+    },
+    {
+      "name": "create_font_setting",
+      "file": "src/utils/helpers.py",
+      "line": 1125,
+      "reason": "Qt widgets"
+    },
+    {
+      "name": "create_font_from_settings",
+      "file": "src/utils/helpers.py",
+      "line": 1189,
+      "reason": "Qt fonts"
+    },
+    {
+      "name": "get_machine_id",
+      "file": "src/utils/helpers.py",
+      "line": 1216,
+      "reason": "filesystem and system info"
+    },
+    {
+      "name": "get_encryption_key",
+      "file": "src/utils/helpers.py",
+      "line": 1250,
+      "reason": "uses cryptography and machine_id"
+    },
+    {
+      "name": "encrypt_string",
+      "file": "src/utils/helpers.py",
+      "line": 1265,
+      "reason": "uses cryptography and machine_id"
+    },
+    {
+      "name": "decrypt_string",
+      "file": "src/utils/helpers.py",
+      "line": 1278,
+      "reason": "uses cryptography and machine_id"
+    },
+    {
+      "name": "get_steam_stats_dir",
+      "file": "src/utils/helpers.py",
+      "line": 1310,
+      "reason": "reads the environment (`Path.home`): the recording would hold this machine's value"
+    }
+  ],
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-25T05:00:41Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-25.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 31,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:34"
+        ]
+      },
+      {
+        "id": "canary",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "the replay with 8 changed answers",
+        "inputs": {
+          "count": 8,
+          "source": "recorded, answer changed",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:34"
+        ]
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 18,
+          "source": "perturbed",
+          "seed": 479611464
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:34"
+        ]
+      }
+    ],
+    "rests_on": [
+      "34 functions kept in the original"
+    ],
+    "not_known": [
+      {
+        "what": "319 condition outcomes (such as src/utils/helpers.py:61:5 `except (ValueError, TypeError)` never ran)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      }
+    ]
+  },
+  "data": {
+    "cases": 31,
+    "generated": 31,
+    "supplied": 0,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/helpers-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/helpers-rs/report/card.svg"
+}

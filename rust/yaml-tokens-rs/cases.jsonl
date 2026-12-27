@@ -1,0 +1,501 @@
+{"fn": "_get_app_tokens_section", "args": [""], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["straße"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["éa.b.c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["emoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["./x/**/*.json:"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ünïcödé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["src/a/b.ts{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["Hello World"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abca:b:c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a.b.ckey_name-1"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ns:key.path"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀cünïcödé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["  padded  "], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["İstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ab.leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLO"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["key_name-1"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abcHello World"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bom﻿bom"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["é"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a.b.c日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["line1\nline2"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["{name} has {count} items日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLOİstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [":"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bomsrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["straßetab\tseparated"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a.b.cé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["trailing.ab"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bomİstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["trailing."], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a.b.c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["😀"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [".leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello world"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a:b:c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a..b"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["src/a/b.ts"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ab日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["tab\tseparated"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [".leadinga"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["{name} has {count} itemsemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bom.leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bom"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["日本語のテキストhello world"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ab"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["line1\nline2straße"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["aa😀b😀c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["  padded  emoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ünïcödéa.b.c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["emoji 👍🏽 mix./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ahello"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["日本語のテキストé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ab./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hellosrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [":a😀b😀c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["key_name-1.leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["key_name-1./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["😀emoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abca😀b😀c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["astraße"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["  padded  a:b:c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ns:key.pathünïcödé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["tab\tseparatedns:key.path"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀c😀"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["  padded  abc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["emoji 👍🏽 mix﻿bom"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["emoji 👍🏽 mix  padded  "], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [".leadingé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["straßeİstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bomemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ns:key.pathab"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [".leading.leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["src/a/b.ts😀"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello worldline1\nline2"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["İstanbulab"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bomünïcödé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ΣΊΣΥΦΟΣstraße"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["line1\nline2abc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["key_name-1HELLO"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["é:"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["key_name-1a.b.c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a.b.c.leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["straßeab"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [".leadingab"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["src/a/b.ts﻿bom"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["./x/**/*.jsoné"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ΣΊΣΥΦΟΣ  padded  "], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [":trailing."], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a.b.cemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLO.leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["éhello world"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLOa😀b😀c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["helloa😀b😀c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀cΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello.leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ünïcödéΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["é😀"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["line1\nline2😀"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ünïcödéhello world"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLOa:b:c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abcİstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀ca"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bomline1\nline2"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [":emoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abcünïcödé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ns:key.pathkey_name-1"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["İstanbula😀b😀c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["{name} has {count} items./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["emoji 👍🏽 mixns:key.path"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLOé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abHELLO"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hellons:key.path"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["aba😀b😀c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["aba.b.c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["  padded  ./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["😀tab\tseparated"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["{name} has {count} itemsa..b"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["asrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["{name} has {count} itemshello"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a..bstraße"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [":{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello worldabc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀cHello World"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["﻿bomΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["src/a/b.tssrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["日本語のテキスト日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello worldHELLO"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLO{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["./x/**/*.jsonünïcödé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["helloline1\nline2"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["İstanbul:"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["line1\nline2line1\nline2"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello worlda:b:c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ns:key.pathabc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀ctab\tseparated"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["😀a..b"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["straßea..b"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["éa:b:c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello worldemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abcemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["Hello Worldİstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["line1\nline2HELLO"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abns:key.path"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["atab\tseparated"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["éns:key.path"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["éHELLO"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["src/a/b.tsİstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["key_name-1:"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀cé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello worldhello world"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["trailing.hello world"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ünïcödétrailing."], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["tab\tseparatedabc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["tab\tseparated😀"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["trailing.a..b"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["{name} has {count} itemssrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["straßekey_name-1"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["trailing.ns:key.path"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abİstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abchello"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["😀  padded  "], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [".leading:"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["tab\tseparatedtab\tseparated"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ns:key.pathline1\nline2"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["İstanbultab\tseparated"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ΣΊΣΥΦΟΣ.leading"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a.b.cline1\nline2"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abcΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀ca:b:c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a.b.chello world"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLOa..b"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [".leadinga.b.c"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["hello worldstraße"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["HELLOline1\nline2"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["straße./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["tab\tseparatedemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a..bkey_name-1"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a:b:cstraße"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a:b:c./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["./x/**/*.jsonHELLO"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["abhello world"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": [".leadingabc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["line1\nline2ünïcödé"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b😀cabc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["héllo wörld"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["👍🏽 thumbs"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["日本語"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ılık ırmak"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["👨‍👩‍👧 family"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a b"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a😀b"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a²b x½ y①"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["aⅠb Ⅻ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a𐐀b 𝐀bc"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["कि ٣٤"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["Iı İi"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["K K k"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ſ s S"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["x‍y 👨‍👩‍👧"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["a b c　d"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["١٢٣ ٤٥"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["𝟘𝟙 ²³"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["snake_case foo-bar o'neil"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ǅungla Ǆ"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["one\r\ntwo threefour"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["café café"], "ok": "", "post": true}
+{"fn": "_get_app_tokens_section", "args": ["ΣΑΣ σας ς"], "ok": "", "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparated./x/**/*.json"], "ok": {"$tuple": ["tab\tseparated./x/**/*.json", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a"], "ok": {"$tuple": ["a", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparated"], "ok": {"$tuple": ["tab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": {"$tuple": ["key_name-1ΣΊΣΥΦΟΣ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [""], "ok": {"$tuple": ["", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemsab"], "ok": {"$tuple": ["{name} has {count} itemsab", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ΣΊΣΥΦΟΣ"], "ok": {"$tuple": ["ΣΊΣΥΦΟΣ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["  padded  "], "ok": {"$tuple": ["  padded  ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["﻿boma:b:c"], "ok": {"$tuple": ["﻿boma:b:c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["HELLO"], "ok": {"$tuple": ["HELLO", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mix"], "ok": {"$tuple": ["emoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["trailing."], "ok": {"$tuple": ["trailing.", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["é{name} has {count} items"], "ok": {"$tuple": ["é{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hello world"], "ok": {"$tuple": ["hello world", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abc"], "ok": {"$tuple": ["abc", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello World"], "ok": {"$tuple": ["Hello World", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["日本語のテキスト"], "ok": {"$tuple": ["日本語のテキスト", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["line1\nline2"], "ok": {"$tuple": ["line1\nline2", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["İstanbul"], "ok": {"$tuple": ["İstanbul", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["key_name-1"], "ok": {"$tuple": ["key_name-1", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abctrailing."], "ok": {"$tuple": ["abctrailing.", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemsHello World"], "ok": {"$tuple": ["{name} has {count} itemsHello World", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} items"], "ok": {"$tuple": ["{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ünïcödé"], "ok": {"$tuple": ["ünïcödé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["😀a:b:c"], "ok": {"$tuple": ["😀a:b:c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["é  padded  "], "ok": {"$tuple": ["é  padded  ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hello"], "ok": {"$tuple": ["hello", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a😀b😀c😀"], "ok": {"$tuple": ["a😀b😀c😀", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["straße"], "ok": {"$tuple": ["straße", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a..b"], "ok": {"$tuple": ["a..b", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["﻿bomHello World"], "ok": {"$tuple": ["﻿bomHello World", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [":"], "ok": {"$tuple": [":", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a..bHello World"], "ok": {"$tuple": ["a..bHello World", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [".leading"], "ok": {"$tuple": [".leading", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["src/a/b.ts"], "ok": {"$tuple": ["src/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ns:key.path"], "ok": {"$tuple": ["ns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a😀b😀c"], "ok": {"$tuple": ["a😀b😀c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["😀:"], "ok": {"$tuple": ["😀:", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["﻿bom"], "ok": {"$tuple": ["﻿bom", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemshello world"], "ok": {"$tuple": ["{name} has {count} itemshello world", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["é"], "ok": {"$tuple": ["é", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ab"], "ok": {"$tuple": ["ab", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a😀b😀c./x/**/*.json"], "ok": {"$tuple": ["a😀b😀c./x/**/*.json", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hellosrc/a/b.ts"], "ok": {"$tuple": ["hellosrc/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparatedab"], "ok": {"$tuple": ["tab\tseparatedab", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a:b:c"], "ok": {"$tuple": ["a:b:c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["./x/**/*.json"], "ok": {"$tuple": ["./x/**/*.json", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["😀"], "ok": {"$tuple": ["😀", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["src/a/b.tsé"], "ok": {"$tuple": ["src/a/b.tsé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [".leadingline1\nline2"], "ok": {"$tuple": [".leadingline1\nline2", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a.b.c"], "ok": {"$tuple": ["a.b.c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ΣΊΣΥΦΟΣsrc/a/b.ts"], "ok": {"$tuple": ["ΣΊΣΥΦΟΣsrc/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["line1\nline2é"], "ok": {"$tuple": ["line1\nline2é", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [".leadingns:key.path"], "ok": {"$tuple": [".leadingns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["😀ΣΊΣΥΦΟΣ"], "ok": {"$tuple": ["😀ΣΊΣΥΦΟΣ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["日本語のテキスト😀"], "ok": {"$tuple": ["日本語のテキスト😀", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mixa.b.c"], "ok": {"$tuple": ["emoji 👍🏽 mixa.b.c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a😀b😀chello"], "ok": {"$tuple": ["a😀b😀chello", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["😀tab\tseparated"], "ok": {"$tuple": ["😀tab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["line1\nline2:"], "ok": {"$tuple": ["line1\nline2:", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["./x/**/*.json{name} has {count} items"], "ok": {"$tuple": ["./x/**/*.json{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a:b:cİstanbul"], "ok": {"$tuple": ["a:b:cİstanbul", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["./x/**/*.jsonab"], "ok": {"$tuple": ["./x/**/*.jsonab", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["日本語のテキスト日本語のテキスト"], "ok": {"$tuple": ["日本語のテキスト日本語のテキスト", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mix{name} has {count} items"], "ok": {"$tuple": ["emoji 👍🏽 mix{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["line1\nline2emoji 👍🏽 mix"], "ok": {"$tuple": ["line1\nline2emoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a.b.cİstanbul"], "ok": {"$tuple": ["a.b.cİstanbul", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a..bline1\nline2"], "ok": {"$tuple": ["a..bline1\nline2", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["aİstanbul"], "ok": {"$tuple": ["aİstanbul", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["😀emoji 👍🏽 mix"], "ok": {"$tuple": ["😀emoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["éé"], "ok": {"$tuple": ["éé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["./x/**/*.jsona..b"], "ok": {"$tuple": ["./x/**/*.jsona..b", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello WorldHELLO"], "ok": {"$tuple": ["Hello WorldHELLO", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a..bsrc/a/b.ts"], "ok": {"$tuple": ["a..bsrc/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a:b:cHELLO"], "ok": {"$tuple": ["a:b:cHELLO", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["😀src/a/b.ts"], "ok": {"$tuple": ["😀src/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["key_name-1abc"], "ok": {"$tuple": ["key_name-1abc", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ΣΊΣΥΦΟΣ.leading"], "ok": {"$tuple": ["ΣΊΣΥΦΟΣ.leading", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["./x/**/*.json日本語のテキスト"], "ok": {"$tuple": ["./x/**/*.json日本語のテキスト", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["éİstanbul"], "ok": {"$tuple": ["éİstanbul", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["line1\nline2src/a/b.ts"], "ok": {"$tuple": ["line1\nline2src/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["straßea"], "ok": {"$tuple": ["straßea", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} items:"], "ok": {"$tuple": ["{name} has {count} items:", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["﻿bomns:key.path"], "ok": {"$tuple": ["﻿bomns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ahello world"], "ok": {"$tuple": ["ahello world", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a:b:c﻿bom"], "ok": {"$tuple": ["a:b:c﻿bom", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["trailing.straße"], "ok": {"$tuple": ["trailing.straße", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["line1\nline2{name} has {count} items"], "ok": {"$tuple": ["line1\nline2{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a😀b😀csrc/a/b.ts"], "ok": {"$tuple": ["a😀b😀csrc/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["﻿bomünïcödé"], "ok": {"$tuple": ["﻿bomünïcödé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abc./x/**/*.json"], "ok": {"$tuple": ["abc./x/**/*.json", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparatedHello World"], "ok": {"$tuple": ["tab\tseparatedHello World", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["😀a"], "ok": {"$tuple": ["😀a", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["HELLOline1\nline2"], "ok": {"$tuple": ["HELLOline1\nline2", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["  padded  日本語のテキスト"], "ok": {"$tuple": ["  padded  日本語のテキスト", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemsa"], "ok": {"$tuple": ["{name} has {count} itemsa", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["atab\tseparated"], "ok": {"$tuple": ["atab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello Worldns:key.path"], "ok": {"$tuple": ["Hello Worldns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello Worldhello world"], "ok": {"$tuple": ["Hello Worldhello world", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ab日本語のテキスト"], "ok": {"$tuple": ["ab日本語のテキスト", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["helloHELLO"], "ok": {"$tuple": ["helloHELLO", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparatedemoji 👍🏽 mix"], "ok": {"$tuple": ["tab\tseparatedemoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemsünïcödé"], "ok": {"$tuple": ["{name} has {count} itemsünïcödé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["trailing.﻿bom"], "ok": {"$tuple": ["trailing.﻿bom", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hello worldline1\nline2"], "ok": {"$tuple": ["hello worldline1\nline2", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["éhello world"], "ok": {"$tuple": ["éhello world", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [".leading日本語のテキスト"], "ok": {"$tuple": [".leading日本語のテキスト", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["﻿boma..b"], "ok": {"$tuple": ["﻿boma..b", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mixİstanbul"], "ok": {"$tuple": ["emoji 👍🏽 mixİstanbul", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["İstanbulünïcödé"], "ok": {"$tuple": ["İstanbulünïcödé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abcns:key.path"], "ok": {"$tuple": ["abcns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [".leadingstraße"], "ok": {"$tuple": [".leadingstraße", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["key_name-1a😀b😀c"], "ok": {"$tuple": ["key_name-1a😀b😀c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [":a..b"], "ok": {"$tuple": [":a..b", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [":tab\tseparated"], "ok": {"$tuple": [":tab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a..bstraße"], "ok": {"$tuple": ["a..bstraße", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abtab\tseparated"], "ok": {"$tuple": ["abtab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["éstraße"], "ok": {"$tuple": ["éstraße", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["straße./x/**/*.json"], "ok": {"$tuple": ["straße./x/**/*.json", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hello worlda:b:c"], "ok": {"$tuple": ["hello worlda:b:c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["  padded  src/a/b.ts"], "ok": {"$tuple": ["  padded  src/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["straßea.b.c"], "ok": {"$tuple": ["straßea.b.c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["key_name-1key_name-1"], "ok": {"$tuple": ["key_name-1key_name-1", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abca"], "ok": {"$tuple": ["abca", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["日本語のテキストHELLO"], "ok": {"$tuple": ["日本語のテキストHELLO", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["  padded  ﻿bom"], "ok": {"$tuple": ["  padded  ﻿bom", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["﻿boma😀b😀c"], "ok": {"$tuple": ["﻿boma😀b😀c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hello{name} has {count} items"], "ok": {"$tuple": ["hello{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [":é"], "ok": {"$tuple": [":é", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a:b:c😀"], "ok": {"$tuple": ["a:b:c😀", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a.b.ca.b.c"], "ok": {"$tuple": ["a.b.ca.b.c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hello worlda😀b😀c"], "ok": {"$tuple": ["hello worlda😀b😀c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparatedtrailing."], "ok": {"$tuple": ["tab\tseparatedtrailing.", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ns:key.path﻿bom"], "ok": {"$tuple": ["ns:key.path﻿bom", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mix日本語のテキスト"], "ok": {"$tuple": ["emoji 👍🏽 mix日本語のテキスト", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a..btrailing."], "ok": {"$tuple": ["a..btrailing.", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mixsrc/a/b.ts"], "ok": {"$tuple": ["emoji 👍🏽 mixsrc/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["日本語のテキストns:key.path"], "ok": {"$tuple": ["日本語のテキストns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a.b.c.leading"], "ok": {"$tuple": ["a.b.c.leading", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ns:key.path{name} has {count} items"], "ok": {"$tuple": ["ns:key.path{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": {"$tuple": ["./x/**/*.jsonemoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ünïcödéns:key.path"], "ok": {"$tuple": ["ünïcödéns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ünïcödéab"], "ok": {"$tuple": ["ünïcödéab", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a..b./x/**/*.json"], "ok": {"$tuple": ["a..b./x/**/*.json", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "ok": {"$tuple": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["İstanbula:b:c"], "ok": {"$tuple": ["İstanbula:b:c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ünïcödé﻿bom"], "ok": {"$tuple": ["ünïcödé﻿bom", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemstab\tseparated"], "ok": {"$tuple": ["{name} has {count} itemstab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a..ba😀b😀c"], "ok": {"$tuple": ["a..ba😀b😀c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["helloline1\nline2"], "ok": {"$tuple": ["helloline1\nline2", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["key_name-1line1\nline2"], "ok": {"$tuple": ["key_name-1line1\nline2", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abcünïcödé"], "ok": {"$tuple": ["abcünïcödé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparatedünïcödé"], "ok": {"$tuple": ["tab\tseparatedünïcödé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["straßea:b:c"], "ok": {"$tuple": ["straßea:b:c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello Worlda😀b😀c"], "ok": {"$tuple": ["Hello Worlda😀b😀c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["éa:b:c"], "ok": {"$tuple": ["éa:b:c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abΣΊΣΥΦΟΣ"], "ok": {"$tuple": ["abΣΊΣΥΦΟΣ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mixtrailing."], "ok": {"$tuple": ["emoji 👍🏽 mixtrailing.", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello Worlda"], "ok": {"$tuple": ["Hello Worlda", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["aa.b.c"], "ok": {"$tuple": ["aa.b.c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparated:"], "ok": {"$tuple": ["tab\tseparated:", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemsé"], "ok": {"$tuple": ["{name} has {count} itemsé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a﻿bom"], "ok": {"$tuple": ["a﻿bom", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a:b:c日本語のテキスト"], "ok": {"$tuple": ["a:b:c日本語のテキスト", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abc{name} has {count} items"], "ok": {"$tuple": ["abc{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemsabc"], "ok": {"$tuple": ["{name} has {count} itemsabc", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["HELLOtab\tseparated"], "ok": {"$tuple": ["HELLOtab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hello worldHELLO"], "ok": {"$tuple": ["hello worldHELLO", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["straßeemoji 👍🏽 mix"], "ok": {"$tuple": ["straßeemoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["İstanbulemoji 👍🏽 mix"], "ok": {"$tuple": ["İstanbulemoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mixab"], "ok": {"$tuple": ["emoji 👍🏽 mixab", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["﻿bomhello"], "ok": {"$tuple": ["﻿bomhello", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["{name} has {count} itemstrailing."], "ok": {"$tuple": ["{name} has {count} itemstrailing.", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["İstanbultrailing."], "ok": {"$tuple": ["İstanbultrailing.", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hello worldns:key.path"], "ok": {"$tuple": ["hello worldns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a.b.cHello World"], "ok": {"$tuple": ["a.b.cHello World", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["trailing.emoji 👍🏽 mix"], "ok": {"$tuple": ["trailing.emoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [".leadingab"], "ok": {"$tuple": [".leadingab", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["helloünïcödé"], "ok": {"$tuple": ["helloünïcödé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparated😀"], "ok": {"$tuple": ["tab\tseparated😀", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [":hello"], "ok": {"$tuple": [":hello", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello World😀"], "ok": {"$tuple": ["Hello World😀", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["straßeHello World"], "ok": {"$tuple": ["straßeHello World", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [".leading  padded  "], "ok": {"$tuple": [".leading  padded  ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["line1\nline2a:b:c"], "ok": {"$tuple": ["line1\nline2a:b:c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab\tseparated{name} has {count} items"], "ok": {"$tuple": ["tab\tseparated{name} has {count} items", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["helloab"], "ok": {"$tuple": ["helloab", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a.b.cns:key.path"], "ok": {"$tuple": ["a.b.cns:key.path", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abcsrc/a/b.ts"], "ok": {"$tuple": ["abcsrc/a/b.ts", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["hellotab\tseparated"], "ok": {"$tuple": ["hellotab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["./x/**/*.jsonünïcödé"], "ok": {"$tuple": ["./x/**/*.jsonünïcödé", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["helloİstanbul"], "ok": {"$tuple": ["helloİstanbul", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello Worlda.b.c"], "ok": {"$tuple": ["Hello Worlda.b.c", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["abca..b"], "ok": {"$tuple": ["abca..b", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": [".leading﻿bom"], "ok": {"$tuple": [".leading﻿bom", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mixΣΊΣΥΦΟΣ"], "ok": {"$tuple": ["emoji 👍🏽 mixΣΊΣΥΦΟΣ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ünïcödétab\tseparated"], "ok": {"$tuple": ["ünïcödétab\tseparated", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a:b:cemoji 👍🏽 mix"], "ok": {"$tuple": ["a:b:cemoji 👍🏽 mix", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Hello Worldİstanbul"], "ok": {"$tuple": ["Hello Worldİstanbul", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["emoji 👍🏽 mix  padded  "], "ok": {"$tuple": ["emoji 👍🏽 mix  padded  ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["héllo wörld"], "ok": {"$tuple": ["héllo wörld", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["👍🏽 thumbs"], "ok": {"$tuple": ["👍🏽 thumbs", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["日本語"], "ok": {"$tuple": ["日本語", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ılık ırmak"], "ok": {"$tuple": ["ılık ırmak", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["👨‍👩‍👧 family"], "ok": {"$tuple": ["👨‍👩‍👧 family", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a b"], "ok": {"$tuple": ["a b", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a😀b"], "ok": {"$tuple": ["a😀b", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a²b x½ y①"], "ok": {"$tuple": ["a²b x½ y①", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["aⅠb Ⅻ"], "ok": {"$tuple": ["aⅠb Ⅻ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a𐐀b 𝐀bc"], "ok": {"$tuple": ["a𐐀b 𝐀bc", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["कि ٣٤"], "ok": {"$tuple": ["कि ٣٤", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["Iı İi"], "ok": {"$tuple": ["Iı İi", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["K K k"], "ok": {"$tuple": ["K K k", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ſ s S"], "ok": {"$tuple": ["ſ s S", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["x‍y 👨‍👩‍👧"], "ok": {"$tuple": ["x‍y 👨‍👩‍👧", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["a b c　d"], "ok": {"$tuple": ["a b c　d", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["١٢٣ ٤٥"], "ok": {"$tuple": ["١٢٣ ٤٥", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["𝟘𝟙 ²³"], "ok": {"$tuple": ["𝟘𝟙 ²³", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["snake_case foo-bar o'neil"], "ok": {"$tuple": ["snake_case foo-bar o'neil", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ǅungla Ǆ"], "ok": {"$tuple": ["ǅungla Ǆ", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["one\r\ntwo threefour"], "ok": {"$tuple": ["one\r\ntwo threefour", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["café café"], "ok": {"$tuple": ["café café", false]}, "post": true}
+{"fn": "_fix_app_tokens_indentation", "args": ["ΣΑΣ σας ς"], "ok": {"$tuple": ["ΣΑΣ σας ς", false]}, "post": true}
+{"fn": "_get_app_tokens_section", "args": [""], "ok": "", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["Other: 1\n"], "ok": "", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:\n  12: \"tok1\"\n  34: \"tok2\"\nOther: 1\n"], "ok": "  12: \"tok1\"\n  34: \"tok2\"\n", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:\n  12: \"tok1\"\n  34: \"tok2\"\n"], "ok": "  12: \"tok1\"\n  34: \"tok2\"\n", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:\n  12: \"tok1\""], "ok": "  12: \"tok1\"", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens: {}\nOther: 1\n"], "ok": "", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens: []\nOther: 1\n"], "ok": "", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens: # comment\n  12: tok\n"], "ok": "  12: tok\n", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["\"AppTokens\":\n  12: tok\n"], "ok": "  12: tok\n", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["'AppTokens':\n  12: tok\n"], "ok": "  12: tok\n", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["  AppTokens:\n  12: tok\n"], "ok": "", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:\r\n  12: \"tok\"\r\nOther: 1\r\n"], "ok": "  12: \"tok\"\r\n", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:\n\n  # comment\n  12: tok\n\nOther: 1\n"], "ok": "\n  # comment\n  12: tok\n\n", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:\n  12: tok\nOther: 1\nAppTokens:\n  34: tok2\n"], "ok": "  12: tok\n", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:   \n  12: tok\nOther: 1\n"], "ok": "  12: tok\n", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens :\n  12: tok\nOther: 1\n"], "ok": "  12: tok\n", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["Foo: \"AppTokens:\"\nAppTokens:\n  12: tok\n"], "ok": "  12: tok\n", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:\n  12: \"ação\"\n  34: \"日本語\"\nOther: x\n"], "ok": "  12: \"ação\"\n  34: \"日本語\"\n", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens:\n  12: tok\nOther: 1\n\nApps:\n  - 1\n"], "ok": "  12: tok\n", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens\n  12: tok\n"], "ok": "", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["AppTokens: {}\n"], "ok": "", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": [""], "ok": {"$tuple": ["", false]}, "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["Other: 1\n"], "ok": {"$tuple": ["Other: 1\n", false]}, "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n  12: \"tok1\"\n  34: \"tok2\"\nOther: 1\n"], "ok": {"$tuple": ["AppTokens:\n  12: \"tok1\"\n  34: \"tok2\"\nOther: 1\n", false]}, "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n12: \"tok1\"\n34: \"tok2\"\nOther: 1\n"], "ok": {"$tuple": ["AppTokens:\n12: \"tok1\"\n34: \"tok2\"\nOther: 1\n", false]}, "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n\t12: \"tok1\"\n\t\t34: \"tok2\"\n"], "ok": {"$tuple": ["AppTokens:\n  12: \"tok1\"\n  34: \"tok2\"\n", true]}, "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n    12: tok\n 34: tok2\n"], "ok": {"$tuple": ["AppTokens:\n  12: tok\n  34: tok2\n", true]}, "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n   # comment\n  # 12: commented\n  abc: notdigits\n  12: tok\n"], "ok": {"$tuple": ["AppTokens:\n   # comment\n  # 12: commented\n  abc: notdigits\n  12: tok\n", false]}, "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n12: tok\nabc: x\n34: tok2\n"], "ok": {"$tuple": ["AppTokens:\n12: tok\nabc: x\n34: tok2\n", false]}, "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n١٢: tok\n"], "ok": {"$tuple": ["AppTokens:\n  ١٢: tok\n", true]}, "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n12: tok # inline comment\n34: tok2\n"], "ok": {"$tuple": ["AppTokens:\n12: tok # inline comment\n34: tok2\n", false]}, "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\r\n12: \"tok\"\r\n34: \"tok2\"\r\nOther: 1\r\n"], "ok": {"$tuple": ["AppTokens:\r\n12: \"tok\"\r\n34: \"tok2\"\r\nOther: 1\r\n", false]}, "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n  12: tok\r\n34: tok2\r\n"], "ok": {"$tuple": ["AppTokens:\n  12: tok\r\n34: tok2\r\n", false]}, "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens: {}\nOther: 1\n"], "ok": {"$tuple": ["AppTokens: {}\nOther: 1\n", false]}, "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n12:\n34: \n"], "ok": {"$tuple": ["AppTokens:\n12:\n34: \n", false]}, "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n12: a\r34: b\n"], "ok": {"$tuple": ["AppTokens:\n12: a\r34: b\n", false]}, "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n12: tok\nOther: 1\nAppTokens:\n34: tok2\n"], "ok": {"$tuple": ["AppTokens:\n12: tok\nOther: 1\nAppTokens:\n34: tok2\n", false]}, "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n12: tok"], "ok": {"$tuple": ["AppTokens:\n12: tok", false]}, "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n 12: tok\n"], "ok": {"$tuple": ["AppTokens:\n 12: tok\n", false]}, "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n \t 12: tok\n\t \n   \n34: tok2\n"], "ok": {"$tuple": ["AppTokens:\n  12: tok\n\t \n   \n34: tok2\n", true]}, "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n１２: tok\n"], "ok": {"$tuple": ["AppTokens:\n  １２: tok\n", true]}, "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens:\n  12: \"ação\"\nOther: 1\nApps:\n  - 1\n"], "ok": {"$tuple": ["AppTokens:\n  12: \"ação\"\nOther: 1\nApps:\n  - 1\n", false]}, "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["  AppTokens:\n12: tok\n"], "ok": {"$tuple": ["  AppTokens:\n12: tok\n", false]}, "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["AppTokens: # header comment\n12: tok\n34: tok2 # tail\n"], "ok": {"$tuple": ["AppTokens: # header comment\n12: tok\n34: tok2 # tail\n", false]}, "post": true,"from":{"source":"inputs","line":44,"file":"/tmp/opencode/yaml-tokens-inputs.jsonl"}}
+{"fn": "_get_app_tokens_section", "args": ["aa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_get_app_tokens_section", "args": ["aaa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_get_app_tokens_section", "args": ["é"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_get_app_tokens_section", "args": ["éé"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["t"], "ok": {"$tuple": ["t", false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["ta"], "ok": {"$tuple": ["ta", false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["tab"], "ok": {"$tuple": ["tab", false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["é"], "ok": {"$tuple": ["é", false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["éé"], "ok": {"$tuple": ["éé", false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["aa"], "ok": {"$tuple": ["aa", false]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "_fix_app_tokens_indentation", "args": ["aaa"], "ok": {"$tuple": ["aaa", false]}, "post": true,"from":{"source":"boundary"}}

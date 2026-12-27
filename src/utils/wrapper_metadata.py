@@ -67,3 +67,29 @@ def load_selected_dlcs(game_directory: str | Path) -> list[str]:
         normalized_dlcs.append(dlc_id_str)
 
     return normalized_dlcs
+# >>> rust-anything: wrapper-metadata-rs is on. `rust-anything disable ../../rust/wrapper-metadata-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_wrapper_metadata_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_WRAPPER_METADATA") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/wrapper-metadata-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("wrapper_metadata_rs")
+        missing = [name for name in ["load_selected_dlcs"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["load_selected_dlcs"]})
+
+
+_rust_anything_wrapper_metadata_rs()
+del _rust_anything_wrapper_metadata_rs
+# <<< rust-anything: wrapper-metadata-rs

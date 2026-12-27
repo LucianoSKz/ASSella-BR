@@ -1,0 +1,118 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/workshop_helpers.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "workshop-helpers-rs",
+  "exports": [
+    {
+      "name": "strip_emojis",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 12,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extract_workshop_id",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 307,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parse_workshop_ids",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 318,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "fetch_workshop_details",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 32,
+      "reason": "I/O de rede e SQLite"
+    },
+    {
+      "name": "delete_workshop_item",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 86,
+      "reason": "filesystem e manipulação de arquivos"
+    },
+    {
+      "name": "check_game_has_workshop",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 125,
+      "reason": "filesystem, QSettings, banco e rede"
+    },
+    {
+      "name": "has_downloaded_workshop_content",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 224,
+      "reason": "filesystem e I/O"
+    },
+    {
+      "name": "check_game_workshop_available_async",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 254,
+      "reason": "threads e callbacks"
+    },
+    {
+      "name": "check_game_has_workshop_async",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 285,
+      "reason": "threads e callbacks"
+    },
+    {
+      "name": "build_prewarmed_workshop_keys",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 332,
+      "reason": "filesystem, banco e config"
+    },
+    {
+      "name": "is_workshop_key_missing",
+      "file": "src/utils/workshop_helpers.py",
+      "line": 375,
+      "reason": "filesystem, banco e config"
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "unit": "src/utils/component_manager.py",
+  "files": 1,
+  "fingerprint": "84deae2ab64f2b3b",
+  "file_sha256": {
+    "src/utils/component_manager.py": "52fe1d8fc6787a2ef76eeeae0a250266246d07115948c32e773c001f9143d8b7"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 280,
+  "cases_hash": "b7acfd86472a23cb",
+  "coverage": {
+    "lines": 261,
+    "reached": 60,
+    "files": [
+      {
+        "file": "src/utils/component_manager.py",
+        "lines": 261,
+        "reached": 60,
+        "missed": "67-68, 74-75, 89-93, 95-96, 100-101, 103, 107, 111, 126, 138-142, 146-157, 162-170, 177-183, 187-191, 195-196, 200-203, 207-210, 218-221, 223-225, 229-239, 242-244, 246-255, 260-262, 269-273, 282-305, 319-321, 323-325, 327-329, 331-333, 335-351, 354-357, 362-365, 367-368, 371-383, 385-388, 390-394, 396, 401-410, 419"
+      }
+    ]
+  },
+  "generated": 280,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 109,
+    "reached": 1,
+    "unreached": [
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 67,
+        "column": 5,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 74,
+        "column": 5,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 84,
+        "column": 8,
+        "condition": "_is_writable_dir(current)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 141,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 168,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 182,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 379,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 390,
+        "column": 5,
+        "condition": "except urllib.error.URLError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 392,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 409,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 90,
+        "column": 8,
+        "condition": "_is_writable_dir(fallback)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 147,
+        "column": 40,
+        "condition": "_tls_verify_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 147,
+        "column": 8,
+        "condition": "url.startswith(\"https\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 153,
+        "column": 8,
+        "condition": "ctx is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 165,
+        "column": 12,
+        "condition": "isinstance(data.get(\"components\"), dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 178,
+        "column": 12,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 181,
+        "column": 16,
+        "condition": "json.loads(path.read_text(encoding=\"[hidden]\")).get(\"install...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 218,
+        "column": 28,
+        "condition": "fetch_manifest()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 218,
+        "column": 16,
+        "condition": "manifest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 219,
+        "column": 14,
+        "condition": "manifest.get(\"components\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 220,
+        "column": 12,
+        "condition": "entry",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 229,
+        "column": 24,
+        "condition": "installed_sha",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 229,
+        "column": 8,
+        "condition": "on_disk",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 242,
+        "column": 24,
+        "condition": "installed_sha",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 242,
+        "column": 12,
+        "condition": "on_disk",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 250,
+        "column": 37,
+        "condition": "installed_sha",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 250,
+        "column": 25,
+        "condition": "on_disk",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 250,
+        "column": 55,
+        "condition": "installed_sha == entry.get(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 260,
+        "column": 16,
+        "condition": "fetch_manifest()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 261,
+        "column": 12,
+        "condition": "list((manifest.get(\"components\") or {}).keys())",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 261,
+        "column": 18,
+        "condition": "manifest.get(\"components\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 271,
+        "column": 15,
+        "condition": "chunk := fh.read(65536)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 284,
+        "column": 16,
+        "condition": "member.isfile()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 287,
+        "column": 16,
+        "condition": "parts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 287,
+        "column": 25,
+        "condition": "parts[0] != expected_root",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 290,
+        "column": 12,
+        "condition": "\"..\" in parts",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 290,
+        "column": 29,
+        "condition": "member.name.startswith(\"/\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 294,
+        "column": 12,
+        "condition": "target != dest_resolved",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 294,
+        "column": 40,
+        "condition": "dest_resolved not in target.parents",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 299,
+        "column": 12,
+        "condition": "src is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 303,
+        "column": 12,
+        "condition": "member.mode & 0o100",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 319,
+        "column": 16,
+        "condition": "manifest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 320,
+        "column": 12,
+        "condition": "manifest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 323,
+        "column": 14,
+        "condition": "manifest.get(\"components\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 324,
+        "column": 12,
+        "condition": "entry",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 336,
+        "column": 16,
+        "condition": "_tls_verify_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 342,
+        "column": 75,
+        "condition": "ctx",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 344,
+        "column": 25,
+        "condition": "resp.headers.get(\"Content-Length\", 0)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 347,
+        "column": 23,
+        "condition": "chunk := resp.read(65536)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 350,
+        "column": 24,
+        "condition": "progress_cb",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 355,
+        "column": 12,
+        "condition": "expected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 355,
+        "column": 25,
+        "condition": "actual != expected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 367,
+        "column": 43,
+        "condition": "any(staged_dir.iterdir())",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 367,
+        "column": 16,
+        "condition": "staged_dir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 373,
+        "column": 12,
+        "condition": "backup.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 375,
+        "column": 12,
+        "condition": "install_dir.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 380,
+        "column": 16,
+        "condition": "backup.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 386,
+        "column": 15,
+        "condition": "entry.get(\"size_bytes\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/component_manager.py",
+        "line": 403,
+        "column": 12,
+        "condition": "install_dir.exists()",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/component-manager-rs",
+      "--inputs",
+      "/tmp/opencode/cm-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/dlc_helpers.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "dlc-helpers-rs",
+  "exports": [
+    {
+      "name": "is_dlc_depot",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 25,
+      "params": [
+        {
+          "name": "depot_id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "desc",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\"",
+          "positional_only": false
+        },
+        {
+          "name": "base_appid",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "\"\"",
+          "positional_only": false
+        },
+        {
+          "name": "depot_meta",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        },
+        {
+          "name": "dlc_appids",
+          "ts_type": "unknown | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_base_game_main_depot",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 90,
+      "params": [
+        {
+          "name": "depot_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "desc",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "base_appid",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depot_meta",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "filter_dlc_depots_only",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 128,
+      "params": [
+        {
+          "name": "depot_ids",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "base_appid",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "depots_meta",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        },
+        {
+          "name": "dlc_appids",
+          "ts_type": "unknown | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "DlcCandidate",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 498,
+      "reason": "class: `@property` method `is_stub`, decorated with `@dataclass`, public class attribute `depot_id`, public class attribute `dlc_appid`, public class attribute `name`, public class attribute `oslist`, public class attribute `size`"
+    },
+    {
+      "name": "DlcDiscovery",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 513,
+      "reason": "class: `@property` method `dlc_appids`, `@property` method `has_sized_depots`, `@property` method `is_config_only`, decorated with `@dataclass`, public class attribute `appid`, public class attribute `catalog`, public class attribute `depots`, public class attribute `sources`"
+    },
+    {
+      "name": "build_app_to_depots_map",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 179,
+      "reason": "uses DatabaseManager"
+    },
+    {
+      "name": "resolve_dlc_mapping_for_selection",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 361,
+      "reason": "calls build_app_to_depots_map and DatabaseManager"
+    },
+    {
+      "name": "is_dlc_only_mode",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 457,
+      "reason": "reads settings"
+    },
+    {
+      "name": "is_dlc_only_context",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 471,
+      "reason": "takes `*args`"
+    },
+    {
+      "name": "discover_dlc_depots",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 623,
+      "reason": "returns an instance of `DlcDiscovery`, which would cross as plain data, not as the class"
+    },
+    {
+      "name": "get_dlc_only_info",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 703,
+      "reason": "filesystem and network"
+    },
+    {
+      "name": "get_all_dlcs_for_app",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 779,
+      "reason": "network and db"
+    },
+    {
+      "name": "is_goldberg_applied",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 861,
+      "reason": "filesystem"
+    },
+    {
+      "name": "restore_goldberg_backups",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 877,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_base_depot_ids_for_app",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 916,
+      "reason": "filesystem and db"
+    },
+    {
+      "name": "get_installed_depot_ids",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 964,
+      "reason": "filesystem and settings"
+    },
+    {
+      "name": "resolve_depot_scope",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 997,
+      "reason": "filesystem and settings"
+    },
+    {
+      "name": "get_saved_depot_selection",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 1046,
+      "reason": "filesystem and settings"
+    },
+    {
+      "name": "purge_and_sanitize_for_dlc_only",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 1081,
+      "reason": "filesystem"
+    },
+    {
+      "name": "sync_dlc_only_sls_config",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 1375,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_dlc_uninstall_message",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 1491,
+      "reason": "calls get_dlc_only_info"
+    },
+    {
+      "name": "has_game_dlcs",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 1517,
+      "reason": "db, network, filesystem"
+    },
+    {
+      "name": "get_injected_dlcs_from_config",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 1607,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_owned_dlcs_from_steam",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 1628,
+      "reason": "filesystem"
+    },
+    {
+      "name": "enrich_dlc_names_with_byparr_or_store",
+      "file": "src/utils/dlc_helpers.py",
+      "line": 1694,
+      "reason": "network and settings"
+    }
+  ]
+}

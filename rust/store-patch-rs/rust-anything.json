@@ -1,0 +1,106 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/store_patch.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "store-patch-rs",
+  "exports": [
+    {
+      "name": "blockers",
+      "file": "src/utils/store_patch.py",
+      "line": 210,
+      "params": [
+        {
+          "name": "at0m_enabled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "config_path",
+          "ts_type": "pypath | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "shared_settings_path",
+      "file": "src/utils/store_patch.py",
+      "line": 34,
+      "reason": "filesystem"
+    },
+    {
+      "name": "is_enabled",
+      "file": "src/utils/store_patch.py",
+      "line": 46,
+      "reason": "filesystem"
+    },
+    {
+      "name": "set_enabled",
+      "file": "src/utils/store_patch.py",
+      "line": 51,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_cef_sentinel_path",
+      "file": "src/utils/store_patch.py",
+      "line": 59,
+      "reason": "reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "is_cef_sentinel_present",
+      "file": "src/utils/store_patch.py",
+      "line": 80,
+      "reason": "calls `get_cef_sentinel_path`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "set_cef_sentinel_enabled",
+      "file": "src/utils/store_patch.py",
+      "line": 86,
+      "reason": "calls `get_cef_sentinel_path`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    },
+    {
+      "name": "is_decky_running",
+      "file": "src/utils/store_patch.py",
+      "line": 111,
+      "reason": "uses state outside its arguments (`global`): a port would own a second copy"
+    },
+    {
+      "name": "is_uran_managing_store",
+      "file": "src/utils/store_patch.py",
+      "line": 145,
+      "reason": "network and subprocess"
+    },
+    {
+      "name": "cef_status",
+      "file": "src/utils/store_patch.py",
+      "line": 163,
+      "reason": "network"
+    },
+    {
+      "name": "host_status",
+      "file": "src/utils/store_patch.py",
+      "line": 220,
+      "reason": "calls is_uran_managing_store"
+    },
+    {
+      "name": "describe",
+      "file": "src/utils/store_patch.py",
+      "line": 230,
+      "reason": "calls `is_cef_sentinel_present`, which calls `get_cef_sentinel_path`, which reads the environment (`Path.home`): the recording would hold this machine's value"
+    }
+  ]
+}

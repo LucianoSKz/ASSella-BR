@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-27T11:26:41Z",
+  "port": "87cdeb85c1360144",
+  "crate_name": "storage-lock-rs",
+  "unit": "src/ui/dialogs/storage_lock.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "_shorten_path"
+  ],
+  "cases": 294,
+  "matched": 294,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 1.3164910198552426,
+  "bench": [
+    {
+      "fn": "_shorten_path",
+      "cases": 294,
+      "original_ns": 577.6534654412671,
+      "rust_ns": 438.7826857374114,
+      "speedup": 1.3164910198552426
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-27T00:32:35Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-27.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 294,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": []
+      },
+      {
+        "id": "canary",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "the replay with 8 changed answers",
+        "inputs": {
+          "count": 8,
+          "source": "recorded, answer changed",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": []
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 66,
+          "source": "fresh+perturbed",
+          "seed": 782346527
+        },
+        "reason": null,
+        "rests_on": []
+      }
+    ],
+    "rests_on": [],
+    "not_known": [
+      {
+        "what": "44 condition outcomes (such as src/ui/dialogs/storage_lock.py:54:9 `except Exception as e` never ran)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      }
+    ]
+  },
+  "data": {
+    "cases": 294,
+    "generated": 253,
+    "supplied": 41,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/storage-lock-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/storage-lock-rs/report/card.svg"
+}

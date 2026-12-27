@@ -1,0 +1,30 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/single_instance.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "single-instance-rs",
+  "exports": [
+    {
+      "name": "get_ipc_server_name",
+      "file": "src/utils/single_instance.py",
+      "line": 13,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "SingleInstanceIPC",
+      "file": "src/utils/single_instance.py",
+      "line": 19,
+      "reason": "class: class"
+    }
+  ]
+}

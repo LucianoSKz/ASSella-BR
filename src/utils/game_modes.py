@@ -160,3 +160,29 @@ def is_atom_managed(game: Any) -> bool:
         or game.get("is_plugin_game")
         or game.get("source") == "at0-m"
     )
+# >>> rust-anything: game-modes-rs is on. `rust-anything disable ../../rust/game-modes-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_game_modes_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_GAME_MODES") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/game-modes-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("game_modes_rs")
+        missing = [name for name in ["is_accela_managed", "is_atom_managed"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["is_accela_managed", "is_atom_managed"]})
+
+
+_rust_anything_game_modes_rs()
+del _rust_anything_game_modes_rs
+# <<< rust-anything: game-modes-rs

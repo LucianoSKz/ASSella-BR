@@ -1,0 +1,267 @@
+{"fn": "_extract_appid", "args": ["é"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a:b:c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["tab\tseparated"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.ts:"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["Hello World"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["İstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abc"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["  padded  "], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["﻿bom"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["日本語のテキストemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["trailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödéünïcödé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello world"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abcabc"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ab"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abcİstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["😀hello"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["HELLO"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["key_name-1"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a😀b😀c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["line1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ns:key.path"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["{name} has {count} items./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a..b"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a.b.ca:b:c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.tshello"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a.b.c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.ts"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [""], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["éHELLO"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["emoji 👍🏽 mixİstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["😀ns:key.path"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["straße"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["İstanbul./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["line1\nline2é"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [".leading"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abc./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["./x/**/*.jsona"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":  padded  "], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["line1\nline2key_name-1"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [".leadingline1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣhello world"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["İstanbul日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a:"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["日本語のテキストab"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣab"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["line1\nline2ünïcödé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["emoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödé:"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["İstanbul{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abstraße"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["İstanbulİstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣ😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["HELLOHELLO"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["HELLOa.b.c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["Hello Worldsrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a.b.cline1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a..btrailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [".leadingab"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["helloline1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödé日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["HELLOkey_name-1"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["trailing.hello"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["  padded    padded  "], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["  padded  é"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["{name} has {count} itemsa:b:c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a..b  padded  "], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a.b.c😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["emoji 👍🏽 mixsrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.tstrailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["aΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["tab\tseparatedhello"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["日本語のテキスト:"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello world:"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣsrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["  padded  trailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a:b:cns:key.path"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a:b:c﻿bom"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["line1\nline2line1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["trailing.a"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["helloa..b"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["straßeünïcödé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣ{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣabc"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["./x/**/*.jsonsrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":hello"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [".leadinghello world"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["./x/**/*.jsonhello"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abc😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.ts日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["aa..b"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a﻿bom"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.tsHELLO"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["emoji 👍🏽 mix日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello worldİstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ns:key.path﻿bom"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["key_name-1.leading"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["trailing.日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣa:b:c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["emoji 👍🏽 mixa:b:c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["tab\tseparatedHello World"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["key_name-1a:b:c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello world.leading"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abns:key.path"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["😀ünïcödé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ns:key.pathstraße"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣa"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ab﻿bom"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abhello world"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abcab"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ab日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["emoji 👍🏽 mixkey_name-1"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["  padded  İstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hellotrailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["trailing.😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":trailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["aline1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödéé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ésrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a.b.c./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["aé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":a"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abcline1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["  padded  .leading"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["﻿boma😀b😀c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["﻿bomΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":HELLO"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["line1\nline2ΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a.leading"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["{name} has {count} itemsemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a😀b😀cab"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a..btab\tseparated"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abc{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["straßea😀b😀c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["key_name-1straße"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΊΣΥΦΟΣstraße"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a..bünïcödé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["./x/**/*.json./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["{name} has {count} items:"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödéstraße"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.tsab"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["日本語のテキストkey_name-1"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a.b.chello"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["straßea:b:c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abline1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["HELLOΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["﻿bom./x/**/*.json"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a😀b😀cemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.tsline1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["😀Hello World"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello worlda😀b😀c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abca.b.c"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["tab\tseparated.leading"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abcünïcödé"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["./x/**/*.json﻿bom"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abkey_name-1"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [".leading日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["日本語のテキスト  padded  "], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [".leadingHELLO"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["key_name-1日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["emoji 👍🏽 mixstraße"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["{name} has {count} items﻿bom"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a.b.cİstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["日本語のテキスト😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["trailing.abc"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello worldtrailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["HELLO😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a😀b😀ctrailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["﻿bomİstanbul"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["./x/**/*.jsonns:key.path"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a:b:c:"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a:b:cline1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["HELLO:"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello world日本語のテキスト"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["éHello World"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["abtrailing."], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["{name} has {count} items{name} has {count} items"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödé  padded  "], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödéemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["trailing.line1\nline2"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["aHello World"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["hello worldhello world"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ünïcödé😀"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": [":hello world"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["trailing.HELLO"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["src/a/b.ts.leading"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["héllo wörld"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["👍🏽 thumbs"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["日本語"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ılık ırmak"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["👨‍👩‍👧 family"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a b"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a😀b"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a²b x½ y①"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["aⅠb Ⅻ"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a𐐀b 𝐀bc"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["कि ٣٤"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["Iı İi"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["K K k"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ſ s S"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["x‍y 👨‍👩‍👧"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["a b c　d"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["١٢٣ ٤٥"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["𝟘𝟙 ²³"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["snake_case foo-bar o'neil"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ǅungla Ǆ"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["one\r\ntwo threefour"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["café café"], "ok": "", "post": true}
+{"fn": "_extract_appid", "args": ["ΣΑΣ σας ς"], "ok": "", "post": true}
+{"fn": "_build_inject_script", "args": [], "ok": "(function() {\n  try {\n    function log(msg){ try { console.log('ASSELLA-STORE:' + msg); } catch(e){} }\n    var ASSELLA_ADD_TAG = \"ASSELLA_ADD:\";\n    var ASSELLA_REFETCH_TAG = \"ASSELLA_REFETCH:\";\n    var BASE_BLUE_BG = 'rgba(103, 193, 245, 0.2)';\n    var BASE_BLUE_HOVER_BG = 'linear-gradient(-60deg, #417a9b 5%, #67c1f5 95%)';\n    var TEXT_COLOR = '#67c1f5';\n    var TEXT_HOVER_COLOR = '#ffffff';\n\n    function getState() {\n      if (!window.__assellaStoreState) {\n        window.__assellaStoreState = {\n          appId: '',\n          label: 'Add to at0-m',\n          tooltip: 'Add game to at0-m library',\n          actionTag: ASSELLA_ADD_TAG,\n          clickLabel: 'Adding...',\n          locked: false\n        };\n      }\n      return window.__assellaStoreState;\n    }\n\n    function makeButton(text, tag, clickLabel, disabled, isWishlistStyle) {\n      var S = getState();\n      var b = document.createElement('button');\n      b.type = 'button';\n      b.className = 'btnv6_blue_hoverfade btn_medium queue_btn_inactive';\n      b.setAttribute('data-assella-action', tag || ASSELLA_ADD_TAG);\n      b.setAttribute('role', 'button');\n      b.tabIndex = 0;\n      var tip = S.tooltip || 'Add game to at0-m library';\n      b.title = tip;\n      b.setAttribute('aria-label', tip);\n\n      var span = document.createElement('span');\n      span.textContent = text;\n      span.style.cssText = isWishlistStyle\n        ? 'display:flex;align-items:center;justify-content:center;width:100%;height:100%;box-sizing:border-box;padding:0 16px;background:transparent;color:' + TEXT_COLOR + ';border-radius:2px;font-family:\"Motiva Sans\",Arial,sans-serif;font-size:14px;font-weight:500;white-space:nowrap;'\n        : 'display:block;background:transparent;color:' + TEXT_COLOR + ';border-radius:2px;font-family:\"Motiva Sans\",Arial,sans-serif;font-size:15px;line-height:30px;padding:0 15px;box-sizing:border-box;white-space:nowrap;text-align:center;';\n\n      b.style.cssText = isWishlistStyle\n        ? 'width:100%;height:36px;display:flex;align-items:center;justify-content:center;background:' + BASE_BLUE_BG + ';border:none;border-radius:2px;padding:1px;box-sizing:border-box;cursor:' + (disabled ? 'default;' : 'pointer;') + 'opacity:' + (disabled ? '0.7;' : '1;') + 'text-decoration:none;'\n        : 'display:inline-block;background:' + BASE_BLUE_BG + ';border:none;border-radius:2px;padding:1px;box-sizing:border-box;cursor:' + (disabled ? 'default;' : 'pointer;') + 'opacity:' + (disabled ? '0.7;' : '1;') + 'text-decoration:none;';\n\n      b.appendChild(span);\n      if (disabled) {\n        b.disabled = true;\n      } else {\n        b.onclick = function(e) {\n          e.stopPropagation();\n          e.preventDefault();\n          if (b.disabled) return;\n          var cur = getState();\n          span.textContent = cur.clickLabel || 'Adding...';\n          b.style.opacity = '0.7';\n          b.disabled = true;\n          console.log(cur.actionTag + cur.appId);\n        };\n        b.onmouseenter = function() { if (!b.disabled) { b.style.background = BASE_BLUE_HOVER_BG; span.style.color = TEXT_HOVER_COLOR; } };\n        b.onmouseleave = function() { if (!b.disabled) { b.style.background = BASE_BLUE_BG; span.style.color = TEXT_COLOR; } };\n      }\n      return b;\n    }\n\n    function findExisting() {\n      var all = document.querySelectorAll('#Uran-btns, #assella-purchase-slot');\n      for (var i = 1; i < all.length; i++) all[i].remove();\n      return all[0] || null;\n    }\n\n    function updateExisting(existing) {\n      if (!existing) return false;\n      var S = getState();\n      if (existing.getAttribute('data-assella-appid') !== S.appId) return false;\n      var btn = existing.querySelector('button[data-assella-action]');\n      if (btn) {\n        btn.setAttribute('data-assella-action', S.actionTag);\n        var span = btn.querySelector('span');\n        if (span) span.textContent = S.label;\n        else btn.textContent = S.label;\n        btn.title = S.tooltip || '';\n        btn.style.opacity = S.locked ? '0.7' : '1';\n        btn.style.cursor = S.locked ? 'default' : 'pointer';\n        btn.disabled = !!S.locked;\n      }\n      return true;\n    }\n\n    function createWrapper(isWishlistStyle) {\n      var S = getState();\n      var w = document.createElement('div');\n      w.id = 'Uran-btns';\n      w.setAttribute('data-assella-appid', S.appId);\n      if (isWishlistStyle) {\n        w.style.cssText = 'width:100%;grid-column:1 / -1;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;';\n      } else {\n        w.className = 'queue_control_button queue_btn_uran';\n        w.style.cssText = 'flex-grow:0;';\n      }\n      w.appendChild(makeButton(S.label, S.actionTag, S.clickLabel, S.locked, isWishlistStyle));\n      return w;\n    }\n\n    function injectNearWishlist() {\n      var q = document.getElementById('queueActionsCtn');\n      if (!q || q.offsetHeight === 0) return false;\n      var w = createWrapper(false);\n      var follow = document.getElementById('add_to_wishlist_area') || q.firstElementChild;\n      if (follow && follow.parentElement === q) q.insertBefore(w, follow.nextSibling);\n      else q.appendChild(w);\n      return true;\n    }\n\n    function injectReactPurchaseRow() {\n      var ft = document.getElementById('FeatureTarget_purchase-options');\n      if (!ft || ft.offsetHeight === 0) return false;\n      var target = ft.querySelector('.StoreSalePriceWidgetContainer, [class*=\"StoreSalePriceWidgetContainer\"], button[title*=\"Cart\" i], button[aria-label*=\"cart\" i]');\n      if (!target || !target.parentElement) return false;\n      target.parentElement.insertBefore(createWrapper(false), target);\n      return true;\n    }\n\n    function injectOldSteamAction() {\n      var area = document.querySelector('.game_purchase_action');\n      if (!area || area.offsetHeight === 0) return false;\n      var w = createWrapper(false);\n      if (area.firstChild) area.insertBefore(w, area.firstChild);\n      else area.appendChild(w);\n      return true;\n    }\n\n    function injectFromState() {\n      var S = getState();\n      if (!S.appId) return;\n      var existing = findExisting();\n      if (existing) {\n        if (updateExisting(existing)) return;\n        existing.remove();\n      }\n      if (injectNearWishlist()) return;\n      if (injectReactPurchaseRow()) return;\n      if (injectOldSteamAction()) return;\n    }\n\n    window.__assellaInjectFromState = injectFromState;\n    if (!window.__assellaObserverInstalled) {\n      window.__assellaObserverInstalled = true;\n      var mo = new MutationObserver(function() {\n        if (!window.__assellaStoreState || !window.__assellaStoreState.appId) return;\n        var cur = findExisting();\n        if (!cur) window.__assellaInjectFromState();\n        else updateExisting(cur);\n      });\n      mo.observe(document.body, { childList: true, subtree: true });\n    }\n    injectFromState();\n  } catch(err) {\n    try { console.log('ASSELLA-STORE: error ' + err); } catch(e){}\n  }\n})();", "post": true}
+{"fn": "_extract_appid", "args": [""], "ok": "", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["https://store.steampowered.com/app/12345/Game/"], "ok": "12345", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["https://store.steampowered.com/app/12345"], "ok": "12345", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["/app/42?x=1"], "ok": "42", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["/app/"], "ok": "", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["/app/abc"], "ok": "", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["/app/00123"], "ok": "00123", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["x/app/1/y/app/2"], "ok": "1", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["APP/999"], "ok": "", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["/app/١٢٣/x"], "ok": "١٢٣", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["  /app/7  "], "ok": "7", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["/app/123456789012345678901234567890"], "ok": "123456789012345678901234567890", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [null], "ok": "", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [0], "ok": "", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [123], "ok": "", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [false], "ok": "", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [true], "ok": "", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [""], "ok": "", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [["/app/1"]], "ok": "1", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [{"a": "/app/2"}], "ok": "2", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": [""], "ok": "", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_build_inject_script", "args": [], "ok": "(function() {\n  try {\n    function log(msg){ try { console.log('ASSELLA-STORE:' + msg); } catch(e){} }\n    var ASSELLA_ADD_TAG = \"ASSELLA_ADD:\";\n    var ASSELLA_REFETCH_TAG = \"ASSELLA_REFETCH:\";\n    var BASE_BLUE_BG = 'rgba(103, 193, 245, 0.2)';\n    var BASE_BLUE_HOVER_BG = 'linear-gradient(-60deg, #417a9b 5%, #67c1f5 95%)';\n    var TEXT_COLOR = '#67c1f5';\n    var TEXT_HOVER_COLOR = '#ffffff';\n\n    function getState() {\n      if (!window.__assellaStoreState) {\n        window.__assellaStoreState = {\n          appId: '',\n          label: 'Add to at0-m',\n          tooltip: 'Add game to at0-m library',\n          actionTag: ASSELLA_ADD_TAG,\n          clickLabel: 'Adding...',\n          locked: false\n        };\n      }\n      return window.__assellaStoreState;\n    }\n\n    function makeButton(text, tag, clickLabel, disabled, isWishlistStyle) {\n      var S = getState();\n      var b = document.createElement('button');\n      b.type = 'button';\n      b.className = 'btnv6_blue_hoverfade btn_medium queue_btn_inactive';\n      b.setAttribute('data-assella-action', tag || ASSELLA_ADD_TAG);\n      b.setAttribute('role', 'button');\n      b.tabIndex = 0;\n      var tip = S.tooltip || 'Add game to at0-m library';\n      b.title = tip;\n      b.setAttribute('aria-label', tip);\n\n      var span = document.createElement('span');\n      span.textContent = text;\n      span.style.cssText = isWishlistStyle\n        ? 'display:flex;align-items:center;justify-content:center;width:100%;height:100%;box-sizing:border-box;padding:0 16px;background:transparent;color:' + TEXT_COLOR + ';border-radius:2px;font-family:\"Motiva Sans\",Arial,sans-serif;font-size:14px;font-weight:500;white-space:nowrap;'\n        : 'display:block;background:transparent;color:' + TEXT_COLOR + ';border-radius:2px;font-family:\"Motiva Sans\",Arial,sans-serif;font-size:15px;line-height:30px;padding:0 15px;box-sizing:border-box;white-space:nowrap;text-align:center;';\n\n      b.style.cssText = isWishlistStyle\n        ? 'width:100%;height:36px;display:flex;align-items:center;justify-content:center;background:' + BASE_BLUE_BG + ';border:none;border-radius:2px;padding:1px;box-sizing:border-box;cursor:' + (disabled ? 'default;' : 'pointer;') + 'opacity:' + (disabled ? '0.7;' : '1;') + 'text-decoration:none;'\n        : 'display:inline-block;background:' + BASE_BLUE_BG + ';border:none;border-radius:2px;padding:1px;box-sizing:border-box;cursor:' + (disabled ? 'default;' : 'pointer;') + 'opacity:' + (disabled ? '0.7;' : '1;') + 'text-decoration:none;';\n\n      b.appendChild(span);\n      if (disabled) {\n        b.disabled = true;\n      } else {\n        b.onclick = function(e) {\n          e.stopPropagation();\n          e.preventDefault();\n          if (b.disabled) return;\n          var cur = getState();\n          span.textContent = cur.clickLabel || 'Adding...';\n          b.style.opacity = '0.7';\n          b.disabled = true;\n          console.log(cur.actionTag + cur.appId);\n        };\n        b.onmouseenter = function() { if (!b.disabled) { b.style.background = BASE_BLUE_HOVER_BG; span.style.color = TEXT_HOVER_COLOR; } };\n        b.onmouseleave = function() { if (!b.disabled) { b.style.background = BASE_BLUE_BG; span.style.color = TEXT_COLOR; } };\n      }\n      return b;\n    }\n\n    function findExisting() {\n      var all = document.querySelectorAll('#Uran-btns, #assella-purchase-slot');\n      for (var i = 1; i < all.length; i++) all[i].remove();\n      return all[0] || null;\n    }\n\n    function updateExisting(existing) {\n      if (!existing) return false;\n      var S = getState();\n      if (existing.getAttribute('data-assella-appid') !== S.appId) return false;\n      var btn = existing.querySelector('button[data-assella-action]');\n      if (btn) {\n        btn.setAttribute('data-assella-action', S.actionTag);\n        var span = btn.querySelector('span');\n        if (span) span.textContent = S.label;\n        else btn.textContent = S.label;\n        btn.title = S.tooltip || '';\n        btn.style.opacity = S.locked ? '0.7' : '1';\n        btn.style.cursor = S.locked ? 'default' : 'pointer';\n        btn.disabled = !!S.locked;\n      }\n      return true;\n    }\n\n    function createWrapper(isWishlistStyle) {\n      var S = getState();\n      var w = document.createElement('div');\n      w.id = 'Uran-btns';\n      w.setAttribute('data-assella-appid', S.appId);\n      if (isWishlistStyle) {\n        w.style.cssText = 'width:100%;grid-column:1 / -1;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;';\n      } else {\n        w.className = 'queue_control_button queue_btn_uran';\n        w.style.cssText = 'flex-grow:0;';\n      }\n      w.appendChild(makeButton(S.label, S.actionTag, S.clickLabel, S.locked, isWishlistStyle));\n      return w;\n    }\n\n    function injectNearWishlist() {\n      var q = document.getElementById('queueActionsCtn');\n      if (!q || q.offsetHeight === 0) return false;\n      var w = createWrapper(false);\n      var follow = document.getElementById('add_to_wishlist_area') || q.firstElementChild;\n      if (follow && follow.parentElement === q) q.insertBefore(w, follow.nextSibling);\n      else q.appendChild(w);\n      return true;\n    }\n\n    function injectReactPurchaseRow() {\n      var ft = document.getElementById('FeatureTarget_purchase-options');\n      if (!ft || ft.offsetHeight === 0) return false;\n      var target = ft.querySelector('.StoreSalePriceWidgetContainer, [class*=\"StoreSalePriceWidgetContainer\"], button[title*=\"Cart\" i], button[aria-label*=\"cart\" i]');\n      if (!target || !target.parentElement) return false;\n      target.parentElement.insertBefore(createWrapper(false), target);\n      return true;\n    }\n\n    function injectOldSteamAction() {\n      var area = document.querySelector('.game_purchase_action');\n      if (!area || area.offsetHeight === 0) return false;\n      var w = createWrapper(false);\n      if (area.firstChild) area.insertBefore(w, area.firstChild);\n      else area.appendChild(w);\n      return true;\n    }\n\n    function injectFromState() {\n      var S = getState();\n      if (!S.appId) return;\n      var existing = findExisting();\n      if (existing) {\n        if (updateExisting(existing)) return;\n        existing.remove();\n      }\n      if (injectNearWishlist()) return;\n      if (injectReactPurchaseRow()) return;\n      if (injectOldSteamAction()) return;\n    }\n\n    window.__assellaInjectFromState = injectFromState;\n    if (!window.__assellaObserverInstalled) {\n      window.__assellaObserverInstalled = true;\n      var mo = new MutationObserver(function() {\n        if (!window.__assellaStoreState || !window.__assellaStoreState.appId) return;\n        var cur = findExisting();\n        if (!cur) window.__assellaInjectFromState();\n        else updateExisting(cur);\n      });\n      mo.observe(document.body, { childList: true, subtree: true });\n    }\n    injectFromState();\n  } catch(err) {\n    try { console.log('ASSELLA-STORE: error ' + err); } catch(e){}\n  }\n})();", "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/cef-inputs.jsonl"}}
+{"fn": "_extract_appid", "args": ["aa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["aaa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["aaaa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["aaaaaaaaaaaaaaaaaaaa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["aaaaaaaaaaaaaaaaaaaaa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["aaaaaaaaaaaaaaaaaaa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["é"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["ééé"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["éééééééééééééééééééé"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["a:b"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["a:b:"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["a:b:ca:b:ca:b:ca:b:c"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["a:b:ca:b:ca:b:ca:b:ca"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["a:b:ca:b:ca:b:ca:b:"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["t"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["ta"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["tab"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["tab\t"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["tab\tseparatedtab\tsep"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["tab\tseparatedtab\tsepa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "_extract_appid", "args": ["tab\tseparatedtab\tse"], "ok": "", "post": true,"from":{"source":"boundary"}}

@@ -1,0 +1,58 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/executable_scanner.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "executable-scanner-rs",
+  "exports": [
+    {
+      "name": "format_size",
+      "file": "src/utils/executable_scanner.py",
+      "line": 51,
+      "params": [
+        {
+          "name": "size_bytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_ignored_exe",
+      "file": "src/utils/executable_scanner.py",
+      "line": 63,
+      "params": [
+        {
+          "name": "filename",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "scan_game_executables",
+      "file": "src/utils/executable_scanner.py",
+      "line": 71,
+      "reason": "scans the filesystem with pathlib"
+    }
+  ],
+  "end_state": "bindings"
+}

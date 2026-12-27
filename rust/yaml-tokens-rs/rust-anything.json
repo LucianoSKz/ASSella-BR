@@ -1,0 +1,69 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/yaml/tokens.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "yaml-tokens-rs",
+  "exports": [
+    {
+      "name": "_get_app_tokens_section",
+      "file": "src/utils/yaml/tokens.py",
+      "line": 43,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_fix_app_tokens_indentation",
+      "file": "src/utils/yaml/tokens.py",
+      "line": 51,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "add_app_token",
+      "file": "src/utils/yaml/tokens.py",
+      "line": 70,
+      "reason": "reads and writes the YAML config file and uses BatchConfigEditor"
+    },
+    {
+      "name": "get_app_tokens",
+      "file": "src/utils/yaml/tokens.py",
+      "line": 146,
+      "reason": "reads the YAML config file from disk"
+    },
+    {
+      "name": "remove_app_token",
+      "file": "src/utils/yaml/tokens.py",
+      "line": 179,
+      "reason": "reads and writes the YAML config file"
+    }
+  ]
+}

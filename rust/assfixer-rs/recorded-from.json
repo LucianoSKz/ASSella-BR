@@ -1,0 +1,3430 @@
+{
+  "unit": "src/utils/assfixer.py",
+  "files": 1,
+  "fingerprint": "a35766d91e6f8b01",
+  "file_sha256": {
+    "src/utils/assfixer.py": "c0940391e8620e471e384265e9c98f3e9f64aa1382b78eeefec02843728b012e"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 1669,
+  "cases_hash": "c14815ec6f670fae",
+  "coverage": {
+    "lines": 1412,
+    "reached": 210,
+    "files": [
+      {
+        "file": "src/utils/assfixer.py",
+        "lines": 1412,
+        "reached": 210,
+        "missed": "150-156, 159-161, 163, 166-168, 170, 173-175, 177, 180-182, 184, 208-210, 215, 220-222, 224-234, 236-238, 240-247, 249-258, 270-278, 280-287, 292-293, 295-306, 309-312, 314, 328-330, 332-334, 338-345, 363-366, 368-370, 395-396, 413, 416, 436, 439-442, 456-457, 460, 463-466, 468-473, 475-478, 480-482, 484, 489-493, 495-498, 500, 502, 506, 508-512, 514-518, 520-522, 524-526, 529-531, 533-537, 539-543, 545-546, 548, 551-568, 570-573, 579-582, 584-586, 588-590, 592-594, 596-598, 600-604, 606-612, 614-622, 624-630, 632-635, 637-639, 641-645, 647, 649-653, 656-674, 676-692, 694-696, 700-702, 704-707, 709, 712-727, 730-736, 739-745, 747-750, 752-753, 755-757, 759-760, 762, 765-773, 776-790, 803, 811, 832-835, 837-844, 847-848, 850-851, 853-856, 858-862, 864-865, 872-874, 876-879, 881, 883, 889-894, 899-910, 912-934, 936, 940, 942-950, 952-953, 955-956, 958-959, 962-968, 970, 972-976, 978-979, 982-986, 988, 990-995, 997-999, 1002-1004, 1012-1021, 1025-1027, 1029-1033, 1035-1036, 1038-1039, 1041-1050, 1052-1057, 1059, 1061-1063, 1065-1068, 1070, 1072-1080, 1082-1089, 1091-1098, 1100-1102, 1110-1112, 1114-1116, 1121-1128, 1130-1135, 1137-1139, 1141, 1149, 1153-1167, 1171-1175, 1185-1200, 1203, 1217-1219, 1235, 1238-1243, 1245-1258, 1260-1262, 1264-1273, 1275-1277, 1279, 1281-1283, 1285, 1287-1288, 1290-1292, 1294-1296, 1298-1300, 1307, 1311-1318, 1334-1335, 1337-1340, 1343-1345, 1349-1351, 1353-1355, 1357-1359, 1361-1362, 1364-1365, 1369-1372, 1377, 1379-1384, 1393-1394, 1396-1401, 1403-1411, 1413-1415, 1417-1418, 1420-1428, 1430-1431, 1433-1440, 1442-1444, 1447-1449, 1458-1464, 1466, 1468-1470, 1472-1476, 1478-1480, 1482-1497, 1499, 1502-1506, 1508-1513, 1515-1525, 1527-1532, 1534-1539, 1541-1543, 1545-1552, 1554-1556, 1558-1559, 1577-1582, 1584-1585, 1587-1590, 1592-1598, 1600-1606, 1608, 1610-1611, 1613-1614, 1616-1623, 1625-1626, 1628-1630, 1632-1633, 1635-1637, 1640-1641, 1648, 1650-1651, 1654-1658, 1660-1666, 1668-1670, 1675-1681, 1686-1692, 1697, 1706-1708, 1718, 1736-1738, 1740-1742, 1744-1754, 1756-1758, 1760, 1762, 1764-1766, 1768-1776, 1779-1783, 1785-1786, 1788-1807, 1810-1819, 1821-1825, 1827-1835, 1838-1842, 1844-1848, 1851-1860, 1862-1865, 1867-1870, 1872-1873, 1876-1881, 1883, 1885-1888, 1890-1894, 1897-1902, 1904, 1906-1910, 1912-1914, 1917-1920, 1922-1928, 1930-1932, 1935-1941, 1943-1946, 1949-1959, 1962-1963, 1965-1970, 1972-1974, 1976-1977, 1980-1985, 1987, 1989-1992, 1994-1996, 1998, 2000, 2002-2004, 2006-2008, 2010-2015, 2017-2019, 2023"
+      }
+    ]
+  },
+  "generated": 1669,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 950,
+    "reached": 49,
+    "unreached": [
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 84,
+        "column": 28,
+        "condition": "FLATPAK_STEAM_INSTALL_DIR.exists()",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 109,
+        "column": 9,
+        "condition": "re.search(r'[hidden]', raw_text, re.DOTALL)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 110,
+        "column": 26,
+        "condition": "m",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 154,
+        "column": 5,
+        "condition": "except (ValueError, OSError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 225,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 233,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 246,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 256,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 277,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 282,
+        "column": 5,
+        "condition": "except RuntimeError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 302,
+        "column": 13,
+        "condition": "except Exception as w_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 305,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 358,
+        "column": 13,
+        "condition": "re.match(r'[hidden]', lines[i].strip())",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 359,
+        "column": 16,
+        "condition": "m",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 394,
+        "column": 16,
+        "condition": "stripped",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 394,
+        "column": 28,
+        "condition": "stripped.startswith(\"#\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 406,
+        "column": 56,
+        "condition": "_is_inline_empty_container(value)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 406,
+        "column": 26,
+        "condition": "value.startswith(\"#\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 412,
+        "column": 15,
+        "condition": "j < n",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 415,
+        "column": 12,
+        "condition": "j < n",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 451,
+        "column": 12,
+        "condition": "value.strip() in (\"{}\", \"[]\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 800,
+        "column": 28,
+        "condition": "isinstance(entry, ConfigEntry)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 802,
+        "column": 16,
+        "condition": "val_parts",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 809,
+        "column": 42,
+        "condition": "isinstance(prev_entry, ConfigEntry)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 810,
+        "column": 16,
+        "condition": "\"#\" in val",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 861,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 887,
+        "column": 8,
+        "condition": "\"#\" not in raw_value",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 909,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 930,
+        "column": 21,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 933,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1019,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1133,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1216,
+        "column": 16,
+        "condition": "stripped",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1216,
+        "column": 28,
+        "condition": "stripped.startswith(\"#\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1305,
+        "column": 14,
+        "condition": "re.match(r'[hidden]', l)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1306,
+        "column": 12,
+        "condition": "km",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1310,
+        "column": 12,
+        "condition": "pkey in user_data",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1383,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1423,
+        "column": 9,
+        "condition": "except Exception as net_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1448,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1463,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1474,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1491,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1511,
+        "column": 5,
+        "condition": "except Exception as parse_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1524,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1581,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1597,
+        "column": 13,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1622,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1657,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1669,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1679,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1690,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1797,
+        "column": 13,
+        "condition": "except (KeyboardInterrupt, EOFError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1815,
+        "column": 13,
+        "condition": "except (KeyboardInterrupt, EOFError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1831,
+        "column": 9,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1845,
+        "column": 9,
+        "condition": "except (KeyboardInterrupt, EOFError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1856,
+        "column": 13,
+        "condition": "except (KeyboardInterrupt, EOFError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1879,
+        "column": 5,
+        "condition": "except Exception as exc",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 2022,
+        "column": 4,
+        "condition": "__name__ == \"[hidden]\"",
+        "never": "true"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 150,
+        "column": 30,
+        "condition": "hasattr(stream, \"isatty\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 150,
+        "column": 8,
+        "condition": "stream is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 160,
+        "column": 8,
+        "condition": "_is_tty(sys.stdout)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 167,
+        "column": 8,
+        "condition": "_is_tty(sys.stdout)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 174,
+        "column": 8,
+        "condition": "_is_tty(sys.stderr)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 181,
+        "column": 8,
+        "condition": "_is_tty(sys.stderr)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 224,
+        "column": 18,
+        "condition": "current_language() == \"pt_BR\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 228,
+        "column": 23,
+        "condition": "cache_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 228,
+        "column": 12,
+        "condition": "_is_pt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 231,
+        "column": 16,
+        "condition": "txt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 231,
+        "column": 24,
+        "condition": "len(txt) > 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 236,
+        "column": 77,
+        "condition": "_is_pt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 242,
+        "column": 16,
+        "condition": "bundled.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 244,
+        "column": 20,
+        "condition": "txt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 244,
+        "column": 28,
+        "condition": "len(txt) > 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 251,
+        "column": 12,
+        "condition": "cand.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 254,
+        "column": 20,
+        "condition": "txt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 254,
+        "column": 28,
+        "condition": "len(txt) > 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 272,
+        "column": 12,
+        "condition": "cache_path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 272,
+        "column": 37,
+        "condition": "(time.time() - cache_path.stat().st_mtime) < _BOOT_TEMPLATE_...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 274,
+        "column": 16,
+        "condition": "cached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 274,
+        "column": 27,
+        "condition": "len(cached) > 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 284,
+        "column": 12,
+        "condition": "local_tmpl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 298,
+        "column": 12,
+        "condition": "tmpl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 298,
+        "column": 21,
+        "condition": "len(tmpl) > 200",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 310,
+        "column": 8,
+        "condition": "local_tmpl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 329,
+        "column": 8,
+        "condition": "child.startswith(\"- \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 329,
+        "column": 34,
+        "condition": "child == \"-\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 332,
+        "column": 15,
+        "condition": "re.match(r'[hidden]', child)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 333,
+        "column": 12,
+        "condition": "child_m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 339,
+        "column": 11,
+        "condition": "k < end",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 339,
+        "column": 28,
+        "condition": "lines[k].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 339,
+        "column": 48,
+        "condition": "lines[k].strip().startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 341,
+        "column": 8,
+        "condition": "k < end",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 341,
+        "column": 20,
+        "condition": "lines[k][:1] in (\" \", \"\\t\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 343,
+        "column": 12,
+        "condition": "grandchild.startswith(\"- \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 343,
+        "column": 43,
+        "condition": "grandchild == \"-\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 365,
+        "column": 15,
+        "condition": "j < len(lines)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 365,
+        "column": 39,
+        "condition": "lines[j].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 365,
+        "column": 59,
+        "condition": "lines[j].strip() == \"#\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 368,
+        "column": 12,
+        "condition": "j < len(lines)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 412,
+        "column": 30,
+        "condition": "lines[j].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 412,
+        "column": 50,
+        "condition": "lines[j].strip().startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 415,
+        "column": 22,
+        "condition": "lines[j].startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 439,
+        "column": 16,
+        "condition": "isinstance(other, ConfigEntry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 441,
+        "column": 17,
+        "condition": "self.key == other.key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 442,
+        "column": 17,
+        "condition": "self.val.split(\"#\")[0].strip() == other.val.split(\"#\")[0].st...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 456,
+        "column": 27,
+        "condition": "key_types",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 468,
+        "column": 15,
+        "condition": "i < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 471,
+        "column": 20,
+        "condition": "stripped",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 471,
+        "column": 32,
+        "condition": "stripped.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 475,
+        "column": 17,
+        "condition": "re.match(r'[hidden]', line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 476,
+        "column": 20,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 484,
+        "column": 16,
+        "condition": "value",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 484,
+        "column": 30,
+        "condition": "value.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 489,
+        "column": 24,
+        "condition": "_is_inline_empty_container(value)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 490,
+        "column": 24,
+        "condition": "ktype == TYPE_LIST",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 492,
+        "column": 26,
+        "condition": "ktype == TYPE_MAP",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 502,
+        "column": 16,
+        "condition": "ktype == TYPE_SCALAR",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 508,
+        "column": 16,
+        "condition": "ktype == TYPE_LIST",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 510,
+        "column": 34,
+        "condition": "self._lenient",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 510,
+        "column": 24,
+        "condition": "items",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 514,
+        "column": 18,
+        "condition": "ktype in (TYPE_MAP, TYPE_MAP_OF_LISTS)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 516,
+        "column": 36,
+        "condition": "self._lenient",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 516,
+        "column": 24,
+        "condition": "mapping",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 520,
+        "column": 18,
+        "condition": "key == IDLE_STATUS_KEY",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 520,
+        "column": 44,
+        "condition": "ktype == TYPE_SUBMAP",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 524,
+        "column": 18,
+        "condition": "ktype == TYPE_SCALAR",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 530,
+        "column": 23,
+        "condition": "j < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 530,
+        "column": 38,
+        "condition": "lines[j].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 530,
+        "column": 58,
+        "condition": "lines[j].strip().startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 533,
+        "column": 20,
+        "condition": "j < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 533,
+        "column": 30,
+        "condition": "lines[j].startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 533,
+        "column": 64,
+        "condition": "lines[j].strip().startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 535,
+        "column": 24,
+        "condition": "child.startswith(\"- \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 535,
+        "column": 50,
+        "condition": "child == \"-\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 541,
+        "column": 22,
+        "condition": "self._lenient",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 553,
+        "column": 15,
+        "condition": "i < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 556,
+        "column": 20,
+        "condition": "stripped",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 556,
+        "column": 32,
+        "condition": "stripped.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 559,
+        "column": 20,
+        "condition": "line.startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 561,
+        "column": 17,
+        "condition": "re.match(r'[hidden]', line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 562,
+        "column": 20,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 565,
+        "column": 18,
+        "condition": "re.match(r'[hidden]', raw)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 566,
+        "column": 16,
+        "condition": "m2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 568,
+        "column": 59,
+        "condition": "comment",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 584,
+        "column": 15,
+        "condition": "i < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 588,
+        "column": 20,
+        "condition": "stripped",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 592,
+        "column": 21,
+        "condition": "line.startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 593,
+        "column": 25,
+        "condition": "re.match(r'[hidden]', line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 596,
+        "column": 16,
+        "condition": "stripped.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 600,
+        "column": 23,
+        "condition": "re.match(r'[hidden]', stripped)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 601,
+        "column": 49,
+        "condition": "clean_m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 602,
+        "column": 20,
+        "condition": "clean",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 606,
+        "column": 25,
+        "condition": "re.match(r'[hidden]', clean)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 607,
+        "column": 16,
+        "condition": "m_map_num",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 609,
+        "column": 53,
+        "condition": "cmt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 614,
+        "column": 25,
+        "condition": "re.match(r'[hidden]', clean)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 615,
+        "column": 16,
+        "condition": "m_map_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 617,
+        "column": 20,
+        "condition": "expect_list is not True",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 619,
+        "column": 24,
+        "condition": "cleaned_v is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 624,
+        "column": 22,
+        "condition": "re.match(r'[hidden]', clean)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 625,
+        "column": 16,
+        "condition": "m_list",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 627,
+        "column": 55,
+        "condition": "cmt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 628,
+        "column": 20,
+        "condition": "\":\" not in clean",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 629,
+        "column": 57,
+        "condition": "map_entries",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 629,
+        "column": 24,
+        "condition": "expect_list is not False",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 642,
+        "column": 30,
+        "condition": "discarded",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 642,
+        "column": 12,
+        "condition": "total_salvaged",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 643,
+        "column": 16,
+        "condition": "total_salvaged",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 649,
+        "column": 12,
+        "condition": "map_entries",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 651,
+        "column": 12,
+        "condition": "list_entries",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 658,
+        "column": 15,
+        "condition": "i < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 661,
+        "column": 20,
+        "condition": "stripped",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 661,
+        "column": 32,
+        "condition": "stripped.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 664,
+        "column": 20,
+        "condition": "line.startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 666,
+        "column": 18,
+        "condition": "re.match(r'[hidden]', line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 667,
+        "column": 20,
+        "condition": "mm",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 672,
+        "column": 20,
+        "condition": "k",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 676,
+        "column": 16,
+        "condition": "ktype == TYPE_MAP_OF_LISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 679,
+        "column": 23,
+        "condition": "i < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 681,
+        "column": 28,
+        "condition": "sub_line.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 681,
+        "column": 48,
+        "condition": "sub_line.strip().startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 684,
+        "column": 28,
+        "condition": "sub_line.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 686,
+        "column": 29,
+        "condition": "re.match(r'[hidden]', sub_line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 687,
+        "column": 24,
+        "condition": "m_sub",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 690,
+        "column": 65,
+        "condition": "comment",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 695,
+        "column": 40,
+        "condition": "sub",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 696,
+        "column": 22,
+        "condition": "val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 701,
+        "column": 43,
+        "condition": "nested",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 705,
+        "column": 20,
+        "condition": "cleaned is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 714,
+        "column": 15,
+        "condition": "i < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 716,
+        "column": 20,
+        "condition": "line.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 716,
+        "column": 36,
+        "condition": "line.strip().startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 719,
+        "column": 20,
+        "condition": "line.startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 721,
+        "column": 18,
+        "condition": "re.match(r'[hidden]', line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 722,
+        "column": 20,
+        "condition": "mm",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 731,
+        "column": 13,
+        "condition": "re.match(r'[hidden]', val)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 732,
+        "column": 16,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 736,
+        "column": 40,
+        "condition": "cmt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 739,
+        "column": 16,
+        "condition": "val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 739,
+        "column": 23,
+        "condition": "val.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 741,
+        "column": 13,
+        "condition": "re.match(r'[hidden]', val)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 742,
+        "column": 16,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 747,
+        "column": 12,
+        "condition": "parent_key in NUMERIC_VALUE_MAP_KEYS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 748,
+        "column": 32,
+        "condition": "v_part.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 749,
+        "column": 17,
+        "condition": "v_part.startswith((\"0x\", \"0X\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 750,
+        "column": 25,
+        "condition": "c in \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 752,
+        "column": 20,
+        "condition": "is_valid_numeric",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 753,
+        "column": 20,
+        "condition": "v_part.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 753,
+        "column": 51,
+        "condition": "\"TEST\" in v_part.upper()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 759,
+        "column": 12,
+        "condition": "parent_key == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 762,
+        "column": 49,
+        "condition": "comment",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 769,
+        "column": 20,
+        "condition": "re.match(r'[hidden]', part)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 770,
+        "column": 16,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 772,
+        "column": 79,
+        "condition": "comment",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 780,
+        "column": 20,
+        "condition": "re.match(r'[hidden]', part)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 781,
+        "column": 20,
+        "condition": "mm",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 785,
+        "column": 20,
+        "condition": "k.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 788,
+        "column": 16,
+        "condition": "cleaned is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 810,
+        "column": 31,
+        "condition": "\"#\" not in prev_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 832,
+        "column": 12,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 834,
+        "column": 8,
+        "condition": "appid in _app_details_cache",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 842,
+        "column": 16,
+        "condition": "res.get(\"status\") == \"success\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 844,
+        "column": 24,
+        "condition": "app_info.get(\"common\", {}).get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 847,
+        "column": 28,
+        "condition": "app_info.get(\"common\", {}).get(\"type\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 848,
+        "column": 26,
+        "condition": "app_info.get(\"common\", {}).get(\"parent\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 850,
+        "column": 27,
+        "condition": "app_type",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 850,
+        "column": 40,
+        "condition": "str(app_type).upper() == \"DLC\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 851,
+        "column": 44,
+        "condition": "parent",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 855,
+        "column": 20,
+        "condition": "dlc_raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 856,
+        "column": 79,
+        "condition": "d.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 858,
+        "column": 20,
+        "condition": "name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 859,
+        "column": 69,
+        "condition": "is_dlc",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 873,
+        "column": 12,
+        "condition": "name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 876,
+        "column": 8,
+        "condition": "parent_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 878,
+        "column": 12,
+        "condition": "parent_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 890,
+        "column": 12,
+        "condition": "comment",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 892,
+        "column": 8,
+        "condition": "re.match(r'[hidden]', comment, re.IGNORECASE)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 917,
+        "column": 12,
+        "condition": "db_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 923,
+        "column": 20,
+        "condition": "depot_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 927,
+        "column": 37,
+        "condition": "re.match(r\"[hidden]\", line.strip())",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 928,
+        "column": 36,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 928,
+        "column": 42,
+        "condition": "m.group(1) not in depot_map",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 929,
+        "column": 62,
+        "condition": "name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 943,
+        "column": 12,
+        "condition": "isinstance(entries, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 945,
+        "column": 51,
+        "condition": "is_generic_or_missing_comment(e.val)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 945,
+        "column": 20,
+        "condition": "isinstance(e, ConfigEntry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 947,
+        "column": 14,
+        "condition": "isinstance(entries, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 949,
+        "column": 51,
+        "condition": "is_generic_or_missing_comment(v.val)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 949,
+        "column": 20,
+        "condition": "isinstance(v, ConfigEntry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 955,
+        "column": 12,
+        "condition": "tasks",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 965,
+        "column": 12,
+        "condition": "raw_val.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 965,
+        "column": 34,
+        "condition": "raw_val not in depot_map",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 967,
+        "column": 12,
+        "condition": "entry.key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 967,
+        "column": 26,
+        "condition": "entry.key.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 967,
+        "column": 50,
+        "condition": "entry.key not in depot_map",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 970,
+        "column": 43,
+        "condition": "aid not in _app_details_cache",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 972,
+        "column": 8,
+        "condition": "uncached",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 982,
+        "column": 12,
+        "condition": "entry.key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 982,
+        "column": 26,
+        "condition": "entry.key.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 982,
+        "column": 50,
+        "condition": "len(raw_val) == 64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 983,
+        "column": 16,
+        "condition": "entry.key in depot_map",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 988,
+        "column": 12,
+        "condition": "entry.key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 988,
+        "column": 26,
+        "condition": "entry.key.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 988,
+        "column": 50,
+        "condition": "raw_val.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 992,
+        "column": 16,
+        "condition": "src_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 993,
+        "column": 57,
+        "condition": "tgt_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 995,
+        "column": 14,
+        "condition": "raw_val.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 997,
+        "column": 16,
+        "condition": "raw_val in depot_map",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1003,
+        "column": 20,
+        "condition": "name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1017,
+        "column": 16,
+        "condition": "res.get(\"status\") == \"success\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1025,
+        "column": 12,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1025,
+        "column": 25,
+        "condition": "appid.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1031,
+        "column": 12,
+        "condition": "app_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1035,
+        "column": 59,
+        "condition": "app_info.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1035,
+        "column": 17,
+        "condition": "app_info.get(\"common\", {}).get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1043,
+        "column": 44,
+        "condition": "isinstance(dep_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1043,
+        "column": 20,
+        "condition": "dep_id.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1047,
+        "column": 16,
+        "condition": "isinstance(public_manifest, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1047,
+        "column": 54,
+        "condition": "\"gid\" in public_manifest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1054,
+        "column": 20,
+        "condition": "dlc_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1056,
+        "column": 24,
+        "condition": "dlc_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1062,
+        "column": 20,
+        "condition": "dep_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1066,
+        "column": 20,
+        "condition": "oslist",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1073,
+        "column": 8,
+        "condition": "dlc_raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1074,
+        "column": 66,
+        "condition": "d.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1075,
+        "column": 12,
+        "condition": "dlc_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1084,
+        "column": 24,
+        "condition": "dlc_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1087,
+        "column": 20,
+        "condition": "dlc_app_info",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1089,
+        "column": 53,
+        "condition": "get_formatted_name(dlc_id)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1096,
+        "column": 8,
+        "condition": "manifest_lines",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1115,
+        "column": 12,
+        "condition": "line != line.rstrip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1122,
+        "column": 12,
+        "condition": "stripped.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1124,
+        "column": 13,
+        "condition": "re.search(r\"[hidden]\", stripped)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1125,
+        "column": 12,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1125,
+        "column": 18,
+        "condition": "m.start() > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1127,
+        "column": 16,
+        "condition": "before.endswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1127,
+        "column": 40,
+        "condition": "before.endswith(\"\\t\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1138,
+        "column": 12,
+        "condition": "key_types",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1138,
+        "column": 26,
+        "condition": "key not in key_types",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1138,
+        "column": 51,
+        "condition": "key != IDLE_STATUS_KEY",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1138,
+        "column": 78,
+        "condition": "key not in KNOWN_PLUGIN_KEYS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1155,
+        "column": 12,
+        "condition": "isinstance(v, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1158,
+        "column": 38,
+        "condition": "isinstance(sub, ConfigEntry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1160,
+        "column": 14,
+        "condition": "isinstance(v, ConfigEntry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1162,
+        "column": 38,
+        "condition": "v",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1162,
+        "column": 14,
+        "condition": "isinstance(v, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1165,
+        "column": 14,
+        "condition": "v is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1173,
+        "column": 28,
+        "condition": "isinstance(v, ConfigEntry)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1187,
+        "column": 11,
+        "condition": "i < end",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1189,
+        "column": 12,
+        "condition": "line.strip().startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1193,
+        "column": 65,
+        "condition": "line.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1193,
+        "column": 12,
+        "condition": "line.startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1193,
+        "column": 36,
+        "condition": "line.startswith(\"\\t\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1198,
+        "column": 8,
+        "condition": "rendered",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1235,
+        "column": 51,
+        "condition": "_is_inline_empty_container(value)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1235,
+        "column": 16,
+        "condition": "u_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1235,
+        "column": 27,
+        "condition": "key not in user_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1240,
+        "column": 63,
+        "condition": "lines[i].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1240,
+        "column": 19,
+        "condition": "i < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1240,
+        "column": 30,
+        "condition": "lines[i].startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1245,
+        "column": 50,
+        "condition": "u_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1245,
+        "column": 12,
+        "condition": "_is_inline_empty_container(value)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1247,
+        "column": 75,
+        "condition": "lines[skip_to].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1247,
+        "column": 19,
+        "condition": "skip_to < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1247,
+        "column": 36,
+        "condition": "lines[skip_to].startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1249,
+        "column": 16,
+        "condition": "isinstance(u_val, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1252,
+        "column": 79,
+        "condition": "lines[skip_to].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1252,
+        "column": 23,
+        "condition": "skip_to < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1252,
+        "column": 40,
+        "condition": "lines[skip_to].startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1254,
+        "column": 18,
+        "condition": "isinstance(u_val, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1257,
+        "column": 79,
+        "condition": "lines[skip_to].strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1257,
+        "column": 23,
+        "condition": "skip_to < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1257,
+        "column": 40,
+        "condition": "lines[skip_to].startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1264,
+        "column": 12,
+        "condition": "value",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1264,
+        "column": 26,
+        "condition": "value.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1266,
+        "column": 46,
+        "condition": "user_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1266,
+        "column": 16,
+        "condition": "isinstance(user_val, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1268,
+        "column": 22,
+        "condition": "re.match(r'[hidden]', uv)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1269,
+        "column": 20,
+        "condition": "mv",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1272,
+        "column": 58,
+        "condition": "cmt",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1282,
+        "column": 15,
+        "condition": "i < n",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1282,
+        "column": 25,
+        "condition": "lines[i].startswith(\" \")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1287,
+        "column": 70,
+        "condition": "user_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1287,
+        "column": 39,
+        "condition": "isinstance(user_val, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1287,
+        "column": 12,
+        "condition": "key == IDLE_STATUS_KEY",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1290,
+        "column": 63,
+        "condition": "isinstance(user_val, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1290,
+        "column": 14,
+        "condition": "ktype == TYPE_LIST",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1290,
+        "column": 37,
+        "condition": "ktype == TYPE_UNKNOWN",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1291,
+        "column": 47,
+        "condition": "user_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1291,
+        "column": 16,
+        "condition": "isinstance(user_val, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1294,
+        "column": 55,
+        "condition": "isinstance(user_val, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1294,
+        "column": 14,
+        "condition": "ktype in (TYPE_UNKNOWN, TYPE_SUBMAP)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1295,
+        "column": 16,
+        "condition": "user_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1298,
+        "column": 14,
+        "condition": "ktype in (TYPE_MAP, TYPE_MAP_OF_LISTS)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1299,
+        "column": 47,
+        "condition": "user_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1299,
+        "column": 16,
+        "condition": "isinstance(user_val, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1310,
+        "column": 34,
+        "condition": "pkey not in seen_template_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1312,
+        "column": 16,
+        "condition": "u_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1315,
+        "column": 43,
+        "condition": "isinstance(u_val, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1315,
+        "column": 20,
+        "condition": "pktype == TYPE_LIST",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1317,
+        "column": 65,
+        "condition": "isinstance(u_val, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1317,
+        "column": 22,
+        "condition": "pktype in (TYPE_MAP, TYPE_MAP_OF_LISTS)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1338,
+        "column": 16,
+        "condition": "slot.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1354,
+        "column": 8,
+        "condition": "bak_base.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1358,
+        "column": 12,
+        "condition": "p.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1358,
+        "column": 27,
+        "condition": "p != bak_base",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1361,
+        "column": 12,
+        "condition": "backups",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1371,
+        "column": 16,
+        "condition": "bak_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1380,
+        "column": 16,
+        "condition": "_atomic_write(config_path, content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1393,
+        "column": 8,
+        "condition": "boot_status is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1393,
+        "column": 36,
+        "condition": "boot_status != \"checking\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1399,
+        "column": 16,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1410,
+        "column": 20,
+        "condition": "template_yaml",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1426,
+        "column": 16,
+        "condition": "issues",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1433,
+        "column": 34,
+        "condition": "removed_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1433,
+        "column": 22,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1433,
+        "column": 12,
+        "condition": "issues",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1436,
+        "column": 16,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1440,
+        "column": 24,
+        "condition": "any(f\"[hidden]\" in iss for iss in issues)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1440,
+        "column": 28,
+        "condition": "f\"[hidden]\" in iss",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1442,
+        "column": 16,
+        "condition": "unreported_removed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1459,
+        "column": 8,
+        "condition": "config_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1468,
+        "column": 12,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1482,
+        "column": 8,
+        "condition": "online",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1488,
+        "column": 20,
+        "condition": "template_yaml",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1494,
+        "column": 16,
+        "condition": "local_fallback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1503,
+        "column": 12,
+        "condition": "local_fallback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1518,
+        "column": 8,
+        "condition": "template_yaml",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1528,
+        "column": 8,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1532,
+        "column": 16,
+        "condition": "any(f\"[hidden]\" in iss for iss in issues)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1532,
+        "column": 20,
+        "condition": "f\"[hidden]\" in iss",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1534,
+        "column": 8,
+        "condition": "unreported_removed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1535,
+        "column": 31,
+        "condition": "k in template_yaml",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1538,
+        "column": 16,
+        "condition": "still_mentioned",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1542,
+        "column": 8,
+        "condition": "issues",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1546,
+        "column": 8,
+        "condition": "details",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1547,
+        "column": 55,
+        "condition": "len(details) != 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1548,
+        "column": 47,
+        "condition": "issues",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1548,
+        "column": 25,
+        "condition": "removed_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1548,
+        "column": 13,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1549,
+        "column": 29,
+        "condition": "removed_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1549,
+        "column": 16,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1551,
+        "column": 18,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1552,
+        "column": 71,
+        "condition": "len(new_keys) != 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1554,
+        "column": 74,
+        "condition": "len(removed_keys) != 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1577,
+        "column": 8,
+        "condition": "config_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1584,
+        "column": 12,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1592,
+        "column": 12,
+        "condition": "online",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1600,
+        "column": 16,
+        "condition": "template_yaml",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1603,
+        "column": 20,
+        "condition": "local_tmpl_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1605,
+        "column": 16,
+        "condition": "local_tmpl_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1608,
+        "column": 33,
+        "condition": "get_bundled_or_cached_template()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1610,
+        "column": 16,
+        "condition": "template_yaml",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1616,
+        "column": 16,
+        "condition": "current_language() == \"pt_BR\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1617,
+        "column": 27,
+        "condition": "get_bundled_or_cached_template()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1618,
+        "column": 20,
+        "condition": "pt_tmpl",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1618,
+        "column": 32,
+        "condition": "pt_tmpl != template_yaml",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1620,
+        "column": 24,
+        "condition": "_keys(template_yaml) <= _keys(pt_tmpl)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1625,
+        "column": 16,
+        "condition": "key_types",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1626,
+        "column": 53,
+        "condition": "raw_hpp",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1650,
+        "column": 16,
+        "condition": "_atomic_write(config_path, merged)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1661,
+        "column": 12,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1663,
+        "column": 12,
+        "condition": "removed_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1665,
+        "column": 12,
+        "condition": "issues",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1675,
+        "column": 8,
+        "condition": "config_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1686,
+        "column": 8,
+        "condition": "config_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1692,
+        "column": 12,
+        "condition": "get_latest_backup_path(config_path) is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1764,
+        "column": 8,
+        "condition": "args.manifests",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1774,
+        "column": 17,
+        "condition": "args.no_resolve_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1773,
+        "column": 17,
+        "condition": "args.validate_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1772,
+        "column": 17,
+        "condition": "args.no_backup",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1771,
+        "column": 17,
+        "condition": "args.dry_run",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1769,
+        "column": 9,
+        "condition": "args.config == DEFAULT_CONFIG_PATH",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1770,
+        "column": 13,
+        "condition": "args.output is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1775,
+        "column": 13,
+        "condition": "args.template_url == TEMPLATE_SOURCE_URL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1776,
+        "column": 13,
+        "condition": "args.manifests is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1788,
+        "column": 8,
+        "condition": "interactive",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1800,
+        "column": 20,
+        "condition": "user_choice",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1803,
+        "column": 16,
+        "condition": "user_choice in (\"1\", \"2\", \"3\", \"4\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1810,
+        "column": 8,
+        "condition": "interactive",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1810,
+        "column": 24,
+        "condition": "choice == 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1819,
+        "column": 60,
+        "condition": "user_input",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1822,
+        "column": 16,
+        "condition": "bak_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1838,
+        "column": 8,
+        "condition": "interactive",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1838,
+        "column": 24,
+        "condition": "choice == 4",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1841,
+        "column": 16,
+        "condition": "appid_input",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1851,
+        "column": 8,
+        "condition": "interactive",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1860,
+        "column": 60,
+        "condition": "user_input",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1862,
+        "column": 16,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1867,
+        "column": 16,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1886,
+        "column": 12,
+        "condition": "template_yaml",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1891,
+        "column": 51,
+        "condition": "t == TYPE_UNKNOWN",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1892,
+        "column": 8,
+        "condition": "unknown",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1899,
+        "column": 8,
+        "condition": "issues",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1906,
+        "column": 8,
+        "condition": "args.validate_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1908,
+        "column": 12,
+        "condition": "issues",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1923,
+        "column": 12,
+        "condition": "val is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1925,
+        "column": 14,
+        "condition": "isinstance(val, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1927,
+        "column": 14,
+        "condition": "isinstance(val, (list, dict))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1930,
+        "column": 12,
+        "condition": "args.no_resolve_names",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1935,
+        "column": 8,
+        "condition": "interactive",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1935,
+        "column": 24,
+        "condition": "choice == 3",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1953,
+        "column": 8,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1955,
+        "column": 8,
+        "condition": "removed_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1957,
+        "column": 29,
+        "condition": "removed_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1957,
+        "column": 12,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1967,
+        "column": 12,
+        "condition": "isinstance(old_val, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1969,
+        "column": 14,
+        "condition": "isinstance(old_val, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1973,
+        "column": 12,
+        "condition": "before != after",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1980,
+        "column": 8,
+        "condition": "args.dry_run",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1987,
+        "column": 22,
+        "condition": "args.output",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1989,
+        "column": 8,
+        "condition": "out_path == config_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1989,
+        "column": 36,
+        "condition": "merged == config_text",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1994,
+        "column": 12,
+        "condition": "args.no_backup",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 2000,
+        "column": 8,
+        "condition": "out_path == config_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 2002,
+        "column": 16,
+        "condition": "_atomic_write(out_path, merged)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 2010,
+        "column": 8,
+        "condition": "issues",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 2012,
+        "column": 8,
+        "condition": "new_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 2014,
+        "column": 8,
+        "condition": "removed_keys",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 2895,
+    "kept": 2
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/assfixer-rs"
+    ],
+    "cwd": "../.."
+  }
+}

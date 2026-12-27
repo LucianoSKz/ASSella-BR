@@ -1,0 +1,70 @@
+{
+  "unit": "src/utils/branch_helpers.py",
+  "files": 1,
+  "fingerprint": "31fc901633ac01bd",
+  "file_sha256": {
+    "src/utils/branch_helpers.py": "d41b051e551924f1de301e024bad79cd367e1af15d0ac3ca341f3d39700f8b4a"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 276,
+  "cases_hash": "1b829296c8d2da3a",
+  "coverage": {
+    "lines": 22,
+    "reached": 22,
+    "files": [
+      {
+        "file": "src/utils/branch_helpers.py",
+        "lines": 22,
+        "reached": 22,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 276,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 24,
+    "reached": 24,
+    "unreached": [],
+    "never_evaluated": [],
+    "tried": 440,
+    "kept": 6
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      ".",
+      "--inputs",
+      "inputs.jsonl"
+    ],
+    "cwd": "."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/kuroko/pool.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "kuroko-pool-rs",
+  "exports": [
+    {
+      "name": "is_network_or_proxy_error",
+      "file": "src/utils/kuroko/pool.py",
+      "line": 69,
+      "params": [
+        {
+          "name": "error_text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_normalize_proxy_url",
+      "file": "src/utils/kuroko/pool.py",
+      "line": 83,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "StealthPoolManager",
+      "file": "src/utils/kuroko/pool.py",
+      "line": 118,
+      "reason": "class: drives the proxy pool, sockets and threads"
+    },
+    {
+      "name": "StealthChoice",
+      "file": "src/utils/kuroko/pool.py",
+      "line": 502,
+      "reason": "class: `@property` method `is_cancel`, `@property` method `is_direct`, `@property` method `is_retry`, inherits from str, special method `__bool__`"
+    },
+    {
+      "name": "resolve_stealth_proxy_url",
+      "file": "src/utils/kuroko/pool.py",
+      "line": 476,
+      "reason": "reads QSettings and probes endpoints"
+    },
+    {
+      "name": "prompt_stealth_fallback",
+      "file": "src/utils/kuroko/pool.py",
+      "line": 527,
+      "reason": "builds a Qt dialog"
+    }
+  ]
+}

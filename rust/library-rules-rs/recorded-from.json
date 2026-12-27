@@ -1,0 +1,483 @@
+{
+  "unit": "src/utils/library_rules.py",
+  "files": 1,
+  "fingerprint": "ddfcd46b0f5b2a5e",
+  "file_sha256": {
+    "src/utils/library_rules.py": "146092597995c8951fcdd51dc7f6a5bd8b540c8f65fc737fdaecee856c5bb314"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 210,
+  "cases_hash": "a38d83432615864b",
+  "coverage": {
+    "lines": 168,
+    "reached": 38,
+    "files": [
+      {
+        "file": "src/utils/library_rules.py",
+        "lines": 168,
+        "reached": 38,
+        "missed": "50, 69-70, 72-74, 76-80, 82-93, 95-98, 100, 105-121, 126-131, 133-136, 138-140, 149-150, 152-156, 158-159, 161-162, 164-166, 168-172, 177-199, 208-223, 225-234, 236-239"
+      }
+    ]
+  },
+  "generated": 210,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 122,
+    "reached": 15,
+    "unreached": [
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 41,
+        "column": 17,
+        "condition": "_PLACEHOLDER_NAME_RE.match(s)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 49,
+        "column": 12,
+        "condition": "s",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 51,
+        "column": 17,
+        "condition": "_DEMO_SUFFIX_RE.search(s)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 86,
+        "column": 13,
+        "condition": "except TypeError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 92,
+        "column": 9,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 119,
+        "column": 5,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 129,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 154,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 193,
+        "column": 21,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 196,
+        "column": 9,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 226,
+        "column": 13,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 69,
+        "column": 39,
+        "condition": "appid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 70,
+        "column": 30,
+        "condition": "appid_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 73,
+        "column": 42,
+        "condition": "is_placeholder_game_name(cand, appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 73,
+        "column": 12,
+        "condition": "isinstance(cand, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 76,
+        "column": 8,
+        "condition": "valid_aid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 79,
+        "column": 16,
+        "condition": "db is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 88,
+        "column": 16,
+        "condition": "isinstance(info, Mapping)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 90,
+        "column": 53,
+        "condition": "is_placeholder_game_name(db_name, valid_aid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 90,
+        "column": 20,
+        "condition": "isinstance(db_name, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 95,
+        "column": 53,
+        "condition": "is_placeholder_game_name(fallback_installdir, appid_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 95,
+        "column": 8,
+        "condition": "isinstance(fallback_installdir, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 97,
+        "column": 12,
+        "condition": "cleaned",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 100,
+        "column": 34,
+        "condition": "valid_aid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 105,
+        "column": 35,
+        "condition": "os.path.isfile(depot_file_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 105,
+        "column": 12,
+        "condition": "depot_file_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 113,
+        "column": 24,
+        "condition": "line",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 113,
+        "column": 32,
+        "condition": "line.startswith(\"#\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 113,
+        "column": 56,
+        "condition": "\":\" not in line",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 116,
+        "column": 20,
+        "condition": "did.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 116,
+        "column": 38,
+        "condition": "did not in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 136,
+        "column": 12,
+        "condition": "str(d).strip().isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 136,
+        "column": 41,
+        "condition": "str(d).strip() not in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 138,
+        "column": 12,
+        "condition": "valid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 149,
+        "column": 12,
+        "condition": "decryption_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 158,
+        "column": 8,
+        "condition": "isinstance(decryption_keys, Mapping)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 161,
+        "column": 63,
+        "condition": "k is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 162,
+        "column": 33,
+        "condition": "k in key_set",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 164,
+        "column": 33,
+        "condition": "appid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 165,
+        "column": 16,
+        "condition": "key_present(aid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 165,
+        "column": 8,
+        "condition": "aid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 168,
+        "column": 16,
+        "condition": "depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 170,
+        "column": 58,
+        "condition": "key_present(did_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 170,
+        "column": 12,
+        "condition": "did_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 170,
+        "column": 24,
+        "condition": "did_str not in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 177,
+        "column": 29,
+        "condition": "os.path.isdir(root_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 177,
+        "column": 12,
+        "condition": "root_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 181,
+        "column": 11,
+        "condition": "stack",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 187,
+        "column": 28,
+        "condition": "entry.is_symlink()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 189,
+        "column": 28,
+        "condition": "entry.is_dir(follow_symlinks=False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 191,
+        "column": 30,
+        "condition": "entry.is_file(follow_symlinks=False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 208,
+        "column": 12,
+        "condition": "games",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 211,
+        "column": 22,
+        "condition": "db is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 214,
+        "column": 16,
+        "condition": "isinstance(g, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 218,
+        "column": 16,
+        "condition": "is_placeholder_game_name(cur_name, aid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 220,
+        "column": 16,
+        "condition": "db_initialized",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 229,
+        "column": 28,
+        "condition": "g.get(\"install_dir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 236,
+        "column": 12,
+        "condition": "new_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/library_rules.py",
+        "line": 236,
+        "column": 25,
+        "condition": "new_name != cur_name",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 434,
+    "kept": 1
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/library-rules-rs"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/yaml/sls_settings.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "sls-settings-rs",
+  "exports": [
+    {
+      "name": "format_value",
+      "file": "src/utils/yaml/sls_settings.py",
+      "line": 164,
+      "params": [
+        {
+          "name": "setting",
+          "ts_type": "SlsSetting",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "SlsSetting",
+      "file": "src/utils/yaml/sls_settings.py",
+      "line": 36,
+      "reason": "class: decorated with `@dataclass`, public class attribute `flags`, public class attribute `group`, public class attribute `hint`, public class attribute `key`, public class attribute `kind`, public class attribute `label`, public class attribute `maximum`, public class attribute `minimum`"
+    },
+    {
+      "name": "read_sls_settings",
+      "file": "src/utils/yaml/sls_settings.py",
+      "line": 129,
+      "reason": "filesystem"
+    },
+    {
+      "name": "read_descriptions",
+      "file": "src/utils/yaml/sls_settings.py",
+      "line": 142,
+      "reason": "filesystem"
+    },
+    {
+      "name": "write_sls_setting",
+      "file": "src/utils/yaml/sls_settings.py",
+      "line": 315,
+      "reason": "filesystem"
+    },
+    {
+      "name": "ADVANCED_SETTINGS",
+      "file": "src/utils/yaml/sls_settings.py",
+      "line": 51,
+      "reason": "a collection that can hold functions"
+    },
+    {
+      "name": "LOGGING_SETTINGS",
+      "file": "src/utils/yaml/sls_settings.py",
+      "line": 78,
+      "reason": "a collection that can hold functions"
+    }
+  ]
+}

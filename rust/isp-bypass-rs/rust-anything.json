@@ -1,0 +1,114 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/isp_bypass.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "isp-bypass-rs",
+  "exports": [
+    {
+      "name": "get_default_wirecutter_endpoint",
+      "file": "src/utils/isp_bypass.py",
+      "line": 233,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "TorManager",
+      "file": "src/utils/isp_bypass.py",
+      "line": 60,
+      "reason": "class: `@classmethod` method `get_tor_proxies`, `@classmethod` method `is_proxy_active`, `@classmethod` method `start_tor_if_needed`, `@classmethod` method `stop_tor`, public class attribute `TOR_HTTP_PORT`, public class attribute `TOR_SOCKS_PORT`"
+    },
+    {
+      "name": "get_assella_proxy_token",
+      "file": "src/utils/isp_bypass.py",
+      "line": 243,
+      "reason": "reads settings"
+    },
+    {
+      "name": "HubcapRateLimitError",
+      "file": "src/utils/isp_bypass.py",
+      "line": 265,
+      "reason": "class: inherits from requests.exceptions.HTTPError, public attribute `retry_after` set by `__init__`, public attribute `scope` set by `__init__`"
+    },
+    {
+      "name": "get_wirecutter_endpoint",
+      "file": "src/utils/isp_bypass.py",
+      "line": 342,
+      "reason": "reads settings"
+    },
+    {
+      "name": "get_custom_proxy",
+      "file": "src/utils/isp_bypass.py",
+      "line": 357,
+      "reason": "reads settings"
+    },
+    {
+      "name": "rewrite_url_for_wirecutter",
+      "file": "src/utils/isp_bypass.py",
+      "line": 369,
+      "reason": "calls get_wirecutter_endpoint, which reads settings"
+    },
+    {
+      "name": "categorize_error",
+      "file": "src/utils/isp_bypass.py",
+      "line": 380,
+      "reason": "isinstance checks on requests exception classes, which the bridge converts to $object attrs"
+    },
+    {
+      "name": "is_html_or_blocked_payload",
+      "file": "src/utils/isp_bypass.py",
+      "line": 414,
+      "reason": "receives requests.Response, which the bridge cannot convert (unsupported argument type Decompress)"
+    },
+    {
+      "name": "test_gateway_direct",
+      "file": "src/utils/isp_bypass.py",
+      "line": 467,
+      "reason": "takes nothing and reads the clock or randomness (`time.time`): one recorded case is one moment"
+    },
+    {
+      "name": "test_gateway_doh",
+      "file": "src/utils/isp_bypass.py",
+      "line": 483,
+      "reason": "takes nothing and reads the clock or randomness (`time.time`): one recorded case is one moment"
+    },
+    {
+      "name": "test_gateway_tor",
+      "file": "src/utils/isp_bypass.py",
+      "line": 501,
+      "reason": "takes nothing and reads the clock or randomness (`time.time`): one recorded case is one moment"
+    },
+    {
+      "name": "test_gateway_wirecutter",
+      "file": "src/utils/isp_bypass.py",
+      "line": 519,
+      "reason": "network and clock"
+    },
+    {
+      "name": "test_gateway_proxy",
+      "file": "src/utils/isp_bypass.py",
+      "line": 561,
+      "reason": "network and clock"
+    },
+    {
+      "name": "resolve_doh",
+      "file": "src/utils/isp_bypass.py",
+      "line": 578,
+      "reason": "network"
+    },
+    {
+      "name": "execute_hubcap_request",
+      "file": "src/utils/isp_bypass.py",
+      "line": 624,
+      "reason": "uses state outside its arguments (`global`): a port would own a second copy"
+    }
+  ]
+}

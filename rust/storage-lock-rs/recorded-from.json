@@ -1,0 +1,247 @@
+{
+  "unit": "src/ui/dialogs/storage_lock.py",
+  "files": 1,
+  "fingerprint": "48ee9ad21e74d28b",
+  "file_sha256": {
+    "src/ui/dialogs/storage_lock.py": "cb1de62767450925bb173c2f32d9048bb9bf45295f82f6208f74704842c1cbb9"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 294,
+  "cases_hash": "15a501792e488014",
+  "coverage": {
+    "lines": 93,
+    "reached": 23,
+    "files": [
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "lines": 93,
+        "reached": 23,
+        "missed": "36-37, 39-47, 49-55, 57-71, 73-78, 96-97, 102-110, 112-113, 115, 118-120, 131-132, 134-136, 138, 140-147"
+      }
+    ]
+  },
+  "generated": 294,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 54,
+    "reached": 10,
+    "unreached": [
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 54,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 63,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 70,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 76,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 96,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 108,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 36,
+        "column": 12,
+        "condition": "lock_storage",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 39,
+        "column": 18,
+        "condition": "app_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 40,
+        "column": 8,
+        "condition": "app_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 40,
+        "column": 19,
+        "condition": "app_id not in _NON_APP_IDS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 44,
+        "column": 19,
+        "condition": "curr is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 44,
+        "column": 40,
+        "condition": "gm is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 47,
+        "column": 41,
+        "condition": "callable(parent_func)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 49,
+        "column": 57,
+        "condition": "gm is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 50,
+        "column": 16,
+        "condition": "callable(get_game)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 52,
+        "column": 48,
+        "condition": "igame.get(\"library_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 52,
+        "column": 20,
+        "condition": "isinstance(igame, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 59,
+        "column": 12,
+        "condition": "preferred_library_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 61,
+        "column": 30,
+        "condition": "is_valid_download_directory(norm_pref)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 61,
+        "column": 16,
+        "condition": "norm_pref",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 66,
+        "column": 16,
+        "condition": "preferred_library_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 68,
+        "column": 20,
+        "condition": "norm_pref",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 73,
+        "column": 8,
+        "condition": "storage_paths",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 102,
+        "column": 8,
+        "condition": "accent_color",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/storage_lock.py",
+        "line": 135,
+        "column": 8,
+        "condition": "short_path",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/storage-lock-rs",
+      "--inputs",
+      "/tmp/opencode/storage-lock-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

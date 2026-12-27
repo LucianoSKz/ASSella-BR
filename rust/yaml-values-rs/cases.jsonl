@@ -1,0 +1,307 @@
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a..b", false], "ok": "ns:key.path\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "  padded  ", false], "ok": "Hello World\n\n  padded  : no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "hello world😀", false], "ok": "d😀\n\nhello world😀: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["emoji 👍🏽 mixkey_name-1", "ΣΊΣΥΦΟΣsrc/a/b.ts", false], "ok": "emoji 👍🏽 mixkey_name-1\n\nΣΊΣΥΦΟΣsrc/a/b.ts: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["", "src/a/b.ts", true], "ok": "src/a/b.ts: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["key_name-1.leading", "a😀b😀c", false], "ok": "key_name-1.leading\n\na😀b😀c: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ab", "hello world", false], "ok": "ab\n\nhello world: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a..b", "straße", true], "ok": "a..b\n\nstraße: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["emoji 👍🏽 mix", "İstanbulHello World", false], "ok": "emoji 👍🏽 mix\n\nİstanbulHello World: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello world", "Hello World", true], "ok": "hello world\n\nHello World: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["😀b", "a😀b😀c", false], "ok": "😀b\n\na😀b😀c: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["./x/**/*.json", "ΣΊΣΥΦΟΣ", false], "ok": "./x/**/*.json\n\nΣΊΣΥΦΟΣ: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a", "a", true], "ok": "a\n\na: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["日本語のテキスト", "hello world", false], "ok": "日本語のテキスト\n\nhello world: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["日本語のテキスト", "a.b.cünïcödé", true], "ok": "日本語のテキスト\n\na.b.cünïcödé: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a..b", "﻿bom", true], "ok": "a..b\n\n﻿bom: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [".leading", ".leadinga.b.c", false], "ok": ".leading\n\n.leadinga.b.c: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["  padded  ", "adde", false], "ok": "  padded  \n\nadde: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["  padded  ", "日本語のテキスト", true], "ok": "  padded  \n\n日本語のテキスト: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["aße", "straße", true], "ok": "aße\n\nstraße: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:ca:b:c", "  padded  ", false], "ok": "a:b:ca:b:c\n\n  padded  : no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["本語のテキ", "日本語のテキスト", false], "ok": "本語のテキ\n\n日本語のテキスト: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["L", "HELLO", false], "ok": "L\n\nHELLO: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:cab", "trailing.", true], "ok": "a:b:cab\n\ntrailing.: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:", "emoji 👍🏽 mix", false], "ok": "a:\n\nemoji 👍🏽 mix: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ab", "é日本語のテキスト", false], "ok": "ab\n\né日本語のテキスト: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["abc", "ünïcödé", true], "ok": "abc\n\nünïcödé: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["src/a/b.ts", ".ts", false], "ok": "src/a/b.ts\n\n.ts: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["he", "hello", true], "ok": "he\n\nhello: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["emoji 👍🏽 mix", "abc", false], "ok": "emoji 👍🏽 mix\n\nabc: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["tab\tseparated", "tab\tseparated", true], "ok": "tab\tseparated\n\ntab\tseparated: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", ":", false], "ok": ":\n\n:: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", "line1\nline2", true], "ok": ":\n\nline1\nline2: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["İstanbul", "Hello World", false], "ok": "İstanbul\n\nHello World: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":C./X/**/*.JSON", "a:b:c./x/**/*.json", false], "ok": ":C./X/**/*.JSON\n\na:b:c./x/**/*.json: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["tab\tseparated😀", "", false], "ok": "tab\tseparated😀\n\n: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["straße", "line1\nline2", true], "ok": "straße\n\nline1\nline2: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["日本語のテキスト", "{name} has {count} items", true], "ok": "日本語のテキスト\n\n{name} has {count} items: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["{name} has {count} items", "unt} it", true], "ok": "{name} has {count} items\n\nunt} it: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["HELLO", "é", false], "ok": "HELLO\n\né: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:ctrailing.", "abc", false], "ok": "a:b:ctrailing.\n\nabc: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", ".leading", false], "ok": "ns:key.path\n\n.leading: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [".leading", "emoji 👍🏽 mix", false], "ok": ".leading\n\nemoji 👍🏽 mix: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["日本語のテキスト", "  padded  ", false], "ok": "日本語のテキスト\n\n  padded  : no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["trailing.日本語のテキスト", "😀", true], "ok": "trailing.日本語のテキスト\n\n😀: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", "ns:key.path", true], "ok": ":\n\nns:key.path: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["abc", "a.b.c./x/**/*.json", true], "ok": "abc\n\na.b.c./x/**/*.json: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ab", "é", false], "ok": "ab\n\né: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ünïcödé", "ö", true], "ok": "ünïcödé\n\nö: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["é", "ünïcödé", true], "ok": "é\n\nünïcödé: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hellotab\tseparated", "ünïcödé", true], "ok": "hellotab\tseparated\n\nünïcödé: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["line1\nline2", "1\nli", true], "ok": "line1\nline2\n\n1\nli: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["aünïcödé", "abünïcödé", false], "ok": "aünïcödé\n\nabünïcödé: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ed", "a:b:c  padded  ", true], "ok": "ed\n\na:b:c  padded  : yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["src/a/b.ts", "ΣΊΣΥΦΟΣ", false], "ok": "src/a/b.ts\n\nΣΊΣΥΦΟΣ: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["😀", "line1\nline2", true], "ok": "😀\n\nline1\nline2: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["EL", "hello world", false], "ok": "EL\n\nhello world: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a", "a", false], "ok": "a\n\na: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello world", "ab", false], "ok": "hello world\n\nab: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a😀b😀c", "HELLO", true], "ok": "a😀b😀c\n\nHELLO: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["é", "́", true], "ok": "é\n\ń: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["straße", "./x/**/*.json", false], "ok": "straße\n\n./x/**/*.json: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["😀", "a..b", true], "ok": "😀\n\na..b: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["", "HELLO", false], "ok": "HELLO: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["{name} has {count} items﻿bom", "s {co", false], "ok": "{name} has {count} items﻿bom\n\ns {co: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["trailing.", ".leadingHello World", false], "ok": "trailing.\n\n.leadingHello World: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello world{name} has {count} items", "  padded  ", false], "ok": "hello world{name} has {count} items\n\n  padded  : no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["İstanbul", "", true], "ok": "İstanbul\n\n: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["./x/**/*.json", "", true], "ok": "./x/**/*.json\n\n: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["  padded  ", "straßeé", true], "ok": "  padded  \n\nstraßeé: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["line1\nline2", "2", true], "ok": "line1\nline2\n\n2: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["padded", "  padded  abc", true], "ok": "padded\n\n  padded  abc: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [".json", "./x/**/*.json", false], "ok": ".json\n\n./x/**/*.json: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["./x/**/*.json😀", "a.b.c", true], "ok": "./x/**/*.json😀\n\na.b.c: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["key_name-1", "hello", false], "ok": "key_name-1\n\nhello: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ab", "key_name-1", false], "ok": "ab\n\nkey_name-1: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["b", "abc", false], "ok": "b\n\nabc: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello", "straße", true], "ok": "hello\n\nstraße: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a😀b😀c", "a😀b😀c", true], "ok": "a😀b😀c\n\na😀b😀c: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a😀b😀c", "abc", true], "ok": "a😀b😀c\n\nabc: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello", "ünïcödé", true], "ok": "hello\n\nünïcödé: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["line1\nline2", "straße", true], "ok": "line1\nline2\n\nstraße: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [".leading", ".leading", true], "ok": ".leading\n\n.leading: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["key_name-1{name} has {count} items", "abc", true], "ok": "key_name-1{name} has {count} items\n\nabc: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "{name} has {count} items{name} has {count} items", false], "ok": "a:b:c\n\n{name} has {count} items{name} has {count} items: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello", "key_name-1{name} has {count} items", false], "ok": "hello\n\nkey_name-1{name} has {count} items: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a..b", ".", true], "ok": "a..b\n\n.: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["-", "key_name-1", false], "ok": "-\n\nkey_name-1: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["LOü", "HELLOünïcödé", true], "ok": "LOü\n\nHELLOünïcödé: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a", "trailing.", true], "ok": "a\n\ntrailing.: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello", "h", true], "ok": "hello\n\nh: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [".leading", "", true], "ok": ".leading\n\n: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a..b", ".b", false], "ok": "a..b\n\n.b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a.b.cline1\nline2", "cline1\nlin", false], "ok": "a.b.cline1\nline2\n\ncline1\nlin: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello world", "{name} has {count} items", true], "ok": "hello world\n\n{name} has {count} items: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["abc", "tab\tseparated", false], "ok": "abc\n\ntab\tseparated: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["﻿bom", "a..b", false], "ok": "﻿bom\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["./x/**/*.json", "straße", true], "ok": "./x/**/*.json\n\nstraße: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["日本語のテキスト", "hello", true], "ok": "日本語のテキスト\n\nhello: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "o Wor", false], "ok": "Hello World\n\no Wor: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["straße", "abc", true], "ok": "straße\n\nabc: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["b:c", "a:b:c", false], "ok": "b:c\n\na:b:c: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", ":a:b:c", false], "ok": ":\n\n:a:b:c: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["emoji 👍🏽 mix", "a😀b😀c", false], "ok": "emoji 👍🏽 mix\n\na😀b😀c: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "é", true], "ok": "a:b:c\n\né: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["tab\tseparated", "﻿bom", true], "ok": "tab\tseparated\n\n﻿bom: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["😀", "😀", true], "ok": "😀\n\n😀: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ORL", "Hello World", false], "ok": "ORL\n\nHello World: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ΣΊΣΥΦΟΣ", "İstanbul", false], "ok": "ΣΊΣΥΦΟΣ\n\nİstanbul: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["trailing.straße", "helloİstanbul", false], "ok": "trailing.straße\n\nhelloİstanbul: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["straße", "tab\tseparated", true], "ok": "straße\n\ntab\tseparated: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [".leadingünïcödé", ".leading", false], "ok": ".leadingünïcödé\n\n.leading: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello world", "a..b", false], "ok": "hello world\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["{name} h", "{name} has {count} items", true], "ok": "{name} h\n\n{name} has {count} items: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ΣΊΣΥΦΟΣ", "﻿bomkey_name-1", false], "ok": "ΣΊΣΥΦΟΣ\n\n﻿bomkey_name-1: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a.b.c", "ünïcödé:", false], "ok": "a.b.c\n\nünïcödé:: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello", "İstanbul", false], "ok": "hello\n\nİstanbul: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["éa..b", "hello", false], "ok": "éa..b\n\nhello: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["line1\nline2", "hello", true], "ok": "line1\nline2\n\nhello: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["HELLO﻿bom", "tab\tseparated", true], "ok": "HELLO﻿bom\n\ntab\tseparated: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["tab\tseparated", "ab", false], "ok": "tab\tseparated\n\nab: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ab", "Hello World", false], "ok": "ab\n\nHello World: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["emoji 👍🏽 mix", "x", true], "ok": "emoji 👍🏽 mix\n\nx: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", "😀", true], "ok": ":\n\n😀: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "aa:b:c", true], "ok": "a:b:c\n\naa:b:c: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ünïcödé", "ns:key.path", false], "ok": "ünïcödé\n\nns:key.path: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "é", true], "ok": "Hello World\n\né: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["on", "./x/**/*.json", false], "ok": "on\n\n./x/**/*.json: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["{name} has {count} items", "abc", true], "ok": "{name} has {count} items\n\nabc: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["key_name-1", "-1", false], "ok": "key_name-1\n\n-1: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", "./x/**/*.json", false], "ok": ":\n\n./x/**/*.json: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ünïcödé", "hello", false], "ok": "ünïcödé\n\nhello: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ΣΊΣΥΦΟΣ", "straße", true], "ok": "ΣΊΣΥΦΟΣ\n\nstraße: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a.leading", "straße", false], "ok": "a.leading\n\nstraße: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "a:b:", false], "ok": "a:b:c\n\na:b:: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a", "{name} has {count} itemsünïcödé", false], "ok": "a\n\n{name} has {count} itemsünïcödé: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["", "hello", false], "ok": "hello: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [" WO", "Hello World", false], "ok": " WO\n\nHello World: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["", "ΣΊΣΥΦΟΣ", true], "ok": "ΣΊΣΥΦΟΣ: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "{name} has {count} items﻿bom", false], "ok": "a:b:c\n\n{name} has {count} items﻿bom: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", "ΣΊΣΥΦΟΣ:", false], "ok": ":\n\nΣΊΣΥΦΟΣ:: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ünïcödé", "trailing.", true], "ok": "ünïcödé\n\ntrailing.: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a😀b😀c", "{name} has {count} items", false], "ok": "a😀b😀c\n\n{name} has {count} items: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["tab\tseparated", "ünïcödé", true], "ok": "tab\tseparated\n\nünïcödé: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["İstanbul", "", false], "ok": "İstanbul\n\n: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["HELLOa.b.c", "abc", true], "ok": "HELLOa.b.c\n\nabc: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["", "src/a/b.ts", false], "ok": "src/a/b.ts: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", "ΣΊΣΥΦΟΣ", true], "ok": ":\n\nΣΊΣΥΦΟΣ: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["src/a/b.ts", "😀", false], "ok": "src/a/b.ts\n\n😀: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["emoji 👍🏽 mix", "tab\tseparated", true], "ok": "emoji 👍🏽 mix\n\ntab\tseparated: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a..b", "abc", false], "ok": "a..b\n\nabc: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "src/a/b.ts", true], "ok": "a:b:c\n\nsrc/a/b.ts: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["{name} has {count} items", "é", false], "ok": "{name} has {count} items\n\né: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "./x/**/*.json  padded  ", true], "ok": "a:b:c\n\n./x/**/*.json  padded  : yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a😀b😀c:", "straßeΣΊΣΥΦΟΣ", false], "ok": "a😀b😀c:\n\nstraßeΣΊΣΥΦΟΣ: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ΣΊΣΥΦΟΣ", "abİstanbul", false], "ok": "ΣΊΣΥΦΟΣ\n\nabİstanbul: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello", "./x/**/*.json", true], "ok": "hello\n\n./x/**/*.json: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["L", "hello", true], "ok": "L\n\nhello: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["/b", "src/a/b.ts", true], "ok": "/b\n\nsrc/a/b.ts: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":ünïcödé", "tab\tseparated", false], "ok": ":ünïcödé\n\ntab\tseparated: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a.b.c", "İstanbul", false], "ok": "a.b.c\n\nİstanbul: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["key_name-1", "HELLO", true], "ok": "key_name-1\n\nHELLO: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["trailing.", "t", true], "ok": "trailing.\n\nt: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["😀", "HELLO", false], "ok": "😀\n\nHELLO: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a.b.c", "abc", true], "ok": "a.b.c\n\nabc: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ünïcödéhello", "nïcödéh", false], "ok": "ünïcödéhello\n\nnïcödéh: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["emoji 👍🏽 mix", "a:b:cstraße", true], "ok": "emoji 👍🏽 mix\n\na:b:cstraße: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["tab\tseparated", "hello world", true], "ok": "tab\tseparated\n\nhello world: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [".leadinghello", "a", false], "ok": ".leadinghello\n\na: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["src/a/b.tsline1\nline2", "ns:key.path", false], "ok": "src/a/b.tsline1\nline2\n\nns:key.path: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["hello worldns:key.path", ":", true], "ok": "hello worldns:key.path\n\n:: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["src/a/b.ts", "a.b.c", true], "ok": "src/a/b.ts\n\na.b.c: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a😀b😀ca😀b😀c", "hello", true], "ok": "a😀b😀ca😀b😀c\n\nhello: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "a..b", true], "ok": "a:b:c\n\na..b: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["", "emoji 👍🏽 mixkey_name-1", false], "ok": "emoji 👍🏽 mixkey_name-1: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a..b", "", false], "ok": "a..b\n\n: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["HELLO", "hello", false], "ok": "HELLO\n\nhello: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:cé", "", false], "ok": "a:b:cé\n\n: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ΣΊΣΥΦΟΣ", "a", false], "ok": "ΣΊΣΥΦΟΣ\n\na: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ΣΊΣΥΦΟΣ", "é", true], "ok": "ΣΊΣΥΦΟΣ\n\né: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["{name} has {count} items", "s {cou", false], "ok": "{name} has {count} items\n\ns {cou: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["trailing.", "{name} has {count} items", false], "ok": "trailing.\n\n{name} has {count} items: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["./x/**/*.json", "ünïcödé", false], "ok": "./x/**/*.json\n\nünïcödé: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a😀b😀c", "😀", false], "ok": "a😀b😀c\n\n😀: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["", "abca..b", false], "ok": "abca..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["straße", "hello日本語のテキスト", true], "ok": "straße\n\nhello日本語のテキスト: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["İstanbul", "a.b.c", true], "ok": "İstanbul\n\na.b.c: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["rc/a", "src/a/b.ts", false], "ok": "rc/a\n\nsrc/a/b.ts: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "ns:key.pathstraße", true], "ok": "ns:key.path\n\nns:key.pathstraße: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["emoji 👍🏽 mix", "a.b.cΣΊΣΥΦΟΣ", true], "ok": "emoji 👍🏽 mix\n\na.b.cΣΊΣΥΦΟΣ: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["b", "ab", true], "ok": "b\n\nab: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["tab\tseparated", "a..b", true], "ok": "tab\tseparated\n\na..b: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["trailing.", "trailing.", true], "ok": "trailing.\n\ntrailing.: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["tab\tseparated", "a", false], "ok": "tab\tseparated\n\na: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["key_name-1", "HELLO", false], "ok": "key_name-1\n\nHELLO: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": [":", "  padded  hello world", false], "ok": ":\n\n  padded  hello world: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["line1\nline2", "line1\nline2", false], "ok": "line1\nline2\n\nline1\nline2: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["日本語のテキスト", ".leading", false], "ok": "日本語のテキスト\n\n.leading: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["HELLOİstanbul", "Hello World", true], "ok": "HELLOİstanbul\n\nHello World: yes\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["src/a/b.ts", "abstraße", false], "ok": "src/a/b.ts\n\nabstraße: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["héllo wörld", "a..b", false], "ok": "héllo wörld\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["👍🏽 thumbs", "a..b", false], "ok": "👍🏽 thumbs\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["日本語", "a..b", false], "ok": "日本語\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["", "a..b", false], "ok": "a..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["é", "a..b", false], "ok": "é\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["İstanbul", "a..b", false], "ok": "İstanbul\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["straße", "a..b", false], "ok": "straße\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ılık ırmak", "a..b", false], "ok": "ılık ırmak\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["👨‍👩‍👧 family", "a..b", false], "ok": "👨‍👩‍👧 family\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a b", "a..b", false], "ok": "a b\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ΣΊΣΥΦΟΣ", "a..b", false], "ok": "ΣΊΣΥΦΟΣ\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a😀b", "a..b", false], "ok": "a😀b\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a²b x½ y①", "a..b", false], "ok": "a²b x½ y①\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["aⅠb Ⅻ", "a..b", false], "ok": "aⅠb Ⅻ\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a𐐀b 𝐀bc", "a..b", false], "ok": "a𐐀b 𝐀bc\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["कि ٣٤", "a..b", false], "ok": "कि ٣٤\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["Iı İi", "a..b", false], "ok": "Iı İi\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["K K k", "a..b", false], "ok": "K K k\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ſ s S", "a..b", false], "ok": "ſ s S\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["x‍y 👨‍👩‍👧", "a..b", false], "ok": "x‍y 👨‍👩‍👧\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["a b c　d", "a..b", false], "ok": "a b c　d\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["١٢٣ ٤٥", "a..b", false], "ok": "١٢٣ ٤٥\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["𝟘𝟙 ²³", "a..b", false], "ok": "𝟘𝟙 ²³\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["snake_case foo-bar o'neil", "a..b", false], "ok": "snake_case foo-bar o'neil\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ǅungla Ǆ", "a..b", false], "ok": "ǅungla Ǆ\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["one\r\ntwo threefour", "a..b", false], "ok": "one\r\ntwo threefour\r\n\r\na..b: no\r\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["café café", "a..b", false], "ok": "café café\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ΣΑΣ σας ς", "a..b", false], "ok": "ΣΑΣ σας ς\n\na..b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "héllo wörld", false], "ok": "ns:key.path\n\nhéllo wörld: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "👍🏽 thumbs", false], "ok": "ns:key.path\n\n👍🏽 thumbs: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "日本語", false], "ok": "ns:key.path\n\n日本語: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "", false], "ok": "ns:key.path\n\n: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "é", false], "ok": "ns:key.path\n\né: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "İstanbul", false], "ok": "ns:key.path\n\nİstanbul: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "straße", false], "ok": "ns:key.path\n\nstraße: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "ılık ırmak", false], "ok": "ns:key.path\n\nılık ırmak: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "👨‍👩‍👧 family", false], "ok": "ns:key.path\n\n👨‍👩‍👧 family: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a b", false], "ok": "ns:key.path\n\na b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "ΣΊΣΥΦΟΣ", false], "ok": "ns:key.path\n\nΣΊΣΥΦΟΣ: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a😀b", false], "ok": "ns:key.path\n\na😀b: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "﻿bom", false], "ok": "ns:key.path\n\n﻿bom: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a²b x½ y①", false], "ok": "ns:key.path\n\na²b x½ y①: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "aⅠb Ⅻ", false], "ok": "ns:key.path\n\naⅠb Ⅻ: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a𐐀b 𝐀bc", false], "ok": "ns:key.path\n\na𐐀b 𝐀bc: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "कि ٣٤", false], "ok": "ns:key.path\n\nकि ٣٤: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "Iı İi", false], "ok": "ns:key.path\n\nIı İi: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "K K k", false], "ok": "ns:key.path\n\nK K k: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "ſ s S", false], "ok": "ns:key.path\n\nſ s S: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "x‍y 👨‍👩‍👧", false], "ok": "ns:key.path\n\nx‍y 👨‍👩‍👧: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a b c　d", false], "ok": "ns:key.path\n\na b c　d: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "١٢٣ ٤٥", false], "ok": "ns:key.path\n\n١٢٣ ٤٥: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "𝟘𝟙 ²³", false], "ok": "ns:key.path\n\n𝟘𝟙 ²³: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "snake_case foo-bar o'neil", false], "ok": "ns:key.path\n\nsnake_case foo-bar o'neil: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "ǅungla Ǆ", false], "ok": "ns:key.path\n\nǅungla Ǆ: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "one\r\ntwo threefour", false], "ok": "ns:key.path\n\none\r\ntwo threefour: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "café café", false], "ok": "ns:key.path\n\ncafé café: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "ΣΑΣ σας ς", false], "ok": "ns:key.path\n\nΣΑΣ σας ς: no\n", "post": true}
+{"fn": "set_yaml_boolean_content", "args": ["n", "a..b", false], "ok": "n\n\na..b: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns", "a..b", false], "ok": "ns\n\na..b: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a", false], "ok": "ns:key.path\n\na: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a.", false], "ok": "ns:key.path\n\na.: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns:", "a..b", false], "ok": "ns:\n\na..b: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "a..", false], "ok": "ns:key.path\n\na..: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns:k", "a..b", false], "ok": "ns:k\n\na..b: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["é", "a..b", false], "ok": "é\n\na..b: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "é", false], "ok": "ns:key.path\n\né: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["éé", "a..b", false], "ok": "éé\n\na..b: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "éé", false], "ok": "ns:key.path\n\néé: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ééé", "a..b", false], "ok": "ééé\n\na..b: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ns:key.path", "ééé", false], "ok": "ns:key.path\n\nééé: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["H", "  padded  ", false], "ok": "H\n\n  padded  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["He", "  padded  ", false], "ok": "He\n\n  padded  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["", "  padded  ", false], "ok": "  padded  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", " ", false], "ok": "Hello World\n\n : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "  ", false], "ok": "Hello World\n\n  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "", false], "ok": "Hello World\n\n: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hel", "  padded  ", false], "ok": "Hel\n\n  padded  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "  p", false], "ok": "Hello World\n\n  p: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hell", "  padded  ", false], "ok": "Hell\n\n  padded  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "  pa", false], "ok": "Hello World\n\n  pa: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["é", "  padded  ", false], "ok": "é\n\n  padded  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "é", false], "ok": "Hello World\n\né: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["éé", "  padded  ", false], "ok": "éé\n\n  padded  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "éé", false], "ok": "Hello World\n\néé: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ééé", "  padded  ", false], "ok": "ééé\n\n  padded  : no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["Hello World", "ééé", false], "ok": "Hello World\n\nééé: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["a", "hello world😀", false], "ok": "a\n\nhello world😀: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["aa", "hello world😀", false], "ok": "aa\n\nhello world😀: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["", "hello world😀", false], "ok": "hello world😀: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "a", false], "ok": "d😀\n\na: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "aa", false], "ok": "d😀\n\naa: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "", false], "ok": "d😀\n\n: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["aaa", "hello world😀", false], "ok": "aaa\n\nhello world😀: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "aaa", false], "ok": "d😀\n\naaa: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["aaaa", "hello world😀", false], "ok": "aaaa\n\nhello world😀: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "aaaa", false], "ok": "d😀\n\naaaa: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["é", "hello world😀", false], "ok": "é\n\nhello world😀: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "é", false], "ok": "d😀\n\né: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["éé", "hello world😀", false], "ok": "éé\n\nhello world😀: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "éé", false], "ok": "d😀\n\néé: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["ééé", "hello world😀", false], "ok": "ééé\n\nhello world😀: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["d😀", "ééé", false], "ok": "d😀\n\nééé: no\n", "post": true,"from":{"source":"boundary"}}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "a", true], "ok": "a: yes", "post": true,"from":{"source":"search"}}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:c", "a", false], "ok": "a: no", "post": true,"from":{"source":"search"}}
+{"fn": "set_yaml_boolean_content", "args": ["a:b:ca:b:c", "a", true], "ok": "a: yes", "post": true,"from":{"source":"search"}}
+{"fn": "set_yaml_boolean_content", "args": ["one\r\ntwo threefour", ":", false], "ok": "one\r\ntwo threefour\r\n\r\n:: no\r\n", "post": true,"from":{"source":"search"}}
+{"fn": "set_yaml_boolean_content", "args": ["one\r\ntwo threefour", "a", false], "ok": "one\r\ntwo threefour\r\n\r\na: no\r\n", "post": true,"from":{"source":"search"}}

@@ -1,0 +1,170 @@
+{
+  "unit": "src/utils/kuroko/profiles.py",
+  "files": 1,
+  "fingerprint": "6123b46da570ffbc",
+  "file_sha256": {
+    "src/utils/kuroko/profiles.py": "f9c1492696b91bf39753f906750bc5414eb6b30c6e60801716d3eb13c706bc36"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 240,
+  "cases_hash": "0e8a749d6b4d4e04",
+  "coverage": {
+    "lines": 112,
+    "reached": 39,
+    "files": [
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "lines": 112,
+        "reached": 39,
+        "missed": "23-27, 32-34, 50, 52-58, 63, 68-77, 79, 84-95, 97-101, 103-108, 114-123, 128-139"
+      }
+    ]
+  },
+  "generated": 240,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 37,
+    "reached": 15,
+    "unreached": [
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 21,
+        "column": 16,
+        "condition": "config_text_or_path.is_file()",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 25,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 32,
+        "column": 13,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 56,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 100,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 136,
+        "column": 13,
+        "condition": "except OSError as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 71,
+        "column": 16,
+        "condition": "f.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 85,
+        "column": 16,
+        "condition": "src.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 88,
+        "column": 21,
+        "condition": "re.sub(r\"[hidden]\", \"_\", src.stem).strip(\"_\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 92,
+        "column": 15,
+        "condition": "target_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 115,
+        "column": 16,
+        "condition": "folder.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 119,
+        "column": 16,
+        "condition": "conf_file.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 121,
+        "column": 20,
+        "condition": "prof is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/profiles.py",
+        "line": 131,
+        "column": 12,
+        "condition": "target.is_file()",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 16,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/kuroko-profiles-rs",
+      "--inputs",
+      "/tmp/opencode/kuroko-profiles-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

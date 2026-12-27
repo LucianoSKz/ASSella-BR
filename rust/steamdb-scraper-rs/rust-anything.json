@@ -1,0 +1,57 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/core/steamdb_scraper.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "steamdb-scraper-rs",
+  "exports": [
+    {
+      "name": "_looks_rate_limited",
+      "file": "src/core/steamdb_scraper.py",
+      "line": 639,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parse_size_to_bytes",
+      "file": "src/core/steamdb_scraper.py",
+      "line": 1324,
+      "params": [
+        {
+          "name": "size_str",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

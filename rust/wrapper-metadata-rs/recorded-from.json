@@ -1,0 +1,93 @@
+{
+  "unit": "src/utils/wrapper_metadata.py",
+  "files": 1,
+  "fingerprint": "e511bf779e2d61e1",
+  "file_sha256": {
+    "src/utils/wrapper_metadata.py": "feae00818bef28b06026431348c3a2767b1103ff2b4bd98964b9f795dfeb9275"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 234,
+  "cases_hash": "72e2a8110967329d",
+  "coverage": {
+    "lines": 52,
+    "reached": 34,
+    "files": [
+      {
+        "file": "src/utils/wrapper_metadata.py",
+        "lines": 52,
+        "reached": 34,
+        "missed": "20, 22-29, 31, 33-40"
+      }
+    ]
+  },
+  "generated": 234,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 14,
+    "reached": 9,
+    "unreached": [
+      {
+        "file": "src/utils/wrapper_metadata.py",
+        "line": 38,
+        "column": 5,
+        "condition": "except (OSError, TypeError, ValueError) as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/wrapper_metadata.py",
+        "line": 26,
+        "column": 16,
+        "condition": "dlc_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/wrapper_metadata.py",
+        "line": 26,
+        "column": 30,
+        "condition": "dlc_id_str in seen",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 8,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/wrapper-metadata-rs",
+      "--inputs",
+      "/tmp/opencode/wrapper-metadata-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

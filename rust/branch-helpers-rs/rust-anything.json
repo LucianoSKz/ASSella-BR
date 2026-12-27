@@ -1,0 +1,47 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/branch_helpers.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "branch-helpers-rs",
+  "exports": [
+    {
+      "name": "resolve_branch_manifest_gid",
+      "file": "src/utils/branch_helpers.py",
+      "line": 24,
+      "params": [
+        {
+          "name": "depot_info",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "branch",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "allow_public_fallback",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False",
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

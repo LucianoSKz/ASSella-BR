@@ -1,0 +1,62 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/safe_paths.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "safe-paths-rs",
+  "exports": [
+    {
+      "name": "safe_path_component",
+      "file": "src/utils/safe_paths.py",
+      "line": 34,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "fallback_prefix",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"item\"",
+          "keyword_only": true,
+          "positional_only": false
+        },
+        {
+          "name": "max_len",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "_MAX_COMPONENT_LEN",
+          "keyword_only": true,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "is_within",
+      "file": "src/utils/safe_paths.py",
+      "line": 76,
+      "reason": "filesystem resolve"
+    },
+    {
+      "name": "contained_path",
+      "file": "src/utils/safe_paths.py",
+      "line": 87,
+      "reason": "filesystem join and resolve"
+    }
+  ]
+}

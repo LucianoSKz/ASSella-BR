@@ -1,0 +1,251 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/search_ranking.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "search-ranking-rs",
+  "exports": [
+    {
+      "name": "normalize_for_match",
+      "file": "src/utils/search_ranking.py",
+      "line": 85,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extract_game_name",
+      "file": "src/utils/search_ranking.py",
+      "line": 93,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extract_app_id",
+      "file": "src/utils/search_ranking.py",
+      "line": 106,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "manifest_size",
+      "file": "src/utils/search_ranking.py",
+      "line": 120,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_blacklisted",
+      "file": "src/utils/search_ranking.py",
+      "line": 130,
+      "params": [
+        {
+          "name": "game_name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_blacklisted_result",
+      "file": "src/utils/search_ranking.py",
+      "line": 135,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_likely_media_variant",
+      "file": "src/utils/search_ranking.py",
+      "line": 166,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "relevance_score",
+      "file": "src/utils/search_ranking.py",
+      "line": 188,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "query",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "relevance_sort_key",
+      "file": "src/utils/search_ranking.py",
+      "line": 228,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "query",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "dedupe_results_by_name",
+      "file": "src/utils/search_ranking.py",
+      "line": 235,
+      "params": [
+        {
+          "name": "games",
+          "ts_type": "Record<string, unknown>[]",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Record<string, unknown>[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "filter_and_rank_results",
+      "file": "src/utils/search_ranking.py",
+      "line": 248,
+      "params": [
+        {
+          "name": "game_results",
+          "ts_type": "Record<string, unknown>[]",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "query",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "filter_blacklist",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False",
+          "positional_only": false
+        }
+      ],
+      "returns": "Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

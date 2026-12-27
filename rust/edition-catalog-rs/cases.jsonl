@@ -1,0 +1,385 @@
+{"fn": "is_currency_option", "args": [" ", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [":日本語のテキスト", "straße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a:b:c﻿bom", "a"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [".b", "a..b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [":HELLO", "straße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ahello", ":"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["  padded  ", "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["trailing.😀", "trailing."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a", "ab"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["A", "a"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [":", ":"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΦΟΣ", "./x/**/*.jsonΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["./x/**/*.json", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ns:key.path", "aline1\nline2"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["hello", "Hello World"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "{name} has {count} itemsa.b.c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a", "a"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["key_name-1", "e"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["./x/**/*.jsona:b:c", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ünïcödé", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["{name} has {count} items", "HELLO"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["  padded  ", "src/a/b.tskey_name-1"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["́", "é"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["name", "key_name-1"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [".leading", "HELLOab"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ödé", "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["./x/**/*.json", "o"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ns:key.path", "trailing.ünïcödé"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a..ba..b", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a", "a..b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a😀b😀cHELLO", "İstanbul{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a.b.c日本語のテキスト", "straßeabc"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["😀trailing.", "LIN"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["日本語のテキスト", "語のテキス"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["MIX", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["emoji 👍🏽 mix", "hello world"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["HELLO", ""], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["İstanbul", ":"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["./x/**/*.jsonHello World", "D"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["HELLO", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["helloabc", "hello world"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ab", "😀"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟΣ", "ΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [":", "İstanbul"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["hello world", "hello world./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["tab\tseparated", "ab"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟΣ", "é"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["key_name-1", ".leading.leading"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["./x/**/*.json", "/*"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["src/a/b.ts", ""], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ns:key.path", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟΣ", ".leading"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["  padded  :", "İstanbul"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["src/a/b.ts", "﻿bom"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ünïcödé", "hellotab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a😀b😀c", "HELLO"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["", ".leading"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a😀b😀cHello World", "abc"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟΣ", "a..b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["é", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["İstanbul", "straße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["B.C", "aa.b.c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["helloHello World", "lloHello Wo"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["trailing.", "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["src/a/b.ts./x/**/*.json", "﻿bom  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["emoji 👍🏽 mix", "emoji 👍🏽 mixtrailing."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["b😀c", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [":", "é"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["tab\tseparated", "  padded  a:b:c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ab", "İstanbul"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ünïcödé", ":"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["﻿bom", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a:b:ctrailing.", "hello world"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["emoji 👍🏽 mix", "./x/**/*.jsona"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ab", "a"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [".leading", "日本語のテキストünïcödé"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [":", "Hello World"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["﻿bomhello", "ünïcödé"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["😀", "﻿bom"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["key_name-1ünïcödé", "ab"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["emoji 👍🏽 mix.leading", "a.b.c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["日本語のテキスト", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["  padded  ", "hello world"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["hello world", "helloΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["  padded  Hello World", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", ":"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["e", "straße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["  padded  ", ""], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["bc", "abc"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a:b:c", "😀"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ünïcödé", "aba..b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a:b:c", "trailing."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a..b😀", "İstanbulline1\nline2"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a", "a.b.c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["tab\tseparated", "a.b.c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["} has {co", "a.b.c{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["OM", "﻿bom"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "trailing.a..b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["﻿bomab", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a..b", "日本語のテキストa😀b😀c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["{name} has {count} items", "a:b:c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["日本語のテキスト", "a..b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["{name} has {count} items", "src/a/b.tsabc"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["  padded  ", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["straße", "a.b.c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "a😀b😀cstraße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["", "tab\tseparateda.b.c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["key_name-1", ":"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a..b", "atab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a..b{name} has {count} items", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["emoji 👍🏽 mix", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a:b:c", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [".leading", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["src/a/b.tsa😀b😀c", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟ", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ns:key.patha😀b😀c", "hello"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["src/a/b.ts", ":a:b:c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["hello world", "key_name-1"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["straße", ":"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["emoji 👍🏽 mix", "trailing.  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["HELLO", "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["LD", "Hello World"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["b.ts", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["", "é"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "a"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["hello worldİstanbul", "wo"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["straße", "Hello Worldkey_name-1"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "key_name-1"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a😀b😀c", "ab"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", ""], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["hello", "hello"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["g", "trailing."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["dhello", "hello worldhello"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "straße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "hello world"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["hello world", "é"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["😀", "Hello World"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["  padded  ", "hello"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a.b.c", "😀ns:key.path"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "bc"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["", "{name} has {count} itemstab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["😀", ""], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "İstanbul"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["😀", "😀"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["line1\nline2", "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["é", "é  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["aline1\nline2", "😀"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abé", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["", "a.b.c😀"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ünïcödé😀", "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["par", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["./x/**/*.json", "ab"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ns:key.path", "y."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["hello", ".leading"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["テキスト", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["line1\nline2", "trailing."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["{name} has {count} items", "e} has {count"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abcHELLO", "aΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [".leading", ".lea"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟΣ", ".leadingtrailing."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["key_name-1", "src/a/b.tshello"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["emoji 👍🏽 mix", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Hello World", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [":", "日本語のテキストa😀b😀c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["﻿bom", ":"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟΣ", "abc"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["😀", "straße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a.b.c", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["tab\tseparated", "éns:key.path"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["line1\nline2a", "e"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [":ab", "﻿bom"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["﻿bom", "a"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["abc", "a:b:c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["{name} has {count} itemsabc", "hello"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ailin", "abctrailing."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["é", "́"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["", "line1\nline2"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["tab\tseparated", "😀"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["straße", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["l", "hello"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["elloé", "helloé"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [".leading", "key_name-1"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["key_name-1", "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["line1\nline2tab\tseparated", "{name} has {count} itemsa..b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["﻿", "﻿bom"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["emoji 👍🏽 mix", "ns:key.path"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a.b.c", "a.b."], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["trailing.", "trailing.tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟΣ", "straße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["HELLO", "O"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["héllo wörld", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["👍🏽 thumbs", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["日本語", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["é", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["İstanbul", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["straße", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ılık ırmak", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["👨‍👩‍👧 family", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a b", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΊΣΥΦΟΣ", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a😀b", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["﻿bom", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a²b x½ y①", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["aⅠb Ⅻ", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a𐐀b 𝐀bc", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["कि ٣٤", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["Iı İi", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["K K k", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ſ s S", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["x‍y 👨‍👩‍👧", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["a b c　d", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["١٢٣ ٤٥", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["𝟘𝟙 ²³", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["snake_case foo-bar o'neil", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ǅungla Ǆ", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["one\r\ntwo threefour", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["café café", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["ΣΑΣ σας ς", "  padded  "], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "héllo wörld"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "日本語"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", ""], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "é"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "İstanbul"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "straße"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "ılık ırmak"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "a b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "a😀b"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "﻿bom"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "a²b x½ y①"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "कि ٣٤"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "Iı İi"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "K K k"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "ſ s S"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "x‍y 👨‍👩‍👧"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "a b c　d"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "١٢٣ ٤٥"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "𝟘𝟙 ²³"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "snake_case foo-bar o'neil"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "ǅungla Ǆ"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "one\r\ntwo threefour"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "café café"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": [" ", "ΣΑΣ σας ς"], "ok": false, "post": true}
+{"fn": "is_currency_option", "args": ["      ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["       ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["     ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padd"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padde"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  pad"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", " "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                                                                                                    ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                                                                                                     ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                                                                                                   ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    padded    padded    padded    padded    padded    padded    padded    padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    padded    padded    padded    padded    padded    padded    padded    padded   "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    padded    padded    padded    padded    padded    padded    padded    padded "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["        ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                        ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                         ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                       ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    pa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    pad"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    p"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                                                            ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                                                             ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["                                                           ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    padded    padded    padded    padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    padded    padded    padded    padded   "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  padded    padded    padded    padded    padded    padded "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["  ", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééé", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "éééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["ééééééé", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "ééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééé", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "éééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["é", "  padded  "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": [" ", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello W"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "H"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_n"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_na"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Wo"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1Hel"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1Hell"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1He"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_nam"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_name"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "Hello Worldkey_name-1Hello Worldkey_name-1Hello Worldkey_na"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aa", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "He"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééé", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "éééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["ééééééé", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "ééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééé", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "éééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["é", "Hello Worldkey_name-1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:ke"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:k"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["a", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:k"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key."], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.path:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.pat"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.path:"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":ns:key.path:ns:key.path:ns:key.path:ns:key.path:ns:key.pat"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["aa", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", ":n"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééé", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", "éééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["ééééééé", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", "ééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééé", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", "éééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["é", ":ns:key.path"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_currency_option", "args": ["straße", "é"], "ok": false, "post": true,"from":{"source":"boundary"}}

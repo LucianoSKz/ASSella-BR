@@ -1,0 +1,512 @@
+{"fn": "get_relative_luminance", "args": [{"a": "b"}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [{"a": {"b": "c"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [true], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_relative_luminance", "args": ["x"], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_relative_luminance", "args": [{}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [[]], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_relative_luminance", "args": [["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_relative_luminance", "args": [0], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_relative_luminance", "args": [null], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_relative_luminance", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [{"extra": {"keep": "v1"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [{"extra": {"keep": "v1"}, "value": null}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [{"extra": {"keep": "v1"}, "value": false}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [{"extra": {"keep": "v1"}, "value": 0}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_relative_luminance", "args": [[3, 1, 2]], "ok": 0.0004545013051660293, "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", "x"], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [null, {}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {"a": {"b": "c"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], true], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, true], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [0, {"a": "b"}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[], "x"], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", null], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {"a": "b"}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, []], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, {"a": "b"}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [true, null], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [true, "x"], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, {}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [null, []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [true, true], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, {"a": "b"}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [0, "x"], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [0, []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [true, {}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [null, 0], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [0, {"a": {"b": "c"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, null], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], 0], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [true, []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [0, true], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[], {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, ["a", 1]], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", true], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, null], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", 0], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], null], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [0, null], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, {}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, true], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[], 0], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], {}], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, null], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, ["a", 1]], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, 0], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [null, {"a": "b"}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [0, 0], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [[], null], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [true, 0], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [null, {"a": {"b": "c"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [null, ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, 0], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [null, true], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, {"a": {"b": "c"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, {}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], "x"], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[], []], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[], {"a": {"b": "c"}}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [null, null], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, []], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, []], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], {"a": "b"}], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[], true], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, {"a": {"b": "c"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[], {}], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [0, ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{}, 0], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, ["a", 1]], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [0, {}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [true, ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [true, {"a": "b"}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": {"b": "c"}}, {"a": "b"}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"a": "b"}, true], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[], ["a", 1]], "error": "ValueError: not enough values to unpack (expected 3, got 0)", "post": true}
+{"fn": "get_contrast_ratio", "args": [null, "x"], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [true, {"a": {"b": "c"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [["a", 1], []], "error": "ValueError: not enough values to unpack (expected 3, got 2)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["X", "x"], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", "X"], "ok": {"$float": "1.0"}, "post": true}
+{"fn": "get_contrast_ratio", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"extra": {"keep": "v1"}}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"extra": {"keep": "v1"}, "value": null}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"extra": {"keep": "v1"}, "value": false}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [{"extra": {"keep": "v1"}, "value": 0}, "x"], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": [[3, 1, 2], "x"], "ok": 20.810829020967663, "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {"extra": {"keep": "v1"}}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {"extra": {"keep": "v1"}, "value": null}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {"extra": {"keep": "v1"}, "value": false}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", {"extra": {"keep": "v1"}, "value": 0}], "error": "KeyError: slice(None, 3, None)", "post": true}
+{"fn": "get_contrast_ratio", "args": ["x", [3, 1, 2]], "ok": 20.810829020967663, "post": true}
+{"fn": "get_relative_luminance", "args": [6.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [7.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [5.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaa"], "ok": 0.4019777798321958, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1500.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1501.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1499.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-1.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [""], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["a"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.03928], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.03928], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-0.96072], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [38.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [39.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [37.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [240.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [241.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [239.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [30.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [31.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [29.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [35.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [36.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [34.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.5], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.5], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-0.5], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [3.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [255.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [256.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [254.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [4.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [16.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [17.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [15.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [12.92], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [13.92], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [11.92], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.055], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.055], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-0.945], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.0549999999999997], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.05499999999999994], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.4], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [3.4], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.4], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.2126], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.2126000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-0.7874], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.7152], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.7151999999999998], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-0.28480000000000005], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.0722], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.0722], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-0.9278], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2000.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2001.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1999.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [300.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [301.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [299.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [24.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [25.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [23.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [12.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [13.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [11.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.2], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.2], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.19999999999999996], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [360.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [361.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [359.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [70.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [71.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [69.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.15], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.15], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.1499999999999999], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [130.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [131.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [129.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.05], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.05], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.050000000000000044], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.05], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-0.95], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [20.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [21.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [19.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [80.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [81.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [79.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.35], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.35], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-0.65], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [6.000000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [5.999999999999999], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["éééééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1500.0000000000002], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1499.9999999999998], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [5e-324], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [-5e-324], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.03928000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.039279999999999995], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [38.00000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [37.99999999999999], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["éééééééééééééééééééééééééééééééééééééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [240.00000000000003], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [239.99999999999997], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [30.000000000000004], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [29.999999999999996], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["éééééééééééééééééééééééééééééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [35.00000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [34.99999999999999], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["ééééééééééééééééééééééééééééééééééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.0000000000000002], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.9999999999999999], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["é"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.5000000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.49999999999999994], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.0000000000000004], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.9999999999999998], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["éé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [255.00000000000003], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [254.99999999999997], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [3.0000000000000004], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.9999999999999996], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["ééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [4.000000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [3.9999999999999996], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["éééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [16.000000000000004], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [15.999999999999998], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": ["éééééééééééééééé"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [12.920000000000002], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [12.919999999999998], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.05500000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.05499999999999999], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.0550000000000002], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [1.0549999999999997], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.4000000000000004], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [2.3999999999999995], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.21260000000000004], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.21259999999999998], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.7152000000000001], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_relative_luminance", "args": [0.7151999999999998], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1500.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1501.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1499.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1500.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1501.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1499.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [6.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [7.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [5.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 6.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 7.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 5.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [0.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [-1.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 0.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", -1.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", ""], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [240.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [241.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [239.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 240.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 241.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 239.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [2.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 2.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [0.5, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1.5, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [-0.5, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 0.5], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1.5], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", -0.5], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [38.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [39.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [37.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 38.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 39.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 37.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [30.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [31.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [29.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 30.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 31.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 29.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [35.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [36.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [34.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 35.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 36.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 34.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [0.03928, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1.03928, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [-0.96072, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 0.03928], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1.03928], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", -0.96072], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [3.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 3.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [24.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [25.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [23.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 24.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 25.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 23.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [255.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [256.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [254.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 255.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 256.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 254.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [4.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 4.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [70.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [71.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [69.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 70.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 71.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 69.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1.15, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [2.15, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [0.1499999999999999, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1.15], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 2.15], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 0.1499999999999999], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [16.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [17.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [15.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 16.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 17.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 15.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [0.05, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1.05, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [-0.95, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 0.05], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1.05], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", -0.95], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [20.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [21.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [19.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 20.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 21.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 19.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [80.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [81.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [79.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 80.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 81.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 79.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [0.35, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [1.35, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [-0.65, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 0.35], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 1.35], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", -0.65], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [115.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [116.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": [114.0, "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "x"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 115.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 116.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", 114.0], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}
+{"fn": "get_contrast_ratio", "args": ["x", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"], "ok": {"$float": "1.0"}, "post": true,"from":{"source":"boundary"}}

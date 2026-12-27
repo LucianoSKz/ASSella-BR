@@ -1,0 +1,259 @@
+{
+  "unit": "src/utils/lua_parsing.py",
+  "files": 1,
+  "fingerprint": "48da1d2b5f76899d",
+  "file_sha256": {
+    "src/utils/lua_parsing.py": "3aebf8a1b0a1b35c32c188b084c2bc0e256e24477735b388b14f50b0fe99c69c"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 2851,
+  "cases_hash": "8e058d49d6514d9a",
+  "coverage": {
+    "lines": 199,
+    "reached": 174,
+    "files": [
+      {
+        "file": "src/utils/lua_parsing.py",
+        "lines": 199,
+        "reached": 174,
+        "missed": "89, 91, 94, 132, 192, 200, 224-227, 240, 249, 263, 332, 349-351, 360-366, 368"
+      }
+    ]
+  },
+  "generated": 2851,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 140,
+    "reached": 105,
+    "unreached": [
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 76,
+        "column": 16,
+        "condition": "end == -1",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 88,
+        "column": 8,
+        "condition": "isinstance(arg1, Pattern)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 90,
+        "column": 8,
+        "condition": "isinstance(arg2, Pattern)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 93,
+        "column": 9,
+        "condition": "\"\\n\" in s2",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 93,
+        "column": 23,
+        "condition": "\"--\" in s2",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 119,
+        "column": 26,
+        "condition": "position < spans[slot][1]",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 184,
+        "column": 26,
+        "condition": "is_placeholder_key(k)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 199,
+        "column": 12,
+        "condition": "m_tok",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 222,
+        "column": 47,
+        "condition": "key",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 223,
+        "column": 20,
+        "condition": "did in cached_keys",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 234,
+        "column": 16,
+        "condition": "re.search( r'[hidden]', line, re.IGNORECASE, )",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 239,
+        "column": 12,
+        "condition": "m_mf",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 248,
+        "column": 26,
+        "condition": "cached_token",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 248,
+        "column": 12,
+        "condition": "has_token",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 262,
+        "column": 16,
+        "condition": "did in cached_manifests",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 331,
+        "column": 16,
+        "condition": "match",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 338,
+        "column": 38,
+        "condition": "match",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 359,
+        "column": 8,
+        "condition": "appid is not None",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 370,
+        "column": 12,
+        "condition": "find_live(content, r\"[hidden]\", re.IGNORECASE) is not None",
+        "never": "true"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 93,
+        "column": 40,
+        "condition": "\"\\n\" not in s1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 93,
+        "column": 58,
+        "condition": "len(s2) > len(s1) * 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 226,
+        "column": 24,
+        "condition": "\"[hidden]\" in tail",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 262,
+        "column": 44,
+        "condition": "did not in new_manifest_dids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 350,
+        "column": 20,
+        "condition": "tok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 350,
+        "column": 12,
+        "condition": "aid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 361,
+        "column": 12,
+        "condition": "aid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 363,
+        "column": 17,
+        "condition": "find_live( content, r'[hidden]' + re.escape(aid) + r'[hidden...",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 6000,
+    "kept": 36
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/lua-parsing-rs"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "unit": "src/utils/safe_paths.py",
+  "files": 1,
+  "fingerprint": "67bf499ae95b6c0c",
+  "file_sha256": {
+    "src/utils/safe_paths.py": "4f05a781548375db0ef4d800319b5a3ebc25aceae3980c5f7a538e557bbc65ed"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 436,
+  "cases_hash": "b9287d79ac6fcffd",
+  "coverage": {
+    "lines": 36,
+    "reached": 24,
+    "files": [
+      {
+        "file": "src/utils/safe_paths.py",
+        "lines": 36,
+        "reached": 24,
+        "missed": "78-84, 99-103"
+      }
+    ]
+  },
+  "generated": 436,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 19,
+    "reached": 11,
+    "unreached": [
+      {
+        "file": "src/utils/safe_paths.py",
+        "line": 58,
+        "column": 57,
+        "condition": "ord(ch) < 32",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/safe_paths.py",
+        "line": 81,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/safe_paths.py",
+        "line": 84,
+        "column": 12,
+        "condition": "cand_res == base_res",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/safe_paths.py",
+        "line": 84,
+        "column": 36,
+        "condition": "base_res in cand_res.parents",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/safe_paths.py",
+        "line": 100,
+        "column": 8,
+        "condition": "is_within(base, candidate)",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 413,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.14.10"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/safe-paths-rs"
+    ],
+    "cwd": "../.."
+  }
+}

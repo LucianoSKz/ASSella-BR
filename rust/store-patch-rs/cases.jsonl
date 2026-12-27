@@ -1,0 +1,24 @@
+{"fn": "blockers", "args": [false, {"$path": "/"}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it."], "post": true}
+{"fn": "blockers", "args": [true], "ok": [], "post": true}
+{"fn": "blockers", "args": [true, {"$path": "notes.txt"}], "ok": ["SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": "src/main.py"}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it.", "SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [true, {"$path": "a/../b/./c.txt"}], "ok": ["SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [true, {"$path": "/tmp/report.tar.gz"}], "ok": ["SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [true, {"$path": ".hidden"}], "ok": ["SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": "/tmp/report.tar.gz"}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it.", "SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [true, {"$path": "."}], "ok": [], "post": true}
+{"fn": "blockers", "args": [true, {"$undefined": true}], "ok": [], "post": true}
+{"fn": "blockers", "args": [false], "ok": ["Enable the at0-m engine on this tab first — the button feeds it."], "post": true}
+{"fn": "blockers", "args": [true, {"$path": "dir/"}], "ok": ["SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [true, {"$path": "my docs/ünïcödé 文件.md"}], "ok": ["SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": ""}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": "my docs/ünïcödé 文件.md"}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it.", "SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [false, {"$undefined": true}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": "dir/"}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it.", "SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": "."}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": ".hidden"}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it.", "SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": "notes.txt"}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it.", "SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [false, {"$path": "a/../b/./c.txt"}], "ok": ["Enable the at0-m engine on this tab first — the button feeds it.", "SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}
+{"fn": "blockers", "args": [true, {"$path": "/"}], "ok": [], "post": true}
+{"fn": "blockers", "args": [true, {"$path": ""}], "ok": [], "post": true}
+{"fn": "blockers", "args": [true, {"$path": "src/main.py"}], "ok": ["SLSsteam's config.yaml was not found, so there is nothing to write to."], "post": true}

@@ -1,0 +1,117 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/depot_tag_helpers.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "depot-tag-helpers-rs",
+  "exports": [
+    {
+      "name": "extract_language_code",
+      "file": "src/utils/depot_tag_helpers.py",
+      "line": 66,
+      "params": [
+        {
+          "name": "depot_data",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "desc",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\"",
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extract_arch_code",
+      "file": "src/utils/depot_tag_helpers.py",
+      "line": 196,
+      "params": [
+        {
+          "name": "depot_data",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "desc",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\"",
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "get_os_tag",
+      "file": "src/utils/depot_tag_helpers.py",
+      "line": 223,
+      "params": [
+        {
+          "name": "oslist",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "get_os_display_name",
+      "file": "src/utils/depot_tag_helpers.py",
+      "line": 245,
+      "params": [
+        {
+          "name": "oslist",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "get_os_icon",
+      "file": "src/utils/depot_tag_helpers.py",
+      "line": 92,
+      "reason": "Qt QIcon rendering"
+    },
+    {
+      "name": "format_depot_row_label",
+      "file": "src/utils/depot_tag_helpers.py",
+      "line": 255,
+      "reason": "calls is_base_game_main_depot and Qt helpers"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-27T11:26:38Z",
+  "port": "125613996c505d37",
+  "crate_name": "verify-flow-rs",
+  "unit": "src/core/verify_flow.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "resolve_live_gids"
+  ],
+  "cases": 230,
+  "matched": 230,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "notes": [
+    "error messages not compared: 14 recorded errors checked by class only (`record --messages` compares the text too)"
+  ],
+  "speedup": 1.3475345583159883,
+  "bench": [
+    {
+      "fn": "resolve_live_gids",
+      "cases": 230,
+      "original_ns": 1088.1359837145758,
+      "rust_ns": 807.5013564582845,
+      "speedup": 1.3475345583159883
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "kept": [
+    {
+      "name": "read_bundle_gids",
+      "file": "src/core/verify_flow.py",
+      "line": 37,
+      "reason": "reads tempdir and manifest files"
+    },
+    {
+      "name": "extract_bundle_token",
+      "file": "src/core/verify_flow.py",
+      "line": 103,
+      "reason": "reads the bundle zip from disk"
+    },
+    {
+      "name": "get_live_depots",
+      "file": "src/core/verify_flow.py",
+      "line": 117,
+      "reason": "network (Steam PICS/steamcmd/Web API)"
+    },
+    {
+      "name": "decide_verify_source",
+      "file": "src/core/verify_flow.py",
+      "line": 133,
+      "reason": "reads QSettings (hide_macos/hide_android) and parses depots.ini"
+    },
+    {
+      "name": "refresh_via_provider",
+      "file": "src/core/verify_flow.py",
+      "line": 193,
+      "reason": "takes or returns a function"
+    }
+  ],
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-27T00:32:57Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-27.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 230,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "error-messages-not-compared:14",
+          "functions-kept-in-the-original:5"
+        ]
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 90,
+          "source": "fresh+boundary+perturbed",
+          "seed": 997986811
+        },
+        "reason": null,
+        "rests_on": [
+          "error-messages-not-compared:14",
+          "functions-kept-in-the-original:5"
+        ]
+      }
+    ],
+    "rests_on": [
+      "14 error messages not compared",
+      "5 functions kept in the original"
+    ],
+    "not_known": [
+      {
+        "what": "99 condition outcomes (such as src/core/verify_flow.py:46:5 `except Exception` never ran)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      },
+      {
+        "what": "the replay with changed answers",
+        "why": "no plain recorded answer to change",
+        "then": "record an input whose answer is a plain string, number or boolean"
+      },
+      {
+        "what": "what 14 recorded errors said, compared by class only",
+        "command": "rust-anything record --messages rust/verify-flow-rs",
+        "then": "compare again"
+      }
+    ]
+  },
+  "data": {
+    "cases": 230,
+    "generated": 230,
+    "supplied": 0,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/verify-flow-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/verify-flow-rs/report/card.svg"
+}

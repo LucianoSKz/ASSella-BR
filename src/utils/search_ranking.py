@@ -265,3 +265,29 @@ def filter_and_rank_results(
     ranked = sorted(filtered, key=lambda g: relevance_sort_key(g, query))
     deduped = dedupe_results_by_name(ranked)
     return {"results": deduped, "raw_total": len(game_results)}
+# >>> rust-anything: search-ranking-rs is on. `rust-anything disable ../../rust/search-ranking-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_search_ranking_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_SEARCH_RANKING") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/search-ranking-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("search_ranking_rs")
+        missing = [name for name in ["normalize_for_match", "extract_game_name", "extract_app_id", "manifest_size", "is_blacklisted", "is_blacklisted_result", "is_likely_media_variant", "relevance_score", "relevance_sort_key", "dedupe_results_by_name", "filter_and_rank_results"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["normalize_for_match", "extract_game_name", "extract_app_id", "manifest_size", "is_blacklisted", "is_blacklisted_result", "is_likely_media_variant", "relevance_score", "relevance_sort_key", "dedupe_results_by_name", "filter_and_rank_results"]})
+
+
+_rust_anything_search_ranking_rs()
+del _rust_anything_search_ranking_rs
+# <<< rust-anything: search-ranking-rs

@@ -1,0 +1,168 @@
+{
+  "unit": "src/utils/single_instance.py",
+  "files": 1,
+  "fingerprint": "83b0318da21f9686",
+  "file_sha256": {
+    "src/utils/single_instance.py": "c4a67a2525fecc5b1c14069f2ab1e7c9573a100ead20e180b825189b2543c04d"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 1,
+  "cases_hash": "b2d751a9b5f58180",
+  "coverage": {
+    "lines": 97,
+    "reached": 23,
+    "files": [
+      {
+        "file": "src/utils/single_instance.py",
+        "lines": 97,
+        "reached": 23,
+        "missed": "32-35, 46-50, 52-57, 59-62, 65-66, 70-75, 77, 81-84, 86-88, 90-92, 95-101, 104, 106, 108-109, 112-119, 121-126, 128-129, 131-132, 136-142"
+      }
+    ]
+  },
+  "generated": 1,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 24,
+    "reached": 0,
+    "unreached": [
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 60,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 90,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 124,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 140,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 49,
+        "column": 12,
+        "condition": "socket.waitForConnected(timeout_ms)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 73,
+        "column": 16,
+        "condition": "self.server.listen(self.server_name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 82,
+        "column": 16,
+        "condition": "self.server.listen(self.server_name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 95,
+        "column": 16,
+        "condition": "self.server",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 97,
+        "column": 15,
+        "condition": "self.server.hasPendingConnections()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 99,
+        "column": 20,
+        "condition": "client",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 112,
+        "column": 23,
+        "condition": "b\"\\n\" in buffer",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 115,
+        "column": 28,
+        "condition": "line.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 121,
+        "column": 24,
+        "condition": "self.on_command_received",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/single_instance.py",
+        "line": 136,
+        "column": 12,
+        "condition": "self.server",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/single-instance-rs"
+    ],
+    "cwd": "../.."
+  }
+}

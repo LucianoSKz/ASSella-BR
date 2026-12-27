@@ -1,0 +1,240 @@
+{
+  "unit": "src/utils/yaml/tokens.py",
+  "files": 1,
+  "fingerprint": "bf268396d32cec0e",
+  "file_sha256": {
+    "src/utils/yaml/tokens.py": "31330650653a4e7438f35a00e5d6339af8277c2aed2ef0060714796843787cf1"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 501,
+  "cases_hash": "3963f5db21281b7d",
+  "coverage": {
+    "lines": 121,
+    "reached": 30,
+    "files": [
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "lines": 121,
+        "reached": 30,
+        "missed": "64-68, 70-73, 75-79, 81-83, 85-87, 89, 91-94, 96, 99-114, 116-117, 119-124, 126-132, 134-136, 140-143, 145-147, 149-151, 153-154, 156-158, 161-164, 166-167, 169, 173-175, 177-182"
+      }
+    ]
+  },
+  "generated": 501,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 52,
+    "reached": 6,
+    "unreached": [
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 134,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 166,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 65,
+        "column": 16,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 67,
+        "column": 16,
+        "condition": "_core._config_management_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 72,
+        "column": 34,
+        "condition": "token_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 72,
+        "column": 16,
+        "condition": "app_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 81,
+        "column": 16,
+        "condition": "bounds",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 91,
+        "column": 20,
+        "condition": "len(matches) == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 93,
+        "column": 58,
+        "condition": "fixed_indent",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 93,
+        "column": 24,
+        "condition": "existing_val == token_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 96,
+        "column": 20,
+        "condition": "matches",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 101,
+        "column": 32,
+        "condition": "b",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 105,
+        "column": 29,
+        "condition": "dup_pattern.search(sc)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 106,
+        "column": 32,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 110,
+        "column": 40,
+        "condition": "l_start == -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 112,
+        "column": 49,
+        "condition": "l_end == -1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 119,
+        "column": 16,
+        "condition": "changed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 122,
+        "column": 16,
+        "condition": "modified",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 126,
+        "column": 16,
+        "condition": "editor.committed_successfully",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 128,
+        "column": 12,
+        "condition": "changed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 130,
+        "column": 14,
+        "condition": "modified",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 142,
+        "column": 16,
+        "condition": "config_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 146,
+        "column": 16,
+        "condition": "content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/tokens.py",
+        "line": 150,
+        "column": 16,
+        "condition": "bounds",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/yaml-tokens-rs",
+      "--inputs",
+      "/tmp/opencode/yaml-tokens-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/plugin_manager.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "plugin-manager-rs",
+  "exports": [
+    {
+      "name": "read_plugin_meta",
+      "file": "src/utils/plugin_manager.py",
+      "line": 637,
+      "params": [
+        {
+          "name": "content_or_path",
+          "ts_type": "string | pypath | pybytes",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Record<string, string | undefined>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extract_plugin_version",
+      "file": "src/utils/plugin_manager.py",
+      "line": 729,
+      "params": [
+        {
+          "name": "content_or_path",
+          "ts_type": "string | pypath | pybytes",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "offline_manifest",
+      "file": "src/utils/plugin_manager.py",
+      "line": 488,
+      "reason": "class: special method `__enter__`, special method `__exit__`"
+    },
+    {
+      "name": "manifest_plugin_names",
+      "file": "src/utils/plugin_manager.py",
+      "line": 181,
+      "reason": "falls back to manifest/globals"
+    },
+    {
+      "name": "get_essential_plugin_names",
+      "file": "src/utils/plugin_manager.py",
+      "line": 191,
+      "reason": "calls manifest_plugin_names"
+    },
+    {
+      "name": "plugin_policy",
+      "file": "src/utils/plugin_manager.py",
+      "line": 203,
+      "reason": "calls manifest_plugin_names"
+    },
+    {
+      "name": "is_plugin_wanted",
+      "file": "src/utils/plugin_manager.py",
+      "line": 217,
+      "reason": "calls manifest_plugin_names/plugin_policy"
+    },
+    {
+      "name": "calculate_sha256",
+      "file": "src/utils/plugin_manager.py",
+      "line": 233,
+      "reason": "reads file from disk"
+    },
+    {
+      "name": "get_cached_plugin_path",
+      "file": "src/utils/plugin_manager.py",
+      "line": 255,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_cached_manifest_path",
+      "file": "src/utils/plugin_manager.py",
+      "line": 259,
+      "reason": "filesystem"
+    },
+    {
+      "name": "verify_manifest_signature",
+      "file": "src/utils/plugin_manager.py",
+      "line": 346,
+      "reason": "crypto/network"
+    },
+    {
+      "name": "fetch_plugins_manifest",
+      "file": "src/utils/plugin_manager.py",
+      "line": 553,
+      "reason": "writes shared module state `_memo`: a recording cannot reproduce that update for other callers"
+    },
+    {
+      "name": "get_manifest_source",
+      "file": "src/utils/plugin_manager.py",
+      "line": 587,
+      "reason": "module global _memo"
+    },
+    {
+      "name": "get_manifest_plugin_info",
+      "file": "src/utils/plugin_manager.py",
+      "line": 592,
+      "reason": "calls fetch_plugins_manifest"
+    },
+    {
+      "name": "get_retired_plugins",
+      "file": "src/utils/plugin_manager.py",
+      "line": 599,
+      "reason": "calls fetch_plugins_manifest"
+    },
+    {
+      "name": "is_plugin_deployable",
+      "file": "src/utils/plugin_manager.py",
+      "line": 614,
+      "reason": "calls get_manifest_plugin_info"
+    },
+    {
+      "name": "is_plugin_installed",
+      "file": "src/utils/plugin_manager.py",
+      "line": 667,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "get_plugin_role",
+      "file": "src/utils/plugin_manager.py",
+      "line": 689,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "is_interceptor_plugin",
+      "file": "src/utils/plugin_manager.py",
+      "line": 706,
+      "reason": "calls get_plugin_role"
+    },
+    {
+      "name": "is_ticket_splicer",
+      "file": "src/utils/plugin_manager.py",
+      "line": 713,
+      "reason": "calls get_plugin_role"
+    },
+    {
+      "name": "get_companion_plugin_filenames",
+      "file": "src/utils/plugin_manager.py",
+      "line": 717,
+      "reason": "module globals"
+    },
+    {
+      "name": "get_plugin_version",
+      "file": "src/utils/plugin_manager.py",
+      "line": 760,
+      "reason": "filesystem"
+    },
+    {
+      "name": "download_plugin",
+      "file": "src/utils/plugin_manager.py",
+      "line": 801,
+      "reason": "network and filesystem"
+    },
+    {
+      "name": "is_plugin_installed_and_valid",
+      "file": "src/utils/plugin_manager.py",
+      "line": 860,
+      "reason": "filesystem"
+    },
+    {
+      "name": "is_plugin_check_bypassed",
+      "file": "src/utils/plugin_manager.py",
+      "line": 880,
+      "reason": "module globals"
+    },
+    {
+      "name": "enforce_plugin_policy",
+      "file": "src/utils/plugin_manager.py",
+      "line": 901,
+      "reason": "filesystem"
+    },
+    {
+      "name": "archive_redundant_legacy_plugins",
+      "file": "src/utils/plugin_manager.py",
+      "line": 936,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_active_interceptor_filename",
+      "file": "src/utils/plugin_manager.py",
+      "line": 941,
+      "reason": "uses manifest and filesystem"
+    },
+    {
+      "name": "are_all_plugins_installed",
+      "file": "src/utils/plugin_manager.py",
+      "line": 959,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "are_plugins_present",
+      "file": "src/utils/plugin_manager.py",
+      "line": 973,
+      "reason": "filesystem"
+    },
+    {
+      "name": "get_plugin_status",
+      "file": "src/utils/plugin_manager.py",
+      "line": 991,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "deploy_plugin",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1037,
+      "reason": "filesystem and network"
+    },
+    {
+      "name": "undeploy_plugin",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1144,
+      "reason": "filesystem"
+    },
+    {
+      "name": "is_plugin_user_disabled",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1168,
+      "reason": "settings globals"
+    },
+    {
+      "name": "set_plugin_user_disabled",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1177,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "get_default_interceptor_from_manifest",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1192,
+      "reason": "calls fetch_plugins_manifest"
+    },
+    {
+      "name": "deploy_all_plugins",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1208,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "autodeploy_lobster_if_needed",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1256,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "sync_plugins_if_enabled",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1262,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "plan_plugin_maintenance",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1271,
+      "reason": "filesystem"
+    },
+    {
+      "name": "snooze_plugin_actions",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1363,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "apply_plugin_actions",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1372,
+      "reason": "filesystem"
+    },
+    {
+      "name": "run_plugin_maintenance",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1390,
+      "reason": "filesystem"
+    },
+    {
+      "name": "find_unlisted_plugins",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1403,
+      "reason": "filesystem"
+    },
+    {
+      "name": "detect_non_katamari_plugins",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1427,
+      "reason": "filesystem"
+    },
+    {
+      "name": "archive_unlisted_plugins",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1432,
+      "reason": "filesystem"
+    },
+    {
+      "name": "archive_non_katamari_plugins",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1446,
+      "reason": "filesystem"
+    },
+    {
+      "name": "check_and_prompt_legacy_plugins",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1494,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "get_plugins_cache_dir",
+      "file": "src/utils/plugin_manager.py",
+      "line": 248,
+      "reason": "calls `helpers.get_base_path`, which reads the environment (`os.environ`): the recording would hold this machine's value"
+    },
+    {
+      "name": "R2_PLUGINS_BASE_URL",
+      "file": "src/utils/plugin_manager.py",
+      "line": 66,
+      "reason": "set when the module loads"
+    },
+    {
+      "name": "FALLBACK_COMPANION_PLUGINS",
+      "file": "src/utils/plugin_manager.py",
+      "line": 151,
+      "reason": "set when the module loads"
+    },
+    {
+      "name": "get_plugins_manifest",
+      "file": "src/utils/plugin_manager.py",
+      "line": 584,
+      "reason": "another name for `fetch_plugins_manifest`"
+    },
+    {
+      "name": "get_active_download_plugin",
+      "file": "src/utils/plugin_manager.py",
+      "line": 956,
+      "reason": "another name for `get_active_interceptor_filename`"
+    },
+    {
+      "name": "get_plugin_state",
+      "file": "src/utils/plugin_manager.py",
+      "line": 1022,
+      "reason": "another name for `get_plugin_status`"
+    }
+  ]
+}

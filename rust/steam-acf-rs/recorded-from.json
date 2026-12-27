@@ -1,0 +1,604 @@
+{
+  "unit": "src/utils/steam_acf.py",
+  "files": 1,
+  "fingerprint": "9600b0eef25be01d",
+  "file_sha256": {
+    "src/utils/steam_acf.py": "492c281a5587b3e5e4943116f1d09db4d0a9cc51f850f18c4f54c5e20412d95c"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 2386,
+  "cases_hash": "8bbe6282f17f44d8",
+  "coverage": {
+    "lines": 332,
+    "reached": 125,
+    "files": [
+      {
+        "file": "src/utils/steam_acf.py",
+        "lines": 332,
+        "reached": 125,
+        "missed": "50-51, 53-56, 67-76, 78-92, 196-207, 210-216, 219, 221-227, 230-236, 246-248, 250-253, 255-257, 259, 263-274, 276, 352-358, 360-361, 363-373, 383-385, 387-391, 393-394, 396-401, 403, 408-415, 417-427, 445-446, 448-451, 453-456, 459-460, 462-464, 466-467, 470-471, 473-478, 482, 486-487, 489-491, 493, 495-499, 501, 505-506, 509-510, 517, 519-520, 522, 524-526, 528-529, 532-534, 536-539, 541-544"
+      }
+    ]
+  },
+  "generated": 2386,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 201,
+    "reached": 64,
+    "unreached": [
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 54,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 74,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 86,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 90,
+        "column": 9,
+        "condition": "except Exception as unlink_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 169,
+        "column": 8,
+        "condition": "clean_flags != flags",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 189,
+        "column": 26,
+        "condition": "new_content != content",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 234,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 270,
+        "column": 17,
+        "condition": "except Exception as ex",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 273,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 369,
+        "column": 17,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 371,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 400,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 414,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 425,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 542,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 68,
+        "column": 12,
+        "condition": "path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 197,
+        "column": 12,
+        "condition": "path.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 201,
+        "column": 19,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 202,
+        "column": 12,
+        "condition": "m_flags",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 210,
+        "column": 26,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 211,
+        "column": 16,
+        "condition": "m_appstate",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 221,
+        "column": 17,
+        "condition": "re.search(r'[hidden]', new_content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 222,
+        "column": 12,
+        "condition": "m_upd",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 222,
+        "column": 22,
+        "condition": "m_upd.group(1) != \"0\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 231,
+        "column": 12,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 250,
+        "column": 25,
+        "condition": "get_steam_libraries()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 252,
+        "column": 20,
+        "condition": "depotcache_dir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 265,
+        "column": 29,
+        "condition": "manifest_name_re.match(name)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 266,
+        "column": 24,
+        "condition": "match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 268,
+        "column": 28,
+        "condition": "depot_id != str(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 353,
+        "column": 29,
+        "condition": "game_data.get(\"library_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 353,
+        "column": 12,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 354,
+        "column": 23,
+        "condition": "game_data.get(\"installdir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 355,
+        "column": 12,
+        "condition": "folder_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 357,
+        "column": 16,
+        "condition": "cand_install.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 360,
+        "column": 32,
+        "condition": "os.path.isdir(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 360,
+        "column": 12,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 384,
+        "column": 21,
+        "condition": "os.path.exists(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 384,
+        "column": 8,
+        "condition": "acf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 388,
+        "column": 8,
+        "condition": "library_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 390,
+        "column": 12,
+        "condition": "candidate.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 396,
+        "column": 26,
+        "condition": "get_steam_libraries()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 398,
+        "column": 16,
+        "condition": "candidate.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 412,
+        "column": 16,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 421,
+        "column": 12,
+        "condition": "block",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 445,
+        "column": 28,
+        "condition": "os.path.exists(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 445,
+        "column": 12,
+        "condition": "acf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 455,
+        "column": 23,
+        "condition": "depot_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 456,
+        "column": 16,
+        "condition": "str(d).strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 456,
+        "column": 35,
+        "condition": "str(d).strip() != str(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 459,
+        "column": 18,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 460,
+        "column": 22,
+        "condition": "m_size is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 460,
+        "column": 40,
+        "condition": "m_size.group(1) == \"0\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 463,
+        "column": 12,
+        "condition": "block is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 467,
+        "column": 45,
+        "condition": "d not in entries",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 471,
+        "column": 30,
+        "condition": "wanted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 471,
+        "column": 12,
+        "condition": "is_broken",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 474,
+        "column": 16,
+        "condition": "disk_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 487,
+        "column": 49,
+        "condition": "needs_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 487,
+        "column": 35,
+        "condition": "needs_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 487,
+        "column": 22,
+        "condition": "is_broken",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 489,
+        "column": 16,
+        "condition": "should_fix",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 495,
+        "column": 12,
+        "condition": "steam_running is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 497,
+        "column": 12,
+        "condition": "steam_running",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 505,
+        "column": 45,
+        "condition": "game_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 506,
+        "column": 72,
+        "condition": "is_broken",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 506,
+        "column": 53,
+        "condition": "needs_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 506,
+        "column": 16,
+        "condition": "missing",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 506,
+        "column": 28,
+        "condition": "actual_size <= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 517,
+        "column": 41,
+        "condition": "len(wanted) == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 519,
+        "column": 12,
+        "condition": "block is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 524,
+        "column": 12,
+        "condition": "needs_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 524,
+        "column": 27,
+        "condition": "actual_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 525,
+        "column": 16,
+        "condition": "m_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 532,
+        "column": 12,
+        "condition": "content == original_content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/steam_acf.py",
+        "line": 536,
+        "column": 16,
+        "condition": "atomic_write_acf(acf_path, content)",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 889,
+    "kept": 2
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/steam-acf-rs",
+      "--inputs",
+      "/tmp/opencode/acf-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

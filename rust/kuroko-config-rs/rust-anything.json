@@ -1,0 +1,78 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/kuroko/config.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "kuroko-config-rs",
+  "exports": [
+    {
+      "name": "assemble_kuroko_config",
+      "file": "src/utils/kuroko/config.py",
+      "line": 211,
+      "params": [
+        {
+          "name": "config_text_or_path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "port",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "1080",
+          "positional_only": false
+        },
+        {
+          "name": "host",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"127.0.0.1\"",
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "_generate_x25519_keypair",
+      "file": "src/utils/kuroko/config.py",
+      "line": 25,
+      "reason": "generates random keys via cryptography or wg CLI"
+    },
+    {
+      "name": "generate_warp_config",
+      "file": "src/utils/kuroko/config.py",
+      "line": 74,
+      "reason": "performs HTTP requests and uses random keygen"
+    },
+    {
+      "name": "get_cached_warp_config_path",
+      "file": "src/utils/kuroko/config.py",
+      "line": 161,
+      "reason": "uses Path.home and makes directories"
+    },
+    {
+      "name": "get_or_create_warp_config",
+      "file": "src/utils/kuroko/config.py",
+      "line": 171,
+      "reason": "reads and writes cache files and generates keys"
+    },
+    {
+      "name": "assemble_wireproxy_config",
+      "file": "src/utils/kuroko/config.py",
+      "line": 256,
+      "reason": "another name for `assemble_kuroko_config`"
+    }
+  ]
+}

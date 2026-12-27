@@ -1,0 +1,65 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/yaml/slssteam.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "slssteam-rs",
+  "exports": [
+    {
+      "name": "ensure_smart_tickets_enabled",
+      "file": "src/utils/yaml/slssteam.py",
+      "line": 138,
+      "params": [
+        {
+          "name": "config_path",
+          "ts_type": "pypath | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        },
+        {
+          "name": "enable",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "True",
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ensure_slssteam_api_enabled",
+      "file": "src/utils/yaml/slssteam.py",
+      "line": 27,
+      "reason": "filesystem"
+    },
+    {
+      "name": "ensure_slssteam_logging_enabled",
+      "file": "src/utils/yaml/slssteam.py",
+      "line": 37,
+      "reason": "filesystem"
+    },
+    {
+      "name": "is_smart_tickets_enabled",
+      "file": "src/utils/yaml/slssteam.py",
+      "line": 143,
+      "reason": "reads env config path"
+    },
+    {
+      "name": "ensure_slssteam_prerequisites",
+      "file": "src/utils/yaml/slssteam.py",
+      "line": 211,
+      "reason": "reads env config path"
+    }
+  ]
+}

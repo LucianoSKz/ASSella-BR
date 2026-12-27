@@ -1,0 +1,64 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/game_modes.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "game-modes-rs",
+  "exports": [
+    {
+      "name": "is_accela_managed",
+      "file": "src/utils/game_modes.py",
+      "line": 19,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_atom_managed",
+      "file": "src/utils/game_modes.py",
+      "line": 145,
+      "params": [
+        {
+          "name": "game",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resolve_install_layout",
+      "file": "src/utils/game_modes.py",
+      "line": 43,
+      "reason": "calls Python-only core.steam_helpers.is_path_in_steam_library and utils.steam_manifest.get_install_folder_name"
+    },
+    {
+      "name": "is_standalone_game",
+      "file": "src/utils/game_modes.py",
+      "line": 128,
+      "reason": "checks appmanifest on disk and calls resolve_install_layout"
+    }
+  ],
+  "end_state": "bindings"
+}

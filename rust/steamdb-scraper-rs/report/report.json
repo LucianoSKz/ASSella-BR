@@ -1,0 +1,104 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-27T11:26:28Z",
+  "port": "5ccf1d44d5e8455c",
+  "crate_name": "steamdb-scraper-rs",
+  "unit": "src/core/steamdb_scraper.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "_looks_rate_limited",
+    "parse_size_to_bytes"
+  ],
+  "cases": 775,
+  "matched": 775,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 1.8048490342406511,
+  "bench": [
+    {
+      "fn": "_looks_rate_limited",
+      "cases": 467,
+      "original_ns": 1325.6337007266252,
+      "rust_ns": 860.5468684113142,
+      "speedup": 1.5404549704235448
+    },
+    {
+      "fn": "parse_size_to_bytes",
+      "cases": 308,
+      "original_ns": 1224.1422334300073,
+      "rust_ns": 578.8941043141414,
+      "speedup": 2.114622042800624
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": null,
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-27T00:31:33Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-27.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 775,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": []
+      },
+      {
+        "id": "canary",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "the replay with 16 changed answers",
+        "inputs": {
+          "count": 16,
+          "source": "recorded, answer changed",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": []
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 231,
+          "source": "fresh+boundary+perturbed",
+          "seed": 241629
+        },
+        "reason": null,
+        "rests_on": []
+      }
+    ],
+    "rests_on": [],
+    "not_known": [
+      {
+        "what": "626 condition outcomes (such as src/core/steamdb_scraper.py:36:1 `except ImportError` never ran)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      }
+    ]
+  },
+  "data": {
+    "cases": 775,
+    "generated": 703,
+    "supplied": 72,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/steamdb-scraper-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/steamdb-scraper-rs/report/card.svg"
+}

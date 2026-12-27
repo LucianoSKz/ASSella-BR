@@ -1,0 +1,101 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/steam_install_paths.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "steam-install-paths-rs",
+  "exports": [
+    {
+      "name": "describe_untracked_install",
+      "file": "src/utils/steam_install_paths.py",
+      "line": 118,
+      "params": [
+        {
+          "name": "install_path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "tracked_installdir",
+          "ts_type": "string | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        },
+        {
+          "name": "tracked_path",
+          "ts_type": "string | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "untracked_install_badge_tooltip",
+      "file": "src/utils/steam_install_paths.py",
+      "line": 148,
+      "params": [
+        {
+          "name": "install_path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "tracked_installdir",
+          "ts_type": "string | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        },
+        {
+          "name": "tracked_path",
+          "ts_type": "string | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "read_acf_installdir",
+      "file": "src/utils/steam_install_paths.py",
+      "line": 43,
+      "reason": "file IO"
+    },
+    {
+      "name": "find_library_installdir",
+      "file": "src/utils/steam_install_paths.py",
+      "line": 62,
+      "reason": "file IO"
+    },
+    {
+      "name": "is_install_tracked_by_steam",
+      "file": "src/utils/steam_install_paths.py",
+      "line": 95,
+      "reason": "file IO when installdir is omitted"
+    }
+  ]
+}

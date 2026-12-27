@@ -1,0 +1,834 @@
+{"fn": "clean_package_name", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "clean_package_name", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true}
+{"fn": "clean_package_name", "args": ["src/a/b.ts"], "ok": "src/a/b.ts", "post": true}
+{"fn": "clean_package_name", "args": ["a..bkey_name-1"], "ok": "a..bkey_name-1", "post": true}
+{"fn": "clean_package_name", "args": ["abtab\tseparated"], "ok": "abtab\tseparated", "post": true}
+{"fn": "clean_package_name", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "clean_package_name", "args": ["hello world"], "ok": "hello world", "post": true}
+{"fn": "clean_package_name", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true}
+{"fn": "clean_package_name", "args": ["abc"], "ok": "abc", "post": true}
+{"fn": "clean_package_name", "args": ["é"], "ok": "é", "post": true}
+{"fn": "clean_package_name", "args": ["ns:key.path"], "ok": "ns:key.path", "post": true}
+{"fn": "clean_package_name", "args": ["key_name-1"], "ok": "key_name-1", "post": true}
+{"fn": "clean_package_name", "args": ["日本語のテキストstraße"], "ok": "日本語のテキストstraße", "post": true}
+{"fn": "clean_package_name", "args": ["  padded  "], "ok": "padded", "post": true}
+{"fn": "clean_package_name", "args": [".leading"], "ok": ".leading", "post": true}
+{"fn": "clean_package_name", "args": ["Hello World"], "ok": "Hello World", "post": true}
+{"fn": "clean_package_name", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true}
+{"fn": "clean_package_name", "args": ["a"], "ok": "a", "post": true}
+{"fn": "clean_package_name", "args": ["./x/**/*.json"], "ok": "./x/**/*.json", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀cab"], "ok": "a😀b😀cab", "post": true}
+{"fn": "clean_package_name", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true}
+{"fn": "clean_package_name", "args": ["a..b"], "ok": "a..b", "post": true}
+{"fn": "clean_package_name", "args": ["aé"], "ok": "aé", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true}
+{"fn": "clean_package_name", "args": [":"], "ok": ":", "post": true}
+{"fn": "clean_package_name", "args": ["trailing."], "ok": "trailing.", "post": true}
+{"fn": "clean_package_name", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "clean_package_name", "args": [":trailing."], "ok": ":trailing.", "post": true}
+{"fn": "clean_package_name", "args": ["İstanbul"], "ok": "İstanbul", "post": true}
+{"fn": "clean_package_name", "args": ["a:b:c"], "ok": "a:b:c", "post": true}
+{"fn": "clean_package_name", "args": ["a:b:c😀"], "ok": "a:b:c😀", "post": true}
+{"fn": "clean_package_name", "args": ["😀"], "ok": "😀", "post": true}
+{"fn": "clean_package_name", "args": ["HELLO"], "ok": "HELLO", "post": true}
+{"fn": "clean_package_name", "args": ["straßea:b:c"], "ok": "straßea:b:c", "post": true}
+{"fn": "clean_package_name", "args": ["ésrc/a/b.ts"], "ok": "ésrc/a/b.ts", "post": true}
+{"fn": "clean_package_name", "args": ["Hello Worldns:key.path"], "ok": "Hello Worldns:key.path", "post": true}
+{"fn": "clean_package_name", "args": ["line1\nline2"], "ok": "line1\nline2", "post": true}
+{"fn": "clean_package_name", "args": [""], "ok": "", "post": true}
+{"fn": "clean_package_name", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀chello world"], "ok": "a😀b😀chello world", "post": true}
+{"fn": "clean_package_name", "args": ["ünïcödé:"], "ok": "ünïcödé:", "post": true}
+{"fn": "clean_package_name", "args": ["﻿bomtab\tseparated"], "ok": "﻿bomtab\tseparated", "post": true}
+{"fn": "clean_package_name", "args": ["İstanbulhello world"], "ok": "İstanbulhello world", "post": true}
+{"fn": "clean_package_name", "args": ["straße"], "ok": "straße", "post": true}
+{"fn": "clean_package_name", "args": ["abline1\nline2"], "ok": "abline1\nline2", "post": true}
+{"fn": "clean_package_name", "args": ["a{name} has {count} items"], "ok": "a{name} has {count} items", "post": true}
+{"fn": "clean_package_name", "args": [".leadingsrc/a/b.ts"], "ok": ".leadingsrc/a/b.ts", "post": true}
+{"fn": "clean_package_name", "args": ["./x/**/*.jsonünïcödé"], "ok": "./x/**/*.jsonünïcödé", "post": true}
+{"fn": "clean_package_name", "args": ["日本語のテキスト日本語のテキスト"], "ok": "日本語のテキスト日本語のテキスト", "post": true}
+{"fn": "clean_package_name", "args": ["  padded  Hello World"], "ok": "padded  Hello World", "post": true}
+{"fn": "clean_package_name", "args": ["line1\nline2a..b"], "ok": "line1\nline2a..b", "post": true}
+{"fn": "clean_package_name", "args": ["tab\tseparated  padded  "], "ok": "tab\tseparated  padded", "post": true}
+{"fn": "clean_package_name", "args": ["éHELLO"], "ok": "éHELLO", "post": true}
+{"fn": "clean_package_name", "args": ["emoji 👍🏽 mixabc"], "ok": "emoji 👍🏽 mixabc", "post": true}
+{"fn": "clean_package_name", "args": ["line1\nline2ns:key.path"], "ok": "line1\nline2ns:key.path", "post": true}
+{"fn": "clean_package_name", "args": ["line1\nline2HELLO"], "ok": "line1\nline2HELLO", "post": true}
+{"fn": "clean_package_name", "args": ["a.b.c日本語のテキスト"], "ok": "a.b.c日本語のテキスト", "post": true}
+{"fn": "clean_package_name", "args": ["absrc/a/b.ts"], "ok": "absrc/a/b.ts", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀csrc/a/b.ts"], "ok": "a😀b😀csrc/a/b.ts", "post": true}
+{"fn": "clean_package_name", "args": ["straße  padded  "], "ok": "straße  padded", "post": true}
+{"fn": "clean_package_name", "args": ["tab\tseparated.leading"], "ok": "tab\tseparated.leading", "post": true}
+{"fn": "clean_package_name", "args": ["日本語のテキスト:"], "ok": "日本語のテキスト:", "post": true}
+{"fn": "clean_package_name", "args": ["a..babc"], "ok": "a..babc", "post": true}
+{"fn": "clean_package_name", "args": ["a:b:ca😀b😀c"], "ok": "a:b:ca😀b😀c", "post": true}
+{"fn": "clean_package_name", "args": ["emoji 👍🏽 mixa😀b😀c"], "ok": "emoji 👍🏽 mixa😀b😀c", "post": true}
+{"fn": "clean_package_name", "args": ["a.b.cΣΊΣΥΦΟΣ"], "ok": "a.b.cΣΊΣΥΦΟΣ", "post": true}
+{"fn": "clean_package_name", "args": ["a..b😀"], "ok": "a..b😀", "post": true}
+{"fn": "clean_package_name", "args": ["a.b.c"], "ok": "a.b.c", "post": true}
+{"fn": "clean_package_name", "args": ["hello😀"], "ok": "hello😀", "post": true}
+{"fn": "clean_package_name", "args": ["emoji 👍🏽 mixns:key.path"], "ok": "emoji 👍🏽 mixns:key.path", "post": true}
+{"fn": "clean_package_name", "args": ["hello"], "ok": "hello", "post": true}
+{"fn": "clean_package_name", "args": ["a.b.c😀"], "ok": "a.b.c😀", "post": true}
+{"fn": "clean_package_name", "args": ["a:b:ctab\tseparated"], "ok": "a:b:ctab\tseparated", "post": true}
+{"fn": "clean_package_name", "args": ["atrailing."], "ok": "atrailing.", "post": true}
+{"fn": "clean_package_name", "args": ["HELLOHello World"], "ok": "HELLOHello World", "post": true}
+{"fn": "clean_package_name", "args": ["emoji 👍🏽 mixtrailing."], "ok": "emoji 👍🏽 mixtrailing.", "post": true}
+{"fn": "clean_package_name", "args": ["./x/**/*.json.leading"], "ok": "./x/**/*.json.leading", "post": true}
+{"fn": "clean_package_name", "args": ["a.b.ca"], "ok": "a.b.ca", "post": true}
+{"fn": "clean_package_name", "args": ["İstanbulsrc/a/b.ts"], "ok": "İstanbulsrc/a/b.ts", "post": true}
+{"fn": "clean_package_name", "args": ["aİstanbul"], "ok": "aİstanbul", "post": true}
+{"fn": "clean_package_name", "args": ["hellotab\tseparated"], "ok": "hellotab\tseparated", "post": true}
+{"fn": "clean_package_name", "args": ["ns:key.path😀"], "ok": "ns:key.path😀", "post": true}
+{"fn": "clean_package_name", "args": ["emoji 👍🏽 mixhello"], "ok": "emoji 👍🏽 mixhello", "post": true}
+{"fn": "clean_package_name", "args": ["{name} has {count} itemsns:key.path"], "ok": "{name} has {count} itemsns:key.path", "post": true}
+{"fn": "clean_package_name", "args": ["src/a/b.tsé"], "ok": "src/a/b.tsé", "post": true}
+{"fn": "clean_package_name", "args": ["Hello Worlda.b.c"], "ok": "Hello Worlda.b.c", "post": true}
+{"fn": "clean_package_name", "args": ["éİstanbul"], "ok": "éİstanbul", "post": true}
+{"fn": "clean_package_name", "args": ["{name} has {count} itemssrc/a/b.ts"], "ok": "{name} has {count} itemssrc/a/b.ts", "post": true}
+{"fn": "clean_package_name", "args": ["😀ΣΊΣΥΦΟΣ"], "ok": "😀ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "clean_package_name", "args": ["trailing.﻿bom"], "ok": "trailing.﻿bom", "post": true}
+{"fn": "clean_package_name", "args": ["ab😀"], "ok": "ab😀", "post": true}
+{"fn": "clean_package_name", "args": ["aa"], "ok": "aa", "post": true}
+{"fn": "clean_package_name", "args": ["﻿bomhello world"], "ok": "﻿bomhello world", "post": true}
+{"fn": "clean_package_name", "args": ["line1\nline2😀"], "ok": "line1\nline2😀", "post": true}
+{"fn": "clean_package_name", "args": ["./x/**/*.json:"], "ok": "./x/**/*.json:", "post": true}
+{"fn": "clean_package_name", "args": ["ns:key.path.leading"], "ok": "ns:key.path.leading", "post": true}
+{"fn": "clean_package_name", "args": [":  padded  "], "ok": ":  padded", "post": true}
+{"fn": "clean_package_name", "args": ["  padded  hello world"], "ok": "padded  hello world", "post": true}
+{"fn": "clean_package_name", "args": ["abc日本語のテキスト"], "ok": "abc日本語のテキスト", "post": true}
+{"fn": "clean_package_name", "args": [".leadingHELLO"], "ok": ".leadingHELLO", "post": true}
+{"fn": "clean_package_name", "args": ["helloemoji 👍🏽 mix"], "ok": "helloemoji 👍🏽 mix", "post": true}
+{"fn": "clean_package_name", "args": ["﻿bom😀"], "ok": "﻿bom😀", "post": true}
+{"fn": "clean_package_name", "args": ["a..btrailing."], "ok": "a..btrailing.", "post": true}
+{"fn": "clean_package_name", "args": ["ns:key.pathtab\tseparated"], "ok": "ns:key.pathtab\tseparated", "post": true}
+{"fn": "clean_package_name", "args": ["src/a/b.ts﻿bom"], "ok": "src/a/b.ts﻿bom", "post": true}
+{"fn": "clean_package_name", "args": ["abHELLO"], "ok": "abHELLO", "post": true}
+{"fn": "clean_package_name", "args": ["﻿bomsrc/a/b.ts"], "ok": "﻿bomsrc/a/b.ts", "post": true}
+{"fn": "clean_package_name", "args": [":ünïcödé"], "ok": ":ünïcödé", "post": true}
+{"fn": "clean_package_name", "args": ["abcabc"], "ok": "abcabc", "post": true}
+{"fn": "clean_package_name", "args": ["{name} has {count} itemsemoji 👍🏽 mix"], "ok": "{name} has {count} itemsemoji 👍🏽 mix", "post": true}
+{"fn": "clean_package_name", "args": ["straßeabc"], "ok": "straßeabc", "post": true}
+{"fn": "clean_package_name", "args": ["hello worldtab\tseparated"], "ok": "hello worldtab\tseparated", "post": true}
+{"fn": "clean_package_name", "args": ["tab\tseparatedhello world"], "ok": "tab\tseparatedhello world", "post": true}
+{"fn": "clean_package_name", "args": ["é  padded  "], "ok": "é  padded", "post": true}
+{"fn": "clean_package_name", "args": ["helloline1\nline2"], "ok": "helloline1\nline2", "post": true}
+{"fn": "clean_package_name", "args": ["hellohello world"], "ok": "hellohello world", "post": true}
+{"fn": "clean_package_name", "args": ["İstanbul日本語のテキスト"], "ok": "İstanbul日本語のテキスト", "post": true}
+{"fn": "clean_package_name", "args": ["Hello Worldabc"], "ok": "Hello Worldabc", "post": true}
+{"fn": "clean_package_name", "args": ["ΣΊΣΥΦΟΣab"], "ok": "ΣΊΣΥΦΟΣab", "post": true}
+{"fn": "clean_package_name", "args": ["Hello WorldHello World"], "ok": "Hello WorldHello World", "post": true}
+{"fn": "clean_package_name", "args": ["emoji 👍🏽 mixa.b.c"], "ok": "emoji 👍🏽 mixa.b.c", "post": true}
+{"fn": "clean_package_name", "args": [".leading./x/**/*.json"], "ok": ".leading./x/**/*.json", "post": true}
+{"fn": "clean_package_name", "args": ["straßehello"], "ok": "straßehello", "post": true}
+{"fn": "clean_package_name", "args": ["./x/**/*.jsonhello"], "ok": "./x/**/*.jsonhello", "post": true}
+{"fn": "clean_package_name", "args": ["ns:key.pathhello world"], "ok": "ns:key.pathhello world", "post": true}
+{"fn": "clean_package_name", "args": [":ΣΊΣΥΦΟΣ"], "ok": ":ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "clean_package_name", "args": ["tab\tseparatedHello World"], "ok": "tab\tseparatedHello World", "post": true}
+{"fn": "clean_package_name", "args": ["😀日本語のテキスト"], "ok": "😀日本語のテキスト", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀chello"], "ok": "a😀b😀chello", "post": true}
+{"fn": "clean_package_name", "args": [":a😀b😀c"], "ok": ":a😀b😀c", "post": true}
+{"fn": "clean_package_name", "args": ["😀  padded  "], "ok": "😀  padded", "post": true}
+{"fn": "clean_package_name", "args": ["😀a😀b😀c"], "ok": "😀a😀b😀c", "post": true}
+{"fn": "clean_package_name", "args": ["src/a/b.tsa"], "ok": "src/a/b.tsa", "post": true}
+{"fn": "clean_package_name", "args": ["abctrailing."], "ok": "abctrailing.", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀cİstanbul"], "ok": "a😀b😀cİstanbul", "post": true}
+{"fn": "clean_package_name", "args": ["a..ba"], "ok": "a..ba", "post": true}
+{"fn": "clean_package_name", "args": ["😀ns:key.path"], "ok": "😀ns:key.path", "post": true}
+{"fn": "clean_package_name", "args": ["{name} has {count} itemstrailing."], "ok": "{name} has {count} itemstrailing.", "post": true}
+{"fn": "clean_package_name", "args": ["  padded  {name} has {count} items"], "ok": "padded  {name} has {count} items", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀ctrailing."], "ok": "a😀b😀ctrailing.", "post": true}
+{"fn": "clean_package_name", "args": [":﻿bom"], "ok": ":﻿bom", "post": true}
+{"fn": "clean_package_name", "args": ["./x/**/*.jsonHELLO"], "ok": "./x/**/*.jsonHELLO", "post": true}
+{"fn": "clean_package_name", "args": ["ünïcödékey_name-1"], "ok": "ünïcödékey_name-1", "post": true}
+{"fn": "clean_package_name", "args": ["😀a..b"], "ok": "😀a..b", "post": true}
+{"fn": "clean_package_name", "args": ["😀é"], "ok": "😀é", "post": true}
+{"fn": "clean_package_name", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "ok": "ΣΊΣΥΦΟΣkey_name-1", "post": true}
+{"fn": "clean_package_name", "args": ["a:b:ca.b.c"], "ok": "a:b:ca.b.c", "post": true}
+{"fn": "clean_package_name", "args": ["ünïcödéns:key.path"], "ok": "ünïcödéns:key.path", "post": true}
+{"fn": "clean_package_name", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": "key_name-1ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "clean_package_name", "args": [":Hello World"], "ok": ":Hello World", "post": true}
+{"fn": "clean_package_name", "args": ["İstanbul{name} has {count} items"], "ok": "İstanbul{name} has {count} items", "post": true}
+{"fn": "clean_package_name", "args": ["./x/**/*.jsona.b.c"], "ok": "./x/**/*.jsona.b.c", "post": true}
+{"fn": "clean_package_name", "args": ["trailing..leading"], "ok": "trailing..leading", "post": true}
+{"fn": "clean_package_name", "args": [":hello world"], "ok": ":hello world", "post": true}
+{"fn": "clean_package_name", "args": ["HELLOa😀b😀c"], "ok": "HELLOa😀b😀c", "post": true}
+{"fn": "clean_package_name", "args": ["abcstraße"], "ok": "abcstraße", "post": true}
+{"fn": "clean_package_name", "args": ["straße﻿bom"], "ok": "straße﻿bom", "post": true}
+{"fn": "clean_package_name", "args": ["İstanbula😀b😀c"], "ok": "İstanbula😀b😀c", "post": true}
+{"fn": "clean_package_name", "args": ["abc😀"], "ok": "abc😀", "post": true}
+{"fn": "clean_package_name", "args": ["ΣΊΣΥΦΟΣtrailing."], "ok": "ΣΊΣΥΦΟΣtrailing.", "post": true}
+{"fn": "clean_package_name", "args": ["key_name-1a:b:c"], "ok": "key_name-1a:b:c", "post": true}
+{"fn": "clean_package_name", "args": ["﻿boma.b.c"], "ok": "﻿boma.b.c", "post": true}
+{"fn": "clean_package_name", "args": ["a..b.leading"], "ok": "a..b.leading", "post": true}
+{"fn": "clean_package_name", "args": ["tab\tseparated日本語のテキスト"], "ok": "tab\tseparated日本語のテキスト", "post": true}
+{"fn": "clean_package_name", "args": [":ns:key.path"], "ok": ":ns:key.path", "post": true}
+{"fn": "clean_package_name", "args": ["éa..b"], "ok": "éa..b", "post": true}
+{"fn": "clean_package_name", "args": ["trailing.key_name-1"], "ok": "trailing.key_name-1", "post": true}
+{"fn": "clean_package_name", "args": ["日本語のテキスト😀"], "ok": "日本語のテキスト😀", "post": true}
+{"fn": "clean_package_name", "args": ["a..bhello"], "ok": "a..bhello", "post": true}
+{"fn": "clean_package_name", "args": ["key_name-1a"], "ok": "key_name-1a", "post": true}
+{"fn": "clean_package_name", "args": ["hello worldhello world"], "ok": "hello worldhello world", "post": true}
+{"fn": "clean_package_name", "args": ["astraße"], "ok": "astraße", "post": true}
+{"fn": "clean_package_name", "args": ["ns:key.patha.b.c"], "ok": "ns:key.patha.b.c", "post": true}
+{"fn": "clean_package_name", "args": ["tab\tseparatedé"], "ok": "tab\tseparatedé", "post": true}
+{"fn": "clean_package_name", "args": ["HELLOİstanbul"], "ok": "HELLOİstanbul", "post": true}
+{"fn": "clean_package_name", "args": ["﻿bom:"], "ok": "﻿bom:", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀cHello World"], "ok": "a😀b😀cHello World", "post": true}
+{"fn": "clean_package_name", "args": ["﻿bomé"], "ok": "﻿bomé", "post": true}
+{"fn": "clean_package_name", "args": ["😀:"], "ok": "😀:", "post": true}
+{"fn": "clean_package_name", "args": ["  padded  é"], "ok": "padded  é", "post": true}
+{"fn": "clean_package_name", "args": ["{name} has {count} itemsünïcödé"], "ok": "{name} has {count} itemsünïcödé", "post": true}
+{"fn": "clean_package_name", "args": ["{name} has {count} items:"], "ok": "{name} has {count} items:", "post": true}
+{"fn": "clean_package_name", "args": ["hello world日本語のテキスト"], "ok": "hello world日本語のテキスト", "post": true}
+{"fn": "clean_package_name", "args": ["line1\nline2a😀b😀c"], "ok": "line1\nline2a😀b😀c", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀cline1\nline2"], "ok": "a😀b😀cline1\nline2", "post": true}
+{"fn": "clean_package_name", "args": ["abünïcödé"], "ok": "abünïcödé", "post": true}
+{"fn": "clean_package_name", "args": ["straßea..b"], "ok": "straßea..b", "post": true}
+{"fn": "clean_package_name", "args": ["src/a/b.tskey_name-1"], "ok": "src/a/b.tskey_name-1", "post": true}
+{"fn": "clean_package_name", "args": ["ΣΊΣΥΦΟΣ./x/**/*.json"], "ok": "ΣΊΣΥΦΟΣ./x/**/*.json", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b😀c😀"], "ok": "a😀b😀c😀", "post": true}
+{"fn": "clean_package_name", "args": ["{name} has {count} itemsline1\nline2"], "ok": "{name} has {count} itemsline1\nline2", "post": true}
+{"fn": "clean_package_name", "args": ["a😀"], "ok": "a😀", "post": true}
+{"fn": "clean_package_name", "args": ["aΣΊΣΥΦΟΣ"], "ok": "aΣΊΣΥΦΟΣ", "post": true}
+{"fn": "clean_package_name", "args": ["trailing.{name} has {count} items"], "ok": "trailing.{name} has {count} items", "post": true}
+{"fn": "clean_package_name", "args": ["tab\tseparateda"], "ok": "tab\tseparateda", "post": true}
+{"fn": "clean_package_name", "args": ["ünïcödéa"], "ok": "ünïcödéa", "post": true}
+{"fn": "clean_package_name", "args": ["trailing.a..b"], "ok": "trailing.a..b", "post": true}
+{"fn": "clean_package_name", "args": ["éabc"], "ok": "éabc", "post": true}
+{"fn": "clean_package_name", "args": ["hello worldkey_name-1"], "ok": "hello worldkey_name-1", "post": true}
+{"fn": "clean_package_name", "args": ["İstanbulkey_name-1"], "ok": "İstanbulkey_name-1", "post": true}
+{"fn": "clean_package_name", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true}
+{"fn": "clean_package_name", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true}
+{"fn": "clean_package_name", "args": ["日本語"], "ok": "日本語", "post": true}
+{"fn": "clean_package_name", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true}
+{"fn": "clean_package_name", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true}
+{"fn": "clean_package_name", "args": ["a b"], "ok": "a b", "post": true}
+{"fn": "clean_package_name", "args": ["a😀b"], "ok": "a😀b", "post": true}
+{"fn": "clean_package_name", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true}
+{"fn": "clean_package_name", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
+{"fn": "clean_package_name", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
+{"fn": "clean_package_name", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
+{"fn": "clean_package_name", "args": ["Iı İi"], "ok": "Iı İi", "post": true}
+{"fn": "clean_package_name", "args": ["K K k"], "ok": "K K k", "post": true}
+{"fn": "clean_package_name", "args": ["ſ s S"], "ok": "ſ s S", "post": true}
+{"fn": "clean_package_name", "args": ["x‍y 👨‍👩‍👧"], "ok": "x‍y 👨‍👩‍👧", "post": true}
+{"fn": "clean_package_name", "args": ["a b c　d"], "ok": "a b c　d", "post": true}
+{"fn": "clean_package_name", "args": ["١٢٣ ٤٥"], "ok": "١٢٣ ٤٥", "post": true}
+{"fn": "clean_package_name", "args": ["𝟘𝟙 ²³"], "ok": "𝟘𝟙 ²³", "post": true}
+{"fn": "clean_package_name", "args": ["snake_case foo-bar o'neil"], "ok": "snake_case foo-bar o'neil", "post": true}
+{"fn": "clean_package_name", "args": ["ǅungla Ǆ"], "ok": "ǅungla Ǆ", "post": true}
+{"fn": "clean_package_name", "args": ["one\r\ntwo threefour"], "ok": "one\r\ntwo threefour", "post": true}
+{"fn": "clean_package_name", "args": ["café café"], "ok": "café café", "post": true}
+{"fn": "clean_package_name", "args": ["ΣΑΣ σας ς"], "ok": "ΣΑΣ σας ς", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 42], "ok": "padded", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["key_name-1ns:key.path", {"$undefined": true}, {"$undefined": true}], "ok": "key.path", "post": true}
+{"fn": "make_short_edition_name", "args": ["a.b.c", "key_name-1"], "ok": "a.b.c", "post": true}
+{"fn": "make_short_edition_name", "args": [""], "kwargs": {"max_len": 1}, "ok": "Edition", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello world", "ld", 2147483647], "ok": "hello world", "post": true}
+{"fn": "make_short_edition_name", "args": ["ns:key.path", "İstanbul", 0], "ok": "ns:key.p...", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello world  padded  ", "a..b", 42], "ok": "hello world  padded", "post": true}
+{"fn": "make_short_edition_name", "args": ["﻿bom:", "日本語のテキストİstanbul", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "a..b"], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mix", "tab\tseparated", 255], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mix"], "kwargs": {"max_len": -2147483648}, "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["jso", "./x/**/*.json", 0], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["aa😀b😀c", "İstanbul", 9223372036854775807], "ok": "aa😀b😀c", "post": true}
+{"fn": "make_short_edition_name", "args": ["a", "日本語のテキスト"], "ok": "a", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello world", "L", -1], "ok": "hello w...", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello world", "HELLO日本語のテキスト", 2], "ok": "hello worl...", "post": true}
+{"fn": "make_short_edition_name", "args": ["﻿bom", "😀HELLO", {"$undefined": true}], "ok": "﻿bom", "post": true}
+{"fn": "make_short_edition_name", "args": ["e", "key_name-1", 2], "ok": "e", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mix", "é", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["straße", "line1\nline2", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello", "emoji 👍🏽 mix﻿bom", 1], "ok": "hel...", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello worldHello World"], "kwargs": {"max_len": -100}, "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["﻿bom"], "ok": "﻿bom", "post": true}
+{"fn": "make_short_edition_name", "args": ["RL", "Hello World", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["tab\tseparated", "a..btab\tseparated", {"$undefined": true}], "ok": "tab\tseparated", "post": true}
+{"fn": "make_short_edition_name", "args": ["a😀b😀c"], "kwargs": {"max_len": 1}, "ok": "a😀b...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a.b.c", "a.b.cns:key.path", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a..b", "﻿bom", {"$undefined": true}], "ok": "a..b", "post": true}
+{"fn": "make_short_edition_name", "args": ["ns:key.path", "src/a/b.tstab\tseparated", 9223372036854775807], "ok": "key.path", "post": true}
+{"fn": "make_short_edition_name", "args": ["a.b.c", ".b.c", -1], "ok": "a...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", {"$undefined": true}], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["abc", {"$undefined": true}, {"$undefined": true}], "ok": "abc", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello", "abc"], "ok": "hello", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.HELLO", "éa", 42], "ok": "trailing.HELLO", "post": true}
+{"fn": "make_short_edition_name", "args": ["ns:key.path", "ünïcödé", 9223372036854775807], "ok": "key.path", "post": true}
+{"fn": "make_short_edition_name", "args": ["😀", "😀", -1], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["  padded  "], "kwargs": {"max_len": -2147483648}, "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["./x/**/*.json", "Hello World", 255], "ok": "./x/**/*.json", "post": true}
+{"fn": "make_short_edition_name", "args": ["  padded  "], "kwargs": {"max_len": 2}, "ok": "padde...", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello worldΣΊΣΥΦΟΣ", "日本語のテキスト", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a..b", "a..b", {"$undefined": true}], "ok": "a..b", "post": true}
+{"fn": "make_short_edition_name", "args": ["a😀b😀cΣΊΣΥΦΟΣ", "a😀b😀cΣΊΣΥΦΟ", 7], "ok": "a😀b😀...", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mix", "line1\nline2a..b", 2], "ok": "emoji 👍🏽 mi...", "post": true}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "﻿bom", {"$undefined": true}], "ok": "padded", "post": true}
+{"fn": "make_short_edition_name", "args": ["key_name-1", "src/a/b.ts", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["./x/**/*.json", "abhello world"], "ok": "./x/**/*.json", "post": true}
+{"fn": "make_short_edition_name", "args": ["a😀b😀c", "src/a/b.ts"], "ok": "a😀b😀c", "post": true}
+{"fn": "make_short_edition_name", "args": ["tab\tseparated", "ED", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mixΣΊΣΥΦΟΣ"], "kwargs": {"max_len": 1}, "ok": "emoji 👍🏽 mixΣΊΣΥΦ...", "post": true}
+{"fn": "make_short_edition_name", "args": ["﻿boma:b:c", "tab\tseparatedns:key.path", 255], "ok": "b:c", "post": true}
+{"fn": "make_short_edition_name", "args": ["HELLOemoji 👍🏽 mix", "line1\nline2", {"$undefined": true}], "ok": "HELLOemoji 👍🏽 mix", "post": true}
+{"fn": "make_short_edition_name", "args": ["line1\nline2ab"], "kwargs": {"max_len": 0}, "ok": "line1\nline...", "post": true}
+{"fn": "make_short_edition_name", "args": [".pa", "ns:key.path"], "ok": ".pa", "post": true}
+{"fn": "make_short_edition_name", "args": ["İstanbul", "ns:key.path", 7], "ok": "İsta...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ns:key.path"], "kwargs": {"max_len": 2}, "ok": "ns:key.pat...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a..b{name} has {count} items", "src/a/b.tstab\tseparated", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["straße", "ns:key.path", 7], "ok": "straße", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello", "a😀b😀c", 7], "ok": "hello", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", {"$undefined": true}, {"$undefined": true}], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "make_short_edition_name", "args": ["hellohello", "e", 9223372036854775807], "ok": "hellohello", "post": true}
+{"fn": "make_short_edition_name", "args": [".leading", "  padded  ", -1], "ok": ".lea...", "post": true}
+{"fn": "make_short_edition_name", "args": ["hellokey_name-1", "😀", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing."], "kwargs": {"max_len": 255}, "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello", {"$undefined": true}], "ok": "hello", "post": true}
+{"fn": "make_short_edition_name", "args": ["ünïcödé", "key_name-1", -1], "ok": "ünï...", "post": true}
+{"fn": "make_short_edition_name", "args": [".leadingkey_name-1", "😀", 255], "ok": ".leadingkey_name-1", "post": true}
+{"fn": "make_short_edition_name", "args": ["日本語のテキストa"], "kwargs": {"max_len": 9223372036854775807}, "ok": "日本語のテキストa", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "make_short_edition_name", "args": ["abc", "abab", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["helloé", "﻿bom", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["Hello World  padded  ", "ello World  pa", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a..b"], "kwargs": {"max_len": 100}, "ok": "a..b", "post": true}
+{"fn": "make_short_edition_name", "args": ["a:b:c  padded  ", "﻿bom", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["tab\tseparated  padded  ", "é"], "ok": "tab\tseparated  padded", "post": true}
+{"fn": "make_short_edition_name", "args": [".B", "a..b", 2], "ok": ".B", "post": true}
+{"fn": "make_short_edition_name", "args": ["ul", "İstanbul", 42], "ok": "ul", "post": true}
+{"fn": "make_short_edition_name", "args": [":", "ns:key.path", {"$undefined": true}], "ok": ":", "post": true}
+{"fn": "make_short_edition_name", "args": ["İstanbula😀b😀c"], "kwargs": {"max_len": -2147483648}, "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["﻿bom"], "kwargs": {"max_len": 7}, "ok": "﻿bom", "post": true}
+{"fn": "make_short_edition_name", "args": ["{name} has {count} items", "Hello World", 100], "ok": "{name} has {count} items", "post": true}
+{"fn": "make_short_edition_name", "args": ["aba..b", "."], "ok": "aba..b", "post": true}
+{"fn": "make_short_edition_name", "args": ["key_name-1", "trailing.", -1], "ok": "key_na...", "post": true}
+{"fn": "make_short_edition_name", "args": [".leading", "a", 1], "ok": ".leadi...", "post": true}
+{"fn": "make_short_edition_name", "args": ["straße"], "kwargs": {"max_len": 42}, "ok": "straße", "post": true}
+{"fn": "make_short_edition_name", "args": ["ab", "a:b:c", 100], "ok": "ab", "post": true}
+{"fn": "make_short_edition_name", "args": ["ab"], "kwargs": {"max_len": 42}, "ok": "ab", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing."], "kwargs": {"max_len": 100}, "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ😀", "aHELLO", 100], "ok": "ΣΊΣΥΦΟΣ😀", "post": true}
+{"fn": "make_short_edition_name", "args": ["a.b.cHELLO"], "ok": "a.b.cHELLO", "post": true}
+{"fn": "make_short_edition_name", "args": ["İstanbulsrc/a/b.ts", "a😀b😀c", 100], "ok": "İstanbulsrc/a/b.ts", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello world", {"$undefined": true}], "ok": "hello world", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mixa.b.c", "line1\nline2ünïcödé", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["😀", "straße", 0], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ab", "HELLO", 255], "ok": "ab", "post": true}
+{"fn": "make_short_edition_name", "args": [".leading", "N", {"$undefined": true}], "ok": ".leading", "post": true}
+{"fn": "make_short_edition_name", "args": ["abc"], "kwargs": {"max_len": 9223372036854775807}, "ok": "abc", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mix"], "kwargs": {"max_len": 7}, "ok": "emoj...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ünïcödé", "straße", 9223372036854775807], "ok": "ünïcödé", "post": true}
+{"fn": "make_short_edition_name", "args": ["line1\nline2"], "kwargs": {"max_len": 255}, "ok": "line1\nline2", "post": true}
+{"fn": "make_short_edition_name", "args": ["😀", "😀"], "ok": "😀", "post": true}
+{"fn": "make_short_edition_name", "args": [".", "trailing.", 1], "ok": ".", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣhello", ":", 2147483647], "ok": "ΣΊΣΥΦΟΣhello", "post": true}
+{"fn": "make_short_edition_name", "args": ["a😀", ":", 0], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "  padded  ", -1], "ok": "trail...", "post": true}
+{"fn": "make_short_edition_name", "args": ["src/a/b.ts", "ns:key.patha..b"], "ok": "src/a/b.ts", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello world", {"$undefined": true}, {"$undefined": true}], "ok": "hello world", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "ünïcödéstraße", 0], "ok": "traili...", "post": true}
+{"fn": "make_short_edition_name", "args": ["tab\tseparated", "ns:key.path"], "ok": "tab\tseparated", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello", "Hello Worlda😀b😀c", -1], "ok": "h...", "post": true}
+{"fn": "make_short_edition_name", "args": ["./x/**/*.json", "ΣΊΣΥΦΟΣ", 255], "ok": "./x/**/*.json", "post": true}
+{"fn": "make_short_edition_name", "args": ["bc", "abc", 0], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello"], "kwargs": {"max_len": 0}, "ok": "he...", "post": true}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "hello world", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a.b.c"], "kwargs": {"max_len": -100}, "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["abc", "a..babc", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "hello world", 2147483647], "ok": "ΣΊΣΥΦΟΣ", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mix.leading", "./x/**/*.json", -1], "ok": "emoji 👍🏽 mix.lea...", "post": true}
+{"fn": "make_short_edition_name", "args": ["HELLOtrailing.", "ELLOTRAILI"], "ok": "HELLOtrailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["日本語のテキスト", "a", {"$undefined": true}], "ok": "日本語のテキスト", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.emoji 👍🏽 mix", "日本語のテキスト", {"$undefined": true}], "ok": "trailing.emoji 👍🏽 mix", "post": true}
+{"fn": "make_short_edition_name", "args": ["HELLO", "İstanbulab", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΥ", ":ΣΊΣΥΦΟΣ", -1], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["😀", "./x/**/*.json"], "ok": "😀", "post": true}
+{"fn": "make_short_edition_name", "args": ["日本語のテキスト"], "kwargs": {"max_len": 1}, "ok": "日本語のテキ...", "post": true}
+{"fn": "make_short_edition_name", "args": ["c", "a😀b😀c", -1], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mixkey_name-1", "日本語のテキスト"], "ok": "emoji 👍🏽 mixkey_name-1", "post": true}
+{"fn": "make_short_edition_name", "args": ["b", "src/a/b.ts", 7], "ok": "b", "post": true}
+{"fn": "make_short_edition_name", "args": ["a.b.chello", "é", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ab", {"$undefined": true}], "ok": "ab", "post": true}
+{"fn": "make_short_edition_name", "args": ["L", "HELLO", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a.b.c", ".leading", 7], "ok": "a.b.c", "post": true}
+{"fn": "make_short_edition_name", "args": ["./x/**/*.json", "line1\nline2", 7], "ok": "./x/...", "post": true}
+{"fn": "make_short_edition_name", "args": ["tab\tseparated", "parat", 42], "ok": "tab\tseparated", "post": true}
+{"fn": "make_short_edition_name", "args": ["日本語のテキスト", "İstanbul😀", 42], "ok": "日本語のテキスト", "post": true}
+{"fn": "make_short_edition_name", "args": ["é", "́", 0], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["line1\nline2", "ab", {"$undefined": true}], "ok": "line1\nline2", "post": true}
+{"fn": "make_short_edition_name", "args": ["é", "hello", 1], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ab", "B", {"$undefined": true}], "ok": "ab", "post": true}
+{"fn": "make_short_edition_name", "args": ["key_name-1", {"$undefined": true}, {"$undefined": true}], "ok": "key_name-1", "post": true}
+{"fn": "make_short_edition_name", "args": ["straße", "key_name-1", 2147483647], "ok": "straße", "post": true}
+{"fn": "make_short_edition_name", "args": [".leading", "i", -1], "ok": ".lea...", "post": true}
+{"fn": "make_short_edition_name", "args": ["😀", "./x/**/*.jsonsrc/a/b.ts", 0], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a", "tab\tseparateda", {"$undefined": true}], "ok": "a", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello worldtab\tseparated", "ns:key.path", 7], "ok": "hell...", "post": true}
+{"fn": "make_short_edition_name", "args": ["é", "😀.leading"], "ok": "é", "post": true}
+{"fn": "make_short_edition_name", "args": ["a"], "kwargs": {"max_len": 2147483647}, "ok": "a", "post": true}
+{"fn": "make_short_edition_name", "args": ["line1\nline2", {"$undefined": true}, {"$undefined": true}], "ok": "line1\nline2", "post": true}
+{"fn": "make_short_edition_name", "args": ["ünïcödé"], "kwargs": {"max_len": -2147483648}, "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "hello", 2147483647], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["😀ns:key.path", "S:KEY.P", {"$undefined": true}], "ok": "key.path", "post": true}
+{"fn": "make_short_edition_name", "args": ["İstanbul", "abc", 1], "ok": "İstanb...", "post": true}
+{"fn": "make_short_edition_name", "args": ["src/a/b.ts", ""], "ok": "src/a/b.ts", "post": true}
+{"fn": "make_short_edition_name", "args": ["tab\tseparated", "hello", -1], "ok": "tab\tsepar...", "post": true}
+{"fn": "make_short_edition_name", "args": ["./x/**/*.json"], "kwargs": {"max_len": 0}, "ok": "./x/**/*.j...", "post": true}
+{"fn": "make_short_edition_name", "args": [".leading", "emoji 👍🏽 mixé", -1], "ok": ".lea...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a", "a.b.c", 9223372036854775807], "ok": "a", "post": true}
+{"fn": "make_short_edition_name", "args": ["a😀b😀c", "éHello World", 0], "ok": "a😀...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ji ", "emoji 👍🏽 mix", 2], "ok": "ji", "post": true}
+{"fn": "make_short_edition_name", "args": ["li", "trailing.", 7], "ok": "li", "post": true}
+{"fn": "make_short_edition_name", "args": ["a:b:c", ".leading"], "ok": "b:c", "post": true}
+{"fn": "make_short_edition_name", "args": ["emoji 👍🏽 mix", {"$undefined": true}, {"$undefined": true}], "ok": "emoji 👍🏽 mix", "post": true}
+{"fn": "make_short_edition_name", "args": ["src/a/b.tstab\tseparated", "a..b:", 255], "ok": "src/a/b.tstab\tseparated", "post": true}
+{"fn": "make_short_edition_name", "args": [":", "a..b", -1], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": [":"], "kwargs": {"max_len": 7}, "ok": ":", "post": true}
+{"fn": "make_short_edition_name", "args": ["ns:key.path"], "kwargs": {"max_len": 0}, "ok": "ns:key.p...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ns:key.path", "ΣΊΣΥΦΟΣ", 42], "ok": "key.path", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "a😀b😀c", 42], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["abc", "{name} has {count} items", 2], "ok": "ab...", "post": true}
+{"fn": "make_short_edition_name", "args": ["Hello World", "ab", 0], "ok": "Hello Wo...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "日本語のテキストtrailing.", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true}
+{"fn": "make_short_edition_name", "args": ["straße", "ße", -100], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["line1\nline2", "", 0], "ok": "line1\nli...", "post": true}
+{"fn": "make_short_edition_name", "args": ["HELLO", "﻿bom", 1], "ok": "HEL...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", {"$undefined": true}, {"$undefined": true}], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["ab"], "ok": "ab", "post": true}
+{"fn": "make_short_edition_name", "args": ["Hello World", {"$undefined": true}], "ok": "Hello World", "post": true}
+{"fn": "make_short_edition_name", "args": ["a😀b😀c"], "kwargs": {"max_len": -1}, "ok": "a...", "post": true}
+{"fn": "make_short_edition_name", "args": ["key_name-1ünïcödé", "key_name-1ünïc"], "ok": "key_name-1ünïcödé", "post": true}
+{"fn": "make_short_edition_name", "args": ["Hello World", ".leading", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["key_name-1"], "kwargs": {"max_len": 100}, "ok": "key_name-1", "post": true}
+{"fn": "make_short_edition_name", "args": ["line1\nline2", "  padded  ", 255], "ok": "line1\nline2", "post": true}
+{"fn": "make_short_edition_name", "args": ["😀", "😀", 2147483647], "ok": "😀", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello"], "kwargs": {"max_len": 1}, "ok": "hel...", "post": true}
+{"fn": "make_short_edition_name", "args": ["İstanbul", "src/a/b.ts", {"$undefined": true}], "ok": "İstanbul", "post": true}
+{"fn": "make_short_edition_name", "args": ["﻿bomünïcödé"], "kwargs": {"max_len": 9223372036854775807}, "ok": "﻿bomünïcödé", "post": true}
+{"fn": "make_short_edition_name", "args": [":"], "kwargs": {"max_len": 42}, "ok": ":", "post": true}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "./x/**/*.json", {"$undefined": true}], "ok": "padded", "post": true}
+{"fn": "make_short_edition_name", "args": ["😀", "", 42], "ok": "😀", "post": true}
+{"fn": "make_short_edition_name", "args": ["key_name-1", "ünïcödé", 1], "ok": "key_name...", "post": true}
+{"fn": "make_short_edition_name", "args": ["hello:", "ello", {"$undefined": true}], "ok": "hello:", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "HELLO", 2147483647], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "İstanbul", -2147483648], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["Hello World", "ns:key.path", 42], "ok": "Hello World", "post": true}
+{"fn": "make_short_edition_name", "args": ["a", "﻿bom", 0], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["HELLO  padded  "], "kwargs": {"max_len": 2}, "ok": "HELLO  padde...", "post": true}
+{"fn": "make_short_edition_name", "args": ["  padded  "], "kwargs": {"max_len": -1}, "ok": "pa...", "post": true}
+{"fn": "make_short_edition_name", "args": ["line1\nline2", "{name} has {count} itemsa.b.c", 1], "ok": "line1\nlin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["héllo wörld", "./x/**/*.json", 1], "ok": "héllo wör...", "post": true}
+{"fn": "make_short_edition_name", "args": ["👍🏽 thumbs", "./x/**/*.json", 1], "ok": "👍🏽 thum...", "post": true}
+{"fn": "make_short_edition_name", "args": ["日本語", "./x/**/*.json", 1], "ok": "日...", "post": true}
+{"fn": "make_short_edition_name", "args": ["", "./x/**/*.json", 1], "ok": "./x/**/*.json", "post": true}
+{"fn": "make_short_edition_name", "args": ["é", "./x/**/*.json", 1], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["İstanbul", "./x/**/*.json", 1], "ok": "İstanb...", "post": true}
+{"fn": "make_short_edition_name", "args": ["straße", "./x/**/*.json", 1], "ok": "stra...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ılık ırmak", "./x/**/*.json", 1], "ok": "ılık ırm...", "post": true}
+{"fn": "make_short_edition_name", "args": ["👨‍👩‍👧 family", "./x/**/*.json", 1], "ok": "👨‍👩‍👧 fami...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a b", "./x/**/*.json", 1], "ok": "a...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "./x/**/*.json", 1], "ok": "ΣΊΣΥΦ...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a😀b", "./x/**/*.json", 1], "ok": "a...", "post": true}
+{"fn": "make_short_edition_name", "args": ["﻿bom", "./x/**/*.json", 1], "ok": "﻿b...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a²b x½ y①", "./x/**/*.json", 1], "ok": "a²b x½...", "post": true}
+{"fn": "make_short_edition_name", "args": ["aⅠb Ⅻ", "./x/**/*.json", 1], "ok": "aⅠb...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a𐐀b 𝐀bc", "./x/**/*.json", 1], "ok": "a𐐀b 𝐀...", "post": true}
+{"fn": "make_short_edition_name", "args": ["कि ٣٤", "./x/**/*.json", 1], "ok": "कि...", "post": true}
+{"fn": "make_short_edition_name", "args": ["Iı İi", "./x/**/*.json", 1], "ok": "Iı...", "post": true}
+{"fn": "make_short_edition_name", "args": ["K K k", "./x/**/*.json", 1], "ok": "K K...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ſ s S", "./x/**/*.json", 1], "ok": "ſ s...", "post": true}
+{"fn": "make_short_edition_name", "args": ["x‍y 👨‍👩‍👧", "./x/**/*.json", 1], "ok": "x‍y 👨‍👩...", "post": true}
+{"fn": "make_short_edition_name", "args": ["a b c　d", "./x/**/*.json", 1], "ok": "a b c...", "post": true}
+{"fn": "make_short_edition_name", "args": ["١٢٣ ٤٥", "./x/**/*.json", 1], "ok": "١٢٣...", "post": true}
+{"fn": "make_short_edition_name", "args": ["𝟘𝟙 ²³", "./x/**/*.json", 1], "ok": "𝟘𝟙...", "post": true}
+{"fn": "make_short_edition_name", "args": ["snake_case foo-bar o'neil", "./x/**/*.json", 1], "ok": "snake_case foo-bar o'ne...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ǅungla Ǆ", "./x/**/*.json", 1], "ok": "ǅungla...", "post": true}
+{"fn": "make_short_edition_name", "args": ["one\r\ntwo threefour", "./x/**/*.json", 1], "ok": "one\r\ntwo threefo...", "post": true}
+{"fn": "make_short_edition_name", "args": ["café café", "./x/**/*.json", 1], "ok": "café ca...", "post": true}
+{"fn": "make_short_edition_name", "args": ["ΣΑΣ σας ς", "./x/**/*.json", 1], "ok": "ΣΑΣ σας...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing."], "kwargs": {"max_len": 1}, "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "héllo wörld", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "👍🏽 thumbs", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "日本語", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "é", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "İstanbul", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "straße", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "ılık ırmak", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "👨‍👩‍👧 family", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "a b", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "ΣΊΣΥΦΟΣ", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "a😀b", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "﻿bom", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "a²b x½ y①", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "aⅠb Ⅻ", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "a𐐀b 𝐀bc", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "कि ٣٤", 1], "ok": "trailin...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", {"$undefined": true}], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", -7], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", -1], "ok": "trail...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 0], "ok": "traili...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 2147483648], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", -2147483649], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 9007199254740993], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 9223372036854775807], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", -9223372036854775808], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", {"$int": "9223372036854775808"}], "ok": "trailing.", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", {"$int": "-9223372036854775809"}], "ok": "...", "post": true}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", {"$int": "18446744073709551616"}], "ok": "trailing.", "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"a": []}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"10": [{"home": {"a": "b"}, "b": ["a", 1]}, {"nav": {"a": {"b": "c"}}, "title": []}]}], "ok": {"home": {"a": "b"}, "b": ["a", 1]}, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"10": [{"a.b": {"a": "b"}, "home": []}], "a": []}], "ok": {"a.b": {"a": "b"}, "home": []}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"10": [], "a.b": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"a": "b"}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"2": [{}, {"ünï": {"a": {"b": "c"}}, "nav": "x", "b": {}}, {"b": {"a": "b"}, "ünï": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], 0], "error": "AttributeError: 'int' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {"2": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"a.b": [{"10": {"a": "b"}}, {"b": {"a": {"b": "c"}}, "a": {"a": "b"}}, {"a.b": "x", "😀": []}], "2": [{}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"2": [{"😀": []}, {}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"2": [], "😀": [], "home": [{}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"ünï": [{"10": ["a", 1]}, {"a": true, "2": 0}], "2": [{"home": {"a": {"b": "c"}}, "10": 0, "b": "x"}, {"home": {"a": {"b": "c"}}}, {"😀": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"home": [{"😀": {}}]}], "ok": {"😀": {}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"nav": [], "a.b": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"nav": [{}], "a": [], "ünï": [{"b": {"a": "b"}, "nav": ["a", 1]}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"10": [{"ünï": {}}, {}, {"a.b": "x", "😀": 0}], "nav": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"home": [{"10": {"a": "b"}, "a.b": 0, "a": []}, {"b": 0}, {"nav": {}, "2": {"a": "b"}}], "2": [{"😀": 0, "10": ["a", 1], "title": ["a", 1]}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"ünï": [{"ünï": null, "a": 0}, {"nav": true, "title": null, "2": true}]}], "ok": {"ünï": null, "a": 0}, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"home": [], "a.b": [{"a": null, "home": {}}, {"nav": {}}, {"b": 0}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"a.b": [{"home": ["a", 1], "a.b": []}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"a": [{"title": null, "a.b": [], "b": 0}, {"nav": 0, "ünï": true, "😀": {}}, {}], "a.b": [{"b": null}, {"nav": {"a": {"b": "c"}}}, {"10": ["a", 1], "b": {"a": "b"}}], "😀": []}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"10": [{"10": null}], "2": [{"title": ["a", 1], "nav": {"a": {"b": "c"}}, "ünï": {}}, {"a.b": true, "nav": 0}, {"2": {"a": {"b": "c"}}}]}], "ok": {"10": null}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"title": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"ünï": [{"2": [], "10": {"a": {"b": "c"}}, "home": []}, {"a": true}], "2": [{}, {"title": {"a": "b"}}, {"a.b": null, "2": "x"}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"a.b": [{"😀": true, "home": "x"}, {}]}], "ok": {"😀": true, "home": "x"}, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"title": []}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"a.b": [{"b": {"a": "b"}}, {"a": "x"}, {"title": {"a": {"b": "c"}}, "10": {}, "ünï": []}], "title": [{"ünï": "x", "a": {"a": {"b": "c"}}, "home": {"a": "b"}}, {"title": "x", "b": 0}]}], "ok": {"b": {"a": "b"}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"ünï": [{}, {"a.b": {"a": "b"}, "ünï": ["a", 1], "nav": []}, {"home": 0, "2": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"a": {"b": "c"}}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"home": [], "😀": [{}, {}], "nav": [{"a": {"a": "b"}, "title": {"a": "b"}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"nav": [{}, {"ünï": {}}, {"a.b": null}], "b": [{"nav": "x", "ünï": null}, {}, {"10": "x", "home": {}, "a.b": null}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"nav": [{}], "home": [{"nav": {}, "2": "x"}, {"10": [], "a": ["a", 1]}, {"a": 0}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {"a.b": [{"😀": true, "10": {}}], "b": [{"a.b": "x", "nav": null}, {"home": {}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"a.b": [{"nav": {"a": "b"}}, {"home": null}], "a": [{"ünï": "x", "nav": ["a", 1]}, {"home": {"a": "b"}}, {"😀": 0, "home": 0, "2": {"a": "b"}}]}], "ok": {"nav": {"a": "b"}}, "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {"title": [{"ünï": ["a", 1]}, {"nav": []}, {"b": "x", "title": {"a": "b"}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, true], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, true], "error": "AttributeError: 'bool' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"😀": [], "2": [{}, {"10": null}, {"title": {"a": {"b": "c"}}}], "b": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"2": [{"home": {"a": {"b": "c"}}}, {"2": 0, "a": ["a", 1]}], "10": [], "home": [{"home": null, "nav": {}}]}], "ok": {"home": {"a": {"b": "c"}}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"10": [{"home": {"a": "b"}, "10": {}}, {"b": ["a", 1], "nav": null, "home": {"a": "b"}}, {}]}], "ok": {"home": {"a": "b"}, "10": {}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"10": [{}, {"title": {}, "10": null}, {"10": {"a": {"b": "c"}}}], "a.b": []}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"nav": [{"10": {"a": {"b": "c"}}, "😀": {}}, {"a": "x", "10": ["a", 1], "b": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"😀": [], "ünï": [{"a": true, "ünï": 0, "b": "x"}], "title": [{}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {"a.b": [{"ünï": true}, {"home": 0, "10": true, "😀": {"a": {"b": "c"}}}], "nav": [{"a.b": {}, "😀": ["a", 1], "a": {"a": "b"}}, {}, {"a.b": {"a": {"b": "c"}}, "2": ["a", 1]}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"2": [], "😀": [{"title": {"a": "b"}, "a.b": ["a", 1], "10": true}, {"😀": {}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"a": "b"}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, null], "error": "AttributeError: 'NoneType' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"a": [{"2": null}, {"10": ["a", 1], "nav": {"a": {"b": "c"}}}], "b": [{"😀": [], "home": true}, {"title": "x"}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"ünï": [], "a": [{}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"2": [{}, {}, {"nav": ["a", 1], "😀": []}], "a.b": [{"ünï": [], "nav": {}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"nav": [{"nav": {"a": "b"}, "title": {"a": "b"}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"home": [{}], "nav": [], "ünï": [{"a": null, "nav": "x", "title": "x"}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"b": [], "home": [{"nav": {}, "b": ["a", 1]}, {"title": ["a", 1]}, {"b": {}, "ünï": {}}], "😀": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"nav": [], "b": [{"nav": ["a", 1], "10": [], "ünï": {"a": "b"}}], "title": []}], "ok": {"nav": ["a", 1], "10": [], "ünï": {"a": "b"}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"10": [{}, {"a.b": [], "😀": {"a": {"b": "c"}}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"😀": [{}, {}, {"10": {"a": "b"}}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"10": [{}], "b": [{"home": {"a": "b"}}, {"2": []}, {}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"😀": [], "2": [{"😀": 0, "title": null}], "ünï": [{"a.b": {}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"b": [], "2": [{"😀": [], "a.b": null}]}], "ok": {"😀": [], "a.b": null}, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"2": [], "ünï": [{"ünï": 0, "😀": {}}], "a": [{"10": null}, {"b": 0, "2": ["a", 1]}, {}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"nav": [{"2": ["a", 1], "ünï": []}, {}], "a.b": []}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"😀": [{"title": "x"}, {"a.b": null, "a": {"a": "b"}, "b": true}]}], "ok": {"title": "x"}, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"10": [{"home": "x", "ünï": [], "b": ["a", 1]}], "home": [{}, {}, {"ünï": true}], "nav": []}], "ok": {"home": "x", "ünï": [], "b": ["a", 1]}, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], "x"], "error": "AttributeError: 'str' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"title": [{"b": {}, "10": {}}], "a": []}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"home": [{}, {"home": 0}], "10": [{}, {"😀": 0, "2": ["a", 1]}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"a": {"b": "c"}}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"2": [{"10": true, "title": 0, "a": true}, {"a.b": {"a": {"b": "c"}}, "ünï": ["a", 1], "title": ["a", 1]}], "nav": [{"b": {}, "a": "x"}, {"2": {}, "title": {}, "😀": {}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"a": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"home": [], "ünï": [{}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"a.b": [{"a.b": ["a", 1], "a": [], "title": true}, {}, {"b": {}, "ünï": {"a": "b"}}]}], "ok": {"a.b": ["a", 1], "a": [], "title": true}, "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", ["a", 1]], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"10": [], "a.b": [{"2": "x"}, {"title": 0}], "b": []}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"home": [], "a.b": []}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"ünï": [{"home": null}], "nav": [], "home": [{}, {}, {"title": {}, "home": {"a": {"b": "c"}}}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"b": [{"😀": {"a": "b"}, "b": {"a": {"b": "c"}}, "10": {"a": "b"}}, {}, {}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], "x"], "error": "AttributeError: 'str' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"2": [{"b": {"a": {"b": "c"}}, "2": {"a": "b"}}, {}], "a.b": [{"nav": null, "10": "x", "b": ["a", 1]}], "10": [{}, {"home": [], "2": [], "nav": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"10": [{"nav": "x", "a": 0, "2": "x"}, {"title": ["a", 1]}, {"😀": null}], "b": [{}, {"a": []}]}], "ok": {"nav": "x", "a": 0, "2": "x"}, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"a": [{}], "😀": []}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"😀": [], "10": [{}, {}, {"nav": null, "ünï": {"a": {"b": "c"}}, "😀": []}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"nav": [], "😀": [{"a": true, "a.b": []}, {"title": "x", "2": true, "nav": "x"}, {"2": {"a": "b"}}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"nav": [{"a.b": [], "b": "x"}, {"a": "x"}, {"😀": null, "nav": null, "b": []}]}], "ok": {"a.b": [], "b": "x"}, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"2": [{}, {"a.b": {}, "title": 0}], "b": [{"10": null, "ünï": [], "a.b": {"a": {"b": "c"}}}], "nav": []}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"a": [], "title": [], "😀": []}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"10": [{}, {"2": 0}, {"nav": ["a", 1]}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"😀": [{"home": ["a", 1], "10": "x", "😀": null}], "a": [{"home": "x"}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"ünï": [], "😀": [{"😀": {"a": "b"}, "a.b": []}, {"10": true, "ünï": 0}, {"b": {}}], "a.b": [{"nav": ["a", 1], "a": 0}, {"😀": {}, "nav": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"😀": [], "title": [{}, {"2": [], "b": null, "title": ["a", 1]}, {"b": "x", "2": {"a": "b"}}], "b": []}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"2": [{"title": {"a": {"b": "c"}}}], "home": [{"b": true, "10": {"a": "b"}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"😀": [{"a.b": null}, {"a.b": 0, "a": [], "😀": ["a", 1]}], "home": [{"10": {"a": {"b": "c"}}, "title": 0}, {}, {}]}], "ok": {"a.b": null}, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"b": [{"title": {"a": {"b": "c"}}}, {}], "2": [{"😀": {"a": {"b": "c"}}, "nav": ["a", 1], "ünï": []}, {}, {"10": ["a", 1], "ünï": "x", "home": true}]}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"b": [{"😀": {}}], "home": []}], "ok": {"😀": {}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, []], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"home": [{"😀": {"a": {"b": "c"}}, "nav": "x"}, {"b": null, "ünï": [], "nav": ["a", 1]}, {"a.b": []}], "a": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"nav": [{}, {"😀": "x", "a.b": 0}], "home": [{"10": null}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"title": [{"a": 0, "😀": 0, "10": null}, {}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"nav": [], "title": [{"a": true, "home": {}, "10": true}, {"home": "x", "a": "x", "title": ["a", 1]}, {"a.b": ["a", 1], "10": ["a", 1]}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"2": [{"a": {"a": {"b": "c"}}}, {}, {}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"title": [{"a.b": {}}], "10": [{"title": {}}, {"home": true}]}], "ok": {"a.b": {}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, []], "error": "AttributeError: 'list' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"a": [{}, {}, {"ünï": ["a", 1], "2": {}}], "😀": [{"a": "x", "😀": true}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"😀": [{"😀": {}, "a": {}, "a.b": true}, {"2": {"a": {"b": "c"}}, "10": true, "nav": []}, {"nav": "x", "a": {"a": "b"}, "2": {}}], "nav": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"a": [{"2": {"a": {"b": "c"}}, "home": true}], "10": [{"a.b": true, "a": {"a": {"b": "c"}}}, {}]}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"home": [{}], "ünï": [{"title": {}, "a.b": {"a": {"b": "c"}}}, {}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"a.b": [{}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"nav": [{}], "a.b": []}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"home": [{}], "2": [], "title": [{"nav": true, "😀": null}, {"title": 0, "home": "x", "😀": null}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"title": [{}, {"title": true, "ünï": ["a", 1]}], "b": [{"a": {"a": {"b": "c"}}, "😀": null}, {"2": null, "😀": []}, {"nav": [], "10": ["a", 1]}], "a.b": [{}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"ünï": [{"😀": ["a", 1]}, {"2": {"a": "b"}, "😀": true, "10": []}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"b": [], "10": [{"title": true, "a.b": 0, "10": {"a": {"b": "c"}}}, {"10": true, "😀": [], "b": null}]}], "ok": {"title": true, "a.b": 0, "10": {"a": {"b": "c"}}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"😀": [{"ünï": ["a", 1], "2": ["a", 1], "10": {"a": "b"}}, {}], "title": [{"ünï": {}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], true], "error": "AttributeError: 'bool' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"home": [{}, {}]}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"title": [{}, {}, {"😀": 0}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"title": [{"a": {}, "10": null}, {}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {"home": [{"b": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"title": [{"2": 0, "title": null, "nav": "x"}, {"ünï": "x", "a": 0}, {"2": true, "a": null, "a.b": null}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"nav": [{"title": ["a", 1], "😀": null, "nav": null}], "10": []}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"home": [{"b": [], "ünï": true}], "a.b": [{"b": "x", "ünï": "x", "a": {}}, {"a": {"a": "b"}}, {"home": []}]}], "ok": {"b": [], "ünï": true}, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"title": [{}, {}, {}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"b": [{"title": null, "home": null}, {"title": true}], "😀": [], "nav": [{"b": [], "😀": {"a": {"b": "c"}}, "a.b": {"a": {"b": "c"}}}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {"b": [{}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"home": [{"😀": null, "ünï": "x", "home": []}], "a.b": [{"10": {"a": {"b": "c"}}, "nav": []}, {}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"10": [{"a": null, "a.b": {"a": "b"}}, {"b": ["a", 1]}], "ünï": [{}], "2": [{}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"nav": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, null], "error": "AttributeError: 'NoneType' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, null], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"a.b": [{"title": {}, "b": {"a": "b"}, "2": {"a": {"b": "c"}}}, {"😀": true}], "title": [{"2": null}, {"10": []}, {"nav": null}], "😀": []}], "ok": {"title": {}, "b": {"a": "b"}, "2": {"a": {"b": "c"}}}, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"nav": [], "ünï": [{"nav": true, "a": "x"}], "a.b": [{"home": 0}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"a": [{"2": {"a": {"b": "c"}}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"😀": [{"title": {"a": {"b": "c"}}, "nav": null, "a": null}, {"a": {"a": {"b": "c"}}}], "a": [{}, {"😀": {"a": "b"}}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"😀": [{"10": "x"}], "home": [], "10": [{"a.b": []}, {"home": {}, "10": 0}, {"title": ["a", 1], "nav": null}]}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [true, []], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"😀": [{}, {"😀": [], "a": []}, {"nav": {"a": {"b": "c"}}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"2": [], "a": [{"a": {}, "😀": null, "nav": ["a", 1]}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"ünï": [{"10": "x", "title": {}, "ünï": {}}], "a.b": [{"title": null, "😀": 0}, {"nav": {"a": "b"}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"ünï": [], "title": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"2": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"home": [{}], "a": [{"title": ["a", 1], "😀": ["a", 1]}, {"ünï": []}, {"😀": true, "title": null, "b": []}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"nav": [{}, {}, {}], "a.b": [{}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"a.b": [{}], "2": [{"😀": {"a": {"b": "c"}}, "title": {"a": {"b": "c"}}}], "home": [{"title": {"a": {"b": "c"}}, "b": null, "ünï": {"a": "b"}}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, ["a", 1]], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"2": [{"nav": {"a": {"b": "c"}}, "title": ["a", 1], "b": {"a": {"b": "c"}}}, {}], "ünï": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"nav": [], "10": [], "b": [{}, {}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"10": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"2": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"ünï": [{"2": {}, "b": ["a", 1]}, {"b": {}, "ünï": 0, "2": {"a": {"b": "c"}}}, {"b": 0}], "2": [{}, {"a": [], "home": {"a": {"b": "c"}}}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"nav": [{"home": {"a": "b"}}, {}, {"nav": {"a": "b"}, "ünï": true}], "a.b": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"ünï": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"10": [{"a.b": true, "a": {"a": "b"}}, {"10": [], "2": true}], "title": [{}, {"10": 0}, {}]}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"title": [], "a": [{"😀": "x", "home": {"a": "b"}}], "ünï": [{"ünï": ["a", 1], "2": {"a": {"b": "c"}}, "nav": true}, {"10": true, "2": 0}, {"title": null, "ünï": "x"}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"title": [], "2": [{"10": "x", "b": ["a", 1]}]}], "ok": {"10": "x", "b": ["a", 1]}, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"home": [{"a": [], "😀": "x"}], "😀": []}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"10": []}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"2": [{"a": {"a": {"b": "c"}}}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"10": [{}, {}]}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"a": [{"title": "x", "a.b": {"a": "b"}, "nav": {"a": "b"}}, {"a": {"a": "b"}, "2": null}, {}], "title": [{}, {"b": {}, "home": null, "2": null}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"b": [{}, {"ünï": {"a": {"b": "c"}}, "10": {}, "home": []}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"a.b": [{"title": {}, "b": true}, {"home": true, "a": {"a": {"b": "c"}}}, {"title": {}, "10": {"a": {"b": "c"}}}], "title": [{"nav": "x"}, {}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"😀": [{"a.b": [], "nav": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"ünï": [{"home": {"a": {"b": "c"}}}, {"nav": 0}, {"b": {"a": "b"}}], "a.b": []}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"title": [{"ünï": {"a": "b"}, "home": null}, {"a": null, "b": true}], "😀": [{"a": true}, {"😀": true}]}], "ok": {"ünï": {"a": "b"}, "home": null}, "post": true}
+{"fn": "match_selection_to_edition", "args": [true, {"nav": [{"a": "x"}], "a": [], "ünï": []}], "error": "TypeError: 'bool' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"ünï": [{"title": null, "a.b": {}}, {"😀": "x"}, {"a.b": "x", "home": {"a": "b"}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"2": [{"ünï": true}], "b": [{"a.b": ["a", 1]}]}], "ok": {"ünï": true}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"😀": [{}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {"a": [{"nav": [], "ünï": {"a": {"b": "c"}}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"a": [{"a": {"a": "b"}}], "a.b": [{"ünï": true, "10": true}, {}, {"nav": {"a": "b"}, "home": []}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"😀": [{"b": 0}, {}, {"a.b": true, "a": 0}], "a": [{"10": null}, {}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, 0], "error": "AttributeError: 'int' object has no attribute 'items'", "post": true}
+{"fn": "match_selection_to_edition", "args": [[], {"😀": [{"nav": "x", "b": []}], "nav": [{"ünï": {"a": "b"}, "2": {"a": "b"}}, {"ünï": {"a": "b"}, "😀": "x", "nav": {"a": "b"}}, {"a.b": {"a": "b"}, "a": null, "b": {}}]}], "ok": {"nav": "x", "b": []}, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"nav": [{"ünï": {}}, {"2": 0}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"10": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"a.b": [{"a.b": "x"}], "b": [{"a.b": {}, "2": {}}, {"😀": {}, "b": true, "nav": "x"}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": {"b": "c"}}, {"b": [{"b": {"a": "b"}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"title": [{"ünï": "x", "a": true}, {}], "b": [{"😀": "x", "title": {"a": "b"}, "nav": {"a": "b"}}, {"a": {"a": {"b": "c"}}, "b": "x"}]}], "ok": {"ünï": "x", "a": true}, "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"a": [], "title": [], "a.b": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"nav": [{}, {"ünï": null}]}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"nav": [{"2": ["a", 1], "nav": {"a": {"b": "c"}}, "home": "x"}, {"b": ["a", 1], "10": null}], "2": [{"ünï": true, "b": 0, "home": ["a", 1]}, {}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [["a", 1], {"a": [{"2": true, "home": []}, {"nav": "x", "home": {}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"nav": [{}, {}]}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{}, {"😀": [{}, {}, {}], "a.b": [{"title": "x", "a": 0}, {}, {"a": "x"}]}], "ok": {}, "post": true}
+{"fn": "match_selection_to_edition", "args": ["x", {"b": [{"😀": true}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [0, {"title": [{"home": [], "10": ["a", 1]}]}], "error": "TypeError: 'int' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"2": [{"nav": "x", "10": null}, {"😀": [], "title": {"a": "b"}}, {"10": true, "a.b": {"a": {"b": "c"}}, "nav": {"a": {"b": "c"}}}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"b": [], "a": [], "nav": [{}]}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [null, {"ünï": [{"😀": ["a", 1]}, {"nav": {"a": "b"}, "b": true, "title": {"a": {"b": "c"}}}, {"a": [], "10": {"a": {"b": "c"}}}], "nav": [{}], "a.b": []}], "error": "TypeError: 'NoneType' object is not iterable", "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"😀": [{"a.b": [], "title": ["a", 1]}], "ünï": [{}, {"a.b": 0, "10": {"a": "b"}, "ünï": 0}], "home": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"a.b": [{"b": null, "a.b": true}, {}, {"ünï": 0}], "ünï": [{"2": 0, "b": [], "10": null}, {}], "😀": []}], "ok": null, "post": true}
+{"fn": "match_selection_to_edition", "args": [{"a": "b"}, {"10": [{"10": true}], "home": [{}, {"nav": {}, "a": {"a": {"b": "c"}}, "10": ["a", 1]}, {"nav": ["a", 1]}], "😀": []}], "ok": null, "post": true}
+{"fn": "clean_package_name", "args": ["aaa"], "ok": "aaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["aaaa"], "ok": "aaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["aaaaaa"], "ok": "aaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["aaaaaaa"], "ok": "aaaaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["aaaaa"], "ok": "aaaaa", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["ééé"], "ok": "ééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["éééééééééééééééééééééééééééééé"], "ok": "éééééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["é"], "ok": "é", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["éé"], "ok": "éé", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["éééééé"], "ok": "éééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["src"], "ok": "src", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["src/"], "ok": "src/", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["sr"], "ok": "sr", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["s"], "ok": "s", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["src/a/b.tssrc/a/b.tssrc/a/b.ts"], "ok": "src/a/b.tssrc/a/b.tssrc/a/b.ts", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["src/a/b.tssrc/a/b.tssrc/a/b.tss"], "ok": "src/a/b.tssrc/a/b.tssrc/a/b.tss", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["src/a/b.tssrc/a/b.tssrc/a/b.t"], "ok": "src/a/b.tssrc/a/b.tssrc/a/b.t", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["src/a/"], "ok": "src/a/", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["src/a/b"], "ok": "src/a/b", "post": true,"from":{"source":"boundary"}}
+{"fn": "clean_package_name", "args": ["src/a"], "ok": "src/a", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["tra", "./x/**/*.json", 1], "ok": "t...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trai", "./x/**/*.json", 1], "ok": "tr...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["tr", "./x/**/*.json", 1], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 3], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 4], "ok": "t...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 2], "ok": "trailing...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["t", "./x/**/*.json", 1], "ok": "t", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", ".", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.trailing.trailing.tra", "./x/**/*.json", 1], "ok": "trailing.trailing.trailing.t...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.trailing.trailing.trai", "./x/**/*.json", 1], "ok": "trailing.trailing.trailing.tr...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.trailing.trailing.tr", "./x/**/*.json", 1], "ok": "trailing.trailing.trailing....", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json./x/**/*.json./x/", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json./x/**/*.json./x/*", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json./x/**/*.json./x", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 30], "ok": "trailing.", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 31], "ok": "trailing.", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 29], "ok": "trailing.", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", -2], "ok": "trai...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["traili", "./x/**/*.json", 1], "ok": "trai...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailin", "./x/**/*.json", 1], "ok": "trail...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trail", "./x/**/*.json", 1], "ok": "tra...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/*", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 6], "ok": "tra...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 7], "ok": "trai...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "./x/**/*.json", 5], "ok": "tr...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ééé", "./x/**/*.json", 1], "ok": "é...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "ééé", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éééééééééééééééééééééééééééééé", "./x/**/*.json", 1], "ok": "éééééééééééééééééééééééééééé...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "éééééééééééééééééééééééééééééé", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["é", "./x/**/*.json", 1], "ok": "é", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "é", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éé", "./x/**/*.json", 1], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "éé", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éééééé", "./x/**/*.json", 1], "ok": "éééé...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["trailing.", "éééééé", 1], "ok": "trailin...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  p", "Hello World", 42], "ok": "p", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  pa", "Hello World", 42], "ok": "pa", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  ", "Hello World", 42], "ok": "Hello World", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hel", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hell", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "He", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 3], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 4], "ok": "p...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 2], "ok": "padde...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["", "Hello World", 42], "ok": "Hello World", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": [" ", "Hello World", 42], "ok": "Hello World", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "H", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 0], "ok": "pad...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 1], "ok": "padd...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", -1], "ok": "pa...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded    padded    padded  ", "Hello World", 42], "ok": "padded    padded    padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded    padded    padded   ", "Hello World", 42], "ok": "padded    padded    padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded    padded    padded ", "Hello World", 42], "ok": "padded    padded    padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello WorldHello WorldHello Wo", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello WorldHello WorldHello Wor", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello WorldHello WorldHello W", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 30], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 31], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 29], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", -2], "ok": "p...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padd", "Hello World", 42], "ok": "padd", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padde", "Hello World", 42], "ok": "padde", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  pad", "Hello World", 42], "ok": "pad", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello ", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello W", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 6], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 7], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "Hello World", 5], "ok": "pa...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ééé", "Hello World", 42], "ok": "ééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "ééé", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éééééééééééééééééééééééééééééé", "Hello World", 42], "ok": "éééééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "éééééééééééééééééééééééééééééé", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["é", "Hello World", 42], "ok": "é", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "é", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éé", "Hello World", 42], "ok": "éé", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "éé", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éééééé", "Hello World", 42], "ok": "éééééé", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["  padded  ", "éééééé", 42], "ok": "padded", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aaa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aaaa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHE", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHEL", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aH", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 3], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 4], "ok": "Σ...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 2], "ok": "ΣΊΣΥΦΟ...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["", "aHELLO", -2147483648], "ok": "aHELLO", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["a", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "a", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 0], "ok": "ΣΊΣΥ...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 1], "ok": "ΣΊΣΥΦ...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", -1], "ok": "ΣΊΣ...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLOaHELLOaHELLOaHELLOaHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLOaHELLOaHELLOaHELLOaHELLOa", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLOaHELLOaHELLOaHELLOaHELL", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 30], "ok": "ΣΊΣΥΦΟΣ", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 31], "ok": "ΣΊΣΥΦΟΣ", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 29], "ok": "ΣΊΣΥΦΟΣ", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", -2], "ok": "ΣΊ...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aaaaaa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aaaaaaa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["aaaaa", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLOa", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELL", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 6], "ok": "ΣΊΣ...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 7], "ok": "ΣΊΣΥΦΟΣ", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "aHELLO", 5], "ok": "ΣΊ...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ééé", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "ééé", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éééééééééééééééééééééééééééééé", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "éééééééééééééééééééééééééééééé", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["é", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "é", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éé", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "éé", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["éééééé", "aHELLO", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}
+{"fn": "make_short_edition_name", "args": ["ΣΊΣΥΦΟΣ", "éééééé", -2147483648], "ok": "...", "post": true,"from":{"source":"boundary"}}

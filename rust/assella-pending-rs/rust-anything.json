@@ -1,0 +1,50 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/assella_pending.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "assella-pending-rs",
+  "exports": [
+    {
+      "name": "_extract_additional_apps_with_metadata",
+      "file": "src/utils/assella_pending.py",
+      "line": 24,
+      "params": [
+        {
+          "name": "cfg_path",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "_extract_dlc_data_appids",
+      "file": "src/utils/assella_pending.py",
+      "line": 75,
+      "params": [
+        {
+          "name": "cfg_path",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "set",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

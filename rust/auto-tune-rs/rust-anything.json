@@ -1,0 +1,260 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/auto_tune.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "auto-tune-rs",
+  "exports": [
+    {
+      "name": "clamp",
+      "file": "src/utils/auto_tune.py",
+      "line": 63,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "low",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "high",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "should_learn",
+      "file": "src/utils/auto_tune.py",
+      "line": 106,
+      "params": [
+        {
+          "name": "wire_bytes",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "seconds",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "decide_next",
+      "file": "src/utils/auto_tune.py",
+      "line": 313,
+      "params": [
+        {
+          "name": "table",
+          "ts_type": "dict",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "used_n",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "speed_bps",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "cap",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "errors",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "0",
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "table"
+      ]
+    },
+    {
+      "name": "get_cmd_concurrency",
+      "file": "src/utils/auto_tune.py",
+      "line": 386,
+      "params": [
+        {
+          "name": "cmd",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "default",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "8",
+          "positional_only": false
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "set_cmd_concurrency",
+      "file": "src/utils/auto_tune.py",
+      "line": 394,
+      "params": [
+        {
+          "name": "cmd",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "cmd"
+      ]
+    },
+    {
+      "name": "format_speed",
+      "file": "src/utils/auto_tune.py",
+      "line": 403,
+      "params": [
+        {
+          "name": "bps",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "read_int",
+      "file": "src/utils/auto_tune.py",
+      "line": 71,
+      "reason": "reads values from Python QSettings object"
+    },
+    {
+      "name": "read_bool",
+      "file": "src/utils/auto_tune.py",
+      "line": 78,
+      "reason": "reads values from Python QSettings object"
+    },
+    {
+      "name": "read_float",
+      "file": "src/utils/auto_tune.py",
+      "line": 85,
+      "reason": "reads values from Python QSettings object"
+    },
+    {
+      "name": "is_auto_enabled",
+      "file": "src/utils/auto_tune.py",
+      "line": 92,
+      "reason": "reads values from Python QSettings object"
+    },
+    {
+      "name": "get_cap",
+      "file": "src/utils/auto_tune.py",
+      "line": 99,
+      "reason": "reads values from Python QSettings object"
+    },
+    {
+      "name": "get_storage_tag",
+      "file": "src/utils/auto_tune.py",
+      "line": 160,
+      "reason": "reads the environment (`os.path.abspath`): the recording would hold this machine's value"
+    },
+    {
+      "name": "get_connection_id",
+      "file": "src/utils/auto_tune.py",
+      "line": 202,
+      "reason": "reads QSettings and filesystem/network fingerprint"
+    },
+    {
+      "name": "get_start_concurrency",
+      "file": "src/utils/auto_tune.py",
+      "line": 279,
+      "reason": "reads QSettings and calls table loaders"
+    },
+    {
+      "name": "get_learned_display",
+      "file": "src/utils/auto_tune.py",
+      "line": 303,
+      "reason": "reads QSettings and returns translated text"
+    },
+    {
+      "name": "record_result",
+      "file": "src/utils/auto_tune.py",
+      "line": 375,
+      "reason": "reads/writes QSettings"
+    }
+  ],
+  "end_state": "bindings"
+}

@@ -1,0 +1,422 @@
+{"fn": "is_blacklisted_system_path", "args": [":ΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["é"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["  padded  "], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["Hello World"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello world"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abctrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["trailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a..b"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀trailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a.b.ctrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a.b.c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leading"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leading日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a😀b😀c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ΣΊΣΥΦΟΣa:b:c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [":"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ns:key.path"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["﻿bom"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a:b:c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["src/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a..ba..b"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abc"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [""], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["straße"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello worldHELLO"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ünïcödé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello worldΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["trailing.tab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ns:key.path.leading"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ab"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["::"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["İstanbul"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["﻿bom﻿bom"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["src/a/b.tsa"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a😀b😀cİstanbul"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leading{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a😀b😀ctrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparatedİstanbul"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["key_name-1"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparateda😀b😀c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["é😀"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["astraße"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["HELLO"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["line1\nline2"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["straße😀"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["src/a/b.tsstraße"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["emoji 👍🏽 mix﻿bom"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparated{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abline1\nline2"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["straßesrc/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a.b.c.leading"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abünïcödé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["  padded  src/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a😀b😀cHello World"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ünïcödé日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["emoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparatedabc"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["  padded  Hello World"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["aa..b"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀ünïcödé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello worldline1\nline2"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["{name} has {count} itemsabc"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["{name} has {count} itemsİstanbul"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a:b:chello"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [":é"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a😀b😀cstraße"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a.b.chello world"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [":a😀b😀c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["src/a/b.tshello"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["{name} has {count} items😀"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leadingline1\nline2"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leading  padded  "], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello worldns:key.path"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ns:key.path😀"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["straßehello world"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["src/a/b.tsa😀b😀c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hellosrc/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ΣΊΣΥΦΟΣa😀b😀c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["  padded  tab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparatedemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ünïcödétrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["./x/**/*.jsonab"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hellohello"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["Hello Worldhello"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ΣΊΣΥΦΟΣ./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ünïcödé.leading"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparatedtab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["trailing../x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["key_name-1{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a😀b😀cline1\nline2"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀a:b:c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparateda.b.c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["HELLOHello World"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["İstanbulns:key.path"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["src/a/b.tsHELLO"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["日本語のテキスト日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ahello"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["İstanbulsrc/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["Hello Worlda..b"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["key_name-1a"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ns:key.pathΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ünïcödétab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["  padded  a:b:c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a.b.csrc/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [":abc"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["﻿bomHello World"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leadingé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["helloΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparated😀"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["atrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leadingHello World"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a..b.leading"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["Hello Worlda:b:c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abcé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ns:key.pathtab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["trailing.﻿bom"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["straßeemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["straße日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["trailing.ns:key.path"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["﻿bomemoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["İstanbul日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["HELLO{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["﻿bomünïcödé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["./x/**/*.jsona"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello worldstraße"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["helloab"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["é﻿bom"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leading😀"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["tab\tseparated./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["straßea😀b😀c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abcabc"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["trailing.:"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["atab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["日本語のテキストkey_name-1"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["Hello Worldhello world"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ns:key.pathhello"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["./x/**/*.jsonns:key.path"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀é"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["İstanbul:"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["src/a/b.ts:"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["﻿bom:"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["akey_name-1"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["日本語のテキスト﻿bom"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["﻿bomline1\nline2"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ΣΊΣΥΦΟΣtrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["{name} has {count} itemsHELLO"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abc.leading"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["﻿boma.b.c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["日本語のテキスト{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ns:key.pathtrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["hello./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a.b.c./x/**/*.json"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abhello"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["emoji 👍🏽 mix.leading"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a..b  padded  "], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [":emoji 👍🏽 mix"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["line1\nline2src/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["HELLOé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a:b:ctrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀a..b"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["absrc/a/b.ts"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["helloünïcödé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abtrailing."], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abns:key.path"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["Hello Worlda"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a..b日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["src/a/b.ts日本語のテキスト"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a.b.c{name} has {count} items"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["./x/**/*.jsonstraße"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["éabc"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a.b.c﻿bom"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["./x/**/*.jsona😀b😀c"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀a"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["  padded  İstanbul"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["line1\nline2a..b"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["Hello World.leading"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["😀ΣΊΣΥΦΟΣ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": [".leadingİstanbul"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["aHELLO"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["key_name-1tab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["abé"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["key_name-1abc"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["line1\nline2tab\tseparated"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["./x/**/*.json  padded  "], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["héllo wörld"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["👍🏽 thumbs"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["日本語"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["ılık ırmak"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["👨‍👩‍👧 family"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a b"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a😀b"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a²b x½ y①"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["aⅠb Ⅻ"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["a𐐀b 𝐀bc"], "ok": true, "post": true}
+{"fn": "is_blacklisted_system_path", "args": ["कि ٣٤"], "ok": true, "post": true}
+{"fn": "is_valid_download_directory", "args": ["emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hello worlda:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["HELLO"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abHELLO"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["Hello World"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["é"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straßeé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["src/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [""], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a😀b😀c:"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ns:key.path"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hello"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ab"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [":"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a..b"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["İstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} itemshello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["emoji 👍🏽 mixHello World"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ünïcödé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["key_name-1"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["  padded  "], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [".leading"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["İstanbultrailing."], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abcab"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a..btrailing."], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a..b{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a.b.c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["😀"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ns:key.pathHELLO"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["trailing."], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["absrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a.b.cé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["Hello World﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hello world{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abchello"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["éé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["HELLOa:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparateda:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ünïcödéa😀b😀c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["é﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["key_name-1İstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a..bhello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straße{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a😀b😀cstraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["Hello World:"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a:b:ca.b.c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["😀hello"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a:b:cHELLO"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["HELLOHello World"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hello worldabc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["aa:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ünïcödé日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparatedsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ns:key.pathab"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["emoji 👍🏽 mixa.b.c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ΣΊΣΥΦΟΣabc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ünïcödéünïcödé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["Hello WorldHELLO"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparatedHello World"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["İstanbulsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["./x/**/*.jsonhello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["atrailing."], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a:b:c:"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["helloline1\nline2"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a😀b😀ca"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["﻿bomkey_name-1"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["src/a/b.tsa..b"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["helloünïcödé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hello worlda.b.c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["emoji 👍🏽 mixstraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [".leading  padded  "], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} items{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["İstanbula"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["key_name-1é"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2İstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["﻿boma:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["日本語のテキストabc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["./x/**/*.jsonstraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["日本語のテキストsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2trailing."], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ΣΊΣΥΦΟΣsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [".leadingtab\tseparated"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ünïcödéstraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["Hello World日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["éhello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ünïcödéa..b"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["helloemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["src/a/b.tsa"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hello world./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a.b.c😀"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparated日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a:b:cé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["﻿bomİstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["src/a/b.tsa.b.c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["src/a/b.tsline1\nline2"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abca"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ünïcödé:"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2key_name-1"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["helloa..b"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparatedstraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [":a.b.c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["Hello Worlda"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straßeemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["日本語のテキストemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparatedé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abchello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [":abc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["İstanbul﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["😀HELLO"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["Hello World.leading"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2abc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparated﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ΣΊΣΥΦΟΣstraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [":a:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["😀Hello World"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hellohello"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["src/a/b.tsabc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2a"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a:"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2é"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a.b.cline1\nline2"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a😀b😀cİstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparatedHELLO"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["日本語のテキストa.b.c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straßestraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ns:key.path﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a😀b😀c./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} itemsns:key.path"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straße./x/**/*.json"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparatedab"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["aΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a😀b😀c日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["😀😀"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["﻿bom😀"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ns:key.pathemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} items日本語のテキスト"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a.b.cHELLO"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["  padded  ünïcödé"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["line1\nline2straße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} itemsΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [".leadingstraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straße﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["İstanbulline1\nline2"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abcsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ünïcödé{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [".leadingline1\nline2"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["src/a/b.tsa:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a.b.c.leading"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a.leading"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["İstanbula:b:c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["key_name-1straße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abca.b.c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ΣΊΣΥΦΟΣns:key.path"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["key_name-1tab\tseparated"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ns:key.pathhello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["hellostraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straßeline1\nline2"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["abİstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": [".leadingİstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["emoji 👍🏽 mixns:key.path"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} items😀"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} itemstrailing."], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["HELLOİstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["emoji 👍🏽 mixabc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} itemstab\tseparated"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["trailing.a😀b😀c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} itemsline1\nline2"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["straßekey_name-1"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["﻿bomtrailing."], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["HELLO.leading"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["src/a/b.tsİstanbul"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a:b:cstraße"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["{name} has {count} items﻿bom"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ΣΊΣΥΦΟΣhello"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["😀  padded  "], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ns:key.pathHello World"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparated😀"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["﻿bom{name} has {count} items"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["./x/**/*.jsonHello World"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ΣΊΣΥΦΟΣa😀b😀c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["tab\tseparatedhello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a.b.chello world"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ns:key.patha😀b😀c"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["héllo wörld"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["日本語"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["ılık ırmak"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a b"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a😀b"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a²b x½ y①"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "is_valid_download_directory", "args": ["कि ٣٤"], "ok": false, "post": true}

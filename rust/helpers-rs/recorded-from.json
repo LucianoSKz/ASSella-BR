@@ -1,0 +1,1274 @@
+{
+  "unit": "src/utils/helpers.py",
+  "files": 1,
+  "fingerprint": "3b01a541a4c5ef45",
+  "file_sha256": {
+    "src/utils/helpers.py": "0af4517ba8dfdd563777b9cc88cbc5cab8ed4117fe048774e8166d862e7506ec"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 31,
+  "cases_hash": "6031b59a7a768f41",
+  "coverage": {
+    "lines": 877,
+    "reached": 103,
+    "files": [
+      {
+        "file": "src/utils/helpers.py",
+        "lines": 877,
+        "reached": 103,
+        "missed": "45, 48-49, 51, 54, 61-62, 79-81, 94-107, 115-121, 123-125, 127-130, 139-141, 143, 145, 154, 157-158, 161, 163-165, 167-169, 171-179, 181, 183, 185, 188, 190, 199-210, 212-214, 222, 225-226, 228-233, 235-238, 240, 242-244, 246, 248, 250, 253-258, 260-271, 273-274, 276, 278-279, 281-286, 289-290, 293-294, 296, 301-303, 305-308, 313-315, 320-322, 325, 328, 331-339, 341-347, 350-352, 355, 357-363, 365-367, 369, 372, 374-382, 384-385, 387-392, 396-399, 401-404, 406-407, 409-417, 422-423, 425, 427-431, 434-435, 437-441, 443-445, 447-450, 452, 454-466, 469-474, 476-477, 479, 481-486, 488, 490-491, 495-498, 500-501, 503-504, 506, 511-513, 515-516, 518-527, 529-530, 532-534, 536-538, 540-541, 546-551, 553-556, 561, 563-566, 568-570, 572-574, 577, 579, 581-583, 586-587, 589-593, 595, 598-599, 602, 604, 608, 615-625, 632-642, 647-650, 677-682, 685-687, 690-691, 693-696, 703-706, 708-710, 713-715, 717-719, 721-723, 726-727, 729-731, 735-738, 741-744, 746-750, 752-754, 757-758, 763-764, 766, 768-769, 771-773, 775-777, 779-780, 782-783, 785, 789, 793-801, 803-805, 810, 812-813, 815, 817-822, 824-825, 827-828, 833-837, 841, 846, 851, 853-857, 859-860, 862, 867-869, 872, 874, 877-883, 887-888, 890-894, 897-904, 907-908, 910-911, 913, 915, 920, 922-924, 926, 928-929, 931, 936, 938-940, 942, 944-945, 947, 954, 956-957, 959-960, 963-965, 969-971, 975-977, 981-983, 986, 996-997, 999, 1001-1003, 1005-1007, 1009-1010, 1012-1014, 1016-1018, 1020-1021, 1023-1026, 1028, 1030-1033, 1035, 1047, 1049-1055, 1068, 1070, 1072-1073, 1075-1077, 1079-1081, 1083, 1085-1086, 1088, 1090, 1100, 1102, 1104, 1106-1109, 1111, 1113, 1115, 1117-1120, 1122, 1129-1130, 1132, 1134, 1136, 1138-1141, 1146-1149, 1152-1159, 1161-1162, 1164-1174, 1176-1177, 1179, 1181-1184, 1186, 1191, 1193-1194, 1199-1201, 1203-1211, 1213, 1218-1226, 1229-1231, 1233-1235, 1237-1242, 1245, 1247, 1251-1253, 1255-1260, 1262, 1266-1268, 1270-1275, 1279-1281, 1283-1288, 1290-1294, 1296-1301, 1303-1307, 1311-1312, 1314-1316, 1318-1323, 1325-1328, 1331-1335, 1341-1342, 1344-1348, 1350-1352"
+      }
+    ]
+  },
+  "generated": 31,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 327,
+    "reached": 8,
+    "unreached": [
+      {
+        "file": "src/utils/helpers.py",
+        "line": 61,
+        "column": 5,
+        "condition": "except (ValueError, TypeError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 105,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 128,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 213,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 232,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 293,
+        "column": 9,
+        "condition": "except (OSError, subprocess.SubprocessError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 306,
+        "column": 5,
+        "condition": "except (OSError, subprocess.SubprocessError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 398,
+        "column": 9,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 412,
+        "column": 5,
+        "condition": "except subprocess.TimeoutExpired",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 415,
+        "column": 5,
+        "condition": "except (OSError, subprocess.SubprocessError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 495,
+        "column": 9,
+        "condition": "except subprocess.TimeoutExpired",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 497,
+        "column": 9,
+        "condition": "except (OSError, subprocess.SubprocessError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 532,
+        "column": 13,
+        "condition": "except RuntimeError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 550,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 592,
+        "column": 17,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 729,
+        "column": 17,
+        "condition": "except Exception as move_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 752,
+        "column": 17,
+        "condition": "except Exception as clean_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 757,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 824,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1225,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1241,
+        "column": 9,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1274,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1287,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1306,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1322,
+        "column": 9,
+        "condition": "except OSError",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/helpers.py",
+        "line": 45,
+        "column": 8,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 79,
+        "column": 8,
+        "condition": "os.environ.get(\"[hidden]\") in (\"1\", \"true\", \"True\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 81,
+        "column": 12,
+        "condition": "platform.machine().lower() in ( \"[hidden]\", \"[hidden]\", \"[hi...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 94,
+        "column": 8,
+        "condition": "os.environ.get(\"ASSELLA_FORCE_NIXOS\") in (\"1\", \"true\", \"True...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 96,
+        "column": 8,
+        "condition": "sys.platform != \"linux\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 98,
+        "column": 8,
+        "condition": "os.path.exists(\"/etc/NIXOS\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 103,
+        "column": 20,
+        "condition": "line.strip().lower() in (\"[hidden]\", '[hidden]')",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 115,
+        "column": 8,
+        "condition": "os.environ.get(\"ASSELLA_FORCE_ARMADA\") in (\"1\", \"true\", \"Tru...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 119,
+        "column": 16,
+        "condition": "os.path.exists(p)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 123,
+        "column": 25,
+        "condition": "\"[hidden]\" in content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 124,
+        "column": 28,
+        "condition": "'[hidden]' in content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 125,
+        "column": 28,
+        "condition": "\"armada-os\" in content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 139,
+        "column": 8,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 164,
+        "column": 12,
+        "condition": "(bundled_dotnet / \"dotnet\").exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 172,
+        "column": 8,
+        "condition": "(bundled_dotnet / (\"dotnet.exe\" if sys.platform == \"[hidden]...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 172,
+        "column": 43,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 174,
+        "column": 10,
+        "condition": "local_dotnet.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 176,
+        "column": 10,
+        "condition": "system_dotnet.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 178,
+        "column": 10,
+        "condition": "usr_lib_dotnet.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 181,
+        "column": 8,
+        "condition": "dotnet_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 201,
+        "column": 16,
+        "condition": "os.path.isdir(fxr_dir)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 203,
+        "column": 37,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 206,
+        "column": 16,
+        "condition": "os.path.isdir(item_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 208,
+        "column": 24,
+        "condition": "os.path.isfile(target_lib)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 229,
+        "column": 42,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 230,
+        "column": 36,
+        "condition": "os.access(b_exe, os.X_OK)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 230,
+        "column": 16,
+        "condition": "b_exe.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 237,
+        "column": 8,
+        "condition": "system_dotnet",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 242,
+        "column": 8,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 243,
+        "column": 12,
+        "condition": "user_dotnet.lower().endswith(\"dotnet.exe\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 256,
+        "column": 12,
+        "condition": "c",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 256,
+        "column": 18,
+        "condition": "c not in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 273,
+        "column": 44,
+        "condition": "hasattr( subprocess, \"CREATE_NO_WINDOW\" )",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 273,
+        "column": 16,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 281,
+        "column": 16,
+        "condition": "\"[hidden]\" in result.stdout",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 284,
+        "column": 18,
+        "condition": "result.returncode != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 302,
+        "column": 12,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 333,
+        "column": 12,
+        "condition": "shutil.which(\"curl\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 341,
+        "column": 14,
+        "condition": "shutil.which(\"wget\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 350,
+        "column": 16,
+        "condition": "download_cmd",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 365,
+        "column": 12,
+        "condition": "download_result.returncode != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 384,
+        "column": 12,
+        "condition": "is_arm64()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 401,
+        "column": 12,
+        "condition": "install_result.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 476,
+        "column": 16,
+        "condition": "hasattr(subprocess, \"CREATE_NO_WINDOW\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 481,
+        "column": 16,
+        "condition": "install_result.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 484,
+        "column": 20,
+        "condition": "os.path.exists(dotnet_exe)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 500,
+        "column": 32,
+        "condition": "os.path.exists(script_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 500,
+        "column": 16,
+        "condition": "script_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 503,
+        "column": 12,
+        "condition": "attempt < max_retries - 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 512,
+        "column": 8,
+        "condition": "get_dotnet_path()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 518,
+        "column": 8,
+        "condition": "success",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 520,
+        "column": 12,
+        "condition": "dotnet_exec",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 525,
+        "column": 20,
+        "condition": "dotnet_root not in current_path.split(os.pathsep)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 547,
+        "column": 8,
+        "condition": "norm in (\"[hidden]\", \"deps/depotdownloader.dll\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 554,
+        "column": 8,
+        "condition": "base_path is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 563,
+        "column": 8,
+        "condition": "system == \"linux\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 565,
+        "column": 12,
+        "condition": "xdg",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 569,
+        "column": 12,
+        "condition": "home",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 573,
+        "column": 12,
+        "condition": "tilde not in (\"~\", \"\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 579,
+        "column": 10,
+        "condition": "system == \"windows\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 582,
+        "column": 12,
+        "condition": "appdata",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 589,
+        "column": 42,
+        "condition": "base_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 589,
+        "column": 16,
+        "condition": "old_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 602,
+        "column": 10,
+        "condition": "system == \"darwin\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 616,
+        "column": 8,
+        "condition": "subfolder",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 618,
+        "column": 12,
+        "condition": "legacy_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 633,
+        "column": 8,
+        "condition": "subfolder",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 635,
+        "column": 12,
+        "condition": "legacy_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 678,
+        "column": 8,
+        "condition": "filename in DB_RELOCATED_FILES",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 681,
+        "column": 12,
+        "condition": "target_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 686,
+        "column": 12,
+        "condition": "legacy_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 694,
+        "column": 8,
+        "condition": "legacy_file.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 713,
+        "column": 45,
+        "condition": "target_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 713,
+        "column": 16,
+        "condition": "legacy_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 717,
+        "column": 25,
+        "condition": "target_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 718,
+        "column": 29,
+        "condition": "target_path.stat().st_size == legacy_path.stat().st_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 735,
+        "column": 43,
+        "condition": "target_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 735,
+        "column": 18,
+        "condition": "legacy_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 741,
+        "column": 24,
+        "condition": "target_size >= legacy_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 741,
+        "column": 55,
+        "condition": "target_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 746,
+        "column": 26,
+        "condition": "legacy_size > target_size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 746,
+        "column": 56,
+        "condition": "legacy_size > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 764,
+        "column": 28,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 771,
+        "column": 8,
+        "condition": "binary_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 775,
+        "column": 8,
+        "condition": "script_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 794,
+        "column": 8,
+        "condition": "binary_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 797,
+        "column": 8,
+        "condition": "legacy_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 803,
+        "column": 8,
+        "condition": "fallback_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 812,
+        "column": 8,
+        "condition": "template_in_save_dir.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 817,
+        "column": 28,
+        "condition": "template_source.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 817,
+        "column": 8,
+        "condition": "template_source",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 846,
+        "column": 12,
+        "condition": "getattr(sys, \"frozen\", False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 853,
+        "column": 31,
+        "condition": "venv_path.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 853,
+        "column": 8,
+        "condition": "venv_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 855,
+        "column": 19,
+        "condition": "(venv_path / \"bin\" / \"python\").exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 859,
+        "column": 23,
+        "condition": "has_bin",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 859,
+        "column": 12,
+        "condition": "has_cfg",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 867,
+        "column": 42,
+        "condition": "hasattr(sys, \"_MEIPASS\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 867,
+        "column": 8,
+        "condition": "getattr(sys, \"frozen\", False)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 878,
+        "column": 8,
+        "condition": "app_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 880,
+        "column": 12,
+        "condition": "venv_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 887,
+        "column": 12,
+        "condition": "venv_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 887,
+        "column": 25,
+        "condition": "sys.platform != \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 892,
+        "column": 16,
+        "condition": "venv_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 900,
+        "column": 12,
+        "condition": "venv_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 902,
+        "column": 12,
+        "condition": "current_file_dir == current_file_dir.parent",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 907,
+        "column": 12,
+        "condition": "venv_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 910,
+        "column": 8,
+        "condition": "venv_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 922,
+        "column": 8,
+        "condition": "venv_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 923,
+        "column": 12,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 928,
+        "column": 12,
+        "condition": "python_exe.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 938,
+        "column": 8,
+        "condition": "venv_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 939,
+        "column": 12,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 944,
+        "column": 12,
+        "condition": "activate_script.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1016,
+        "column": 26,
+        "condition": "hasattr(parent_widget, \"settings\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1016,
+        "column": 8,
+        "condition": "parent_widget",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1025,
+        "column": 16,
+        "condition": "hasattr(parent_widget, f\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1076,
+        "column": 8,
+        "condition": "placeholder",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1079,
+        "column": 26,
+        "condition": "hasattr(parent_widget, \"settings\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1079,
+        "column": 8,
+        "condition": "parent_widget",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1085,
+        "column": 8,
+        "condition": "tooltip",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1107,
+        "column": 26,
+        "condition": "hasattr(parent_widget, \"settings\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1107,
+        "column": 8,
+        "condition": "parent_widget",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1138,
+        "column": 26,
+        "condition": "hasattr(parent_widget, \"settings\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1138,
+        "column": 8,
+        "condition": "parent_widget",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1141,
+        "column": 12,
+        "condition": "saved_fam.lower() in ( \"trixiecyrg-plain\", \"trixiecyrg-plain...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1153,
+        "column": 12,
+        "condition": "font_style == \"Italic\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1155,
+        "column": 14,
+        "condition": "font_style == \"Bold\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1157,
+        "column": 14,
+        "condition": "font_style == \"Bold Italic\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1167,
+        "column": 32,
+        "condition": "font.italic()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1167,
+        "column": 16,
+        "condition": "font.bold()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1169,
+        "column": 18,
+        "condition": "font.bold()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1171,
+        "column": 18,
+        "condition": "font.italic()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1194,
+        "column": 8,
+        "condition": "font_family.lower() in ( \"trixiecyrg-plain\", \"trixiecyrg-pla...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1205,
+        "column": 8,
+        "condition": "font_style == \"Italic\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1207,
+        "column": 10,
+        "condition": "font_style == \"Bold\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1209,
+        "column": 10,
+        "condition": "font_style == \"Bold Italic\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1220,
+        "column": 16,
+        "condition": "os.path.exists(path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1223,
+        "column": 24,
+        "condition": "content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1229,
+        "column": 8,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1239,
+        "column": 16,
+        "condition": "machine_guid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1266,
+        "column": 12,
+        "condition": "plain_text",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1279,
+        "column": 12,
+        "condition": "encrypted_text",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1311,
+        "column": 8,
+        "condition": "sys.platform == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1332,
+        "column": 16,
+        "condition": "path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1341,
+        "column": 8,
+        "condition": "name in (\"[hidden]\", \"[hidden]\", \"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/helpers.py",
+        "line": 1347,
+        "column": 8,
+        "condition": "name == \"clear_layout\"",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 103,
+    "kept": 5
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/helpers-rs"
+    ],
+    "cwd": "../.."
+  }
+}

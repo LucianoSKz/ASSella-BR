@@ -1,0 +1,192 @@
+{
+  "schema": "rust-anything/report@2",
+  "at": "2026-12-25T12:23:41Z",
+  "port": "0df1b5585f6e5414",
+  "crate_name": "version-rs",
+  "unit": "src/utils/version.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "normalize_update_server",
+    "get_r2_channel_manifest_url",
+    "extract_semver",
+    "parse_version",
+    "get_branch_from_version"
+  ],
+  "cases": 1422,
+  "matched": 1422,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 0.8885440398503252,
+  "bench": [
+    {
+      "fn": "normalize_update_server",
+      "cases": 287,
+      "original_ns": 305.5782857034436,
+      "rust_ns": 1005.2447760018347,
+      "speedup": 0.3039839579359186
+    },
+    {
+      "fn": "get_r2_channel_manifest_url",
+      "cases": 278,
+      "original_ns": 407.0265023358427,
+      "rust_ns": 1171.5070421631058,
+      "speedup": 0.3474383744072906
+    },
+    {
+      "fn": "extract_semver",
+      "cases": 297,
+      "original_ns": 1317.1699350586607,
+      "rust_ns": 545.73680347306,
+      "speedup": 2.4135625940493894
+    },
+    {
+      "fn": "parse_version",
+      "cases": 272,
+      "original_ns": 1925.9108696232615,
+      "rust_ns": 813.838686705913,
+      "speedup": 2.366452837746708
+    },
+    {
+      "fn": "get_branch_from_version",
+      "cases": 288,
+      "original_ns": 2986.54284398272,
+      "rust_ns": 3252.8109909695163,
+      "speedup": 0.9181421399134434
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": true,
+  "end_state": "bindings",
+  "kept": [
+    {
+      "name": "get_build_date",
+      "file": "src/utils/version.py",
+      "line": 99,
+      "reason": "reads module globals app_version and BUILD_DATE patched by tests"
+    },
+    {
+      "name": "get_build_timestamp",
+      "file": "src/utils/version.py",
+      "line": 104,
+      "reason": "reads module globals app_version and BUILD_TIMESTAMP/BUILD_DATE patched by tests"
+    },
+    {
+      "name": "get_build_date_display",
+      "file": "src/utils/version.py",
+      "line": 119,
+      "reason": "reads module globals get_build_date/BUILD_DATE patched by tests"
+    },
+    {
+      "name": "get_effective_update_channel",
+      "file": "src/utils/version.py",
+      "line": 277,
+      "reason": "reads module global app_version and tests patch it"
+    },
+    {
+      "name": "get_platform_key",
+      "file": "src/utils/version.py",
+      "line": 445,
+      "reason": "reads sys.platform/platform.machine/os.environ and tests patch it"
+    },
+    {
+      "name": "get_expected_platform_assets",
+      "file": "src/utils/version.py",
+      "line": 462,
+      "reason": "calls get_platform_key made patchable in tests"
+    },
+    {
+      "name": "release_has_matching_assets",
+      "file": "src/utils/version.py",
+      "line": 471,
+      "reason": "calls get_platform_key and get_expected_platform_assets made patchable in tests"
+    },
+    {
+      "name": "check_for_updates",
+      "file": "src/utils/version.py",
+      "line": 598,
+      "reason": "network requests use urllib and module globals"
+    },
+    {
+      "name": "app_version",
+      "file": "src/utils/version.py",
+      "line": 48,
+      "reason": "made by calling `_load_version` when the module loads, so it may be a function"
+    }
+  ],
+  "checked": {
+    "gate": "current",
+    "at": "2026-12-25T05:03:47Z",
+    "verdict": "Matches the original on everything tried. This is a test result, not a proof. Other inputs may differ. Gate of 2026-12-25.",
+    "claims": [
+      {
+        "id": "behavior",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 1422,
+          "source": "recorded",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:9"
+        ]
+      },
+      {
+        "id": "canary",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "the replay with 32 changed answers",
+        "inputs": {
+          "count": 32,
+          "source": "recorded, answer changed",
+          "seed": null
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:9"
+        ]
+      },
+      {
+        "id": "held-out",
+        "against": "original",
+        "outcome": "passed",
+        "level": "tested",
+        "scope": "all exports",
+        "inputs": {
+          "count": 455,
+          "source": "fresh+boundary+perturbed",
+          "seed": 307884437
+        },
+        "reason": null,
+        "rests_on": [
+          "functions-kept-in-the-original:9"
+        ]
+      }
+    ],
+    "rests_on": [
+      "9 functions kept in the original"
+    ],
+    "not_known": [
+      {
+        "what": "396 condition outcomes (such as src/utils/version.py:23:19 `val in VALID_UPDATE_SERVERS` was never true)",
+        "why": "no recorded call reached them",
+        "then": "add an input that gets there with `record --inputs FILE`, or decide that it is not worth a case"
+      }
+    ]
+  },
+  "data": {
+    "cases": 1422,
+    "generated": 1422,
+    "supplied": 0,
+    "unknown_source": 0,
+    "accepted_differences": 0
+  },
+  "machine": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz, 20 cores, Linux",
+  "markdown": "/mnt/downloads/Projetos/ASSella-BR/rust/version-rs/report/REPORT.md",
+  "svg": "/mnt/downloads/Projetos/ASSella-BR/rust/version-rs/report/card.svg"
+}

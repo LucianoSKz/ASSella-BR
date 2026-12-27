@@ -363,3 +363,29 @@ def safe_extract_zip(zip_path: str, dest_dir: str) -> int:
                     raise
 
     return len(members)
+# >>> rust-anything: steam-manifest-rs is on. `rust-anything disable ../../rust/steam-manifest-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_steam_manifest_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_STEAM_MANIFEST") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/steam-manifest-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("steam_manifest_rs")
+        missing = [name for name in ["sanitize_game_name", "get_install_folder_name"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["sanitize_game_name", "get_install_folder_name"]})
+
+
+_rust_anything_steam_manifest_rs()
+del _rust_anything_steam_manifest_rs
+# <<< rust-anything: steam-manifest-rs

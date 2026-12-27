@@ -1,0 +1,533 @@
+{"fn": "read_plugin_meta", "args": [{"$path": "src/main.py"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [".leading"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["helloa:b:c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"a": {"b": "c"}}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["Hello World"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": ""}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": "notes.txt"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [["a", 1]], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["hello world"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": []}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [159, 164, 195, 28, 199]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["trailing."], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a..b"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [219, 218, 166, 216]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [157]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [200, 218, 12, 145, 71]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [85, 38]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["  padded  "], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [[]], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"a": "b"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": ".hidden"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [13, 184, 30, 98]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [150]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": "dir/"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [50]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [0], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [212]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [25]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": "/tmp/report.tar.gz"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [192, 212, 224]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [165]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": "a/../b/./c.txt"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["line1\nline2"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [194, 42, 254, 134]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [16, 125, 31, 254, 192]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [174, 251]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["﻿bomünïcödé"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a:b:c.leading"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [43, 138, 108]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [131, 252]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [true], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a.b.c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [228, 42, 177, 93, 137]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["ünïcödé"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["x"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": "my docs/ünïcödé 文件.md"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [40, 210, 113]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [161, 233]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [21]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [83, 185, 228, 216, 9]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [207, 8, 40]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["trailing.ab"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["İstanbul"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [109]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["HELLO"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [177, 76]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["  padded  ünïcödé"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [58, 182]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [22]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": "."}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["key_name-1"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["line1\nline2trailing."], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [16, 58, 89]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["ns:key.path"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [136, 205]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["./x/**/*.json  padded  "], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [212, 223]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [78, 102]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [128]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [81, 190]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["日本語のテキストemoji 👍🏽 mix"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [124, 134, 126, 119, 118]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["hello"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a:b:c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [124, 128]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [37, 108]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [137, 7, 186, 189, 104]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$path": "/"}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["ab"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["é"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [":"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [103, 249, 184, 109]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["key_name-1{name} has {count} items"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [null], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["tab\tseparated"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["{name} has {count} itemsa😀b😀c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["key_name-1straße"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [73, 140, 29, 25]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [157, 210]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [134]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [188]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["./x/**/*.json"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [3]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [18, 221, 241]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["src/a/b.ts"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [44, 96, 225, 11]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [15]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["straße"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["hello worlda..b"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["ΣΊΣΥΦΟΣ"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [84]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [4, 27, 171, 142]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["日本語のテキスト"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [197]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a😀b😀c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a😀b😀ckey_name-1"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["emoji 👍🏽 mix"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [""], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [232]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [":a😀b😀c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [246]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [186, 205, 139]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [16]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [102, 185]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [126, 145, 191, 69, 0]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [218, 69]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [199, 92, 245, 212]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [123, 222]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [20, 126, 0]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [102, 162, 237, 193]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [96, 77]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["src/a/b.tskey_name-1"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a..ba:b:c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["abc"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [138, 26, 207, 53, 255]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [112, 11]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [254]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["﻿bom"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [59, 50, 216, 49, 80]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [":a:b:c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [16, 74, 52, 192]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [152, 122, 68, 131]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["emoji 👍🏽 mixİstanbul"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["{name} has {count} items"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["😀"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["src/a/b.ts./x/**/*.json"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [250, 122, 252, 84, 253]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [102, 49, 76, 72]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [134, 189, 110, 250]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [213, 202, 198, 248]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [207, 244, 247]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [80, 8, 32, 245, 17]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [84, 111, 222, 72, 8]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [44, 39, 180, 44, 216]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [177, 218, 228]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [233, 197, 158]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [50, 112, 247, 253]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [181, 9, 10, 143]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [243, 188, 248]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [79, 186, 45]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["hello worldabc"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [191]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["HELLOab"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["ΣΊΣΥΦΟΣ😀"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [3, 200, 204]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [6, 143, 122, 82]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [88, 7, 17]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [91, 13, 182, 201, 85]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [159, 70]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [156, 103]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["{name} has {count} itemstab\tseparated"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [206, 200, 214, 52]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [185, 214, 103]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [195, 242, 140, 54]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [37, 12, 237, 185, 6]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [229]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [81, 37, 184, 71, 183]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [169, 19, 238, 23]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [150, 104]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["a.b.c  padded  "], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [52, 18, 178, 78, 137]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [239, 111, 109, 9, 255]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [173, 127, 83, 161]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [35, 13, 201]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [152, 102, 182, 120]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["helloa.b.c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [203, 114]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [3, 188, 162, 60, 113]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [130, 50]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [142, 180, 177, 244, 141]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [40, 221, 80, 79]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [183, 59]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["{name} has {count} items{name} has {count} items"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [29]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [156, 178, 216]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [247, 143, 223]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [75, 57]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [35, 223, 93, 247]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [175, 230, 196, 128, 120]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [35]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [253, 196, 201, 10]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["﻿bomhello"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [215, 2, 204, 72]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [245]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["ΣΊΣΥΦΟΣé"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [":a.b.c"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": [{"$bytes": [25, 40, 60, 96]}], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "read_plugin_meta", "args": ["key_name-1日本語のテキスト"], "ok": {"id": null, "role": null, "version": null}, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [237]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": []}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [".leading"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["😀"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": ""}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [151, 187, 115, 175]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": "/tmp/report.tar.gz"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["straße:"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"a": {"b": "c"}}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["astraße"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["İstanbul"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": "my docs/ünïcödé 文件.md"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [141, 223, 4, 49, 183]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a..b"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": "."}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [[]], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["{name} has {count} itemsünïcödé"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["é"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [143, 186, 18]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["ünïcödé"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [true], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": ".hidden"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [170]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a😀b😀cΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["key_name-1"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": "a/../b/./c.txt"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["hello"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [":日本語のテキスト"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["  padded  a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [232, 0, 225, 121, 205]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [154, 149]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["emoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [55, 22, 85]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [null], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [217, 141, 131, 191]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [70, 41, 132, 12, 22]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [":"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [111, 166, 40]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": "/"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [0], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["  padded  "], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["日本語のテキストé"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["HELLO"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["src/a/b.ts"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": "notes.txt"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [169]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["straße"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["﻿bom"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["x"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [156, 25, 171, 199, 196]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["Hello World{name} has {count} items"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["hello world"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": "src/main.py"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [""], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [88, 200, 84, 125, 164]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["./x/**/*.jsona😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [86]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [97, 172]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [["a", 1]], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [141, 71, 114]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["tab\tseparated"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [106]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [11, 114, 19, 227, 124]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["Hello World"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["line1\nline2"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [181]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [180, 176, 208, 172]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [67, 112, 255, 215]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [223, 226]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["😀Hello World"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [56, 154]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [2, 131, 100]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["trailing."], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [135]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a.b.c.leading"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [94, 253, 162, 139]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["./x/**/*.json"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [152, 188, 135, 241]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["abc"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [59, 86]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [16, 83, 151, 221]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [239, 128, 219]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [96, 51, 22, 189]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [11, 212, 119, 41]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [3, 211, 209, 146]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$path": "dir/"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["日本語のテキスト"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [148, 20, 181]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [23, 13, 51]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [99, 43, 156, 74, 150]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["tab\tseparatedΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [179, 78, 55, 8]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [83, 127, 47, 135]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [97, 28, 46]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [19, 149, 217, 110]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [223, 110, 128]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [187, 190]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [28, 246, 4, 104]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [129, 185]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [115, 38]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [55, 209, 49]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["./x/**/*.jsontrailing."], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [59, 243]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [138, 61, 149, 242, 156]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [30, 165, 15, 127, 68]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"a": "b"}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [39]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [":ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [75, 14, 31]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [141, 246, 242, 142, 127]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [22, 32, 15, 175]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [10, 249, 8, 204]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [18, 204]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [174, 106, 155, 249, 29]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [26, 122, 97, 68]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [175, 36, 3, 151]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [85, 10]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["😀{name} has {count} items"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [109, 194]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["İstanbulabc"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [206]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["日本語のテキストa😀b😀c"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [63, 32]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [187]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [17, 151, 203, 160]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [59, 218, 93, 215]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["ns:key.pathemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [63, 33, 255, 202, 14]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [":İstanbul"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [16, 120, 121, 70, 188]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a:b:c"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [182, 66, 76]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [144, 159, 238, 167, 42]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [59]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [154, 115, 129, 252]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [1, 77, 178, 203, 116]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [93, 249]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [116, 14, 30, 235]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [61, 65, 193, 160]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [90, 44, 94, 237, 51]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["abchello"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [207, 77, 167]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [20]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [205, 117, 0]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [90, 4, 125, 213]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [166, 211, 235, 254]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [93, 80, 100]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [147, 73]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [73, 31]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [8, 44, 78, 183, 17]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [177, 225, 163, 24, 75]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [254]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [75, 123, 50]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [148, 136]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [52, 241, 81, 102, 131]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [99, 8, 31]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [29, 163]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [178, 167, 73, 80]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["ns:key.path"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [65, 27, 78]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [23, 136]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [138, 13]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a:b:ca:b:c"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [59, 100, 215, 38]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [148, 118, 191, 116]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [245, 232]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [152]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [219, 66, 202]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [77]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [8, 112, 108, 222, 28]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [245]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [67, 132, 105, 5]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [64, 94, 145]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [34, 10, 114]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["{name} has {count} itemsa.b.c"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["{name} has {count} items"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [51, 48]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [236, 59]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [117]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a.b.ctrailing."], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [74, 81, 14]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["﻿bomΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [252, 68]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [48]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [130, 147, 6, 4]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["HELLOİstanbul"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["  padded  straße"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["a😀b😀cns:key.path"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [239, 250, 88]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["abcemoji 👍🏽 mix"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": ["ΣΊΣΥΦΟΣ"], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [40, 137]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [121, 244]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [217]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [170, 196, 45]}], "ok": null, "post": true}
+{"fn": "extract_plugin_version", "args": [{"$bytes": [71, 180, 156, 106, 83]}], "ok": null, "post": true}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["éééééééééééééééééééééééééééééééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["éé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["é"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["ééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["éééééééééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["éééééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["ééééééééééééééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading."], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leadin"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leading"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leading."], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leadin"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["."], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading."], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leadin"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.lea"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.lead"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.le"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".l"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".le"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".lea"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.l"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.le"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading."], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leadi"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leadin"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".lead"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leadin"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leadi"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.lea"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.lead"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [".leading.leading.leading.leading.leading.leading.leading.le"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:che"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chel"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:ch"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chell"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chello"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chel"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["h"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:c"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:ch"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chell"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chello"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chel"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["he"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["hel"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["hell"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:ch"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chello"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chell"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:c"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:ch"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": ["helloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:chelloa:b:"], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["aaaaaaaaaaa"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["éééééééééééééééééééééééééééééééé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["é"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["éééééééééééé"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading."], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leadin"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leading"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leading."], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leadin"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": ["."], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading."], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leadin"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.lea"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.lead"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.leading.le"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".l"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.lea"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.lead"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "extract_plugin_version", "args": [".leading.le"], "ok": null, "post": true,"from":{"source":"boundary"}}
+{"fn": "read_plugin_meta", "args": [405], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"search"}}
+{"fn": "read_plugin_meta", "args": [4], "ok": {"id": null, "role": null, "version": null}, "post": true,"from":{"source":"search"}}

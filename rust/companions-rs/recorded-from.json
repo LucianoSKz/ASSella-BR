@@ -1,0 +1,1087 @@
+{
+  "unit": "src/utils/companions.py",
+  "files": 1,
+  "fingerprint": "68f05823d3f2fc40",
+  "file_sha256": {
+    "src/utils/companions.py": "594ba37c31b3cb991deb6cff3a6729dc398f5f4baa58e9179cb8452fc2637205"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 274,
+  "cases_hash": "58490faca690c4a1",
+  "coverage": {
+    "lines": 460,
+    "reached": 90,
+    "files": [
+      {
+        "file": "src/utils/companions.py",
+        "lines": 460,
+        "reached": 90,
+        "missed": "58, 62-63, 69-73, 78-93, 100, 104, 108, 112-116, 137, 139-142, 144-147, 149, 151-155, 157-175, 179-182, 186, 190-195, 197-204, 208, 212-214, 219-233, 249-258, 263-266, 270, 284, 288-291, 296, 301, 311-313, 318-320, 324-327, 332-335, 340-344, 349-359, 369-378, 388-399, 404-408, 410-416, 421-423, 428-439, 444, 448, 452-457, 462-468, 470-471, 473-480, 485-487, 489-493, 497-501, 505-507, 512-523, 525-532, 537-546, 556-572, 576-581, 585-586, 588-589, 594-597, 604, 606-611, 613, 617, 622-624, 628-630, 635-644, 646-647, 649-657, 659-660, 665, 667-670, 672-682, 687-690, 695-699"
+      }
+    ]
+  },
+  "generated": 274,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 268,
+    "reached": 2,
+    "unreached": [
+      {
+        "file": "src/utils/companions.py",
+        "line": 72,
+        "column": 5,
+        "condition": "except (OSError, ValueError)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 87,
+        "column": 13,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 91,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 115,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 161,
+        "column": 9,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 202,
+        "column": 5,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 256,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 326,
+        "column": 5,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 356,
+        "column": 5,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 375,
+        "column": 9,
+        "condition": "except (OSError, IndexError, UnicodeDecodeError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 395,
+        "column": 9,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 414,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 455,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 477,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 491,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 499,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 529,
+        "column": 5,
+        "condition": "except subprocess.TimeoutExpired",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 531,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 545,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 560,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 580,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 610,
+        "column": 5,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 643,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 659,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/companions.py",
+        "line": 63,
+        "column": 23,
+        "condition": "x",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 71,
+        "column": 24,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 84,
+        "column": 12,
+        "condition": "path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 104,
+        "column": 50,
+        "condition": "in_flatpak()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 114,
+        "column": 16,
+        "condition": "r.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 141,
+        "column": 11,
+        "condition": "os.environ.get(\"DECKY_HOME\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 144,
+        "column": 9,
+        "condition": "cached is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 145,
+        "column": 13,
+        "condition": "(now - cached[0]) < _DECKY_HOMES_TTL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 146,
+        "column": 13,
+        "condition": "cached[1] == home_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 147,
+        "column": 13,
+        "condition": "cached[2] == env",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 157,
+        "column": 16,
+        "condition": "unit.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 166,
+        "column": 8,
+        "condition": "env",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 171,
+        "column": 12,
+        "condition": "str(p) not in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 180,
+        "column": 40,
+        "condition": "(p / \"services\").is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 180,
+        "column": 12,
+        "condition": "(p / \"plugins\").is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 186,
+        "column": 12,
+        "condition": "decky_home() is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 190,
+        "column": 8,
+        "condition": "home is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 194,
+        "column": 8,
+        "condition": "direct.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 200,
+        "column": 16,
+        "condition": "str(meta.get(\"name\", \"\")).lower() == \"uran\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 208,
+        "column": 12,
+        "condition": "_uran_dir(decky_home())",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 212,
+        "column": 12,
+        "condition": "decky_home()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 213,
+        "column": 12,
+        "condition": "uran_plugin_dir().name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 221,
+        "column": 47,
+        "condition": "pdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 222,
+        "column": 21,
+        "condition": "meta.get(\"version\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 222,
+        "column": 8,
+        "condition": "pdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 227,
+        "column": 18,
+        "condition": "home is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 228,
+        "column": 36,
+        "condition": "home",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 229,
+        "column": 22,
+        "condition": "pdir is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 230,
+        "column": 36,
+        "condition": "pdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 231,
+        "column": 24,
+        "condition": "meta.get(\"version\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 253,
+        "column": 25,
+        "condition": "json.loads(r.read().decode(\"[hidden]\", \"replace\")).get(field...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 254,
+        "column": 16,
+        "condition": "v",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 264,
+        "column": 12,
+        "condition": "latest",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 266,
+        "column": 40,
+        "condition": "_version_tuple(latest) > _version_tuple(installed)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 289,
+        "column": 48,
+        "condition": "(d / \"epsilon.service\").is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 289,
+        "column": 12,
+        "condition": "(d / \"epsilon.socket\").is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 311,
+        "column": 8,
+        "condition": "_uran_dir(decky_home()) is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 320,
+        "column": 24,
+        "condition": "shared == legacy",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 342,
+        "column": 12,
+        "condition": "path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 343,
+        "column": 18,
+        "condition": "update_json(path, changes)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 351,
+        "column": 13,
+        "condition": "re.search(r\"[hidden]\", unit.read_text(encoding=\"[hidden]\"), ...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 352,
+        "column": 12,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 354,
+        "column": 16,
+        "condition": "daemon.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 359,
+        "column": 23,
+        "condition": "(default / \"epsilon\" / \"daemon.py\").is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 369,
+        "column": 8,
+        "condition": "root",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 372,
+        "column": 43,
+        "condition": "lines",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 373,
+        "column": 16,
+        "condition": "re.fullmatch(r\"[hidden]\", version)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 377,
+        "column": 47,
+        "condition": "root",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 378,
+        "column": 16,
+        "condition": "meta.get(\"version\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 390,
+        "column": 21,
+        "condition": "read_json(path).get(CONSOLE_TOKEN_KEY)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 391,
+        "column": 16,
+        "condition": "token",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 397,
+        "column": 12,
+        "condition": "mtime > best_mtime",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 404,
+        "column": 17,
+        "condition": "read_json(epsilon_settings_path()).get(CONSOLE_TOKEN_KEY)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 405,
+        "column": 12,
+        "condition": "token",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 413,
+        "column": 24,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 433,
+        "column": 22,
+        "condition": "root is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 435,
+        "column": 30,
+        "condition": "root",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 457,
+        "column": 23,
+        "condition": "active == \"active\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 457,
+        "column": 54,
+        "condition": "enabled == \"enabled\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 457,
+        "column": 85,
+        "condition": "enabled not in (\"\", \"not-found\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 470,
+        "column": 12,
+        "condition": "have_systemd_user()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 473,
+        "column": 39,
+        "condition": "out[\"systemd\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 473,
+        "column": 8,
+        "condition": "out[\"socket\"][\"active\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 486,
+        "column": 12,
+        "condition": "enabled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 493,
+        "column": 12,
+        "condition": "r.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 493,
+        "column": 32,
+        "condition": "r.stderr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 498,
+        "column": 36,
+        "condition": "enabled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 501,
+        "column": 12,
+        "condition": "r.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 501,
+        "column": 32,
+        "condition": "r.stderr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 506,
+        "column": 41,
+        "condition": "root",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 507,
+        "column": 33,
+        "condition": "script.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 507,
+        "column": 22,
+        "condition": "script",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 513,
+        "column": 12,
+        "condition": "action == \"install\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 515,
+        "column": 14,
+        "condition": "action in (\"repair\", \"update\", \"uninstall\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 517,
+        "column": 16,
+        "condition": "script is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 520,
+        "column": 14,
+        "condition": "action == \"restart\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 523,
+        "column": 20,
+        "condition": "r.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 523,
+        "column": 40,
+        "condition": "r.stderr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 527,
+        "column": 17,
+        "condition": "r.stdout",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 527,
+        "column": 55,
+        "condition": "r.stderr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 528,
+        "column": 16,
+        "condition": "r.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 538,
+        "column": 8,
+        "condition": "root is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 540,
+        "column": 12,
+        "condition": "(root / \"epsilon\" / \"daemon.py\").is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 540,
+        "column": 58,
+        "condition": "root == _home()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 562,
+        "column": 28,
+        "condition": "r.stdout",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 562,
+        "column": 60,
+        "condition": "ln",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 562,
+        "column": 71,
+        "condition": "ln.startswith(\"--\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 563,
+        "column": 24,
+        "condition": "r.returncode == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 565,
+        "column": 12,
+        "condition": "\"Background inject complete\" in ln",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 568,
+        "column": 14,
+        "condition": "\"Background inject failed\" in ln",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 570,
+        "column": 14,
+        "condition": "\"Epsilon bridge active\" in ln",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 579,
+        "column": 16,
+        "condition": "(r.stdout or r.stderr or \"\").strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 579,
+        "column": 29,
+        "condition": "r.stderr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 579,
+        "column": 17,
+        "condition": "r.stdout",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 585,
+        "column": 8,
+        "condition": "settings is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 589,
+        "column": 13,
+        "condition": "settings.value(\"morrenus_api_key\", \"\", type=str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 594,
+        "column": 10,
+        "condition": "companion_key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 595,
+        "column": 12,
+        "condition": "c",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 597,
+        "column": 22,
+        "condition": "c == (assella_key or \"\").strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 597,
+        "column": 28,
+        "condition": "assella_key",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 622,
+        "column": 8,
+        "condition": "bool(read_companion_settings().get(\"epsilon_console_lan\", Fa...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 630,
+        "column": 35,
+        "condition": "token",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 638,
+        "column": 12,
+        "condition": "enabled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 641,
+        "column": 14,
+        "condition": "dropin.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 646,
+        "column": 12,
+        "condition": "have_systemd_user()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 652,
+        "column": 12,
+        "condition": "r.returncode != 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 653,
+        "column": 40,
+        "condition": "r.stdout",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 653,
+        "column": 28,
+        "condition": "r.stderr",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 656,
+        "column": 16,
+        "condition": "enabled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 667,
+        "column": 12,
+        "condition": "is_epsilon_lan_enabled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 669,
+        "column": 16,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 675,
+        "column": 12,
+        "condition": "isinstance(invites, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 677,
+        "column": 38,
+        "condition": "isinstance(i, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 677,
+        "column": 62,
+        "condition": "float(i.get(\"expires_at\") or 0) > now",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 677,
+        "column": 68,
+        "condition": "i.get(\"expires_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 680,
+        "column": 12,
+        "condition": "update_companion_settings({\"pairing_invites\": invites})",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 688,
+        "column": 12,
+        "condition": "isinstance(raw, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 690,
+        "column": 55,
+        "condition": "d.get(\"id\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 690,
+        "column": 31,
+        "condition": "isinstance(d, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 696,
+        "column": 35,
+        "condition": "str(d.get(\"id\")) != str(device_id)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/companions.py",
+        "line": 697,
+        "column": 8,
+        "condition": "len(kept) == len(devices)",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/companions-rs",
+      "--inputs",
+      "/tmp/opencode/companions-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

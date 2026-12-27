@@ -1,0 +1,136 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/color_utils.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "color-utils-rs",
+  "exports": [
+    {
+      "name": "get_relative_luminance",
+      "file": "src/utils/color_utils.py",
+      "line": 194,
+      "params": [
+        {
+          "name": "color_hex_or_rgb",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "get_contrast_ratio",
+      "file": "src/utils/color_utils.py",
+      "line": 231,
+      "params": [
+        {
+          "name": "color1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "color2",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "get_cached_thumbnail_color",
+      "file": "src/utils/color_utils.py",
+      "line": 44,
+      "reason": "module global cache and Qt"
+    },
+    {
+      "name": "flush_color_cache",
+      "file": "src/utils/color_utils.py",
+      "line": 70,
+      "reason": "filesystem and globals"
+    },
+    {
+      "name": "extract_dominant_color",
+      "file": "src/utils/color_utils.py",
+      "line": 106,
+      "reason": "QPixmap and globals"
+    },
+    {
+      "name": "get_best_foreground_color",
+      "file": "src/utils/color_utils.py",
+      "line": 242,
+      "reason": "uses QColor in _surface_hex"
+    },
+    {
+      "name": "is_light_color",
+      "file": "src/utils/color_utils.py",
+      "line": 268,
+      "reason": "uses QColor in _surface_hex"
+    },
+    {
+      "name": "surface_overlay_rgb",
+      "file": "src/utils/color_utils.py",
+      "line": 282,
+      "reason": "uses QColor in _surface_hex"
+    },
+    {
+      "name": "get_raised_surface_tokens",
+      "file": "src/utils/color_utils.py",
+      "line": 292,
+      "reason": "uses QColor in _surface_hex"
+    },
+    {
+      "name": "get_dark_container_color",
+      "file": "src/utils/color_utils.py",
+      "line": 325,
+      "reason": "QColor"
+    },
+    {
+      "name": "get_semantic_colors",
+      "file": "src/utils/color_utils.py",
+      "line": 345,
+      "reason": "QColor"
+    },
+    {
+      "name": "get_grayscale_color",
+      "file": "src/utils/color_utils.py",
+      "line": 380,
+      "reason": "QColor"
+    },
+    {
+      "name": "make_svg_icon",
+      "file": "src/utils/color_utils.py",
+      "line": 396,
+      "reason": "QIcon and filesystem"
+    },
+    {
+      "name": "render_svg_pixmap",
+      "file": "src/utils/color_utils.py",
+      "line": 459,
+      "reason": "QSvgRenderer"
+    },
+    {
+      "name": "load_assella_app_icon",
+      "file": "src/utils/color_utils.py",
+      "line": 488,
+      "reason": "QIcon"
+    }
+  ]
+}

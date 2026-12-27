@@ -1443,3 +1443,29 @@ def batch_config_edit(config_path: Optional[Path] = None) -> BatchConfigEditor:
     if config_path is None:
         config_path = get_user_config_path()
     return BatchConfigEditor(config_path)
+# >>> rust-anything: yaml-core-rs is on. `rust-anything disable ../../../rust/yaml-core-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_yaml_core_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_YAML_CORE") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../rust/yaml-core-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("yaml_core_rs")
+        missing = [name for name in ["_newline_style", "_get_section_bounds", "_expand_flow_section_if_needed", "_find_section_insert_pos", "_fix_additional_apps_indentation"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["_newline_style", "_get_section_bounds", "_expand_flow_section_if_needed", "_find_section_insert_pos", "_fix_additional_apps_indentation"]})
+
+
+_rust_anything_yaml_core_rs()
+del _rust_anything_yaml_core_rs
+# <<< rust-anything: yaml-core-rs

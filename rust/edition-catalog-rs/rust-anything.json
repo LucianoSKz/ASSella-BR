@@ -1,0 +1,105 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/edition_catalog.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "edition-catalog-rs",
+  "exports": [
+    {
+      "name": "is_currency_option",
+      "file": "src/utils/edition_catalog.py",
+      "line": 250,
+      "params": [
+        {
+          "name": "package_group",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "option_text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "clean_package_name",
+      "file": "src/utils/edition_catalog.py",
+      "line": 519,
+      "reason": "pure regex"
+    },
+    {
+      "name": "fetch_app_facts",
+      "file": "src/utils/edition_catalog.py",
+      "line": 141,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "get_app_name",
+      "file": "src/utils/edition_catalog.py",
+      "line": 206,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "get_supported_platforms",
+      "file": "src/utils/edition_catalog.py",
+      "line": 212,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "get_dlc_appids",
+      "file": "src/utils/edition_catalog.py",
+      "line": 220,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "discover_bundle_ids",
+      "file": "src/utils/edition_catalog.py",
+      "line": 332,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "fetch_bundles_batch",
+      "file": "src/utils/edition_catalog.py",
+      "line": 355,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "fetch_bundle",
+      "file": "src/utils/edition_catalog.py",
+      "line": 440,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "bundle_editions",
+      "file": "src/utils/edition_catalog.py",
+      "line": 455,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "fetch_store_packages",
+      "file": "src/utils/edition_catalog.py",
+      "line": 529,
+      "reason": "network and disk cache IO"
+    },
+    {
+      "name": "fetch_package_apps_batch",
+      "file": "src/utils/edition_catalog.py",
+      "line": 552,
+      "reason": "network and disk cache IO"
+    }
+  ]
+}

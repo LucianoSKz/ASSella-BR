@@ -199,3 +199,29 @@ def verify_extracted_zip_manifest(app_id: str, parsed_zip_data: dict, is_update:
 
     logger.info(tr('[ManifestVerifier] AppID {0}: Stage 2 FRESH — Extracted zip manifest matches expected Steam build.').format(appid_str))
     return (True, "")
+# >>> rust-anything: manifest-verifier-rs is on. `rust-anything disable ../../rust/manifest-verifier-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_manifest_verifier_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_MANIFEST_VERIFIER") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/manifest-verifier-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("manifest_verifier_rs")
+        missing = [name for name in ["parse_utc_timestamp", "verify_hubcap_freshness", "verify_extracted_zip_manifest"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["parse_utc_timestamp", "verify_hubcap_freshness", "verify_extracted_zip_manifest"]})
+
+
+_rust_anything_manifest_verifier_rs()
+del _rust_anything_manifest_verifier_rs
+# <<< rust-anything: manifest-verifier-rs

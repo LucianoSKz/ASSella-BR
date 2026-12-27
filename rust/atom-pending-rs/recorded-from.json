@@ -1,0 +1,576 @@
+{
+  "unit": "src/utils/atom_pending.py",
+  "files": 1,
+  "fingerprint": "b88d168740136007",
+  "file_sha256": {
+    "src/utils/atom_pending.py": "2f16148936f063f6496e9da7c3a71273d65e51dbe9c44352f9ddbc19ae54eb0c"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 242,
+  "cases_hash": "a6e8ab50a57462b3",
+  "coverage": {
+    "lines": 202,
+    "reached": 31,
+    "files": [
+      {
+        "file": "src/utils/atom_pending.py",
+        "lines": 202,
+        "reached": 31,
+        "missed": "40-44, 48-62, 66-68, 70-75, 92-94, 96-102, 104-106, 108-112, 114-115, 117, 119-126, 128-135, 137-144, 146, 148-158, 160-164, 166-187, 189, 194-201, 211, 213-215, 217-219, 222-226, 228-244, 249, 251-257, 261-262, 264-266, 269-271, 275-278"
+      }
+    ]
+  },
+  "generated": 242,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 133,
+    "reached": 1,
+    "unreached": [
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 58,
+        "column": 21,
+        "condition": "except OSError as _sub_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 60,
+        "column": 5,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 73,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 100,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 111,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 142,
+        "column": 9,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 163,
+        "column": 9,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 224,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 233,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 241,
+        "column": 9,
+        "condition": "except OSError as _silent_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 254,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 270,
+        "column": 5,
+        "condition": "except Exception as _silent_err",
+        "never": "run"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 42,
+        "column": 12,
+        "condition": "os.path.isfile(p)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 51,
+        "column": 20,
+        "condition": "entry.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 53,
+        "column": 20,
+        "condition": "entry.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 56,
+        "column": 32,
+        "condition": "any(sub_entry.is_file() for sub_entry in sub_it)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 70,
+        "column": 16,
+        "condition": "cfg_path.exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 72,
+        "column": 57,
+        "condition": "get_decryption_keys(cfg_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 97,
+        "column": 8,
+        "condition": "plugin_lib is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 105,
+        "column": 12,
+        "condition": "lib",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 108,
+        "column": 8,
+        "condition": "libraries is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 110,
+        "column": 43,
+        "condition": "get_steam_libraries()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 114,
+        "column": 8,
+        "condition": "config_state is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 122,
+        "column": 61,
+        "condition": "isinstance(rec, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 122,
+        "column": 16,
+        "condition": "appid.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 122,
+        "column": 35,
+        "condition": "appid in installed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 125,
+        "column": 25,
+        "condition": "rec.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 126,
+        "column": 23,
+        "condition": "rec.get(\"installdir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 129,
+        "column": 38,
+        "condition": "acf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 130,
+        "column": 22,
+        "condition": "installdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 138,
+        "column": 24,
+        "condition": "installdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 138,
+        "column": 12,
+        "condition": "acf_lib",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 141,
+        "column": 25,
+        "condition": "acf.get(\"[hidden]\", \"0\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 144,
+        "column": 77,
+        "condition": "_dir_has_files(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 144,
+        "column": 60,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 144,
+        "column": 25,
+        "condition": "flags & _STATE_FULLY_INSTALLED",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 144,
+        "column": 12,
+        "condition": "acf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 149,
+        "column": 12,
+        "condition": "dlc_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 151,
+        "column": 29,
+        "condition": "any(d in apps for d in dlcs)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 151,
+        "column": 16,
+        "condition": "dlcs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 151,
+        "column": 33,
+        "condition": "d in apps",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 153,
+        "column": 14,
+        "condition": "appid not in apps",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 155,
+        "column": 60,
+        "condition": "str(d) != appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 156,
+        "column": 46,
+        "condition": "d in (rec.get(\"keys\") or {})",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 156,
+        "column": 52,
+        "condition": "rec.get(\"keys\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 156,
+        "column": 79,
+        "condition": "d not in keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 157,
+        "column": 12,
+        "condition": "missing_keys",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 161,
+        "column": 25,
+        "condition": "acf.get(\"[hidden]\", \"0\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 162,
+        "column": 24,
+        "condition": "acf.get(\"[hidden]\", \"0\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 183,
+        "column": 42,
+        "condition": "acf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 186,
+        "column": 39,
+        "condition": "rec.get(\"updated_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 187,
+        "column": 33,
+        "condition": "rec.get(\"updated_at\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 194,
+        "column": 8,
+        "condition": "game.get(\"pending_issues\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 196,
+        "column": 8,
+        "condition": "game.get(\"pending_state\") == \"queued\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 197,
+        "column": 23,
+        "condition": "game.get(\"pending_bytes\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 198,
+        "column": 22,
+        "condition": "done",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 198,
+        "column": 12,
+        "condition": "total",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 213,
+        "column": 17,
+        "condition": "game.get(\"appid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 214,
+        "column": 12,
+        "condition": "appid.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 217,
+        "column": 20,
+        "condition": "game.get(\"install_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 218,
+        "column": 25,
+        "condition": "_dir_has_files(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 218,
+        "column": 8,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 228,
+        "column": 11,
+        "condition": "game.get(\"appmanifest_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 229,
+        "column": 16,
+        "condition": "os.path.isfile(acf)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 229,
+        "column": 8,
+        "condition": "acf",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 235,
+        "column": 25,
+        "condition": "os.path.isdir(install_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 235,
+        "column": 8,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 251,
+        "column": 17,
+        "condition": "game.get(\"appid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 257,
+        "column": 34,
+        "condition": "ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 266,
+        "column": 16,
+        "condition": "k.endswith(f\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 266,
+        "column": 44,
+        "condition": "k.split(\"/\", 1)[0] in ( \"dlc_only_mode\", \"pin_build\", \"insta...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/atom_pending.py",
+        "line": 276,
+        "column": 12,
+        "condition": "g[\"appid\"] == str(appid)",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 0,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/atom-pending-rs",
+      "--inputs",
+      "/tmp/opencode/acf-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

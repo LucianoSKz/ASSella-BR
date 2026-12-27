@@ -510,3 +510,29 @@ def load_assella_app_icon():
 
 
 
+# >>> rust-anything: color-utils-rs is on. `rust-anything disable ../../rust/color-utils-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_color_utils_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_COLOR_UTILS") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/color-utils-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("color_utils_rs")
+        missing = [name for name in ["get_relative_luminance", "get_contrast_ratio"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["get_relative_luminance", "get_contrast_ratio"]})
+
+
+_rust_anything_color_utils_rs()
+del _rust_anything_color_utils_rs
+# <<< rust-anything: color-utils-rs
