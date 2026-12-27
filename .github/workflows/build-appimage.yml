@@ -152,6 +152,12 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Rust Python Modules
+        run: bash scripts/build_rust_modules.sh
+
       - name: Install System Packaging Tools
         run: |
           sudo apt-get update
@@ -256,6 +262,8 @@ jobs:
 
           # 4. Copy Application Source Code
           cp -r src AppDir/bin/
+          cp -r rust AppDir/bin/
+          find AppDir/bin/rust -type d \( -name "target" -o -name "__pycache__" \) -prune -exec rm -rf {} + 2>/dev/null || true
           find AppDir/bin/src -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
           rm -rf AppDir/bin/src/deps/Goldberg AppDir/bin/src/deps/Steamless AppDir/bin/src/deps/SLScheevo AppDir/bin/src/deps/schema-grabber AppDir/bin/src/deps/wireproxy AppDir/bin/src/data/steam_headers.db
           rm -rf AppDir/bin/src/res/jumpscare AppDir/bin/src/res/intro
@@ -587,6 +595,9 @@ jobs:
           chmod +x "${PKG_NAME}/bin/run.sh"
 
           cp -r src "${PKG_NAME}/bin/"
+          cp -r rust "${PKG_NAME}/bin/"
+          find "${PKG_NAME}/bin/rust" -type d \( -name "target" -o -name "__pycache__" \) -prune -exec rm -rf {} + 2>/dev/null || true
+          find "${PKG_NAME}/bin/rust" -type f -name "*.so" -delete 2>/dev/null || true
           find "${PKG_NAME}" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
           find "${PKG_NAME}" -type f -name "*.pyc" -delete 2>/dev/null || true
           rm -rf "${PKG_NAME}/bin/src/deps/Goldberg" "${PKG_NAME}/bin/src/deps/Steamless" "${PKG_NAME}/bin/src/deps/SLScheevo" "${PKG_NAME}/bin/src/deps/schema-grabber" "${PKG_NAME}/bin/src/deps/wireproxy" "${PKG_NAME}/bin/src/data/steam_headers.db"
@@ -627,7 +638,7 @@ jobs:
       - name: Install Pacman Packaging Tools
         run: |
           pacman -Syu --noconfirm --needed base-devel git curl zstd desktop-file-utils \
-            hicolor-icon-theme fontconfig freetype2 dbus libnotify libglvnd \
+            rust hicolor-icon-theme fontconfig freetype2 dbus libnotify libglvnd \
             libxkbcommon libxkbcommon-x11 xcb-util-cursor xcb-util-wm xcb-util-keysyms wayland
           id builder >/dev/null 2>&1 || useradd -m builder
           echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
@@ -635,6 +646,9 @@ jobs:
 
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Build Rust Python Modules
+        run: bash scripts/build_rust_modules.sh
 
       - name: Build Native Runtime Tree
         run: |

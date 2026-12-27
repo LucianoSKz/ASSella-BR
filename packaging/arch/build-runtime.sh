@@ -71,6 +71,8 @@ find "$RUNTIME_DIR/.venv" -name "*.pyc" -delete 2>/dev/null || true
 
 echo "Copying application source..."
 cp -r "$REPO_DIR/src" "$RUNTIME_DIR/src"
+cp -r "$REPO_DIR/rust" "$RUNTIME_DIR/rust"
+find "$RUNTIME_DIR/rust" -type d \( -name "target" -o -name "__pycache__" -o -name ".rust-anything" \) -prune -exec rm -rf {} + 2>/dev/null || true
 find "$RUNTIME_DIR/src" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 rm -rf "$RUNTIME_DIR/src/deps/Goldberg" "$RUNTIME_DIR/src/deps/Steamless" "$RUNTIME_DIR/src/deps/SLScheevo" "$RUNTIME_DIR/src/deps/schema-grabber" "$RUNTIME_DIR/src/deps/wireproxy" "$RUNTIME_DIR/src/data/steam_headers.db"
 rm -rf "$RUNTIME_DIR/src/res/jumpscare" "$RUNTIME_DIR/src/res/intro"

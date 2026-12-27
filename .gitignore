@@ -79,3 +79,4 @@ rust/*/python/*.pyd
 rust/*/python/*/*.pyd
 rust/*/python/*.dylib
 rust/*/python/*/*.dylib
+rust-target/
