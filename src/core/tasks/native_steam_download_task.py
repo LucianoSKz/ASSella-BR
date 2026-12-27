@@ -39,6 +39,7 @@ from core.native_steam.sls_registration import (
     poll_license_unlocked,
     resolve_sls_config_dir,
 )
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

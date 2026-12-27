@@ -24,6 +24,7 @@ from core.download_engine import (
     redact_proxy_url,
     shutdown_process,
 )
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

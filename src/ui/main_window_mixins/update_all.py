@@ -11,6 +11,7 @@ from utils.depot_selection_store import (
     load_depot_selection,
     save_depot_selection,
 )
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

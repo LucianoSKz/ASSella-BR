@@ -133,6 +133,7 @@ from ui.dialogs.game_details.tickets_tab import (
 from ui.dialogs.game_details.luafix_tab import init_luafix_tab
 from ui.dialogs.game_details.cover_scroll import CoverScrollMixin
 from ui.dialogs.game_details.tabs import details_tabs
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

@@ -26,6 +26,7 @@ from core import morrenus_api
 from utils.branch_helpers import resolve_branch_manifest_gid
 from utils.helpers import get_base_path
 from utils.settings import get_settings
+from utils.i18n import tr
 
 try:
     from utils.isp_bypass import execute_hubcap_request

@@ -16,6 +16,7 @@ import time
 import urllib.parse
 import urllib.request
 from typing import Optional, Tuple
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

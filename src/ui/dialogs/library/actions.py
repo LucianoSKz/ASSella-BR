@@ -38,6 +38,7 @@ except ImportError:
     morrenus_api = None
 
 from utils.helpers import get_base_path
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

@@ -15,6 +15,7 @@ from PyQt6.QtGui import QColor, QPalette
 from ui.dialogs.depot_selection import depot_metadata
 from ui.dialogs.depot_selection.rules import format_size
 from ui.dialogs.themed_message_box import ThemedMessageBox
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

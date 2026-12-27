@@ -31,6 +31,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+from utils.i18n import tr
 
 if TYPE_CHECKING:
     from ui.widgets.custom_widgets import CheckboxSetting  # noqa: F401

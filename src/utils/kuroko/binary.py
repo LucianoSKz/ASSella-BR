@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from utils.paths import Paths
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

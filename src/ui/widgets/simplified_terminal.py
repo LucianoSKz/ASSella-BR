@@ -21,6 +21,7 @@ from ui.widgets.active_game_card import ActiveGameCard
 from ui.widgets.recent_activity_item import RecentActivityItemWidget
 from ui.widgets.updates_panel import UpdatesPanel, UpdateItemWidget
 from utils.qt_utils import clear_layout
+from utils.i18n import tr
 
 if TYPE_CHECKING:
     from ui.main_window import MainWindow

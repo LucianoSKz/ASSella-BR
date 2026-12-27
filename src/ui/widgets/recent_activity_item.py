@@ -7,6 +7,7 @@ from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout
 
 from ui.widgets.elided_label import ElidedLabel
+from utils.i18n import tr
 
 if TYPE_CHECKING:
     from ui.widgets.simplified_terminal import SimplifiedTerminalWidget

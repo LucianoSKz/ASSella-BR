@@ -2,6 +2,7 @@
 """Regression checks for the AppImage updater's worker-to-Qt progress bridge."""
 
 import gc
+import faulthandler
 import hashlib
 import io
 import platform

@@ -14,6 +14,7 @@ from ui.dialogs.themed_message_box import ThemedMessageBox
 from ui.dialogs.settings_tabs.api_key import create_api_key_setting
 from ui.dialogs.settings_tabs.isp_gateway import create_isp_gateway_card
 from ui.dialogs.settings_tabs.morrenus_stats_widget import MorrenusStatsWidget
+from utils.i18n import tr
 
 
 def create_morrenus_tab(dialog) -> QWidget:

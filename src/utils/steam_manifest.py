@@ -5,6 +5,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, Iterable, Optional, Tuple, Union
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

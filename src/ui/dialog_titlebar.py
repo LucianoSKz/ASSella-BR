@@ -16,6 +16,7 @@ from ui.assets import CLOSE, MAXIMIZE, MINIMIZE
 from ui.theme import _mix, _readable_on
 from utils.color_utils import get_best_foreground_color
 from utils.settings import get_settings
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

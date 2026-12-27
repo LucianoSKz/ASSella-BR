@@ -59,6 +59,7 @@ from ui.dialogs.depot_selection.content_groups import (
 from ui.dialogs.depot_selection.dialog import DepotSelectionDialog
 from ui.dialogs.game_details.cover_scroll import CoverScrollMixin
 from utils.depot_platforms import ALL_PLATFORMS, depot_matches_platform, is_steamdeck_depot, platforms_for_depot
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 

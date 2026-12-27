@@ -26,6 +26,7 @@ from ui.dialogs.game_details.fix_preview_dialog import show_fix_preview_dialog, 
 from utils.main_thread import post_to_main_thread
 from utils.qt_utils import clear_layout
 from utils.task_runner import TaskRunner
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 
