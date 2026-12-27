@@ -252,10 +252,17 @@ def register_plugin_game(
     is_dlc_only: Optional[bool] = None,
     app_token: Optional[Union[str, int]] = None,
     app_tokens: Optional[Dict[Union[str, int], str]] = None,
+    pinned_manifests: Optional[Dict[Union[str, int], Any]] = None,
+    unpin_manifests: bool = False,
 ) -> bool:
     """
     Register a newly installed or downloaded game as plugin-managed.
     AppIDs are NEVER added to AdditionalDepots or DecryptionKeys.
+
+    pinned_manifests / unpin_manifests carry this job's ManifestIds intent into
+    the same atomic config write as the depots and keys, so SLSsteam never sees
+    a registration that mounts the depots but pins another build (and choosing
+    the latest build removes this game's stale pins instead of leaving them).
     """
     appid_str = str(appid).strip()
     if not appid_str or appid_str in ("0", "N/A", "unknown"):
@@ -272,7 +279,7 @@ def register_plugin_game(
     # AdditionalDepots: Base AppIDs and DLC AppIDs must NEVER be in clean_depots
     if is_dlc_only:
         from utils.dlc_helpers import filter_dlc_depots_only
-        clean_depots = filter_dlc_depots_only(depot_ids, appid_str, dlc_appids=clean_dlc_appids)
+        clean_depots = filter_dlc_depots_only(depot_ids, appid_str, dlc_appids=clean_dlc_appids, keep_unknown_explicit=True)
     else:
         clean_depots = [
             str(d).strip() for d in depot_ids
@@ -496,6 +503,32 @@ def register_plugin_game(
                 continue
             tok_comment = f"[DLC] {name} ({tok_aid})" if tok_aid != appid_str else name
             editor.add_token(tok_aid, tok_val, comment=tok_comment)
+
+        # ManifestIds belong to this same atomic write: a pin (or the removal of
+        # one) must never be a second commit that makes SLSsteam reload in
+        # between. Only depots in this registration's scope are touched.
+        if pinned_manifests or unpin_manifests:
+            from core.native_steam.steam_manifest_pinning import normalize_manifest_overrides
+
+            pins = normalize_manifest_overrides(pinned_manifests)
+            if unpin_manifests and pins:
+                logger.warning(
+                    f"[PluginGames] Latest build requested for '{name}' ({appid_str}); "
+                    f"ignoring {len(pins)} pinned manifest(s) during registration."
+                )
+                pins = {}
+            pin_scope = (
+                set(mounted_depots)
+                | set(clean_depots)
+                | set(clean_dlc_appids)
+                | set(previous_depots)
+                | set(previous_dlc)
+            ) - set(SHARED_REDISTS) - {appid_str}
+            for did in sorted(pin_scope):
+                if did not in pins:
+                    editor.remove_secondary_entry("ManifestIds", did)
+            for did, gid in sorted(pins.items(), key=lambda kv: int(kv[0])):
+                editor.add_manifest_id(did, gid, comment=f"{name} Pinned Build")
 
     if not editor.committed_successfully:
         logger.error(
@@ -1179,7 +1212,7 @@ def _remove_accela_markers(install_path: Optional[str]) -> List[str]:
     removed: List[str] = []
     if not install_path or not os.path.isdir(install_path):
         return removed
-    for marker_name in (".assella", ".ASSELLA", ".ACCELA", ".accela", ".DepotDownloader", ".depotdownloader"):
+    for marker_name in (".assella", ".ASSELLA", ".ACCELA", ".accela", ".DepotDownloader", ".depotdownloader", ".omega"):
         m_path = os.path.join(install_path, marker_name)
         if not os.path.exists(m_path):
             continue
@@ -1199,60 +1232,13 @@ def _remove_accela_markers(install_path: Optional[str]) -> List[str]:
 
 
 def revert_goldberg_if_applied(install_path: Optional[str]) -> bool:
-    """If Goldberg emulator was applied, restore original .dll.valve / .so.valve backups and clean steam_settings."""
+    """Restore original .dll.valve / .so.valve backups when Goldberg was applied."""
     if not install_path or not os.path.isdir(install_path):
         return True
-    try:
-        from ui.dialogs.library.actions import LibraryActionsMixin
 
-        if not LibraryActionsMixin._is_goldberg_applied(install_path):
-            return True
-        restore_failures: List[str] = []
-        restored_roots: Set[str] = set()
-        failed_roots: Set[str] = set()
-        for root, _, files in os.walk(install_path):
-            if any(f.lower().endswith((".dll.valve", ".so.valve")) for f in files):
-                for fname in files:
-                    if fname.lower().endswith((".dll.valve", ".so.valve")):
-                        orig_name = fname[:-6]
-                        bak_path = os.path.join(root, fname)
-                        orig_path = os.path.join(root, orig_name)
-                        # os.replace overwrites the (emulated) original in one
-                        # step: deleting it first would leave the game with no
-                        # binary at all if the restore then failed.
-                        try:
-                            os.replace(bak_path, orig_path)
-                            restored_roots.add(root)
-                            logger.info(tr('[GoldbergRevert] Restored Goldberg backup {0} in {1}').format(orig_name, root))
-                        except Exception as r_err:
-                            restore_failures.append(bak_path)
-                            failed_roots.add(root)
-                            logger.warning(tr('[GoldbergRevert] Failed to restore {0}: {1}').format(bak_path, r_err))
+    from core.deintegration import restore_goldberg
 
-        # Only remove Goldberg settings after every binary backup was restored.
-        # If a restore fails, retaining these files makes a retry diagnosable.
-        cleanup_failures: List[str] = []
-        for root in restored_roots - failed_roots:
-            st_dir = os.path.join(root, "steam_settings")
-            if os.path.isdir(st_dir):
-                try:
-                    shutil.rmtree(st_dir)
-                except Exception as e:
-                    cleanup_failures.append(st_dir)
-                    logger.warning(tr('[GoldbergRevert] Could not remove {0}: {1}').format(st_dir, e))
-            aid_txt = os.path.join(root, "steam_appid.txt")
-            if os.path.exists(aid_txt):
-                try:
-                    os.remove(aid_txt)
-                except Exception as e:
-                    cleanup_failures.append(aid_txt)
-                    logger.warning(tr('[GoldbergRevert] Could not remove {0}: {1}').format(aid_txt, e))
-        if restore_failures:
-            logger.warning(tr('[GoldbergRevert] {0} backup(s) could not be restored.').format(len(restore_failures)))
-        return not restore_failures and not cleanup_failures
-    except Exception as e:
-        logger.warning(tr('[GoldbergRevert] Error restoring Goldberg backups: {0}').format(e))
-        return False
+    return restore_goldberg(install_path).ok
 
 
 def revert_eos_proxy_if_applied(install_path: Optional[str]) -> bool:
@@ -1309,11 +1295,12 @@ def detect_migration_complications(
     pinned_info = None
     if is_pinned:
         from core.native_steam.steam_manifest_pinning import resolve_pinned_manifests
+        from utils.build_identity import read_installed_build
 
         manifest_map = resolve_pinned_manifests(game_data, appid_str)
         build_id = str(
             game_data.get("buildid")
-            or (settings_obj.value(f"installed_buildid/{appid_str}", "") if settings_obj else "")
+            or (read_installed_build(appid_str, settings=settings_obj) if settings_obj else "")
         ).strip()
         pinned_info = {
             "build_id": build_id,
@@ -1323,7 +1310,7 @@ def detect_migration_complications(
     # 2. DLC-Only check
     from utils.dlc_helpers import get_saved_depot_selection, is_dlc_only_mode, resolve_dlc_mapping_for_selection
 
-    is_dlc = is_dlc_only_mode(appid_str) or bool(game_data.get("is_dlc_only"))
+    is_dlc = is_dlc_only_mode(appid_str, settings=settings_obj) or bool(game_data.get("is_dlc_only"))
     dlc_info = None
     if is_dlc:
         scope = get_saved_depot_selection(appid_str) or game_data.get("selected_depots") or (
@@ -1358,9 +1345,9 @@ def detect_migration_complications(
     goldberg_active = False
     if install_path and os.path.isdir(install_path):
         try:
-            from ui.dialogs.library.actions import LibraryActionsMixin
+            from core.deintegration import is_goldberg_applied
 
-            goldberg_active = LibraryActionsMixin._is_goldberg_applied(install_path)
+            goldberg_active = is_goldberg_applied(install_path)
         except Exception as e:
             logger.debug(tr('[PluginGames] Could not check Goldberg status for {0}: {1}').format(appid_str, e))
 
@@ -1553,7 +1540,7 @@ def migrate_game_to_atom(
     #    config check below has passed.
     from utils.dlc_helpers import get_saved_depot_selection, is_dlc_only_mode, resolve_dlc_mapping_for_selection
 
-    is_dlc = is_dlc_only_mode(appid_str) or bool(game_data.get("is_dlc_only"))
+    is_dlc = is_dlc_only_mode(appid_str, settings=settings_obj) or bool(game_data.get("is_dlc_only"))
 
     if is_dlc:
         explicit_scope = game_data.get("selected_depots")
@@ -1630,6 +1617,25 @@ def migrate_game_to_atom(
     if auto_revert_eos and install_path:
         revert_eos_proxy_if_applied(install_path)
 
+    # 4b. Resolve pins before the write, so they ride along in the registration's
+    #     single config commit instead of a second write + reload.
+    is_pinned = bool(
+        game_data.get("pin_build")
+        or game_data.get("_pin_build")
+        or game_data.get("is_rollback")
+        or (settings_obj and settings_obj.value(f"pin_build/{appid_str}", False, type=bool))
+    )
+    from core.native_steam.steam_manifest_pinning import is_unpinned_job
+
+    pinned_manifests = {}
+    if is_pinned:
+        from core.native_steam.steam_manifest_pinning import resolve_pinned_manifests
+
+        try:
+            pinned_manifests = resolve_pinned_manifests(game_data, appid_str)
+        except Exception as e:
+            logger.warning(f"[PluginGames] Failed to resolve pinned manifest IDs for {appid_str}: {e}")
+
     registered = register_plugin_game(
         appid=appid_str,
         name=game_name,
@@ -1640,29 +1646,14 @@ def migrate_game_to_atom(
         dlc_appids=dlc_appids if is_dlc else None,
         is_dlc_only=is_dlc,
         app_token=game_data.get("app_token") or game_data.get("token"),
+        pinned_manifests=pinned_manifests or None,
+        unpin_manifests=is_unpinned_job(game_data),
     )
     if not registered:
         return {
             "success": False,
             "error": "Failed to write SLSsteam config.yaml - migration aborted, nothing was changed",
         }
-
-    # 4b. Write pinned build manifest overrides if applicable
-    is_pinned = bool(
-        game_data.get("pin_build")
-        or game_data.get("_pin_build")
-        or game_data.get("is_rollback")
-        or (settings_obj and settings_obj.value(f"pin_build/{appid_str}", False, type=bool))
-    )
-    if is_pinned:
-        from core.native_steam.steam_manifest_pinning import resolve_pinned_manifests, set_manifest_ids
-
-        pinned_manifests = resolve_pinned_manifests(game_data, appid_str)
-        if pinned_manifests:
-            try:
-                set_manifest_ids(cfg_path, pinned_manifests, comment=f"{game_name} Pinned Build")
-            except Exception as e:
-                logger.warning(tr('[PluginGames] Failed to write pinned manifest IDs for {0}: {1}').format(appid_str, e))
 
     # 5. Update QSettings
     settings_obj.setValue(f"exclude_from_update_all/{appid_str}", True)

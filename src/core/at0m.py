@@ -25,14 +25,17 @@ import sys
 import io
 import time
 import zipfile
-import hashlib
 import binascii
 import logging
+import threading
 from pathlib import Path
-from typing import Optional, Tuple, Dict, Union, List
+from typing import Any, Optional, Tuple, Dict, Union, List
+
+from utils.steam_manifest import save_manifest_with_sidecar
 
 import requests
 import sqlite3
+import contextlib
 import subprocess
 
 # Optional: curl_cffi for Chrome 120 TLS impersonation (Tier 2 MRC fallback)
@@ -81,6 +84,63 @@ except ImportError:
         HAS_MORRENUS = False
 
 
+def _redact(text, proxy_url=None) -> str:
+    """Credential-safe rendering of transport errors for logs/returns.
+
+    ProxyError/curl messages quote the full proxy URL; never let one reach a
+    log line or a caller-visible error string unredacted.
+    """
+    try:
+        from utils.kuroko.redact import redact_proxy_text
+
+        return redact_proxy_text(text, proxy_url=proxy_url)
+    except Exception:
+        return str(text)
+
+
+def _proxies_for(proxy_url) -> Optional[Dict[str, str]]:
+    """Per-request ``proxies=`` mapping, or None for the legacy direct path."""
+    clean = str(proxy_url).strip() if proxy_url else ""
+    return {"http": clean, "https": clean} if clean else None
+
+
+def _normalize_route(proxy_url=None, require_proxy: bool = False, what: str = "request"):
+    """Normalize+validate an explicit proxy route (see utils.kuroko.redact).
+
+    Raises RuntimeError/ValueError with credential-safe messages; callers
+    convert to their own failure shape. Runs before any branch, cache use,
+    network call or subprocess so blank/whitespace routes can never degrade
+    to a silent direct connection.
+    """
+    from utils.kuroko.redact import normalize_proxy_route
+
+    return normalize_proxy_route(proxy_url, require_proxy=require_proxy, what=what)
+
+
+def _cancelled(cancel_event) -> bool:
+    return bool(cancel_event is not None and cancel_event.is_set())
+
+
+def _proxy_kwargs(proxy_url=None, require_proxy: bool = False) -> Dict[str, Any]:
+    """Proxy kwargs for internal calls, empty unless a route was requested.
+
+    Keeps default-path call shapes identical (internal collaborators and
+    their test doubles never see kwargs they did not need before).
+    """
+    if proxy_url or require_proxy:
+        return {"proxy_url": proxy_url, "require_proxy": require_proxy}
+    return {}
+
+
+def _proxy_refusal(what: str) -> str:
+    """Actionable fail-closed message for require_proxy without a proxy_url."""
+    return (
+        f"Refusing unproxied {what}: require_proxy is set but no explicit "
+        "proxy_url was supplied. Supply the job's proxy_url or disable "
+        "require_proxy; no direct network access was attempted."
+    )
+
+
 def _get_mrc_db_path() -> Path:
     """Returns Path to db/mrc_cache.db for persistent MRC code caching."""
     try:
@@ -126,16 +186,23 @@ class WudrmMRCFetcher:
         self.max_tries = max_tries
         self.timeout = timeout
         self.base_url = "https://gmrc.wudrm.com/manifest/"
-        # Plain requests session — used for Tier 1 (fast path)
-        self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "curl/7.88.1",
-            "Accept": "*/*",
-        })
+        self._thread_local = threading.local()
         self._memory_cache: Dict[str, str] = {}
         self._db_path = _get_mrc_db_path()
         self._init_db()
         self._probe_cffi()
+
+    @property
+    def session(self) -> requests.Session:
+        sess = getattr(self._thread_local, "session", None)
+        if sess is None:
+            sess = requests.Session()
+            sess.headers.update({
+                "User-Agent": "curl/7.88.1",
+                "Accept": "*/*",
+            })
+            self._thread_local.session = sess
+        return sess
 
     def _probe_cffi(self) -> None:
         """Check once at startup whether curl_cffi Chrome impersonation is available."""
@@ -150,7 +217,11 @@ class WudrmMRCFetcher:
 
     def _init_db(self) -> None:
         try:
-            with sqlite3.connect(str(self._db_path)) as conn:
+            with contextlib.closing(sqlite3.connect(str(self._db_path))) as conn:
+                # The manifest fetch path writes this cache from several worker
+                # threads at once; WAL lets readers and the writer coexist
+                # instead of one of them timing out and dropping a row.
+                conn.execute("PRAGMA journal_mode=WAL")
                 conn.execute(
                     "CREATE TABLE IF NOT EXISTS mrc_cache ("
                     "manifest_id TEXT PRIMARY KEY, "
@@ -164,7 +235,7 @@ class WudrmMRCFetcher:
 
     def _get_cached_mrc(self, manifest_id_str: str) -> Optional[str]:
         try:
-            with sqlite3.connect(str(self._db_path), timeout=2) as conn:
+            with contextlib.closing(sqlite3.connect(str(self._db_path), timeout=2)) as conn:
                 cur = conn.cursor()
                 cur.execute("SELECT mrc FROM mrc_cache WHERE manifest_id = ?", (manifest_id_str,))
                 row = cur.fetchone()
@@ -178,7 +249,7 @@ class WudrmMRCFetcher:
 
     def _save_cached_mrc(self, manifest_id_str: str, mrc: str) -> None:
         try:
-            with sqlite3.connect(str(self._db_path), timeout=2) as conn:
+            with contextlib.closing(sqlite3.connect(str(self._db_path), timeout=10)) as conn:
                 conn.execute(
                     "INSERT OR REPLACE INTO mrc_cache (manifest_id, mrc, created_at) VALUES (?, ?, ?)",
                     (manifest_id_str, mrc, time.time())
@@ -192,7 +263,7 @@ class WudrmMRCFetcher:
         clean_id = str(manifest_id_str).strip()
         self._memory_cache.pop(clean_id, None)
         try:
-            with sqlite3.connect(str(self._db_path), timeout=2) as conn:
+            with contextlib.closing(sqlite3.connect(str(self._db_path), timeout=10)) as conn:
                 conn.execute("DELETE FROM mrc_cache WHERE manifest_id = ?", (clean_id,))
                 conn.commit()
             logger.info(tr('[at0-m] [MRC Cache] Invalidated stale cache for {0}').format(clean_id))
@@ -218,10 +289,23 @@ class WudrmMRCFetcher:
         except ValueError:
             return False
 
-    def _fetch_tier1(self, url: str) -> Optional[str]:
+    def _fetch_tier1(
+        self,
+        url: str,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Optional[str]:
         """Tier 1: plain requests GET. Returns MRC string or None."""
         try:
-            r = self.session.get(url, timeout=self.timeout)
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC/Tier1] {_redact(e)}")
+            return None
+        if _cancelled(cancel_event):
+            return None
+        try:
+            r = self.session.get(url, timeout=self.timeout, proxies=_proxies_for(proxy_url))
             if r.status_code in (400, 404):
                 # Fatal — manifest genuinely doesn't exist on wudrm
                 raise _WudrmFatal(r.status_code)
@@ -235,7 +319,7 @@ class WudrmMRCFetcher:
         except _WudrmFatal:
             raise
         except Exception as e:
-            logger.debug(tr('[MRC/Tier1] Request error: {0}').format(e))
+            logger.debug(f"[MRC/Tier1] Request error: {_redact(e, proxy_url)}")
         return None
 
     def _parse_mrc_payload(self, text: str) -> Optional[str]:
@@ -269,30 +353,89 @@ class WudrmMRCFetcher:
 
         return None
 
-    def _fetch_tier2(self, url: str) -> Optional[str]:
+    def _fetch_tier2(
+        self,
+        url: str,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Optional[str]:
         """
         Tier 2: curl_cffi Chrome 120 TLS impersonation, with system curl fallback.
         Uses a fresh per-request call (no session) — persistent connections get 503'd by CF.
         Returns MRC string or None.
         """
-        if WudrmMRCFetcher._cffi_available:
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC/Tier2] {_redact(e)}")
+            return None
+        if _cancelled(cancel_event):
+            return None
+        _skip_cffi = False
+        _cffi_kwargs: Dict[str, Any] = {}
+        if proxy_url:
+            # libcurl honors the environment's no_proxy even for an explicit
+            # proxy (loopback targets would bypass it); an empty NOPROXY
+            # disables that bypass list. If this curl_cffi build cannot
+            # apply it (no CurlOpt, or curl_options rejected below), the
+            # cffi tier is skipped entirely for this requested route and
+            # the system-curl tier below (``-q`` + ``--noproxy ''``) serves
+            # the request — a plain curl_cffi call is never acceptable for
+            # an explicit proxy, since it could silently go direct.
             try:
-                r = cffi_requests.get(
-                    url,
-                    impersonate="chrome120",
-                    timeout=self.timeout,
-                )
+                from curl_cffi import CurlOpt
+
+                _cffi_kwargs["curl_options"] = {CurlOpt.NOPROXY: ""}
+            except Exception:
+                _skip_cffi = True
+        if WudrmMRCFetcher._cffi_available and not _skip_cffi:
+            try:
+                try:
+                    r = cffi_requests.get(
+                        url,
+                        impersonate="chrome120",
+                        timeout=self.timeout,
+                        proxies=_proxies_for(proxy_url),
+                        **_cffi_kwargs,
+                    )
+                except TypeError as te:
+                    if "curl_options" not in str(te):
+                        raise
+                    # Explicit route + unsupported curl_options: no plain
+                    # retry — fall through to the system-curl tier below.
+                    raise _CffiNoProxyUnsupported(
+                        "curl_cffi cannot disable NO_PROXY bypass for the "
+                        "explicit proxy (curl_options unsupported); using "
+                        "system curl tier."
+                    ) from None
                 if 200 <= r.status_code < 300:
                     mrc = self._parse_mrc_payload(r.text)
                     if mrc:
                         return mrc
                 logger.debug(tr('[MRC/Tier2] cffi non-valid MRC body (HTTP {0})').format(r.status_code))
             except Exception as e:
-                logger.debug(tr('[MRC/Tier2] cffi request error: {0}').format(e))
+                logger.debug(f"[MRC/Tier2] cffi request error: {_redact(e, proxy_url)}")
 
-        # Subprocess curl fallback if curl_cffi is missing or failed
+        if _cancelled(cancel_event):
+            return None
+
+        # Subprocess curl fallback if curl_cffi is missing or failed. The
+        # proxy rides in argv (-x) exactly like the DDM -proxy launch arg;
+        # under require_proxy without a proxy_url this tier must not run at
+        # all (normalize above refuses) rather than shelling out direct.
+        # On an explicit route, "-q" comes FIRST (disables ~/.curlrc, which
+        # could otherwise re-add a noproxy bypass or a different proxy) and
+        # "--noproxy ''" clears the environment bypass list, so libcurl can
+        # never silently skip the requested proxy for matching hosts.
         try:
-            cmd = ["curl", "-s", "--max-time", str(int(self.timeout)), "-H", "User-Agent: Valve/Steam HTTP Client 1.0", url]
+            cmd = ["curl"]
+            if proxy_url:
+                cmd += ["-q", "--noproxy", ""]
+            cmd += ["-s", "--max-time", str(int(self.timeout)), "-H", "User-Agent: Valve/Steam HTTP Client 1.0"]
+            if proxy_url:
+                cmd += ["-x", str(proxy_url)]
+            cmd.append(url)
             res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=self.timeout + 1)
             if res.returncode == 0:
                 mrc = self._parse_mrc_payload(res.stdout)
@@ -300,25 +443,52 @@ class WudrmMRCFetcher:
                     logger.debug(tr("[MRC/Tier2] System curl successfully fetched MRC"))
                     return mrc
         except Exception as e:
-            logger.debug(tr('[MRC/Tier2] system curl fallback error: {0}').format(e))
+            logger.debug(f"[MRC/Tier2] system curl fallback error: {_redact(e, proxy_url)}")
 
         return None
 
-    def fetch_wudrm(self, manifest_id_str: str) -> Optional[str]:
-        """Runs two-tier wudrm fetch (plain requests -> Chrome 120 TLS impersonation)."""
+    def fetch_wudrm(
+        self,
+        manifest_id_str: str,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Optional[str]:
+        """Runs two-tier wudrm fetch (plain requests -> Chrome 120 TLS impersonation).
+
+        ``cancel_event`` (threading.Event) is checked before every attempt,
+        tier and retry sleep: once set (race winner/timeout), no further
+        network request is started — an already in-flight request finishes
+        within its own timeout and its result is dropped.
+        """
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC/Wudrm] {_redact(e)}")
+            return None
         url = f"{self.base_url}{manifest_id_str}"
         BASE_SLEEP = 0.5
         MAX_SLEEP = 2.0
 
         for attempt in range(1, self.max_tries + 1):
+            if _cancelled(cancel_event):
+                return None
             try:
-                mrc = self._fetch_tier1(url)
+                mrc = self._fetch_tier1(
+                    url, proxy_url=proxy_url, require_proxy=require_proxy,
+                    cancel_event=cancel_event,
+                )
                 if mrc:
                     logger.info(tr('[MRC/Wudrm] ✅ Got MRC for {0} on attempt {1}').format(manifest_id_str, attempt))
                     return mrc
 
-                logger.debug(tr('[MRC/Wudrm] Tier 1 blocked/empty — trying Tier 2 for {0}').format(manifest_id_str))
-                mrc = self._fetch_tier2(url)
+                if _cancelled(cancel_event):
+                    return None
+                logger.debug(f"[MRC/Wudrm] Tier 1 blocked/empty — trying Tier 2 for {manifest_id_str}")
+                mrc = self._fetch_tier2(
+                    url, proxy_url=proxy_url, require_proxy=require_proxy,
+                    cancel_event=cancel_event,
+                )
                 if mrc:
                     logger.info(tr('[MRC/Wudrm] ✅ Got MRC via cffi impersonate for {0} on attempt {1}').format(manifest_id_str, attempt))
                     return mrc
@@ -326,19 +496,38 @@ class WudrmMRCFetcher:
                 logger.info(tr('[MRC/Wudrm] Wudrm returned 400/404 for manifest {0}').format(manifest_id_str))
                 return None
             except Exception as e:
-                logger.debug(tr('[MRC/Wudrm] Attempt {0} error: {1}').format(attempt, e))
+                logger.debug(f"[MRC/Wudrm] Attempt {attempt} error: {_redact(e, proxy_url)}")
 
             if attempt < self.max_tries:
-                time.sleep(min(BASE_SLEEP * attempt, MAX_SLEEP))
+                if cancel_event is not None:
+                    if cancel_event.wait(min(BASE_SLEEP * attempt, MAX_SLEEP)):
+                        return None
+                else:
+                    time.sleep(min(BASE_SLEEP * attempt, MAX_SLEEP))
 
         return None
 
-    def fetch_manifestdex(self, manifest_id_str: str) -> Optional[str]:
+    def fetch_manifestdex(
+        self,
+        manifest_id_str: str,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Optional[str]:
         """Fetch MRC from ManifestDeX provider (https://manifest.manifestdex.com/)."""
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC/ManifestDeX] {_redact(e)}")
+            return None
+        if _cancelled(cancel_event):
+            return None
         try:
             url = f"https://manifest.manifestdex.com/{manifest_id_str}"
             headers = {"User-Agent": "ManifestDeX/1.0", "Accept": "*/*"}
-            r = self.session.get(url, headers=headers, timeout=self.timeout)
+            r = self.session.get(
+                url, headers=headers, timeout=self.timeout, proxies=_proxies_for(proxy_url)
+            )
             if r.status_code == 200:
                 mrc = self._parse_mrc_payload(r.text)
                 if mrc:
@@ -347,15 +536,32 @@ class WudrmMRCFetcher:
             else:
                 logger.debug(tr('[MRC/ManifestDeX] HTTP {0} for {1}').format(r.status_code, manifest_id_str))
         except Exception as e:
-            logger.debug(tr('[MRC/ManifestDeX] Request error for {0}: {1}').format(manifest_id_str, e))
+            logger.debug(
+                f"[MRC/ManifestDeX] Request error for {manifest_id_str}: {_redact(e, proxy_url)}"
+            )
         return None
 
-    def fetch_steamrun(self, manifest_id_str: str) -> Optional[str]:
+    def fetch_steamrun(
+        self,
+        manifest_id_str: str,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Optional[str]:
         """Fetch MRC from SteamRun provider (https://manifest.steam.run/api/manifest/{gid}). Testing only."""
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC/SteamRun] {_redact(e)}")
+            return None
+        if _cancelled(cancel_event):
+            return None
         url = f"https://manifest.steam.run/api/manifest/{manifest_id_str}"
         headers = {"User-Agent": "Valve/Steam HTTP Client 1.0", "Accept": "application/json, text/plain, */*"}
         try:
-            r = self.session.get(url, headers=headers, timeout=self.timeout)
+            r = self.session.get(
+                url, headers=headers, timeout=self.timeout, proxies=_proxies_for(proxy_url)
+            )
             if r.status_code == 200:
                 mrc = self._parse_mrc_payload(r.text)
                 if mrc:
@@ -364,26 +570,47 @@ class WudrmMRCFetcher:
             else:
                 logger.debug(tr('[MRC/SteamRun] HTTP {0} for {1}').format(r.status_code, manifest_id_str))
         except Exception as e:
-            logger.debug(tr('[MRC/SteamRun] Request error for {0}: {1}').format(manifest_id_str, e))
+            logger.debug(f"[MRC/SteamRun] Request error for {manifest_id_str}: {_redact(e, proxy_url)}")
 
+        if _cancelled(cancel_event):
+            return None
         # Tier 2 fallback (TLS impersonation)
-        mrc_t2 = self._fetch_tier2(url)
+        mrc_t2 = self._fetch_tier2(
+            url, proxy_url=proxy_url, require_proxy=require_proxy, cancel_event=cancel_event
+        )
         if mrc_t2:
             logger.info(tr('[MRC/SteamRun] ✅ Got MRC via Tier 2 for {0}').format(manifest_id_str))
             return mrc_t2
 
         return None
 
-    def fetch_opensteamtool(self, manifest_id_str: str) -> Optional[str]:
+    def fetch_opensteamtool(
+        self,
+        manifest_id_str: str,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Optional[str]:
         """Fetch MRC from OpenSteamTool provider (https://manifest.opensteamtool.com/manifest/{gid}). Testing only."""
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC/OpenSteamTool] {_redact(e)}")
+            return None
+        if _cancelled(cancel_event):
+            return None
         urls = [
             f"https://manifest.opensteamtool.com/manifest/{manifest_id_str}",
             f"https://manifest.opensteamtool.com/{manifest_id_str}",
         ]
         headers = {"User-Agent": "Valve/Steam HTTP Client 1.0", "Accept": "application/json, text/plain, */*"}
         for url in urls:
+            if _cancelled(cancel_event):
+                return None
             try:
-                r = self.session.get(url, headers=headers, timeout=self.timeout)
+                r = self.session.get(
+                    url, headers=headers, timeout=self.timeout, proxies=_proxies_for(proxy_url)
+                )
                 if r.status_code == 200:
                     mrc = self._parse_mrc_payload(r.text)
                     if mrc:
@@ -392,30 +619,64 @@ class WudrmMRCFetcher:
                 else:
                     logger.debug(tr('[MRC/OpenSteamTool] HTTP {0} for {1}').format(r.status_code, url))
             except Exception as e:
-                logger.debug(tr('[MRC/OpenSteamTool] Request error for {0}: {1}').format(url, e))
+                logger.debug(f"[MRC/OpenSteamTool] Request error for {url}: {_redact(e, proxy_url)}")
 
+            if _cancelled(cancel_event):
+                return None
             # Tier 2 fallback (anti-bot / Cloudflare bypass)
-            mrc_t2 = self._fetch_tier2(url)
+            mrc_t2 = self._fetch_tier2(
+                url, proxy_url=proxy_url, require_proxy=require_proxy, cancel_event=cancel_event
+            )
             if mrc_t2:
                 logger.info(tr('[MRC/OpenSteamTool] ✅ Got MRC via Tier 2 for {0}').format(manifest_id_str))
                 return mrc_t2
 
         return None
 
-    def race_mrc(self, manifest_id_str: str, timeout: float = 4.0) -> Tuple[Optional[str], Optional[str]]:
+    def race_mrc(
+        self,
+        manifest_id_str: str,
+        timeout: float = 4.0,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Tuple[Optional[str], Optional[str]]:
         """
         Races Wudrm and ManifestDeX concurrently.
         Returns:
             (winner_name, mrc) where winner_name is 'manifestdex' or 'wudrm'.
             If both fail, returns (None, None).
+
+        Cooperative cancellation: both racers receive a shared
+        ``threading.Event`` (the caller's ``cancel_event`` if given, else a
+        race-local one) which is set the moment a winner is decided or the
+        race times out. Racers check it before every attempt/tier/request
+        and use it for retry sleeps, so the loser starts no further network
+        work after losing; a request already in flight finishes within its
+        own timeout and is dropped. The executor is still released with
+        ``shutdown(wait=False)`` — never joined unboundedly.
         """
         import concurrent.futures
 
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC/Race] {_redact(e)}")
+            return None, None
+
+        _cancel = cancel_event if cancel_event is not None else threading.Event()
+
         def _do_wudrm():
-            return "wudrm", self.fetch_wudrm(manifest_id_str)
+            return "wudrm", self.fetch_wudrm(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=_cancel,
+            )
 
         def _do_dex():
-            return "manifestdex", self.fetch_manifestdex(manifest_id_str)
+            return "manifestdex", self.fetch_manifestdex(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=_cancel,
+            )
 
         logger.info(tr('[MRC/Race] Racing ManifestDeX vs Wudrm for manifest {0} (timeout={1}s)...').format(manifest_id_str, timeout))
 
@@ -437,12 +698,15 @@ class WudrmMRCFetcher:
         }
 
         def _release() -> None:
-            # wait=False returns immediately; an in-flight loser keeps running
-            # in the background and its result is simply dropped.
+            # Signal cooperative cancellation first so the loser starts no
+            # further requests/retries, then release the executor without
+            # joining: wait=False returns immediately and an in-flight
+            # request finishes within its own timeout, result dropped.
+            _cancel.set()
             try:
                 executor.shutdown(wait=False, cancel_futures=True)
             except Exception as e:
-                logger.debug(tr('[MRC/Race] shutdown error for {0}: {1}').format(manifest_id_str, e))
+                logger.debug(f"[MRC/Race] shutdown error for {manifest_id_str}: {_redact(e, proxy_url)}")
 
         try:
             for f in concurrent.futures.as_completed(future_to_name, timeout=timeout + 2.0):
@@ -462,24 +726,64 @@ class WudrmMRCFetcher:
         logger.warning(tr('[MRC/Race] Both providers failed in race for {0}').format(manifest_id_str))
         return None, None
 
-    def fetch_mrc_single(self, manifest_id_str: str, provider: str) -> Optional[str]:
+    def fetch_mrc_single(
+        self,
+        manifest_id_str: str,
+        provider: str,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Optional[str]:
         """Fetch MRC using a specific provider without racing."""
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC/Single] {_redact(e)}")
+            return None
+        if _cancelled(cancel_event):
+            return None
         if provider == "manifestdex":
-            return self.fetch_manifestdex(manifest_id_str)
+            return self.fetch_manifestdex(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
         elif provider == "wudrm":
-            return self.fetch_wudrm(manifest_id_str)
+            return self.fetch_wudrm(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
         elif provider == "steamrun":
-            return self.fetch_steamrun(manifest_id_str)
+            return self.fetch_steamrun(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
         elif provider == "opensteamtool":
-            return self.fetch_opensteamtool(manifest_id_str)
+            return self.fetch_opensteamtool(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
         return None
 
-    def get_manifest_request_code(self, manifest_id: Union[str, int], provider: Optional[str] = None) -> Optional[str]:
+    def get_manifest_request_code(
+        self,
+        manifest_id: Union[str, int],
+        provider: Optional[str] = None,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+        cancel_event=None,
+    ) -> Optional[str]:
         """
         Fetches the 64-bit Manifest Request Code for a given manifest GID.
         Checks in-memory and persistent SQLite cache first, then dispatches to
         the configured provider ('auto', 'wudrm', 'manifestdex', 'steamrun', 'opensteamtool').
+        ``cancel_event`` is honored before any network fetch (cache hits are
+        local and always served).
         """
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "MRC request")
+        except Exception as e:
+            logger.debug(f"[MRC] {_redact(e)}")
+            return None
         manifest_id_str = str(manifest_id).strip()
         if provider is None:
             provider = get_manifest_provider()
@@ -499,17 +803,35 @@ class WudrmMRCFetcher:
             logger.info(tr('[MRC Cache] DB hit for {0}: {1}').format(manifest_id_str, cached_mrc))
             return cached_mrc
 
-        # 3. Provider network fetch
+        # 3. Provider network fetch (cache hits above are local-only and are
+        # safe under require_proxy; the network fetch itself is proxied).
+        if _cancelled(cancel_event):
+            return None
         if provider == "manifestdex":
-            mrc = self.fetch_manifestdex(manifest_id_str)
+            mrc = self.fetch_manifestdex(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
         elif provider == "wudrm":
-            mrc = self.fetch_wudrm(manifest_id_str)
+            mrc = self.fetch_wudrm(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
         elif provider == "steamrun":
-            mrc = self.fetch_steamrun(manifest_id_str)
+            mrc = self.fetch_steamrun(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
         elif provider == "opensteamtool":
-            mrc = self.fetch_opensteamtool(manifest_id_str)
+            mrc = self.fetch_opensteamtool(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
         else:
-            _, mrc = self.race_mrc(manifest_id_str)
+            _, mrc = self.race_mrc(
+                manifest_id_str, proxy_url=proxy_url, require_proxy=require_proxy,
+                cancel_event=cancel_event,
+            )
 
         if mrc:
             self._memory_cache[manifest_id_str] = mrc
@@ -520,6 +842,12 @@ class WudrmMRCFetcher:
             tr('[MRC] Retrieval failed for manifest {0} via {1}.').format(manifest_id_str, provider)
         )
         return None
+
+
+class _CffiNoProxyUnsupported(Exception):
+    """curl_cffi cannot prove NO_PROXY bypass is disabled for an explicit
+    proxy route; the caller must use the system-curl tier instead of any
+    plain curl_cffi call."""
 
 
 class _WudrmFatal(Exception):
@@ -541,23 +869,59 @@ class SteamCDNDownloader:
     ]
 
     def __init__(self, cache_ttl_seconds: int = 3600):
-        self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Valve/Steam HTTP Client 1.0",
-        })
+        self._thread_local = threading.local()
         self._servers: List[Dict] = []
         self._servers_expire: float = 0.0
         self._cache_ttl = cache_ttl_seconds
 
-    def get_content_servers(self, force_refresh: bool = False) -> List[Dict]:
-        """Retrieves active Steam content servers, refreshing if expired."""
+    @property
+    def session(self) -> requests.Session:
+        sess = getattr(self._thread_local, "session", None)
+        if sess is None:
+            sess = requests.Session()
+            sess.headers.update({
+                "User-Agent": "Valve/Steam HTTP Client 1.0",
+            })
+            self._thread_local.session = sess
+        return sess
+
+    def get_content_servers(
+        self,
+        force_refresh: bool = False,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
+    ) -> List[Dict]:
+        """Retrieves active Steam content servers, refreshing if expired.
+
+        A warm cache is local data and is returned without network under any
+        routing mode; a refresh goes through ``proxy_url`` when given and is
+        refused outright under ``require_proxy`` without one (the cached /
+        default server list is used instead so the caller can still attempt
+        the *proxied* manifest fetch — discovery itself never goes direct).
+        """
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "Steam CDN directory request")
+        except Exception as e:
+            logger.warning(f"[SteamCDN] {_redact(e)}")
+            if not self._servers:
+                self._servers = list(self.DEFAULT_SERVERS)
+            return self._servers
+
         now = time.time()
         if not force_refresh and self._servers and now < self._servers_expire:
             return self._servers
 
+        if require_proxy and not proxy_url:
+            logger.warning(f"[SteamCDN] {_proxy_refusal('Steam CDN directory request')}")
+            if not self._servers:
+                self._servers = list(self.DEFAULT_SERVERS)
+            return self._servers
+
         try:
-            logger.debug(tr("Querying Steam Content Server Directory API..."))
-            r = self.session.get(self.DIRECTORY_API, timeout=5)
+            logger.debug("Querying Steam Content Server Directory API...")
+            r = self.session.get(
+                self.DIRECTORY_API, timeout=5, proxies=_proxies_for(proxy_url)
+            )
             if r.status_code == 200:
                 data = r.json()
                 servers = data.get("response", {}).get("servers", [])
@@ -567,7 +931,7 @@ class SteamCDNDownloader:
                     logger.debug(tr('Discovered {0} SteamPipe CDN servers').format(len(servers)))
                     return self._servers
         except Exception as e:
-            logger.warning(tr('Failed to query Steam CDN directory: {0}').format(e))
+            logger.warning(f"Failed to query Steam CDN directory: {_redact(e, proxy_url)}")
 
         if not self._servers:
             self._servers = list(self.DEFAULT_SERVERS)
@@ -579,12 +943,22 @@ class SteamCDNDownloader:
         manifest_id: Union[str, int],
         manifest_request_code: Union[str, int],
         max_server_attempts: int = 4,
+        proxy_url: Optional[str] = None,
+        require_proxy: bool = False,
     ) -> Optional[bytes]:
         """
         Downloads the manifest package from Steam CDN using the given MRC.
         Returns the raw ZIP bytes received from Steam, or None on failure.
         """
-        servers = self.get_content_servers()
+        try:
+            proxy_url = _normalize_route(proxy_url, require_proxy, "Steam CDN manifest request")
+        except Exception as e:
+            logger.warning(f"[SteamCDN] {_redact(e)}")
+            return None
+        if require_proxy and not proxy_url:
+            logger.warning(f"[SteamCDN] {_proxy_refusal('Steam CDN manifest request')}")
+            return None
+        servers = self.get_content_servers(proxy_url=proxy_url, require_proxy=require_proxy)
         depot_str = str(depot_id)
         manifest_str = str(manifest_id)
         mrc_str = str(manifest_request_code)
@@ -603,8 +977,10 @@ class SteamCDNDownloader:
             }
 
             try:
-                logger.debug(tr('CDN fetch attempt {0} from {1}...').format(idx + 1, host))
-                resp = self.session.get(url, headers=headers, timeout=15)
+                logger.debug(f"CDN fetch attempt {idx + 1} from {host}...")
+                resp = self.session.get(
+                    url, headers=headers, timeout=15, proxies=_proxies_for(proxy_url)
+                )
                 if resp.status_code == 200 and resp.content:
                     logger.info(
                         tr('Successfully downloaded manifest for depot {0} (GID {1}) from {2} ({3} bytes)').format(depot_str, manifest_str, host, len(resp.content))
@@ -613,7 +989,7 @@ class SteamCDNDownloader:
                 else:
                     logger.warning(tr('CDN server {0} returned HTTP {1}').format(host, resp.status_code))
             except requests.exceptions.RequestException as e:
-                logger.warning(tr('CDN connection failed to {0}: {1}').format(host, e))
+                logger.warning(f"CDN connection failed to {host}: {_redact(e, proxy_url)}")
 
         logger.error(tr('All CDN servers failed for depot {0} (GID {1})').format(depot_str, manifest_str))
         return None
@@ -672,14 +1048,12 @@ def unpack_and_process_manifest(
             namelist = zf.namelist()
             if namelist:
                 inner_data = zf.read(namelist[0])
-                # Verify magic 0x71F617D0 (d0 17 f6 71) or valid DepotManifest
-                if len(inner_data) >= 4 and inner_data[:4] == b"\xd0\x17\xf6\x71":
-                    return inner_data
-                from utils.manifest_resolver import is_valid_manifest
-                if is_valid_manifest(inner_data):
+                from utils.manifest_resolver import validate_manifest_identity
+                id_res = validate_manifest_identity(inner_data, allow_zip=False)
+                if id_res.structurally_valid:
                     return inner_data
                 logger.warning(
-                    tr('Extracted CDN inner payload ({0} bytes) is not a valid Valve manifest; discarding.').format(len(inner_data))
+                    f"Extracted CDN inner payload ({len(inner_data)} bytes) is not a valid Valve manifest ({id_res.reason}); discarding."
                 )
                 return None
     except Exception as e:
@@ -702,7 +1076,7 @@ def _lookup_cached_depot_key(depot_id: Union[str, int]) -> Optional[str]:
         from utils.helpers import get_base_path
         db_path = get_base_path() / "db" / "depot_keys.db"
         if db_path.exists():
-            with sqlite3.connect(str(db_path), timeout=2) as conn:
+            with contextlib.closing(sqlite3.connect(str(db_path), timeout=2)) as conn:
                 cur = conn.cursor()
                 cur.execute("SELECT aes_key FROM depot_keys WHERE depot_id = ?", (depot_id_str,))
                 row = cur.fetchone()
@@ -727,12 +1101,26 @@ def get_manifest_provider() -> str:
         return "auto"
 
 
+def get_manifest_generator_label() -> str:
+    """Human label for the configured single-manifest generator(s)."""
+    pid = get_manifest_provider()
+    return {
+        "wudrm": "Wudrm",
+        "manifestdex": "ManifestDeX",
+        "hubcap": "Hubcap",
+        "auto": "Wudrm/ManifestDeX (with Hubcap fallback)",
+    }.get(pid, pid.title() or "the configured manifest provider")
+
+
 def generate_single_manifest(
     depot_id: Union[str, int],
     manifest_id: Union[str, int],
     depot_key: Optional[Union[str, bytes]] = None,
     force_fallback: bool = False,
     provider: Optional[str] = None,
+    allow_hubcap_fallback: bool = True,
+    proxy_url: Optional[str] = None,
+    require_proxy: bool = False,
 ) -> Tuple[Optional[bytes], Optional[str]]:
     """
     Retrieves a single depot manifest (current or historical).
@@ -743,6 +1131,19 @@ def generate_single_manifest(
 
     Fallback method:
       If primary fails or force_fallback is True, delegates to Hubcap API (morrenus_api).
+      When an external bundle provider is primary, that fallback requires an
+      explicit user decision and a configured Hubcap API key. Callers that must
+      stay pure (the Vapor adapter) pass ``allow_hubcap_fallback=False`` and let
+      the facade own the fallback.
+
+    Proxy routing (request-scoped, never global):
+      ``proxy_url`` routes every MRC and CDN request of *this* call through
+      that proxy. With ``require_proxy=True`` the call fails closed before
+      any network access when no ``proxy_url`` is supplied, and the Hubcap
+      fallback (whose ISP-bypass transport cannot honor a per-request proxy
+      and would go direct) is refused with an actionable error instead of
+      being attempted. Defaults (both unset) preserve the legacy direct /
+      warm-stealth behaviour exactly.
 
     Returns:
       (raw_manifest_bytes, None) on success, or (None, error_message) on failure.
@@ -750,11 +1151,52 @@ def generate_single_manifest(
     depot_str = str(depot_id).strip()
     manifest_str = str(manifest_id).strip()
 
+    # Normalize+validate the explicit route FIRST — before provider
+    # resolution, depot-key cache reads or any network access — so a
+    # blank/whitespace/malformed route refuses here and can never degrade
+    # to a silent direct connection deeper in the pipeline.
+    try:
+        proxy_url = _normalize_route(
+            proxy_url, require_proxy, "single-manifest generation"
+        )
+    except Exception as e:
+        err_msg = _redact(e)
+        logger.warning(f"[Proxy] {err_msg}")
+        return None, err_msg
+
+    # Internal collaborators are only handed the proxy kwargs when a route
+    # was actually requested, keeping default-path call shapes (and any
+    # test doubles of the fetcher/CDN) exactly as before.
+    _proxy_kw = (
+        {"proxy_url": proxy_url, "require_proxy": require_proxy}
+        if (proxy_url or require_proxy)
+        else {}
+    )
+
     if provider is None:
         provider = get_manifest_provider()
 
-    if provider == "hubcap":
+    explicit_hubcap = provider == "hubcap"
+    if explicit_hubcap:
         force_fallback = True
+
+    if force_fallback and not allow_hubcap_fallback:
+        # The Vapor adapter uses this to keep its own path pure; the facade is
+        # then free to ask for consent before trying the Hubcap adapter.
+        return None, "Hubcap fallback is disabled for this provider."
+
+    if require_proxy and force_fallback:
+        # The Hubcap fallback transport (ISP bypass pipeline) cannot honor an
+        # explicit per-request proxy; attempting it would leak a direct (or
+        # warm-tunnel) request. Refuse before any network instead.
+        err_msg = (
+            "Hubcap fallback cannot honor the required explicit proxy "
+            "(its ISP-bypass transport would not use this job's proxy_url); "
+            "refusing unproxied network access. Use the MRC/CDN path with "
+            "proxy_url, or disable require_proxy."
+        )
+        logger.warning(f"[Proxy] {err_msg}")
+        return None, err_msg
 
     # Automatically resolve depot key from cache if not provided by caller
     if not depot_key:
@@ -770,7 +1212,9 @@ def generate_single_manifest(
         )
 
         def _try_download_and_unpack(mrc_val: str, prov_tag: str) -> Optional[bytes]:
-            cdn_zip = _cdn_downloader.download_manifest_raw(depot_str, manifest_str, mrc_val)
+            cdn_zip = _cdn_downloader.download_manifest_raw(
+                depot_str, manifest_str, mrc_val, **_proxy_kw
+            )
             if cdn_zip:
                 processed = unpack_and_process_manifest(cdn_zip, depot_key=depot_key)
                 if processed and len(processed) >= 4:
@@ -799,7 +1243,9 @@ def generate_single_manifest(
         # Fresh fetch based on provider
         if provider == "auto":
             # Concurrently race Wudrm vs ManifestDeX
-            winner_name, winner_mrc = _mrc_fetcher.race_mrc(manifest_str)
+            winner_name, winner_mrc = _mrc_fetcher.race_mrc(
+                manifest_str, **_proxy_kw
+            )
             if winner_mrc:
                 res = _try_download_and_unpack(winner_mrc, winner_name or "Winner")
                 if res:
@@ -810,15 +1256,19 @@ def generate_single_manifest(
 
             # Fallback to the other provider if winner failed on CDN
             alt_name = "wudrm" if winner_name == "manifestdex" else "manifestdex"
-            logger.info(tr("[Primary/at0-m] Trying alternative provider '{0}' for manifest {1}...").format(alt_name, manifest_str))
-            alt_mrc = _mrc_fetcher.fetch_mrc_single(manifest_str, provider=alt_name)
+            logger.info(f"[Primary/at0-m] Trying alternative provider '{alt_name}' for manifest {manifest_str}...")
+            alt_mrc = _mrc_fetcher.fetch_mrc_single(
+                manifest_str, provider=alt_name, **_proxy_kw
+            )
             if alt_mrc and alt_mrc != winner_mrc:
                 res = _try_download_and_unpack(alt_mrc, alt_name)
                 if res:
                     return res, None
 
         elif provider in ("wudrm", "manifestdex", "steamrun", "opensteamtool"):
-            mrc = _mrc_fetcher.fetch_mrc_single(manifest_str, provider=provider)
+            mrc = _mrc_fetcher.fetch_mrc_single(
+                manifest_str, provider=provider, **_proxy_kw
+            )
             if mrc:
                 res = _try_download_and_unpack(mrc, provider)
                 if res:
@@ -831,7 +1281,9 @@ def generate_single_manifest(
                 logger.info(
                     tr("[Primary/at0-m] Primary provider '{0}' failed for {1}. Trying alternative provider '{2}'...").format(provider, manifest_str, alt_provider)
                 )
-                alt_mrc = _mrc_fetcher.fetch_mrc_single(manifest_str, provider=alt_provider)
+                alt_mrc = _mrc_fetcher.fetch_mrc_single(
+                    manifest_str, provider=alt_provider, **_proxy_kw
+                )
                 if alt_mrc:
                     res = _try_download_and_unpack(alt_mrc, alt_provider)
                     if res:
@@ -840,17 +1292,64 @@ def generate_single_manifest(
         logger.warning(tr('[Primary/at0-m] Primary CDN paths exhausted for {0}. Proceeding to Hubcap fallback.').format(manifest_str))
 
     # ── Path 2: Fallback (Hubcap API via morrenus_api) ────────────────────────
-    logger.info(tr('[Fallback/Hubcap] Falling back to Hubcap API for Depot {0}, GID {1}...').format(depot_str, manifest_str))
+    if not allow_hubcap_fallback:
+        err_msg = "Hubcap fallback is disabled for this provider."
+        logger.info(f"[Fallback/Hubcap] {err_msg}")
+        return None, err_msg
+
+    if require_proxy:
+        # Primary MRC/CDN paths are exhausted and the Hubcap fallback cannot
+        # honor this job's explicit proxy — attempting it would send the
+        # request outside the required route. Fail closed, actionably.
+        err_msg = (
+            "Primary MRC/CDN generation failed, and the Hubcap fallback cannot "
+            "honor the required explicit proxy (its ISP-bypass transport would "
+            "not use this job's proxy_url); refusing unproxied network access. "
+            "Retry when the proxy/MRC providers are reachable, or disable "
+            "require_proxy."
+        )
+        logger.warning(f"[Fallback/Hubcap] {err_msg}")
+        return None, err_msg
+
+    if not explicit_hubcap:
+        from core.manifest_provider import (
+            external_provider_is_primary,
+            get_active_provider_label,
+            has_hubcap_api_key,
+            request_hubcap_fallback,
+        )
+
+        if external_provider_is_primary():
+            if not has_hubcap_api_key():
+                err_msg = (
+                    "The selected primary provider could not generate this manifest, "
+                    "and Hubcap fallback is unavailable because no Hubcap API key is configured."
+                )
+                logger.warning(f"[Fallback/Hubcap] {err_msg}")
+                return None, err_msg
+
+            reason = (
+                f"Depot {depot_str} (manifest {manifest_str}) could not be generated by "
+                f"{get_active_provider_label(full=True)}."
+            )
+            if not request_hubcap_fallback(reason):
+                err_msg = "Hubcap fallback was declined."
+                logger.info(f"[Fallback/Hubcap] {err_msg}")
+                return None, err_msg
+
+    logger.info(f"[Fallback/Hubcap] Falling back to Hubcap API for Depot {depot_str}, GID {manifest_str}...")
     if HAS_MORRENUS and morrenus_api is not None:
         try:
-            raw_bytes, err = morrenus_api.generate_single_manifest(depot_str, manifest_str, force_hubcap=True)
+            raw_bytes, err = morrenus_api.generate_single_manifest(
+                depot_str, manifest_str, force_hubcap=True, **_proxy_kw
+            )
             if raw_bytes and not err:
                 logger.info(tr('[Fallback/Hubcap] SUCCESS: Retrieved {0} bytes from Hubcap API').format(len(raw_bytes)))
                 return raw_bytes, None
-            logger.error(tr('[Fallback/Hubcap] Hubcap API failed: {0}').format(err))
-            return None, err or "Hubcap API generation failed"
+            logger.error(f"[Fallback/Hubcap] Hubcap API failed: {_redact(err, proxy_url)}")
+            return None, _redact(err, proxy_url) if err else "Hubcap API generation failed"
         except Exception as e:
-            err_msg = f"Hubcap fallback exception: {e}"
+            err_msg = f"Hubcap fallback exception: {_redact(e, proxy_url)}"
             logger.error(f"[Fallback/Hubcap] {err_msg}")
             return None, err_msg
     else:
@@ -887,153 +1386,59 @@ def fetch_workshop_manifest(
     published_file_id: Union[str, int],
     api_key: Optional[str] = None,
     dest_dir: Optional[Union[str, Path]] = None,
+    force_hubcap: bool = False,
+    proxy_url: Optional[str] = None,
+    require_proxy: bool = False,
 ) -> Tuple[Optional[Dict], Optional[str]]:
+    """Compatibility wrapper: routes Workshop manifest acquisition through manifest_provider.
+
+    ``force_hubcap`` is the explicit user consent for Hubcap, so it must reach the
+    gate that asks for it; dropping it here silently turned explicit consent into
+    an unconsented fallback. ``proxy_url``/``require_proxy`` are forwarded
+    request-scoped (see :func:`core.manifest_provider.fetch_workshop_manifest`);
+    defaults preserve the legacy route exactly.
     """
-    Fetches a workshop item manifest using at0-m CDN primary with Hubcap smart fallback.
-
-    Primary:
-      1. Resolves published_file_id details via Steam WebAPI (GetPublishedFileDetails).
-      2. If item is on SteamPipe (has hcontent_file) and depot key is known (from db/workshop_keys.txt),
-         attempts at0-m generate_single_manifest(app_id, hcontent_file).
-
-    Fallback:
-      2. If primary is unavailable or fails, queries Hubcap /generate/workshopmanifest/{wid},
-         reads X-App-Id, X-Manifest-Id, X-Depot-Key, saves the manifest, and updates db/workshop_keys.txt.
-
-    Returns:
-      ({"appid": appid, "manifest_id": manifest_id, "depot_key": depot_key, "manifest_path": path}, None)
-      or (None, error_message)
-    """
-    wid_str = str(published_file_id).strip()
-    logger.info(tr('[Workshop] Requesting manifest for Workshop Item {0}...').format(wid_str))
-
-    # Load known workshop keys from db folder (with automatic legacy root migration)
-    workshop_keys_file = get_workshop_keys_path()
-
-    known_keys: Dict[str, str] = {}
-    if workshop_keys_file.exists():
-        try:
-            with open(workshop_keys_file, "r", encoding="utf-8") as f:
-                for line in f:
-                    parts = line.strip().split(";")
-                    if len(parts) >= 2:
-                        known_keys[parts[0].strip()] = parts[1].strip()
-        except Exception as e:
-            logger.debug(tr('Could not load {0}: {1}').format(workshop_keys_file, e))
-
-    # ── Path 1: Primary (Steam WebAPI + at0-m CDN) ──────────────────────────
     try:
-        details_url = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
-        r_details = requests.post(
-            details_url,
-            data={"itemcount": 1, "publishedfileids[0]": wid_str},
-            timeout=8
-        )
-        if r_details.status_code == 200:
-            details_list = r_details.json().get("response", {}).get("publishedfiledetails", [])
-            if details_list:
-                details = details_list[0]
-                consumer_app = str(details.get("consumer_app_id") or details.get("creator_app_id") or "").strip()
-                hcontent = str(details.get("hcontent_file") or "").strip()
-                depot_key = known_keys.get(consumer_app)
-                if not depot_key and consumer_app:
-                    depot_key = _lookup_cached_depot_key(consumer_app)
-                    if depot_key:
-                        try:
-                            os.makedirs(os.path.dirname(workshop_keys_file), exist_ok=True)
-                            with open(workshop_keys_file, "a", encoding="utf-8") as f:
-                                f.write(f"{consumer_app};{depot_key}\n")
-                            logger.info(tr('[Workshop/at0-m] Auto-resolved and cached depot key for App {0}').format(consumer_app))
-                        except Exception:
-                            pass
-
-                if consumer_app and hcontent and hcontent != "0":
-                    if not depot_key:
-                        logger.info(
-                            tr('[Workshop/at0-m] Resolved Workshop {0} -> App: {1}, Manifest GID: {2}, but depot key is not cached. Delegating to Hubcap to acquire key...').format(wid_str, consumer_app, hcontent)
-                        )
-                    else:
-                        logger.info(
-                            tr('[Workshop/at0-m] Resolved Workshop {0} -> App: {1}, Manifest GID: {2}').format(wid_str, consumer_app, hcontent)
-                        )
-                        raw_bytes, err = generate_single_manifest(
-                            consumer_app, hcontent, depot_key=depot_key, force_fallback=False
-                        )
-                        if raw_bytes and not err:
-                            target_dir = Path(dest_dir or ACCELA_ROOT / "manifests")
-                            mf, _ = save_manifest_with_sidecar(consumer_app, hcontent, raw_bytes, target_dir)
-                            logger.info(tr('[Workshop/at0-m] Successfully fetched workshop manifest via at0-m CDN!'))
-                            return {
-                                "appid": consumer_app,
-                                "manifest_id": hcontent,
-                                "depot_key": depot_key,
-                                "manifest_path": str(mf),
-                                "title": details.get("title", ""),
-                            }, None
+        proxy_url = _normalize_route(proxy_url, require_proxy, "Workshop manifest lookup")
     except Exception as e:
-        logger.warning(tr('[Workshop/at0-m] Primary workshop resolution failed ({0}), falling back to Hubcap').format(e))
+        return None, _redact(e)
 
-    # ── Path 2: Smart Fallback (Hubcap /generate/workshopmanifest/{wid}) ──────
-    logger.info(tr('[Workshop/Hubcap] Falling back to Hubcap Workshop API for {0}...').format(wid_str))
-    try:
-        if not api_key:
-            if HAS_MORRENUS:
-                from utils.settings import get_settings
-                s = get_settings()
-                if s:
-                    api_key = s.value("morrenus_api_key", "", type=str)
+    from core import manifest_provider
 
-        if not api_key:
-            return None, "Hubcap API key not configured for workshop fallback."
-
-        hubcap_url = f"https://hubcapmanifest.com/api/v1/generate/workshopmanifest/{wid_str}"
-        headers = {"Authorization": f"Bearer {api_key}"}
-
-        from utils.isp_bypass import execute_hubcap_request
-        session = requests.Session()
-        r = execute_hubcap_request(session, "GET", hubcap_url, headers=headers, timeout=30)
-        if r.status_code == 200:
-            appid = r.headers.get("X-App-Id")
-            manifest_id = r.headers.get("X-Manifest-Id")
-            depot_key = r.headers.get("X-Depot-Key")
-
-            if not appid or not manifest_id:
-                return None, "Missing X-App-Id or X-Manifest-Id headers from Hubcap workshop response"
-
-            target_dir = Path(dest_dir or ACCELA_ROOT / "manifests")
-            mf, _ = save_manifest_with_sidecar(appid, manifest_id, r.content, target_dir)
-
-            # Record newly learned depot key to db/workshop_keys.txt for future at0-m CDN downloads
-            if depot_key and appid not in known_keys:
-                try:
-                    os.makedirs(os.path.dirname(workshop_keys_file), exist_ok=True)
-                    with open(workshop_keys_file, "a", encoding="utf-8") as f:
-                        f.write(f"{appid};{depot_key}\n")
-                    logger.info(tr('Learned and saved depot key for App {0} to {1}').format(appid, workshop_keys_file))
-                except Exception as e:
-                    logger.warning(tr('Could not append to {0}: {1}').format(workshop_keys_file, e))
-
-            logger.info(tr('[Workshop/Hubcap] SUCCESS: Retrieved workshop manifest {0}_{1}.manifest').format(appid, manifest_id))
-            return {
-                "appid": appid,
-                "manifest_id": manifest_id,
-                "depot_key": depot_key,
-                "manifest_path": str(mf),
-            }, None
-        else:
-            return None, f"Hubcap workshop API returned HTTP {r.status_code}: {r.text[:120]}"
-    except Exception as e:
-        err_msg = f"Hubcap workshop fallback error: {e}"
-        logger.error(err_msg)
-        return None, err_msg
+    return manifest_provider.fetch_workshop_manifest(
+        published_file_id, api_key=api_key, dest_dir=dest_dir, force_hubcap=force_hubcap,
+        proxy_url=proxy_url, require_proxy=require_proxy,
+    )
 
 
-def resolve_build_depots_from_steamdb(build_id: Union[str, int]) -> Dict[str, str]:
+def resolve_build_depots_from_steamdb(
+    build_id: Union[str, int],
+    proxy_url: Optional[str] = None,
+    require_proxy: bool = False,
+) -> Dict[str, str]:
     """
     Resolves a build_id to a depot-to-manifest mapping {depot_id: manifest_id}
     using SteamDBScraper via Byparr.
+
+    The SteamDB scraper talks to a local Byparr sidecar and has no
+    per-request proxy routing, so under ``require_proxy`` (or with an
+    explicit ``proxy_url``) this helper refuses instead of fetching outside
+    the required route and returns ``{}`` — callers fail closed with the
+    logged reason rather than silently proceeding unproxied.
     """
     bid_str = str(build_id).strip()
+    try:
+        proxy_url = _normalize_route(proxy_url, require_proxy, "SteamDB build resolution")
+    except Exception as e:
+        logger.warning(f"[Proxy] {_redact(e)}")
+        return {}
+    if require_proxy or proxy_url:
+        logger.warning(
+            "[Proxy] SteamDB build resolution cannot honor an explicit "
+            "per-request proxy; refusing unproxied network access for "
+            f"build {bid_str}."
+        )
+        return {}
     try:
         from core.steamdb_scraper import SteamDBScraper
         scraper = SteamDBScraper()
@@ -1046,7 +1451,7 @@ def resolve_build_depots_from_steamdb(build_id: Union[str, int]) -> Dict[str, st
                 mapping[str(d_id)] = str(info)
         return mapping
     except Exception as e:
-        logger.warning(tr('Could not resolve depots for build {0} via SteamDB: {1}').format(bid_str, e))
+        logger.warning(f"Could not resolve depots for build {bid_str} via SteamDB: {_redact(e, proxy_url)}")
         return {}
 
 
@@ -1055,16 +1460,30 @@ def fetch_manifests_by_build_id(
     build_id: Union[str, int],
     depot_keys: Optional[Dict[str, str]] = None,
     dest_dir: Optional[Union[str, Path]] = None,
+    proxy_url: Optional[str] = None,
+    require_proxy: bool = False,
 ) -> Dict[str, Tuple[Optional[Path], Optional[str]]]:
     """
     Downloads all depot manifests for a specific historical build_id.
     Resolves build_id -> {depot_id: manifest_id} via SteamDB scraper, then fetches
     each manifest through at0-m (with Hubcap smart fallback).
+
+    Under an explicit-proxy requirement the SteamDB resolution step refuses
+    (see :func:`resolve_build_depots_from_steamdb`), so this returns ``{}``
+    without any network access; the per-manifest fetch itself is proxied
+    when resolution is available.
     """
+    try:
+        proxy_url = _normalize_route(proxy_url, require_proxy, "historical manifest fetch")
+    except Exception as e:
+        logger.warning(f"[Proxy] {_redact(e)}")
+        return {}
     bid_str = str(build_id).strip()
     logger.info(tr('Fetching historical manifests for App {0}, Build {1}...').format(app_id, bid_str))
 
-    depots_map = resolve_build_depots_from_steamdb(bid_str)
+    depots_map = resolve_build_depots_from_steamdb(
+        bid_str, **_proxy_kwargs(proxy_url, require_proxy)
+    )
     if not depots_map:
         logger.warning(tr('No depot mapping found for build {0}').format(bid_str))
         return {}
@@ -1074,39 +1493,14 @@ def fetch_manifests_by_build_id(
     for d_id, m_id in depots_map.items():
         key = keys.get(str(d_id))
         mf, err = fetch_and_install_manifest_for_update(
-            app_id, d_id, m_id, depot_key=key, dest_dir=dest_dir
+            app_id, d_id, m_id, depot_key=key, dest_dir=dest_dir,
+            **_proxy_kwargs(proxy_url, require_proxy),
         )
         results[d_id] = (mf, err)
 
     return results
 
 
-def save_manifest_with_sidecar(
-    depot_id: Union[str, int],
-    manifest_id: Union[str, int],
-    manifest_bytes: bytes,
-    output_dir: Union[str, Path],
-) -> Tuple[Path, Path]:
-    """
-    Saves {depot_id}_{manifest_id}.manifest and its 20-byte SHA-1 sidecar
-    {depot_id}_{manifest_id}.manifest.sha to the specified directory.
-    """
-    out_path = Path(output_dir)
-    out_path.mkdir(parents=True, exist_ok=True)
-
-    manifest_file = out_path / f"{depot_id}_{manifest_id}.manifest"
-    sha_file = out_path / f"{depot_id}_{manifest_id}.manifest.sha"
-
-    with open(manifest_file, "wb") as f:
-        f.write(manifest_bytes)
-
-    # Compute standard raw 20-byte SHA-1 digest for DepotDownloader / ASSella delta patching
-    sha1_digest = hashlib.sha1(manifest_bytes).digest()
-    with open(sha_file, "wb") as f:
-        f.write(sha1_digest)
-
-    logger.info(tr('Saved manifest to {0} (SHA sidecar: {1})').format(manifest_file, sha_file.name))
-    return manifest_file, sha_file
 
 
 def fetch_and_install_manifest_for_update(
@@ -1116,19 +1510,34 @@ def fetch_and_install_manifest_for_update(
     depot_key: Optional[Union[str, bytes]] = None,
     dest_dir: Optional[Union[str, Path]] = None,
     copy_to_steam_depotcache: bool = True,
+    proxy_url: Optional[str] = None,
+    require_proxy: bool = False,
 ) -> Tuple[Optional[Path], Optional[str]]:
     """
     Fetches the manifest for updating games, writing it to dest_dir
-    (defaulting to mistwalker_manifests or depotcache), generating the .sha
+    (defaulting to a per-call mistwalker_manifests_ temp dir or depotcache),
+    generating the .sha
     sidecar, and optionally copying into Steam's central depotcache.
+
+    ``proxy_url``/``require_proxy`` are forwarded request-scoped to
+    :func:`generate_single_manifest`; defaults preserve legacy behaviour.
     """
-    manifest_bytes, err = generate_single_manifest(depot_id, manifest_id, depot_key=depot_key)
+    try:
+        proxy_url = _normalize_route(proxy_url, require_proxy, "manifest fetch for update")
+    except Exception as e:
+        return None, _redact(e)
+    manifest_bytes, err = generate_single_manifest(
+        depot_id, manifest_id, depot_key=depot_key,
+        **_proxy_kwargs(proxy_url, require_proxy),
+    )
     if not manifest_bytes or err:
         return None, err or f"Failed to retrieve manifest for depot {depot_id}"
 
     if dest_dir is None:
+        # Per-call private dir (never the fixed shared mistwalker_manifests):
+        # the returned Path is the contract, so callers find the file there.
         import tempfile
-        dest_dir = Path(tempfile.gettempdir()) / "mistwalker_manifests"
+        dest_dir = Path(tempfile.mkdtemp(prefix="mistwalker_manifests_"))
 
     manifest_file, _ = save_manifest_with_sidecar(depot_id, manifest_id, manifest_bytes, dest_dir)
 

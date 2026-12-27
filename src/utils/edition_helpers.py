@@ -21,6 +21,33 @@ logger = logging.getLogger("ACCELA.edition_helpers")
 # In-memory cache for store packages: {appid_str: [{"packageid": int, "name": str, "apps": list}]}
 _STORE_PACKAGES_CACHE: Dict[str, List[Dict[str, Any]]] = {}
 
+# Timeout-derived exceptions from the PICS worker: gevent's Timeout derives
+# from BaseException (not Exception), so a plain `except Exception` around a
+# PICS call lets it escape into dialog code. Built conditionally so the
+# tuple is always a valid except-clause operand without gevent installed.
+try:
+    from gevent.timeout import Timeout as _GeventTimeout
+except Exception:
+    _GeventTimeout = None
+
+_PICS_TIMEOUT_TYPES = (TimeoutError,) + ((_GeventTimeout,) if _GeventTimeout is not None else ())
+
+# Set after the first PICS-timeout log line; cleared by the next successful
+# PICS batch, so a poisoned worker logs the timeout once, not per call.
+_pics_timeout_logged = False
+
+
+def _degrade_on_pics_timeout(err: BaseException, pids) -> None:
+    """Log a PICS timeout once (until the next success); callers return partial/{}."""
+    global _pics_timeout_logged
+    if _pics_timeout_logged:
+        return
+    _pics_timeout_logged = True
+    logger.debug(
+        f"[EditionHelpers] PICS query timed out for packages {pids} ({err!r}); "
+        "returning cached/empty package contents"
+    )
+
 
 def clean_package_name(raw_text: str) -> str:
     """Strip HTML tags and currency/pricing from package option text."""
@@ -160,14 +187,64 @@ def get_available_platforms(
     return platforms if platforms else ["windows"]
 
 
+def _normalize_supported_platforms(value: Any) -> Set[str]:
+    """Canonical platform names from a Steam-style dict/list/str, else empty."""
+    if not value:
+        return set()
+    from utils.depot_platforms import normalize_platform
+
+    if isinstance(value, dict):
+        tokens = [k for k, v in value.items() if v]
+    elif isinstance(value, (list, tuple, set, frozenset)):
+        tokens = list(value)
+    elif isinstance(value, str):
+        tokens = re.split(r"[^A-Za-z0-9_+-]+", value)
+    else:
+        tokens = [value]
+    out: Set[str] = set()
+    for tok in tokens:
+        plat = normalize_platform(tok)
+        if plat:
+            out.add(plat)
+    return out
+
+
 def get_default_platform(
     depots: Dict[Any, Any],
     appid: Optional[str] = None,
     *,
     allow_network: bool = False,
     timeout: float = 2.0,
+    supported_platforms: Any = None,
 ) -> str:
-    """Determine the default target platform respecting OS availability and user settings."""
+    """Determine the default target platform respecting OS availability and user settings.
+
+    A Proton-forced app (config.vdf) always defaults to Windows. Explicitly
+    supported platforms listing Windows without Linux do the same, even when
+    a Linux depot exists in the lua data.
+    """
+    if appid:
+        try:
+            from core.native_steam.compat_tool import is_proton_forced
+
+            if is_proton_forced(appid):
+                return "windows"
+        except Exception as _proton_err:
+            logger.debug("[EditionHelpers] Proton check failed for %s: %s", appid, _proton_err)
+
+    supported = _normalize_supported_platforms(supported_platforms)
+    if not supported and appid:
+        try:
+            supported = _normalize_supported_platforms(
+                edition_catalog.get_supported_platforms(
+                    appid, allow_network=allow_network, timeout=timeout
+                )
+            )
+        except Exception as _supported_err:
+            logger.debug("[EditionHelpers] Supported-platforms lookup failed for %s: %s", appid, _supported_err)
+    if "windows" in supported and "linux" not in supported:
+        return "windows"
+
     platforms = get_available_platforms(
         depots, appid, allow_network=allow_network, timeout=timeout
     )
@@ -198,45 +275,91 @@ def fetch_store_packages(app_id: str, timeout: float = 6.0) -> List[Dict[str, An
 _PACKAGE_CONTENTS_CACHE: Dict[str, Dict[str, Any]] = {}
 
 
+def _cache_package_contents(pid_key: Any, pdata: Any) -> None:
+    """Store one PICS package payload (appids/depotids) in the contents cache."""
+    if not isinstance(pdata, dict):
+        return
+    pid_str = str(pid_key)
+    # Extract appids
+    raw_apps = pdata.get("appids", {})
+    appids_set = set()
+    if isinstance(raw_apps, dict):
+        appids_set = {str(a) for a in raw_apps.values() if str(a).isdigit()}
+    elif isinstance(raw_apps, (list, tuple)):
+        appids_set = {str(a) for a in raw_apps if str(a).isdigit()}
+
+    # Extract depotids
+    raw_depots = pdata.get("depotids", {})
+    depotids_set = set()
+    if isinstance(raw_depots, dict):
+        depotids_set = {str(d) for d in raw_depots.values() if str(d).isdigit()}
+    elif isinstance(raw_depots, (list, tuple)):
+        depotids_set = {str(d) for d in raw_depots if str(d).isdigit()}
+
+    _PACKAGE_CONTENTS_CACHE[pid_str] = {
+        "appids": appids_set,
+        "depotids": depotids_set,
+    }
+
+
 def fetch_package_contents_batch(package_ids: List[int], timeout: float = 6.0) -> Dict[str, Dict[str, Any]]:
-    """Query Steam PICS for package details (appids and depotids) for a list of package IDs."""
+    """Query Steam PICS for package details (appids and depotids) for a list of package IDs.
+
+    Best-effort: a PICS timeout (including gevent's BaseException-derived
+    Timeout) degrades to whatever is already cached instead of raising, so
+    edition resolution can fall back to its offline answers.
+    """
+    global _pics_timeout_logged
     if not package_ids:
         return {}
 
     missing_pids = [int(p) for p in package_ids if str(p) not in _PACKAGE_CONTENTS_CACHE]
     if missing_pids:
+        # Rust-first: one omega pics call can fill several packages without
+        # the shared Python CM client. Any failure falls through to it.
         try:
-            from core.steam_api import get_steam_worker
-            worker = get_steam_worker()
-            res = worker.execute("get_product_info", packages=missing_pids, timeout=timeout)
-            if res and isinstance(res, dict):
-                pkgs_data = res.get("packages", {})
+            from core.omega_query import omega_pics
+
+            omega_res = omega_pics(
+                [],
+                packages=missing_pids,
+                follow_depotfromapp=False,
+                timeout=max(float(timeout), 8.0),
+            )
+        except (KeyboardInterrupt, SystemExit):
+            raise
+        except BaseException as e:
+            logger.debug(f"[EditionHelpers] omega package query failed for {missing_pids}: {e}")
+            omega_res = None
+        if omega_res is not None and omega_res.ok and isinstance(omega_res.data, dict):
+            _pics_timeout_logged = False
+            pkgs_data = omega_res.data.get("packages", {})
+            if isinstance(pkgs_data, dict):
                 for pid_key, pdata in pkgs_data.items():
-                    if not isinstance(pdata, dict):
-                        continue
-                    pid_str = str(pid_key)
-                    # Extract appids
-                    raw_apps = pdata.get("appids", {})
-                    appids_set = set()
-                    if isinstance(raw_apps, dict):
-                        appids_set = {str(a) for a in raw_apps.values() if str(a).isdigit()}
-                    elif isinstance(raw_apps, (list, tuple)):
-                        appids_set = {str(a) for a in raw_apps if str(a).isdigit()}
+                    _cache_package_contents(pid_key, pdata)
+            missing_pids = [p for p in missing_pids if str(p) not in _PACKAGE_CONTENTS_CACHE]
 
-                    # Extract depotids
-                    raw_depots = pdata.get("depotids", {})
-                    depotids_set = set()
-                    if isinstance(raw_depots, dict):
-                        depotids_set = {str(d) for d in raw_depots.values() if str(d).isdigit()}
-                    elif isinstance(raw_depots, (list, tuple)):
-                        depotids_set = {str(d) for d in raw_depots if str(d).isdigit()}
+        if missing_pids:
+            try:
+                from core.steam_api import _execute_pics_product_info, get_steam_worker
 
-                    _PACKAGE_CONTENTS_CACHE[pid_str] = {
-                        "appids": appids_set,
-                        "depotids": depotids_set,
-                    }
-        except Exception as e:
-            logger.debug(tr('[EditionHelpers] Failed to query PICS for package contents {0}: {1}').format(missing_pids, e))
+                worker = get_steam_worker()
+                res = _execute_pics_product_info(worker, packages=missing_pids, timeout=timeout)
+                _pics_timeout_logged = False
+                if res and isinstance(res, dict):
+                    pkgs_data = res.get("packages", {})
+                    for pid_key, pdata in pkgs_data.items():
+                        _cache_package_contents(pid_key, pdata)
+            except (KeyboardInterrupt, SystemExit):
+                raise
+            except _PICS_TIMEOUT_TYPES as e:
+                _degrade_on_pics_timeout(e, missing_pids)
+            except Exception as e:
+                logger.debug(f"[EditionHelpers] Failed to query PICS for package contents {missing_pids}: {e}")
+            except BaseException as e:
+                # Other BaseException-derived timeouts (gevent variants that are
+                # not Exception subclasses): same degrade-to-partial path.
+                _degrade_on_pics_timeout(e, missing_pids)
 
     result = {}
     for p in package_ids:
@@ -634,14 +757,27 @@ def resolve_multi_platform_editions(
         depots, app_id, allow_network=allow_network, timeout=timeout
     )
     result = {}
-    for plat in platforms:
-        result[plat] = resolve_edition_depots(
-            app_id,
-            depots,
-            target_platform=plat,
-            language=language,
-            include_store=include_store,
-        )
+    try:
+        for plat in platforms:
+            result[plat] = resolve_edition_depots(
+                app_id,
+                depots,
+                target_platform=plat,
+                language=language,
+                include_store=include_store,
+            )
+    except (KeyboardInterrupt, SystemExit):
+        raise
+    except _PICS_TIMEOUT_TYPES as e:
+        # A timeout anywhere in a fetcher degrades the whole lookup to {}
+        # (offline depot-derived editions are resolved by the caller).
+        _degrade_on_pics_timeout(e, [app_id])
+        return {}
+    except Exception:
+        raise
+    except BaseException as e:
+        _degrade_on_pics_timeout(e, [app_id])
+        return {}
     logger.debug(
         tr("[Editions] editions for %s: %.2f s, platforms=%s, store=%s"),
         app_id,

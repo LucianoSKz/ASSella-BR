@@ -235,7 +235,15 @@ def sync_denuvo_cache_and_config(main_window=None, force: bool = False) -> dict:
     error_msg    = None
 
     if should_fetch:
-        logger.info(tr("Fetching Denuvo statuses from remote API..."))
+        from utils.network_status import is_internet_available
+
+        if not is_internet_available(force=force):
+            should_fetch = False
+            success = False
+            error_msg = "Offline (no internet connectivity)"
+
+    if should_fetch:
+        logger.info("Fetching Denuvo statuses from remote API...")
         url = "https://lhvknkrfhehcclzlabsl.supabase.co/rest/v1/games"
         token = (
             "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
@@ -431,7 +439,12 @@ def _worker_loop() -> None:
             break
 
         try:
-            logger.debug(tr('ProtonDB fetch: {0}').format(appid))
+            from utils.network_status import is_hard_offline
+
+            if is_hard_offline():
+                continue
+
+            logger.debug(f"ProtonDB fetch: {appid}")
             url  = f"https://www.protondb.com/api/v1/reports/summaries/{appid}.json"
             tier = "unknown"
             ok   = True
@@ -536,4 +549,4 @@ def prefetch_protondb_for_appids(appids: list) -> None:
         _enqueue_fetch(appid_str)
         count += 1
     if count:
-        logger.debug(tr('Queued {0} ProtonDB fetches (sequential worker).').format(count))
+        logger.debug(f"Queued {count} ProtonDB fetches ({_WORKER_COUNT} parallel workers).")

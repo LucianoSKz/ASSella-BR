@@ -19,21 +19,36 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QSizeGrip,
     QGraphicsDropShadowEffect,
+    QScrollArea,
 )
 from ui.dialogs.themed_message_box import ThemedMessageBox
 
 from ui.dialogs.dialog_helpers import create_standard_buttons
-from ui.dialogs.settings_sls import create_sls_tab
 import ui.dialogs.settings_tabs as tabs
-from ui.dialogs.settings_tabs import (
-    MorrenusStatsWidget,
-    WindowsDepotWarningDialog,
-    HealthStatusTile,
-)
 from utils.settings import get_settings
 from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
+
+
+class _EmbeddedPageStack(QStackedWidget):
+    """Page stack that cannot force the hosting shell open when embedded.
+
+    A plain QStackedWidget reports the largest minimum size of *all* its
+    pages (hidden ones included), so one oversized lazy page used to grow
+    the 800x410 main window and keep it grown after navigating Home.
+    Embedded stacks report no minimum of their own; each page lives in the
+    space the shell actually grants, behind its own scroll area.
+    """
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._ignore_page_minimum = False
+
+    def minimumSizeHint(self):  # noqa: N802 - Qt naming
+        if self._ignore_page_minimum:
+            return QSize(0, 0)
+        return super().minimumSizeHint()
 
 
 class SettingsDialog(QDialog):
@@ -43,21 +58,45 @@ class SettingsDialog(QDialog):
     assfixer_repair_done_signal = pyqtSignal(tuple)
     sls_version_check_signal = pyqtSignal(dict)
 
-    def __init__(self, parent: Optional[QWidget] = None, initial_tab: Optional[str] = None):
+    def __init__(
+        self,
+        parent: Optional[QWidget] = None,
+        initial_tab: Optional[str] = None,
+        embedded: bool = False,
+    ):
         super().__init__(parent)
+        # Embedded pages live inside the main window (Qt.Widget, no window
+        # chrome / sizing / raiser); standalone dialogs are unchanged.
+        self._embedded = bool(embedded)
+        self._embedded_paused = False
         self.assfixer_done_signal.connect(self._handle_assfixer_check_done)
         self.assfixer_repair_done_signal.connect(self._handle_assfixer_repair_done)
         self.sls_version_check_signal.connect(self._handle_sls_version_check_done)
+        if hasattr(parent, "refresh_system_status_signal"):
+            parent.refresh_system_status_signal.connect(self._refresh_visible_health)
         self._initial_tab = initial_tab
         self._initial_subtab = ""
+        # Last non-Health page shown (embedded Health is a top-level shell
+        # page; returning to Settings lands back here).
+        self._last_non_health_tab = None
+        self._health_tab_index = None
         if str(self._initial_tab or "").lower() in ("stealth", "downloads:stealth"):
             self._initial_tab = "downloads"
             self._initial_subtab = "stealth"
-        self.setWindowTitle(tr("Settings"))
-        self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Dialog)
-        self.setMinimumWidth(880)
-        self.setMinimumHeight(560)
-        self.resize(920, 620)
+        # Backwards-compatible alias for callers that still say Integrations.
+        if str(self._initial_tab or "").lower() in ("integrations", "morrenus"):
+            self._initial_tab = "providers"
+        self.setWindowTitle("Settings")
+        if self._embedded:
+            self.setWindowFlags(Qt.WindowType.Widget)
+            self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+            self.setMinimumWidth(0)
+            self.setMinimumHeight(0)
+        else:
+            self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Dialog)
+            self.setMinimumWidth(660)
+            self.setMinimumHeight(505)
+            self.resize(672, 525)
         self.settings = get_settings()
         self.main_window = parent
         self.accent_color = self.settings.value("accent_color", "#C06C84")
@@ -110,8 +149,41 @@ class SettingsDialog(QDialog):
         self.workshop_steam_checkbox = None
         self.enable_workshop_downloader_checkbox = None
         self.workshop_max_dl_spinbox = None
-        self.auto_tune_checkbox = None
-        self.workshop_auto_tune_checkbox = None
+        self.workshop_max_dl_slider = None
+        self.workshop_max_dl_val_lbl = None
+        self.workshop_max_dl_label = None
+        self.workshop_max_dl_hint_lbl = None
+        self.workshop_cell_id_label = None
+        self.max_downloads_slider = None
+        self.max_downloads_val_lbl = None
+        self.max_downloads_label = None
+        self.max_downloads_hint_lbl = None
+        self.download_speed_limit_slider = None
+        self.download_speed_limit_val_lbl = None
+        self.download_speed_limit_label = None
+        self.download_speed_limit_hint_lbl = None
+        self.download_speed_limit_max_label = None
+        self.download_speed_limit_max_spinbox = None
+        self.download_speed_limit_auto_checkbox = None
+        self.download_speed_limit_auto_reset_btn = None
+        self.download_speed_limit_range_hint_lbl = None
+        # Live display-range (MB/s) for the fixed 0..1000 speed slider ticks;
+        # set by the Downloads builder, None until that page is built.
+        self._download_speed_limit_range_mbps = None
+        # Authoritative pending speed limit (fractional MB/s): the exact
+        # stored value at page build, replaced only when the user
+        # genuinely moves the slider.  Slider ticks are display-only, so
+        # an untouched save (or a range/mode change) must never quantize
+        # this value through the tick grid.  None until Downloads is built.
+        self._download_speed_limit_pending_mbps = None
+        # Pending "clear observed estimate" from the Reset estimate button;
+        # persisted only by _save_download_settings (cancel keeps it).
+        self._download_speed_observed_reset_pending = False
+        self.download_region_hint_lbl = None
+        self.download_engine_combo = None
+        self.download_engine_status_note = None
+        self.download_region_combo = None
+        self.download_cell_id_input = None
         self.workshop_cell_id_input = None
         self.enable_vapor_checkbox = None
         self.vapor_disable_updates_checkbox = None
@@ -131,8 +203,7 @@ class SettingsDialog(QDialog):
         self._origins_movie = None
         self._fade_timer = None
         self._flash_opacity = 0.18
-        self._original_remember_origins = self.settings.value("remember_origins", False, type=bool)
-        self._original_simplify_denuvo_status = self.settings.value("simplify_denuvo_status", False, type=bool)
+        self._capture_original_settings()
         if self._original_remember_origins:
             gif_path = os.path.expanduser("~/.local/share/ACCELA/jumpscare/lain.gif")
             if os.path.exists(gif_path):
@@ -140,6 +211,33 @@ class SettingsDialog(QDialog):
                 self._origins_movie.frameChanged.connect(self.update)
                 self._origins_movie.start()
 
+        logger.debug("Opening SettingsDialog.")
+        self._setup_ui()
+
+        if self.parent() and not self._embedded:
+            from ui.dialogs.dialog_raiser import DialogRaiser
+            DialogRaiser(self.parent(), self)
+
+        # Select first tab by default, or the requested initial tab
+        if self.tab_widget and self.tab_widget.count() > 0:
+            start_idx = 0
+            if self._initial_tab:
+                for i in range(self.tab_widget.count()):
+                    if self.tab_widget.tabText(i).lower() == self._initial_tab.lower():
+                        start_idx = i
+                        break
+            if (
+                self._embedded
+                and self.tab_widget.tabText(start_idx).lower() == "health"
+            ):
+                self.show_health_page()
+            else:
+                self.tab_widget.setCurrentIndex(start_idx)
+
+    def _capture_original_settings(self) -> None:
+        """Snapshot stored settings (restore-on-cancel / change detection)."""
+        self._original_remember_origins = self.settings.value("remember_origins", False, type=bool)
+        self._original_simplify_denuvo_status = self.settings.value("simplify_denuvo_status", False, type=bool)
         # Save original API keys for restore on cancel
         self._original_morrenus_key = self.settings.value("morrenus_api_key", "", type=str)
         self._original_title_bar_search = self.settings.value("title_bar_search_enabled", False, type=bool)
@@ -164,7 +262,7 @@ class SettingsDialog(QDialog):
             self.settings.value("background_color", "#000000"),
             type=str,
         )
-        self._original_titlebar_position = self.settings.value("titlebar_position", "bottom", type=str)
+        self._original_titlebar_position = self.settings.value("titlebar_position", "top", type=str)
         self._original_accent_color = self.settings.value("accent_color", "#C06C84", type=str)
         self._original_background_color = self.settings.value("background_color", "#000000", type=str)
         orig_f = self.settings.value("font", "Open Sans", type=str)
@@ -186,37 +284,110 @@ class SettingsDialog(QDialog):
         self._original_all_games_online = self.settings.value("all_games_online", None)
         self._original_all_games_online_beta = self.settings.value("all_games_online_beta", None)
 
-        logger.debug(tr("Opening SettingsDialog."))
-        self._setup_ui()
+    def _select_tab_label(self, label) -> bool:
+        """Select a page by label without any Health/sidebar mode switch."""
+        if self.tab_widget is None:
+            return False
+        for i in range(self.tab_widget.count()):
+            if self.tab_widget.tabText(i).lower() == str(label).lower():
+                self.tab_widget.setCurrentIndex(i)
+                return True
+        return False
 
-        if self.parent():
-            from ui.dialogs.dialog_raiser import DialogRaiser
-            DialogRaiser(self.parent(), self)
+    def show_health_page(self) -> None:
+        """Show Health full-width (embedded: sidebar hidden, same dialog)."""
+        if self.tab_widget is None:
+            return
+        current_idx = self.tab_widget.currentIndex()
+        current = self.tab_widget.tabText(current_idx) if current_idx >= 0 else ""
+        if current and current.lower() != "health":
+            self._last_non_health_tab = current
+        if self._embedded:
+            self._nav_list.hide()
+        idx = self._health_tab_index
+        if idx is None or idx < 0 or idx >= self.tab_widget.count():
+            if not self._select_tab_label("Health"):
+                return
+        else:
+            self.tab_widget.setCurrentIndex(idx)
+        self._refresh_visible_health()
 
-        # Select first tab by default, or the requested initial tab
-        if self.tab_widget and self.tab_widget.count() > 0:
-            start_idx = 0
-            if self._initial_tab:
-                for i in range(self.tab_widget.count()):
-                    if self.tab_widget.tabText(i).lower() == self._initial_tab.lower():
-                        start_idx = i
-                        break
-            self.tab_widget.setCurrentIndex(start_idx)
+    def _refresh_visible_health(self) -> None:
+        # Re-showing Health must re-apply live status: the page is built
+        # once and reused (embedded), so tiles would otherwise keep the
+        # state from their first build. Automatic applies are cached-only
+        # (no network, no worker), so repeated triggers stay cheap.
+        if self.tab_widget.currentIndex() == self._health_tab_index and getattr(self, "health_sls_ver_btn", None) is not None:
+            tabs.refresh_health_tab_status(self, automatic=True)
+
+    def show_settings_page(self, initial_tab: Optional[str] = None) -> None:
+        """Return from Health to the previous (or requested) Settings page."""
+        if self.tab_widget is None:
+            return
+        if self._embedded:
+            self._nav_list.show()
+            if initial_tab:
+                self.select_tab(initial_tab)
+                return
+            current_idx = self.tab_widget.currentIndex()
+            current = self.tab_widget.tabText(current_idx) if current_idx >= 0 else ""
+            if current.lower() == "health":
+                target = self._last_non_health_tab or "ASSella"
+                if not self._select_tab_label(target):
+                    self._select_tab_label("ASSella")
+        elif initial_tab:
+            self.select_tab(initial_tab)
+
+    def select_tab(self, initial_tab: Optional[str] = None) -> None:
+        """Switch to a named page (deep link), reusing the startup aliases."""
+        if initial_tab is None or self.tab_widget is None:
+            return
+        tab = str(initial_tab)
+        subtab = ""
+        if tab.lower() in ("stealth", "downloads:stealth"):
+            tab, subtab = "downloads", "stealth"
+        elif tab.lower() in ("integrations", "morrenus"):
+            tab = "providers"
+        self._initial_tab = tab
+        self._initial_subtab = subtab
+        if tab.lower() == "health":
+            self.show_health_page()
+            return
+        if self._embedded:
+            self._nav_list.show()
+        self._select_tab_label(tab)
+        # Already-built Downloads page: honour the stealth subtab now
+        # (the build-time check only runs when the page is first built).
+        if subtab == "stealth":
+            dl_subtabs = getattr(self, "dl_subtabs", None)
+            stealth_idx = getattr(self, "stealth_subtab_index", None)
+            if dl_subtabs is not None and stealth_idx is not None:
+                dl_subtabs.setCurrentIndex(stealth_idx)
 
     def _setup_ui(self) -> None:
         """Initialize the UI layout."""
         bg_col = self.settings.value("background_color", "#141416")
+        # Balanced surfaces: ink/overlay polarity follows the background, so
+        # the alphas below render byte-identically on dark themes and flip to
+        # dark ink/tints on light ones instead of hard-coded white.
+        from utils.color_utils import get_best_foreground_color, surface_overlay_rgb
+
+        _ov = surface_overlay_rgb(str(bg_col))
+        _ink = get_best_foreground_color(str(bg_col), dark_color="#121214", light_color="#FFFFFF")
         self.setStyleSheet(f"""
             QDialog {{
                 background-color: {bg_col};
-                color: #FFFFFF;
-                border: 1px solid rgba(255, 255, 255, 0.15);
+                color: {_ink};
+                border: 1px solid rgba({_ov}, 0.15);
+            }}
+            QLabel {{
+                color: {_ink};
             }}
             QLineEdit {{
-                background-color: rgba(255, 255, 255, 0.07) !important;
-                border: 1px solid rgba(255, 255, 255, 0.2) !important;
-                border-radius: 7px !important;
-                color: #FFFFFF !important;
+                background-color: rgba({_ov}, 0.07) !important;
+                border: 1px solid rgba({_ov}, 0.2) !important;
+                border-radius: 8px !important;
+                color: {_ink} !important;
                 padding: 4px 10px !important;
                 font-size: 9pt !important;
             }}
@@ -224,10 +395,10 @@ class SettingsDialog(QDialog):
                 border: 2px solid {self.accent_color} !important;
             }}
             QTextEdit {{
-                background-color: rgba(255, 255, 255, 0.07) !important;
-                border: 1px solid rgba(255, 255, 255, 0.2) !important;
-                border-radius: 7px !important;
-                color: #FFFFFF !important;
+                background-color: rgba({_ov}, 0.07) !important;
+                border: 1px solid rgba({_ov}, 0.2) !important;
+                border-radius: 8px !important;
+                color: {_ink} !important;
                 padding: 6px !important;
                 font-size: 9pt !important;
             }}
@@ -235,22 +406,29 @@ class SettingsDialog(QDialog):
                 border: 2px solid {self.accent_color} !important;
             }}
             QPushButton {{
-                background-color: rgba(255, 255, 255, 0.09) !important;
-                border: 1px solid rgba(255, 255, 255, 0.2) !important;
-                border-radius: 7px !important;
-                color: #FFFFFF !important;
-                padding: 5px 14px !important;
+                background-color: rgba({_ov}, 0.09) !important;
+                border: 1px solid rgba({_ov}, 0.2) !important;
+                border-radius: 8px !important;
+                color: {_ink} !important;
+                padding: 6px 14px !important;
                 font-size: 9pt !important;
                 font-weight: 500 !important;
             }}
             QPushButton:hover {{
-                background-color: rgba(255, 255, 255, 0.18) !important;
+                background-color: rgba({_ov}, 0.18) !important;
                 border-color: {self.accent_color} !important;
             }}
+            QPushButton:pressed {{
+                background-color: rgba({_ov}, 0.24) !important;
+                border-color: {self.accent_color} !important;
+            }}
+            QPushButton:focus {{
+                border: 2px solid {self.accent_color} !important;
+            }}
             QPushButton:disabled {{
-                background-color: rgba(255, 255, 255, 0.08) !important;
-                border: 1px solid rgba(255, 255, 255, 0.12) !important;
-                color: rgba(255, 255, 255, 0.38) !important;
+                background-color: rgba({_ov}, 0.08) !important;
+                border: 1px solid rgba({_ov}, 0.12) !important;
+                color: rgba({_ov}, 0.38) !important;
             }}
             QScrollBar:vertical {{
                 background: transparent;
@@ -258,12 +436,12 @@ class SettingsDialog(QDialog):
                 margin: 0px;
             }}
             QScrollBar::handle:vertical {{
-                background: rgba(255, 255, 255, 0.15);
+                background: rgba({_ov}, 0.15);
                 border-radius: 4px;
                 min-height: 28px;
             }}
             QScrollBar::handle:vertical:hover {{
-                background: rgba(255, 255, 255, 0.30);
+                background: rgba({_ov}, 0.30);
             }}
             QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
                 height: 0px;
@@ -279,8 +457,12 @@ class SettingsDialog(QDialog):
         self.main_layout.setSpacing(0)
 
         from ui.dialog_titlebar import DialogTitleBar
-        self.title_bar = DialogTitleBar(self, title=tr("Settings"), can_minimize=False, can_maximize=False, use_power_close=True)
-        self.main_layout.addWidget(self.title_bar)
+        self.title_bar = DialogTitleBar(self, title="Settings", can_minimize=False, can_maximize=False, use_power_close=True)
+        if self._embedded:
+            # The main window shell owns the chrome when embedded.
+            self.title_bar.hide()
+        else:
+            self.main_layout.addWidget(self.title_bar)
 
         self._create_nav_layout()
         self._setup_tabs()
@@ -297,52 +479,68 @@ class SettingsDialog(QDialog):
         # Left nav sidebar
         self._nav_list = QListWidget()
         self._nav_list.setFixedWidth(130)
-        self._nav_list.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        # Keyboard accessible and scrollable: at compact heights some
+        # rows sit below the fold and must be reachable by arrows/scroll.
+        self._nav_list.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self._nav_list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self._nav_list.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._nav_list.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
 
         self._nav_font = QFont()
         self._nav_font.setPointSize(12)
         self._nav_font.setWeight(QFont.Weight.DemiBold)
         self._nav_list.setFont(self._nav_font)
 
+        # Sidebar ink follows the dialog surface (same polarity helper as
+        # _setup_ui); the selected row keeps the accent fill with whichever
+        # ink reads on it, so light accents keep dark text as before.
+        from utils.color_utils import get_best_foreground_color, surface_overlay_rgb
+
+        _nav_bg = str(self.settings.value("background_color", "#141416"))
+        _ov = surface_overlay_rgb(_nav_bg)
+        _ink = get_best_foreground_color(_nav_bg, dark_color="#121214", light_color="#FFFFFF")
+        _on_accent = get_best_foreground_color(str(ac), dark_color="#121214", light_color="#FFFFFF")
         self._nav_list.setStyleSheet(f"""
             QListWidget {{
-                background-color: rgba(0, 0, 0, 0.28);
+                background-color: rgba({_ov}, 0.05);
                 border: none;
-                border-right: 1px solid rgba(255, 255, 255, 0.08);
+                border-right: 1px solid rgba({_ov}, 0.08);
                 padding: 4px 0px;
                 outline: none;
             }}
             QListWidget::item {{
-                color: #EDEDED;
-                padding-left: 10px;
+                color: {_ink};
+                padding-left: 12px;
                 padding-right: 8px;
                 border: none;
                 font-size: 12pt;
                 font-weight: 600;
                 letter-spacing: 0.2px;
-                border-radius: 6px;
+                border-radius: 8px;
                 margin: 2px 6px;
             }}
             QListWidget::item:hover {{
-                background-color: rgba(255, 255, 255, 0.08);
-                color: #FFFFFF;
+                background-color: rgba({_ov}, 0.08);
+                color: {_ink};
             }}
             QListWidget::item:selected {{
                 background-color: {ac};
-                color: #121212;
+                color: {_on_accent};
                 border: none;
                 font-weight: 700;
             }}
             QListWidget::item:selected:hover {{
                 background-color: {ac};
-                color: #121212;
+                color: {_on_accent};
             }}
         """)
 
-        # Right stacked widget
-        self._page_stack = QStackedWidget()
+        # Right stacked widget. Embedded, hidden pages must never dictate
+        # the shell's size (see _EmbeddedPageStack), so the stack reports
+        # no minimum of its own and pages scroll inside the granted space.
+        self._page_stack = _EmbeddedPageStack()
+        if self._embedded:
+            self._page_stack._ignore_page_minimum = True
+            self._page_stack.setMinimumSize(0, 0)
         self._page_stack.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self._page_stack.setStyleSheet("background: transparent;")
 
@@ -361,6 +559,13 @@ class SettingsDialog(QDialog):
                 """Register a page that is built the first time it is shown."""
                 holder = QWidget()
                 holder.setStyleSheet("background: transparent;")
+                holder.setMinimumSize(0, 0)
+                if self._dialog._embedded:
+                    # The holder must not lend its page's minimum size to
+                    # the stack (hidden pages included).
+                    holder.setSizePolicy(
+                        QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored
+                    )
                 lay = QVBoxLayout(holder)
                 lay.setContentsMargins(0, 0, 0, 0)
                 holder._lazy_build = build
@@ -371,22 +576,29 @@ class SettingsDialog(QDialog):
                 build = getattr(holder, "_lazy_build", None)
                 if build is None:
                     return
-                holder._lazy_build = None
+                built = False
                 self._capture = holder
                 try:
                     build()
+                    built = True
                 except Exception:
                     import logging as _lg
                     _lg.getLogger(__name__).exception(tr("[Settings] Building page %s failed"), self.tabText(index))
                 finally:
                     self._capture = None
-                self._dialog._after_page_built(self.tabText(index))
+                if built:
+                    # Keep the builder on failure so reopening the page can
+                    # retry instead of leaving a permanently blank holder.
+                    holder._lazy_build = None
+                    self._dialog._after_page_built(self.tabText(index))
 
             def addTab(self, widget, label):
                 capture = getattr(self, "_capture", None)
                 if capture is not None:
                     # A lazy page's creator adding its real widget: put it in the holder.
-                    capture.layout().addWidget(widget)
+                    capture.layout().addWidget(
+                        self._dialog._embedded_page_widget(widget)
+                    )
                     return self._stack.indexOf(capture)
                 idx = self._stack.addWidget(widget)
                 item = QListWidgetItem(label)
@@ -466,30 +678,77 @@ class SettingsDialog(QDialog):
         content_widget.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.main_layout.addWidget(content_widget, 1)
 
-        grip_row = QHBoxLayout()
-        grip_row.addStretch()
-        grip_row.addWidget(QSizeGrip(self))
-        self.main_layout.addLayout(grip_row)
+    @staticmethod
+    def _page_has_own_scroll(widget) -> bool:
+        """True when a page already scrolls its own overflow.
+
+        Such pages report a minimum size well below their preferred size:
+        their top-level QScrollArea absorbs the excess. Pages whose
+        minimum equals their preferred size (Advanced/Providers/Theme)
+        have no owning scroll area and would otherwise dictate the
+        embedded shell's size.
+        """
+        if isinstance(widget, QScrollArea):
+            return True
+        if not widget.findChildren(QScrollArea):
+            return False
+        min_hint = widget.minimumSizeHint()
+        size_hint = widget.sizeHint()
+        return (
+            min_hint.height() < size_hint.height() - 24
+            or min_hint.width() < size_hint.width() - 24
+        )
+
+    def _embedded_page_widget(self, widget):
+        """Scroll constraint at the embedded boundary for unscrollled pages.
+
+        Embedded only: pages that already own a scroll area pass through
+        untouched (no double scrolling); the rest get one boundary scroll
+        area at the holder, keeping the page's own 12px/10px margins and
+        making every control keyboard-reachable at compact heights.
+        Standalone dialogs keep their natural sizing.
+        """
+        if not self._embedded or self._page_has_own_scroll(widget):
+            return widget
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        scroll.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        scroll.setStyleSheet(
+            "QScrollArea { border: none; background: transparent; }"
+            " QScrollArea > QWidget > QWidget { background: transparent; }"
+        )
+        if scroll.viewport():
+            scroll.viewport().setStyleSheet("background: transparent;")
+        scroll.setWidget(widget)
+        return scroll
 
     def _create_card_frame(self, title_text: str = "") -> Tuple[QFrame, QVBoxLayout]:
         """Helper to create a compact Material 3 card container."""
+        # Raised card tint follows the surface polarity (white tint on dark,
+        # dark tint on light); alphas/radius are the Balanced card values.
+        from utils.color_utils import surface_overlay_rgb
+
+        _ov = surface_overlay_rgb(str(self.settings.value("background_color", "#141416")))
         card = QFrame()
         card.setObjectName("SectionCard")
-        card.setStyleSheet("""
-            QFrame#SectionCard {
-                background-color: rgba(255, 255, 255, 0.03);
-                border: 1px solid rgba(255, 255, 255, 0.08);
-                border-radius: 10px;
-            }
-            QFrame#SectionCard > QLabel {
+        card.setStyleSheet(f"""
+            QFrame#SectionCard {{
+                background-color: rgba({_ov}, 0.04);
+                border: 1px solid rgba({_ov}, 0.09);
+                border-radius: 12px;
+            }}
+            QFrame#SectionCard > QLabel {{
                 border: none !important;
                 background: transparent !important;
                 padding: 0px !important;
-            }
+            }}
         """)
         card_layout = QVBoxLayout(card)
-        card_layout.setContentsMargins(10, 8, 10, 8)
-        card_layout.setSpacing(5)
+        card_layout.setContentsMargins(12, 8, 12, 8)
+        card_layout.setSpacing(8)
 
         if title_text:
             title_lbl = QLabel(title_text)
@@ -506,28 +765,38 @@ class SettingsDialog(QDialog):
         # the lazy holder.
         self.tab_widget.addTab(create_companions_tab(self), tr("Companions"))
 
+    def _build_sls_tab(self):
+        # SLS imports the assfixer/version stack; keep it out of cold import.
+        from ui.dialogs.settings_sls import create_sls_tab
+
+        create_sls_tab(self)
+
     def _setup_tabs(self) -> None:
         """Register all settings pages. Each is built the first time it is opened,
         so opening Settings only pays for the page it lands on."""
         add = self.tab_widget.addLazyTab
-        add(tr('ASSella'), lambda: tabs.create_assela_tab(self))
-        add(tr('Downloads'), lambda: tabs.create_downloads_tab(self))
-        add(tr('Advanced'), lambda: tabs.create_advanced_tab(self))
-        add(tr('Integrations'), lambda: tabs.create_morrenus_tab(self))
-        add(tr('SLS'), lambda: create_sls_tab(self))
-        add(tr('at0-m'), lambda: tabs.create_at0m_tab(self))
-        add(tr('Companions'), self._build_companions_tab)
-        add(tr('Health'), lambda: tabs.create_health_tab(self))
-        add(tr('Tools'), lambda: tabs.create_tools_tab(self))
-        add(tr('Theme'), lambda: tabs.create_style_tab(self))
+        add("ASSella", lambda: tabs.create_assela_tab(self))
+        add("Downloads", lambda: tabs.create_downloads_tab(self))
+        add("Advanced", lambda: tabs.create_advanced_tab(self))
+        add("Providers", lambda: tabs.create_morrenus_tab(self))
+        add("SLS", self._build_sls_tab)
+        add("at0-m", lambda: tabs.create_at0m_tab(self))
+        add("Companions", self._build_companions_tab)
+        health_idx = add("Health", lambda: tabs.create_health_tab(self))
+        self._health_tab_index = health_idx
+        if self._embedded:
+            # Embedded Health stays registered (deep links and the shell's
+            # top-level Health tab build/select it) but leaves the sidebar:
+            # the shell tab owns it and shows it full-width. Standalone
+            # Settings keeps its sidebar entry.
+            self.tab_widget.setTabVisible(health_idx, False)
+        add("Tools", lambda: tabs.create_tools_tab(self))
+        add("Services", lambda: tabs.create_services_tab(self))
+        add("Theme", lambda: tabs.create_style_tab(self))
 
         # Modular Settings tab unlocked via Konami cheat code
         if self.settings.value("konami_settings_unlocked", False, type=bool):
             add(tr('Testing'), lambda: tabs.create_mrc_settings_tab(self))
-
-        # LuaTools Settings tab unlocked via search secret keyword
-        if self.settings.value("luatools_unlocked", False, type=bool):
-            add(tr('LuaTools'), lambda: self.tab_widget.addTab(tabs.create_luatools_tab(self), tr("LuaTools")))
 
         # Tab changed listener
         self.tab_widget.currentChanged.connect(self._on_tab_changed)
@@ -537,7 +806,35 @@ class SettingsDialog(QDialog):
         try:
             self._update_achievements_button_state()
         except Exception as _silent_err:
-            logger.debug(tr("[settings] _after_page_built: ignored %s"), _silent_err, exc_info=False)
+            logger.debug("[settings] _after_page_built: ignored %s", _silent_err, exc_info=False)
+        # If the Downloads page was already built, re-sync its engine-specific
+        # controls (e.g. Advanced was just built and now owns the engine
+        # selector). Skipped entirely while Downloads is still unbuilt so
+        # its page stays lazy.
+        if (
+            getattr(self, "max_downloads_slider", None) is not None
+            or getattr(self, "download_speed_limit_slider", None) is not None
+        ):
+            try:
+                from ui.dialogs.settings_tabs.downloads_tab import (
+                    refresh_download_policy_controls,
+                )
+
+                refresh_download_policy_controls(self)
+            except Exception as _silent_err:
+                logger.debug("[settings] _after_page_built: ignored %s", _silent_err, exc_info=False)
+        # Same re-sync for the Advanced tab's workshop fixed-count slider
+        # (DDM-only; Omega workshop downloads use the global speed limit).
+        # Skipped while Advanced is unbuilt so its page stays lazy.
+        if getattr(self, "workshop_max_dl_slider", None) is not None:
+            try:
+                from ui.dialogs.settings_tabs.advanced_tab import (
+                    refresh_workshop_policy_controls,
+                )
+
+                refresh_workshop_policy_controls(self)
+            except Exception as _silent_err:
+                logger.debug("[settings] _after_page_built: ignored %s", _silent_err, exc_info=False)
         if self.experimental_acf_independent_checkbox is None or getattr(self, "_acf_gate_done", False):
             return
         self._acf_gate_done = True
@@ -553,10 +850,12 @@ class SettingsDialog(QDialog):
             sls_detected = config_path.exists() and sls_paths.get("detected", False) and not is_arm64()
 
             if self.experimental_acf_independent_checkbox is not None:
+                self._acf_gate_blocked = False
                 if is_arm64():
                     self.experimental_acf_independent_checkbox.setChecked(False)
                     self.experimental_acf_independent_checkbox.setEnabled(False)
-                    self.experimental_acf_independent_checkbox.setToolTip(tr("Disabled: SLSsteam is unavailable on ARM64 architecture."))
+                    self.experimental_acf_independent_checkbox.setToolTip("Disabled: SLSsteam is unavailable on ARM64 architecture.")
+                    self._acf_gate_blocked = True
                 elif not sls_detected:
                     self.experimental_acf_independent_checkbox.setChecked(False)
                     self.experimental_acf_independent_checkbox.setEnabled(False)
@@ -566,6 +865,9 @@ class SettingsDialog(QDialog):
                     elif not sls_paths.get("detected", False):
                         tooltip_msg = tr("Disabled: SLSsteam installation not detected.")
                     self.experimental_acf_independent_checkbox.setToolTip(tooltip_msg)
+                    # The gate may be reacting to a transient detection failure.
+                    # Remember not to persist its forced-off state over the user's choice.
+                    self._acf_gate_blocked = True
                 else:
                     self.experimental_acf_independent_checkbox.setEnabled(True)
         except Exception as e:
@@ -586,8 +888,15 @@ class SettingsDialog(QDialog):
     def _on_tab_changed(self, index: int) -> None:
         """Handle tab change events."""
         tab_name = self.tab_widget.tabText(index)
-        if (
-            tab_name == "Integrations"
+        if tab_name and tab_name.lower() != "health":
+            self._last_non_health_tab = tab_name
+        if tab_name == "Health":
+            # Sidebar arrival on an already-built page: refresh its tiles
+            # from the cache only (no duplicate boot network check).
+            if getattr(self, "health_sls_ver_btn", None) is not None:
+                tabs.refresh_health_tab_status(self, automatic=True)
+        elif (
+            tab_name == "Providers"
             and not self.morrenus_tab_initialized
         ):
             self.morrenus_tab_initialized = True
@@ -855,26 +1164,81 @@ class SettingsDialog(QDialog):
     # key, title bar position, Remember origins, Simplify Denuvo, ignore
     # online fixes, Workshop downloader, All games online and title bar
     # search changes. All three paths now go through accept().
+    def _show_home_from_embedded(self) -> bool:
+        """Embedded Esc/close means "go Home" in the hosting main window."""
+        if not getattr(self, "_embedded", False) or getattr(self, "_embedded_paused", False):
+            return False
+        mw = getattr(self, "main_window", None) or self.parent()
+        if mw is None or not hasattr(mw, "show_home"):
+            return False
+        if getattr(mw, "_shell_transitioning", False) or getattr(mw, "_shell_shutting_down", False):
+            return False
+        mw.show_home()
+        return True
+
     def closeEvent(self, event) -> None:
         """Save settings and ensure no worker thread outlives this dialog."""
+        if getattr(self, "_embedded", False):
+            if self._show_home_from_embedded():
+                event.accept()
+                return
+            if self.isVisible() and not getattr(self, "_embedded_paused", False):
+                self._pause_for_embedded_hide()
+            event.accept()
+            return
         if self.isVisible() and not getattr(self, "_closing_saved", False):
             self.accept()
         event.accept()
 
-    def accept(self) -> None:
-        """Save all settings and close."""
-        if getattr(self, "_closing_saved", False):
-            return
-        self._closing_saved = True
+    def _save_and_stop_workers(self) -> None:
+        """Save once (caller sets ``_closing_saved``) and stop workers."""
         self._save_all_settings()
         self._stop_background_workers()
         if hasattr(self, "_origins_movie") and self._origins_movie:
             self._origins_movie.stop()
             self._origins_movie = None
+
+    def _pause_for_embedded_hide(self) -> None:
+        """Leaving the embedded page: save + stop workers, keep the widget."""
+        if getattr(self, "_embedded_paused", False):
+            return
+        self._embedded_paused = True
+        if not getattr(self, "_closing_saved", False):
+            self._closing_saved = True
+            self._save_and_stop_workers()
+
+    def _resume_embedded(self) -> None:
+        """Returning to the embedded page: fresh save snapshot, live again."""
+        if not getattr(self, "_embedded_paused", False):
+            return
+        self._embedded_paused = False
+        self._closing_saved = False
+        self._capture_original_settings()
+        timer = getattr(self, "service_poll_timer", None)
+        if timer is not None:
+            timer.start(2000)
+
+    def accept(self) -> None:
+        """Save all settings and close.
+
+        Embedded, accept() must go Home through the shell like reject()
+        does: the inherited QDialog.accept() would only hide the page
+        and leave the shell on an invisible Settings page (blank window
+        with just the centred titlebar).  Paused pages fall through to
+        the save-once guard below, unchanged.
+        """
+        if getattr(self, "_embedded", False) and self._show_home_from_embedded():
+            return
+        if getattr(self, "_closing_saved", False):
+            return
+        self._closing_saved = True
+        self._save_and_stop_workers()
         super().accept()
 
     def reject(self) -> None:
         """Esc / close: same as accept (there is no Cancel)."""
+        if self._show_home_from_embedded():
+            return
         self.accept()
 
     def _revert_to_original(self) -> None:
@@ -975,13 +1339,14 @@ class SettingsDialog(QDialog):
                 "auto_skip_single_choice",
                 self.auto_skip_single_choice_checkbox.isChecked(),
             )
+        # Only write this when Advanced actually built its widget. The old
+        # else branch silently re-enabled probe_cdn on every Settings close,
+        # even when the user had disabled it and never opened Advanced.
         if hasattr(self, "probe_cdn_checkbox") and self.probe_cdn_checkbox is not None:
             self.settings.setValue(
                 "probe_cdn",
                 self.probe_cdn_checkbox.isChecked(),
             )
-        else:
-            self.settings.setValue("probe_cdn", True)
 
         if hasattr(self, "manifest_provider_combo") and self.manifest_provider_combo is not None:
             self.settings.setValue(
@@ -1052,16 +1417,23 @@ class SettingsDialog(QDialog):
                 "workshop_steam_enabled",
                 self.workshop_steam_checkbox.isChecked(),
             )
-        if hasattr(self, "workshop_max_dl_slider") and self.workshop_max_dl_slider is not None:
-            self.settings.setValue(
-                "workshop_max_downloads",
-                self.workshop_max_dl_slider.value(),
-            )
-        if hasattr(self, "workshop_auto_tune_checkbox") and self.workshop_auto_tune_checkbox is not None:
-            self.settings.setValue(
-                "workshop_auto_max_downloads",
-                self.workshop_auto_tune_checkbox.isChecked(),
-            )
+        # Workshop fixed count is DDM-only in the UI; a disabled slider
+        # (Omega selected) still holds its value, so saving it here
+        # preserves the stored count across engine switches.
+        _ws_slider = getattr(self, "workshop_max_dl_slider", None)
+        if _ws_slider is not None:
+            try:
+                from utils.settings import normalize_max_downloads
+
+                self.settings.setValue(
+                    "workshop_max_downloads",
+                    normalize_max_downloads(_ws_slider.value()),
+                )
+            except (RuntimeError, ValueError, TypeError, OverflowError) as _silent_err:
+                logger.debug("[settings] _save_download_settings: ignored %s", _silent_err, exc_info=False)
+        # The legacy workshop auto-tune preference is deliberately not
+        # written here any more (the toggle UI was removed); any stored
+        # value is left untouched.
         if self.workshop_cell_id_input is not None:
             self.settings.setValue(
                 "workshop_cell_id",
@@ -1150,17 +1522,120 @@ class SettingsDialog(QDialog):
                 self.update_provider_combo.currentData() or "auto"
             )
 
-        val = 8
-        if hasattr(self, "max_downloads_slider") and self.max_downloads_slider:
+        # Persist the Downloads sliders only when the Downloads page was
+        # actually built. Writing defaults here would silently overwrite a
+        # stored preference whenever the user opened and closed Settings
+        # without visiting Downloads (or after its widgets were destroyed).
+        # Disabled sliders (wrong engine selected) still hold their value,
+        # so switching engines preserves each engine's own preference. The
+        # legacy auto-tune preference is deliberately left untouched: it is
+        # no longer written by this UI and is ignored by the download path.
+        max_slider = getattr(self, "max_downloads_slider", None)
+        if max_slider is not None:
             try:
-                val = max(1, min(30, int(self.max_downloads_slider.value())))
-            except (ValueError, TypeError) as _silent_err:
-                logger.debug(tr("[settings] _save_download_settings: ignored %s"), _silent_err, exc_info=False)
-        self.settings.setValue("max_downloads", val)
-        if hasattr(self, "auto_tune_checkbox") and self.auto_tune_checkbox is not None:
+                from utils.settings import normalize_max_downloads
+
+                val = normalize_max_downloads(max_slider.value())
+                self.settings.setValue("max_downloads", val)
+            except (RuntimeError, ValueError, TypeError, OverflowError) as _silent_err:
+                logger.debug("[settings] _save_download_settings: ignored %s", _silent_err, exc_info=False)
+        # The speed slider is a fixed 0..1000 tick range over a smaller
+        # display range (manual max or Auto estimate, expanded to include
+        # the current limit), but ticks are display-only: the saved value
+        # is the dialog's pending exact scalar (the stored value at page
+        # build, replaced only by a genuine slider move).  Saving an
+        # untouched dialog -- or one where only range/mode/max changed --
+        # therefore preserves the exact cap (e.g. 0.015 MB/s at a 20 MB/s
+        # range, 12.9 MB/s at a 1000 MB/s range) instead of quantizing it
+        # to the nearest tick.  The tick conversion remains only as a
+        # fallback for a built page that somehow never set the pending
+        # scalar.  The range mode and manual max persist alongside it --
+        # the learned observed estimate is independent and is only
+        # written when the user pressed Reset estimate, never as a side
+        # effect of saving the slider.  Each widget group is saved in its
+        # own guard so a destroyed widget cannot block the others.
+        speed_slider = getattr(self, "download_speed_limit_slider", None)
+        if speed_slider is not None:
+            try:
+                from utils.settings import (
+                    DOWNLOAD_SPEED_LIMIT_SETTING_KEY,
+                    clamp_download_speed_limit_mbps,
+                    download_speed_slider_tick_to_mbps,
+                    get_download_speed_effective_range_max_mbps,
+                )
+
+                pending_mbps = getattr(self, "_download_speed_limit_pending_mbps", None)
+                if pending_mbps is not None:
+                    speed_mbps = clamp_download_speed_limit_mbps(pending_mbps)
+                else:
+                    range_max_mbps = getattr(self, "_download_speed_limit_range_mbps", None)
+                    if range_max_mbps is None:
+                        range_max_mbps = get_download_speed_effective_range_max_mbps(self.settings)
+                    speed_mbps = download_speed_slider_tick_to_mbps(
+                        speed_slider.value(), range_max_mbps
+                    )
+                self.settings.setValue(DOWNLOAD_SPEED_LIMIT_SETTING_KEY, speed_mbps)
+            except (RuntimeError, ValueError, TypeError, OverflowError) as _silent_err:
+                logger.debug("[settings] _save_download_settings: ignored %s", _silent_err, exc_info=False)
+        speed_auto_cb = getattr(self, "download_speed_limit_auto_checkbox", None)
+        if speed_auto_cb is not None:
+            try:
+                from utils.settings import (
+                    DOWNLOAD_SPEED_RANGE_MODE_AUTO,
+                    DOWNLOAD_SPEED_RANGE_MODE_MANUAL,
+                    DOWNLOAD_SPEED_RANGE_MODE_SETTING_KEY,
+                )
+
+                self.settings.setValue(
+                    DOWNLOAD_SPEED_RANGE_MODE_SETTING_KEY,
+                    DOWNLOAD_SPEED_RANGE_MODE_AUTO
+                    if speed_auto_cb.isChecked()
+                    else DOWNLOAD_SPEED_RANGE_MODE_MANUAL,
+                )
+            except (RuntimeError, ValueError, TypeError, OverflowError, AttributeError) as _silent_err:
+                logger.debug("[settings] _save_download_settings: ignored %s", _silent_err, exc_info=False)
+        speed_max_spin = getattr(self, "download_speed_limit_max_spinbox", None)
+        if speed_max_spin is not None:
+            try:
+                from utils.settings import (
+                    DOWNLOAD_SPEED_MAX_SETTING_KEY,
+                    normalize_download_speed_max_mbps,
+                )
+
+                self.settings.setValue(
+                    DOWNLOAD_SPEED_MAX_SETTING_KEY,
+                    normalize_download_speed_max_mbps(speed_max_spin.value()),
+                )
+            except (RuntimeError, ValueError, TypeError, OverflowError, AttributeError) as _silent_err:
+                logger.debug("[settings] _save_download_settings: ignored %s", _silent_err, exc_info=False)
+        if getattr(self, "_download_speed_observed_reset_pending", False):
+            try:
+                from utils.settings import clear_download_speed_observation
+
+                if clear_download_speed_observation(self.settings):
+                    self._download_speed_observed_reset_pending = False
+            except (RuntimeError, ValueError, TypeError, OverflowError, AttributeError) as _silent_err:
+                logger.debug("[settings] _save_download_settings: ignored %s", _silent_err, exc_info=False)
+        if getattr(self, "download_region_combo", None) is not None:
+            # Single resolver shared with the Downloads-tab preview: a
+            # blank/invalid custom entry saves as Auto (0), exactly as
+            # previewed.
+            from utils.settings import resolve_download_region_cell
+
+            data = self.download_region_combo.currentData()
+            txt = (
+                self.download_cell_id_input.text()
+                if data == "custom" and getattr(self, "download_cell_id_input", None) is not None
+                else ""
+            )
             self.settings.setValue(
-                "auto_max_downloads",
-                self.auto_tune_checkbox.isChecked(),
+                "download_cell_id", resolve_download_region_cell(data, txt)
+            )
+        if getattr(self, "download_engine_combo", None) is not None:
+            from core.download_engine import set_selected_download_engine
+
+            set_selected_download_engine(
+                self.settings, self.download_engine_combo.currentData()
             )
 
 
@@ -1185,10 +1660,10 @@ class SettingsDialog(QDialog):
             try:
                 self.settings.setValue("show_hidden_depots_in_selector", self.show_hidden_depots_selector_checkbox.isChecked())
             except RuntimeError as _silent_err:
-                logger.debug(tr("[settings] _save_download_settings: ignored %s"), _silent_err, exc_info=False)
-        if getattr(self, "new_depot_selector_checkbox", None) is not None:
+                logger.debug("[settings] _save_download_settings: ignored %s", _silent_err, exc_info=False)
+        if getattr(self, "classic_depot_selector_checkbox", None) is not None:
             try:
-                self.settings.setValue("use_new_depot_selector", self.new_depot_selector_checkbox.isChecked())
+                self.settings.setValue("use_classic_depot_selector", self.classic_depot_selector_checkbox.isChecked())
             except RuntimeError as _silent_err:
                 logger.debug(tr("[settings] _save_download_settings: ignored %s"), _silent_err, exc_info=False)
         if getattr(self, "ignore_steam_demos_checkbox", None) is not None:
@@ -1207,7 +1682,14 @@ class SettingsDialog(QDialog):
                 except Exception as _silent_err:
                     logger.debug(tr("[settings] _save_download_settings: ignored %s"), _silent_err, exc_info=False)
 
+        self._save_experimental_acf_setting()
+
+    def _save_experimental_acf_setting(self) -> None:
         if hasattr(self, "experimental_acf_independent_checkbox") and self.experimental_acf_independent_checkbox is not None:
+            if getattr(self, "_acf_gate_blocked", False):
+                # The prerequisite gate disabled/unchecked this control. Don't
+                # overwrite the user's stored preference with the gated value.
+                return
             is_enabled = self.experimental_acf_independent_checkbox.isChecked()
             old_acf = getattr(self, "_original_experimental_acf", None)
             self.settings.setValue("experimental_acf_independent", is_enabled)

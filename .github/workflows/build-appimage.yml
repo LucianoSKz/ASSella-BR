@@ -167,6 +167,24 @@ jobs:
           sudo mv squashfs-root /opt/appimagetool
           sudo ln -s /opt/appimagetool/AppRun /usr/local/bin/appimagetool
 
+      - name: Build omega_factor Static Binary (${{ matrix.arch }})
+        run: |
+          sudo apt-get install -y musl-tools
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          ./scripts/build-omega.sh "${{ matrix.arch }}-unknown-linux-musl"
+
+      - name: Upload omega_factor Binary Artifact (${{ matrix.arch }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-bin-${{ matrix.arch }}
+          path: |
+            src/deps/omega_factor
+            src/deps/omega_factor-aarch64
+          if-no-files-found: ignore
+
       - name: Assemble AppDir
         run: |
           set -e
@@ -257,6 +275,7 @@ jobs:
           # 4. Copy Application Source Code
           cp -r src AppDir/bin/
           find AppDir/bin/src -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+          rm -rf AppDir/bin/src/core/omega_factor/target
           rm -rf AppDir/bin/src/deps/Goldberg AppDir/bin/src/deps/Steamless AppDir/bin/src/deps/SLScheevo AppDir/bin/src/deps/schema-grabber AppDir/bin/src/deps/wireproxy AppDir/bin/src/data/steam_headers.db
           rm -rf AppDir/bin/src/res/jumpscare AppDir/bin/src/res/intro
           BUILD_DATE_UTC="$(date -u +%Y-%m-%d)"
@@ -439,6 +458,22 @@ jobs:
         run: |
           set -euo pipefail
           APPIMAGE_NAME="${{ matrix.appimage_name }}"
+
+          # A mislabelled artifact is worse than a failed build: users on the
+          # other architecture would download an AppImage that cannot execute.
+          # Verify the actual ELF architecture, not just the matrix label.
+          case "${{ matrix.arch }}" in
+            x86_64)  expected_arch="x86-64" ;;
+            aarch64) expected_arch="ARM aarch64" ;;
+            *) echo "::error::Unknown build architecture: ${{ matrix.arch }}"; exit 1 ;;
+          esac
+          file_desc=$(file -b "$APPIMAGE_NAME")
+          echo "AppImage file type: $file_desc"
+          case "$file_desc" in
+            *"$expected_arch"*) echo "OK  architecture is $expected_arch" ;;
+            *) echo "::error::Architecture mismatch — expected $expected_arch in: $file_desc"; exit 1 ;;
+          esac
+
           echo "Cross-checking .zsync / .sha256 metadata against $APPIMAGE_NAME..."
 
           actual_size=$(stat -c%s "$APPIMAGE_NAME")
@@ -516,6 +551,8 @@ jobs:
             exit 1
           fi
           echo "OK  appimageupdatetool executes"
+          test -x AppDir_extract/bin/src/deps/omega_factor || test -x AppDir_extract/bin/src/deps/omega_factor-aarch64 \
+            || { echo "::error::omega_factor binary missing from AppImage"; exit 1; }
           test -x AppDir_extract/bin/run.sh || { echo "::error::run.sh missing"; exit 1; }
           test -f AppDir_extract/assella.desktop || { echo "::error::assella.desktop missing"; exit 1; }
           test -f AppDir_extract/AppRun || { echo "::error::AppRun missing"; exit 1; }
@@ -549,8 +586,53 @@ jobs:
           QT_QPA_PLATFORM=offscreen AppDir_extract/AppRun --headless --check-updates
           echo "::endgroup::"
 
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts-${{ matrix.arch }}
+          path: |
+            ${{ matrix.appimage_name }}
+            ${{ matrix.appimage_name }}.zsync
+            ${{ matrix.appimage_name }}.sha256
+            ${{ matrix.appimage_name }}.zsync.sha256
+          if-no-files-found: warn
+
+  package_source:
+    name: Package Companion Source Archives
+    needs: [meta, build]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Packaging Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip file
+
+      - name: Download Multi-Arch omega_factor Binaries
+        uses: actions/download-artifact@v4
+        with:
+          pattern: omega-bin-*
+          path: src/deps
+          merge-multiple: true
+
+      - name: Verify Bundled omega_factor Binaries
+        run: |
+          set -euo pipefail
+          chmod +x src/deps/omega_factor src/deps/omega_factor-aarch64
+          test -x src/deps/omega_factor || { echo "::error::Missing x86_64 omega_factor binary"; exit 1; }
+          test -x src/deps/omega_factor-aarch64 || { echo "::error::Missing aarch64 omega_factor binary"; exit 1; }
+          x86_desc=$(file -b src/deps/omega_factor)
+          arm_desc=$(file -b src/deps/omega_factor-aarch64)
+          echo "x86_64 binary: $x86_desc"
+          echo "aarch64 binary: $arm_desc"
+          case "$x86_desc" in *"x86-64"*) ;; *) echo "::error::Unexpected x86_64 ELF: $x86_desc"; exit 1 ;; esac
+          case "$arm_desc" in *"ARM aarch64"*) ;; *) echo "::error::Unexpected aarch64 ELF: $arm_desc"; exit 1 ;; esac
+
       - name: Package Companion Source Code Archives
-        if: matrix.arch == 'x86_64'
         run: |
           set -e
           TAG="${{ needs.meta.outputs.tag }}"
@@ -587,13 +669,18 @@ jobs:
           chmod +x "${PKG_NAME}/bin/run.sh"
 
           cp -r src "${PKG_NAME}/bin/"
+          chmod +x "${PKG_NAME}/bin/src/deps/omega_factor" "${PKG_NAME}/bin/src/deps/omega_factor-aarch64"
           find "${PKG_NAME}" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
           find "${PKG_NAME}" -type f -name "*.pyc" -delete 2>/dev/null || true
+          rm -rf "${PKG_NAME}/bin/src/core/omega_factor/target"
           rm -rf "${PKG_NAME}/bin/src/deps/Goldberg" "${PKG_NAME}/bin/src/deps/Steamless" "${PKG_NAME}/bin/src/deps/SLScheevo" "${PKG_NAME}/bin/src/deps/schema-grabber" "${PKG_NAME}/bin/src/deps/wireproxy" "${PKG_NAME}/bin/src/data/steam_headers.db"
           rm -rf "${PKG_NAME}/bin/src/res/jumpscare" "${PKG_NAME}/bin/src/res/intro"
 
           tar -czf "${PKG_NAME}.tar.gz" "${PKG_NAME}"
           zip -qr "${PKG_NAME}.zip" "${PKG_NAME}"
+
+          tar -tzf "${PKG_NAME}.tar.gz" | grep -q "/bin/src/deps/omega_factor$"
+          tar -tzf "${PKG_NAME}.tar.gz" | grep -q "/bin/src/deps/omega_factor-aarch64$"
 
           sha256sum "${PKG_NAME}.tar.gz" > "${PKG_NAME}.tar.gz.sha256"
           sha256sum "${PKG_NAME}.zip" > "${PKG_NAME}.zip.sha256"
@@ -602,20 +689,15 @@ jobs:
           echo "Generated companion source archives:"
           ls -lh ASSella-*-linux-source.*
 
-      - name: Upload Build Artifacts
+      - name: Upload Companion Source Archives
         uses: actions/upload-artifact@v4
         with:
-          name: build-artifacts-${{ matrix.arch }}
+          name: source-archive-artifacts
           path: |
-            ${{ matrix.appimage_name }}
-            ${{ matrix.appimage_name }}.zsync
-            ${{ matrix.appimage_name }}.sha256
-            ${{ matrix.appimage_name }}.zsync.sha256
             ASSella-*-linux-source.tar.gz
             ASSella-*-linux-source.tar.gz.sha256
             ASSella-*-linux-source.zip
             ASSella-*-linux-source.zip.sha256
-          if-no-files-found: warn
 
   build-arch:
     name: Build Arch Linux Package (x86_64)
@@ -753,7 +835,7 @@ jobs:
 
   publish:
     name: Publish Release & Mirror to R2
-    needs: [meta, build, build-arch]
+    needs: [meta, build, package_source]
     runs-on: ubuntu-24.04
     if: needs.meta.outputs.publish == 'true'
     steps:
@@ -785,14 +867,15 @@ jobs:
           name: build-artifacts-aarch64
           path: ./
 
-      - name: Download Arch Linux Build Artifacts
+      - name: Download Companion Source Archives
         uses: actions/download-artifact@v4
         with:
-          name: build-artifacts-arch
+          name: source-archive-artifacts
           path: ./
 
       - name: Verify Staged Release Artifacts
         run: |
+          TAG="${{ needs.meta.outputs.tag }}"
           echo "Verifying staged release artifacts:"
           ls -la
           test -f "ASSella.AppImage" || { echo "::error::Missing ASSella.AppImage"; exit 1; }
@@ -803,11 +886,10 @@ jobs:
           test -f "ASSella-arm64.AppImage.zsync" || { echo "::error::Missing ASSella-arm64.AppImage.zsync"; exit 1; }
           test -f "ASSella-arm64.AppImage.sha256" || { echo "::error::Missing ASSella-arm64.AppImage.sha256"; exit 1; }
           test -f "ASSella-arm64.AppImage.zsync.sha256" || { echo "::error::Missing ASSella-arm64.AppImage.zsync.sha256"; exit 1; }
-          compgen -G "assella-*-x86_64.pkg.tar.zst" > /dev/null || { echo "::error::Missing Arch package (.pkg.tar.zst)"; exit 1; }
-          compgen -G "assella-*-x86_64.pkg.tar.zst.sha256" > /dev/null || { echo "::error::Missing Arch package sha256"; exit 1; }
-          for repo_file in assella.db assella.db.tar.gz assella.files assella.files.tar.gz; do
-            test -f "repo/x86_64/${repo_file}" || { echo "::error::Missing pacman repo file: repo/x86_64/${repo_file}"; exit 1; }
-          done
+          test -f "ASSella-${TAG}-linux-source.tar.gz" || { echo "::error::Missing ASSella-${TAG}-linux-source.tar.gz"; exit 1; }
+          test -f "ASSella-${TAG}-linux-source.tar.gz.sha256" || { echo "::error::Missing ASSella-${TAG}-linux-source.tar.gz.sha256"; exit 1; }
+          test -f "ASSella-${TAG}-linux-source.zip" || { echo "::error::Missing ASSella-${TAG}-linux-source.zip"; exit 1; }
+          test -f "ASSella-${TAG}-linux-source.zip.sha256" || { echo "::error::Missing ASSella-${TAG}-linux-source.zip.sha256"; exit 1; }
           test -f "release_notes.md" || { echo "::error::Missing release_notes.md"; exit 1; }
           echo "All required multi-architecture and Arch release artifacts present and staged."
 

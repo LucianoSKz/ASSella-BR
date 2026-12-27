@@ -15,11 +15,25 @@ Verification test suite for:
      - get_selected_dlc_data regression test
 """
 
+import atexit
 import os
+import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+_SLS_LUA_ROOT = tempfile.mkdtemp(prefix="sls-lua-env-")
+atexit.register(lambda: shutil.rmtree(_SLS_LUA_ROOT, ignore_errors=True))
+_SLS_LUA_HOME = Path(_SLS_LUA_ROOT) / "home"
+(_SLS_LUA_HOME / ".local" / "share").mkdir(parents=True, exist_ok=True)
+(_SLS_LUA_HOME / ".config").mkdir(parents=True, exist_ok=True)
+(_SLS_LUA_HOME / ".cache").mkdir(parents=True, exist_ok=True)
+os.environ["HOME"] = str(_SLS_LUA_HOME)
+os.environ["XDG_DATA_HOME"] = str(_SLS_LUA_HOME / ".local" / "share")
+os.environ["XDG_CONFIG_HOME"] = str(_SLS_LUA_HOME / ".config")
+os.environ["XDG_CACHE_HOME"] = str(_SLS_LUA_HOME / ".cache")
+os.environ.setdefault("XDG_RUNTIME_DIR", tempfile.gettempdir())
 
 # Ensure src/ is on PYTHONPATH
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -38,7 +52,6 @@ from utils.sls_lua_config import (
     is_valid_hubcap_key,
     sync_hubcap_api_key,
 )
-from ui.dialogs.lobster_config_dialog import LobsterConfigDialog
 from ui.dialogs.single_depot_dialog import SingleDepotSelectionDialog
 
 
@@ -145,12 +158,6 @@ class TestSlsLuaConfigAndDialogs(unittest.TestCase):
                 settings.setValue("morrenus_api_key", orig_key)
                 settings.setValue("morrenus_api_key_timestamp", orig_ts)
 
-    def test_dialogs_instantiation(self):
-        """Ensure LobsterConfigDialog instantiates cleanly."""
-        ldlg = LobsterConfigDialog()
-        self.assertIn("enabled", ldlg.switches)
-        self.assertIn("notify", ldlg.switches)
-
     def test_settings_dialog_tabs_initialization(self):
         """Ensure SettingsDialog loads all tabs without runtime import crashes and without touching live host config."""
         from unittest.mock import patch
@@ -162,10 +169,40 @@ class TestSlsLuaConfigAndDialogs(unittest.TestCase):
             with patch("utils.yaml_config_manager.get_user_config_path", return_value=fake_cfg), \
                  patch("utils.yaml.core.get_user_config_path", return_value=fake_cfg), \
                  patch("utils.plugin_games.get_user_config_path", return_value=fake_cfg):
-                for tab_name in ("general", "downloads", "assella", "at0m", "morrenus", "tools", "advanced"):
+                expected_tabs = (
+                    "ASSella", "Downloads", "Advanced", "Providers", "SLS",
+                    "at0-m", "Companions", "Health", "Tools", "Services", "Theme",
+                )
+                dlg = SettingsDialog()
+                self.assertEqual(
+                    [dlg.tab_widget.tabText(i) for i in range(dlg.tab_widget.count())],
+                    list(expected_tabs),
+                )
+                dlg.close()
+
+                # at0-m starts a network-backed manifest QThread. It has
+                # separate coverage; keep this smoke test offline and fast.
+                for tab_name in tuple(t for t in expected_tabs if t != "at0-m"):
                     dlg = SettingsDialog(initial_tab=tab_name)
                     self.assertIsNotNone(dlg)
+                    self.assertEqual(
+                        dlg.tab_widget.tabText(dlg.tab_widget.currentIndex()),
+                        tab_name,
+                        f"initial_tab={tab_name!r} did not open that page",
+                    )
                     dlg.close()
+
+                dlg = SettingsDialog(initial_tab="integrations")
+                self.assertEqual(
+                    dlg.tab_widget.tabText(dlg.tab_widget.currentIndex()),
+                    "Providers",
+                    "legacy initial_tab=integrations must alias Providers",
+                )
+                self.assertNotIn(
+                    "Integrations",
+                    [dlg.tab_widget.tabText(i) for i in range(dlg.tab_widget.count())],
+                )
+                dlg.close()
 
     def test_generate_hubcap_timestamp_chronological(self):
         """Verify that Hubcap timestamp is 14-digit YYYYMMDDHHMMSS, strictly monotonic, and sortable."""
@@ -221,6 +258,45 @@ class TestSlsLuaConfigAndDialogs(unittest.TestCase):
             cfg_text = cfg.read_text(encoding="utf-8")
             self.assertIn("1001", cfg_text)
             self.assertNotIn("1002", cfg_text)
+
+    def test_atom_migration_writes_pins_with_the_registration(self):
+        """Pins must land in the registration write, not a second config commit."""
+        from unittest.mock import patch, MagicMock
+        from utils.plugin_games import migrate_game_to_atom
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_p = Path(tmpdir)
+            cfg = tmp_p / "config.yaml"
+            cfg.write_text("Plugins: yes\nAdditionalDepots:\nDecryptionKeys:\n", encoding="utf-8")
+            acf = tmp_p / "appmanifest_12345.acf"
+            acf.write_text('"AppState" {}\n', encoding="utf-8")
+
+            game_data = {
+                "appid": "12345",
+                "game_name": "Pinned Game",
+                "install_path": str(tmp_p),
+                "appmanifest_path": str(acf),
+                "pin_build": True,
+                "manifest_overrides": {"1001": "555666"},
+            }
+            settings = MagicMock()
+            settings.value.return_value = False
+
+            with patch("utils.plugin_games.get_user_config_path", return_value=cfg), \
+                 patch("utils.plugin_games.can_use_atom_mode", return_value=(True, "")), \
+                 patch("utils.plugin_games.collect_game_depots_and_keys", return_value=(["1001"], {"1001": "a" * 64}, {})), \
+                 patch("utils.plugin_games.load_plugin_library", return_value={}), \
+                 patch("utils.plugin_games.save_plugin_library", return_value=True), \
+                 patch("utils.plugin_games.SLSBridge"), \
+                 patch("utils.plugin_games._remove_accela_markers"), \
+                 patch("core.native_steam.steam_manifest_pinning.set_manifest_ids") as second_write:
+                res = migrate_game_to_atom(game_data, settings=settings)
+
+            self.assertTrue(res["success"])
+            second_write.assert_not_called()
+            text = cfg.read_text(encoding="utf-8")
+            self.assertIn("1001: 555666", text)
+            self.assertIn("Pinned Game Pinned Build", text)
 
     def test_collect_game_depots_filters_phantom_and_prefers_hubcap(self):
         """collect_game_depots_and_keys must prefer Hubcap and filter phantom/0-byte/manifestless depots on DB fallback."""

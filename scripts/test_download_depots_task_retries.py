@@ -1,18 +1,54 @@
 #!/usr/bin/env python3
 """Unit tests for retry, failover, and cleanup control-flow in DownloadDepotsTask."""
 
+import atexit
 import os
+import shutil
 import stat
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from contextlib import ExitStack
 from unittest.mock import MagicMock, patch
+
+_RETRY_TEST_ROOT = tempfile.mkdtemp(prefix="ddt-retries-test-")
+atexit.register(lambda: shutil.rmtree(_RETRY_TEST_ROOT, ignore_errors=True))
+_RETRY_HOME = Path(_RETRY_TEST_ROOT) / "home"
+(_RETRY_HOME / ".local" / "share").mkdir(parents=True, exist_ok=True)
+(_RETRY_HOME / ".config").mkdir(parents=True, exist_ok=True)
+(_RETRY_HOME / ".cache").mkdir(parents=True, exist_ok=True)
+os.environ["HOME"] = str(_RETRY_HOME)
+os.environ["XDG_DATA_HOME"] = str(_RETRY_HOME / ".local" / "share")
+os.environ["XDG_CONFIG_HOME"] = str(_RETRY_HOME / ".config")
+os.environ["XDG_CACHE_HOME"] = str(_RETRY_HOME / ".cache")
+os.environ.setdefault("XDG_RUNTIME_DIR", tempfile.gettempdir())
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import core.tasks.download_depots_task as ddt
 from core.tasks.download_depots_task import DownloadDepotsTask
+
+
+def _make_manifest_bytes(depot_id: int, manifest_id: int, marker: str = "bin/game.exe") -> bytes:
+    def _varint(v: int) -> bytes:
+        out = bytearray()
+        while True:
+            b = v & 0x7F
+            v >>= 7
+            out.append(b | 0x80 if v else b)
+            if not v:
+                return bytes(out)
+    mapping = _varint((1 << 3) | 2) + _varint(len(marker.encode())) + marker.encode() + _varint((2 << 3) | 0) + b"\x00"
+    payload = _varint((1 << 3) | 2) + _varint(len(mapping)) + mapping
+    meta = _varint((1 << 3) | 0) + _varint(int(depot_id)) + _varint((2 << 3) | 0) + _varint(int(manifest_id))
+    return (
+        b"\xd0\x17\xf6\x71" + len(payload).to_bytes(4, "little") + payload
+        + b"\xbe\x12\x48\x1f" + len(meta).to_bytes(4, "little") + meta
+        + b"\x17\xb8\x81\x1b\x00\x00\x00\x00"
+        + b"\xab\x15\xc4\x32"
+    )
 
 
 class TestDownloadDepotsTaskRetries(unittest.TestCase):
@@ -55,19 +91,10 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
         self.assertEqual(self.task._current_depot_downloaded_bytes, 0)
         self.assertEqual(self.task._current_depot_errors, 0)
 
-    @patch("core.morrenus_api.generate_single_manifest", return_value=(b"dummy", None))
-    @patch("utils.manifest_resolver.is_valid_manifest", return_value=True)
-    def test_02_keys_path_created_with_0600_mode(self, mock_is_valid, mock_gen):
-        """mistwalker_keys.vdf must be created owner-only (0o600), even if it pre-existed with looser permissions."""
+    def test_02_keys_path_created_with_0600_mode(self):
+        """Per-attempt keys file must be exclusive (mkstemp) and owner-only (0o600)."""
         temp_dir = tempfile.gettempdir()
         keys_path = os.path.join(temp_dir, "mistwalker_keys.vdf")
-        # Pre-create file with looser permissions (0o666) to test fchmod tightening
-        with open(keys_path, "w") as f:
-            f.write("stale_keys")
-        try:
-            os.chmod(keys_path, 0o666)
-        except OSError:
-            pass
 
         game_data = {
             "appid": "12345",
@@ -78,14 +105,22 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
         mf_dir = os.path.join(temp_dir, "mistwalker_manifests")
         os.makedirs(mf_dir, exist_ok=True)
         mf_path = os.path.join(mf_dir, "12346_99999.manifest")
+        valid_mf = _make_manifest_bytes(12346, 99999)
         with open(mf_path, "wb") as f:
-            f.write(b"\x00" * 64)
+            f.write(valid_mf)
 
         try:
-            self.task._prepare_downloads(game_data, ["12346"], "/tmp")
+            with patch("core.tasks.download_depots_task.get_dotnet_path", return_value="dotnet"), \
+                 patch("core.morrenus_api.generate_single_manifest", return_value=(valid_mf, None)):
+                commands, _skipped, _sizes = self.task._prepare_downloads(game_data, ["12346"], "/tmp")
+            self.assertTrue(commands)
+            # Keys path comes from the prepared command: per-attempt name,
+            # never the old fixed shared mistwalker_keys.vdf.
+            keys_path = commands[0][commands[0].index("-depotkeys") + 1]
+            self.assertNotEqual(os.path.basename(keys_path), "mistwalker_keys.vdf")
             self.assertTrue(os.path.exists(keys_path))
             file_mode = stat.S_IMODE(os.stat(keys_path).st_mode)
-            # In Linux, 0o600 means owner read/write only
+            # mkstemp creates 0o600: owner read/write only
             self.assertEqual(file_mode & 0o777, 0o600)
         finally:
             if os.path.exists(keys_path):
@@ -133,7 +168,7 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
         os.makedirs(mf_dir, exist_ok=True)
         mf_path = os.path.join(mf_dir, f"{depot_id}_{manifest_id}.manifest")
         with open(mf_path, "wb") as f:
-            f.write(b"mock_manifest_bytes")
+            f.write(_make_manifest_bytes(int(depot_id), int(manifest_id)))
 
         dest_dir = tempfile.mkdtemp()
         self.task.download_dir = dest_dir
@@ -196,8 +231,11 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
     def test_05_key_denied_aborts_without_wudrm_or_stealth(self):
         """When a depot fails due to key denial, it must abort immediately without trying wudrm or stealth failover."""
         mock_settings = MagicMock()
+        # Stealth master ON (like test_04): cdn_requires_route() gates the
+        # startup resolve, so with master OFF resolve is never called and
+        # the called-once assertion below cannot hold (see 8df87e6 gate).
         mock_settings.value.side_effect = lambda key, default=None, **kwargs: {
-            "enable_stealth_proxy": False,
+            "enable_stealth_proxy": True,
         }.get(key, default)
 
         temp_dir = tempfile.gettempdir()
@@ -328,7 +366,7 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
         os.makedirs(mf_dir, exist_ok=True)
         mf_path = os.path.join(mf_dir, f"{depot_id}_{manifest_id}.manifest")
         with open(mf_path, "wb") as f:
-            f.write(b"valid_manifest_payload")
+            f.write(_make_manifest_bytes(int(depot_id), int(manifest_id)))
 
         dest_dir = tempfile.mkdtemp()
         self.task.download_dir = dest_dir
@@ -369,7 +407,6 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
 
         try:
             with patch.object(ddt, "get_settings", return_value=mock_settings), \
-                 patch("utils.manifest_resolver.is_valid_manifest", return_value=True), \
                  patch("core.morrenus_api.generate_single_manifest") as mock_wudrm, \
                  patch("utils.helpers.ensure_dotnet_availability", return_value=True), \
                  patch.object(self.task, "_prepare_downloads", return_value=([cmd], [], [2500])):
@@ -402,7 +439,7 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
         os.makedirs(mf_dir, exist_ok=True)
         mf_path = os.path.join(mf_dir, f"{depot_id}_{manifest_id}.manifest")
         with open(mf_path, "wb") as f:
-            f.write(b"valid_manifest_payload")
+            f.write(_make_manifest_bytes(int(depot_id), int(manifest_id)))
 
         cmd = [
             "dotnet", "DepotDownloaderMod.dll",
@@ -428,7 +465,6 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
 
         try:
             with patch.object(ddt, "get_settings", return_value=mock_settings), \
-                 patch("utils.manifest_resolver.is_valid_manifest", return_value=True), \
                  patch("core.morrenus_api.generate_single_manifest") as mock_wudrm, \
                  patch("utils.helpers.ensure_dotnet_availability", return_value=True), \
                  patch.object(self.task, "_prepare_downloads", return_value=([cmd], [], [2500])):
@@ -486,8 +522,6 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
 
         try:
             with patch.object(ddt, "get_settings", return_value=mock_settings), \
-                 patch("utils.manifest_resolver.is_valid_manifest", return_value=False), \
-                 patch("utils.manifest_resolver.validate_manifest_reason", return_value=(False, "manifest payload too small (7 bytes)")), \
                  patch("core.morrenus_api.generate_single_manifest", return_value=(None, "HTTP 503 Service Unavailable")) as mock_wudrm, \
                  patch("utils.helpers.ensure_dotnet_availability", return_value=True), \
                  patch.object(self.task, "_prepare_downloads", return_value=([cmd], [], [2500])):
@@ -548,7 +582,7 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
         os.makedirs(mf_dir, exist_ok=True)
         mf_path = os.path.join(mf_dir, f"{depot_id}_{manifest_id}.manifest")
         with open(mf_path, "wb") as f:
-            f.write(b"valid_manifest_payload")
+            f.write(_make_manifest_bytes(int(depot_id), int(manifest_id)))
 
         cmd = [
             "dotnet", "DepotDownloaderMod.dll",
@@ -581,7 +615,6 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
 
         try:
             with patch.object(ddt, "get_settings", return_value=mock_settings), \
-                 patch("utils.manifest_resolver.is_valid_manifest", return_value=True), \
                  patch("core.morrenus_api.generate_single_manifest") as mock_wudrm, \
                  patch("utils.helpers.ensure_dotnet_availability", return_value=True), \
                  patch.object(self.task, "_prepare_downloads", return_value=([cmd], [], [2500])):
@@ -631,7 +664,7 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
         import zipfile as _zipfile
         from utils.manifest_resolver import validate_manifest_reason
 
-        member_bytes = b"\xd0\x17\xf6\x71" + b"\x00" * 16
+        member_bytes = b"\xd0\x17\xf6\x71\x00\x00\x00\x00\xab\x15\xc4\x32"
         buf = _io.BytesIO()
         with _zipfile.ZipFile(buf, "w") as zf:
             zf.writestr("111_22.manifest", member_bytes)
@@ -658,6 +691,120 @@ class TestDownloadDepotsTaskRetries(unittest.TestCase):
         from core.at0m import unpack_and_process_manifest
         self.assertEqual(unpack_and_process_manifest(container), member_bytes)
         print("  [PASS] ZIP container rejected as manifest, member extraction unaffected")
+
+    def test_15_manifest_gid_of_round_trip_and_mismatch(self):
+        """Internal GID must round-trip so stale filename-GID cache copies can be rejected."""
+        try:
+            from steam.core.manifest import DepotManifest
+        except ImportError:
+            self.skipTest("steam-py unavailable")
+
+        from utils.manifest_resolver import is_valid_manifest, manifest_gid_of
+
+        known_gid = 8208615362065820089
+        dm = DepotManifest()
+        dm.metadata.depot_id = 3302471
+        dm.metadata.gid_manifest = known_gid
+        data = dm.serialize(compress=False)
+
+        self.assertTrue(is_valid_manifest(data))
+        self.assertEqual(manifest_gid_of(data), known_gid)
+        # Zip-wrapped (compressed) serializations parse too, not bypass.
+        self.assertEqual(manifest_gid_of(dm.serialize(compress=True)), known_gid)
+        # Helper-level mismatch: internal GID differs from a requested GID.
+        self.assertNotEqual(manifest_gid_of(data), 7035917902856693658)
+
+        with tempfile.NamedTemporaryFile(suffix=".manifest", delete=False) as tf:
+            tf.write(data)
+            tf_path = tf.name
+        try:
+            self.assertEqual(manifest_gid_of(tf_path), known_gid)
+            self.assertEqual(manifest_gid_of(Path(tf_path)), known_gid)
+        finally:
+            os.remove(tf_path)
+
+        # Unavailable/bad input yields None, never raises (accept-as-before).
+        self.assertIsNone(manifest_gid_of(b"not a manifest"))
+        self.assertIsNone(manifest_gid_of(b""))
+        self.assertIsNone(manifest_gid_of("/nonexistent/3302471_8208615362065820089.manifest"))
+
+    def test_16_process_zip_manifest_dir_handoff_preferred(self):
+        """ProcessZipTask extraction records _manifest_dir (per-run dir on
+        disk with the bundle manifests, never the fixed shared dir), and
+        _prepare_downloads prefers it over the legacy fixed-dir fallback."""
+        import zipfile as _zipfile
+        from core.tasks.process_zip_task import ProcessZipTask
+
+        key = "a" * 64
+        appid, depot_id, gid = "4242", "4243", "99999"
+        fname = f"{depot_id}_{gid}.manifest"
+        manifest_bytes = _make_manifest_bytes(int(depot_id), int(gid), marker="per-run.bin")
+        stale_bytes = _make_manifest_bytes(int(depot_id), int(gid), marker="stale.bin")
+        lua = (
+            f'addappid({appid},0,"{key}") -- Test Game\n'
+            f'addappid({depot_id},1,"{key}")\n'
+            f'setManifestid({depot_id},"{gid}")\n'
+        )
+
+        fixed_path = os.path.join(tempfile.gettempdir(), "mistwalker_manifests", fname)
+        per_run_dir = None
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                base = Path(tmp)
+                bundle = base / f"{appid}.zip"
+                with _zipfile.ZipFile(bundle, "w") as archive:
+                    archive.writestr(f"{appid}.lua", lua)
+                    archive.writestr(fname, manifest_bytes)
+                settings = MagicMock()
+                settings.value.return_value = False
+                with ExitStack() as stack:
+                    stack.enter_context(patch(
+                        "core.tasks.process_zip_task.get_base_path", return_value=base))
+                    stack.enter_context(patch(
+                        "core.tasks.process_zip_task.get_settings", return_value=settings))
+                    stack.enter_context(patch(
+                        "core.tasks.process_zip_task.parse_depots_ini", return_value={}))
+                    stack.enter_context(patch(
+                        "core.tasks.process_zip_task.DepotKeyManager", None))
+                    stack.enter_context(patch.object(
+                        ProcessZipTask, "_extract_app_token", return_value=None))
+                    stack.enter_context(patch("managers.db_manager.DatabaseManager"))
+                    stack.enter_context(patch(
+                        "core.steam_api.get_depot_info_from_api", return_value={}))
+                    # Fixed-dir reads/writes (if any) would land under tmp.
+                    stack.enter_context(patch("tempfile.gettempdir", return_value=tmp))
+                    game_data = ProcessZipTask().run(str(bundle), {})
+
+                # Extraction handoff: per-run dir exists with the manifest;
+                # nothing was written into the fixed shared dir.
+                per_run_dir = game_data.get("_manifest_dir")
+                self.assertTrue(per_run_dir, "ProcessZipTask must record _manifest_dir")
+                self.assertTrue(os.path.basename(per_run_dir).startswith("mistwalker_manifests_"))
+                self.assertNotEqual(os.path.basename(per_run_dir), "mistwalker_manifests")
+                per_run_file = os.path.join(per_run_dir, fname)
+                self.assertTrue(os.path.isfile(per_run_file))
+                self.assertEqual(Path(per_run_file).read_bytes(), manifest_bytes)
+                self.assertFalse((base / "mistwalker_manifests" / fname).exists())
+
+                # Stale copy in the REAL fixed dir must lose to _manifest_dir.
+                os.makedirs(os.path.dirname(fixed_path), exist_ok=True)
+                Path(fixed_path).write_bytes(stale_bytes)
+
+                with patch("core.tasks.download_depots_task.get_dotnet_path", return_value="dotnet"), \
+                     patch("core.morrenus_api.generate_single_manifest", return_value=(manifest_bytes, None)) as mock_gen:
+                    commands, _skipped, _sizes = self.task._prepare_downloads(
+                        game_data, [depot_id], "/tmp")
+                self.assertTrue(commands)
+                mock_gen.assert_not_called()
+                mf_path = commands[0][commands[0].index("-manifestfile") + 1]
+                self.assertEqual(Path(mf_path).read_bytes(), manifest_bytes)
+        finally:
+            if os.path.exists(fixed_path):
+                os.remove(fixed_path)
+            if per_run_dir and os.path.isdir(per_run_dir):
+                shutil.rmtree(per_run_dir, ignore_errors=True)
+            if getattr(self.task, "_prep_manifest_dir", None) and os.path.isdir(self.task._prep_manifest_dir):
+                shutil.rmtree(self.task._prep_manifest_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":

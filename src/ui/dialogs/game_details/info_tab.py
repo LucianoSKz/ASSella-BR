@@ -6,6 +6,7 @@ rollbacks, uninstallation, SLS Online, Netsock, and EOS Proxy.
 
 import os
 import re
+import html
 import logging
 import html
 import shutil
@@ -15,8 +16,8 @@ from pathlib import Path
 from typing import Optional
 
 from PyQt6 import sip
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QColor, QIntValidator, QPalette
+from PyQt6.QtCore import QEvent, QObject, QTimer, Qt
+from PyQt6.QtGui import QColor, QIcon, QIntValidator, QPalette
 from PyQt6.QtWidgets import (
     QWidget,
     QLabel,
@@ -26,14 +27,23 @@ from PyQt6.QtWidgets import (
     QHBoxLayout,
     QVBoxLayout,
     QScrollArea,
+    QSizePolicy,
 )
 from ui.dialogs.themed_message_box import ThemedMessageBox
 
+from ui.dialogs.game_details.operations import (
+    ValidateOperation,
+    busy_operation_label,
+    decide_validate_operation,
+    is_verify_operation,
+    validate_operation_label,
+)
 from ui.dialogs.game_details.widgets import CenteredComboBox, MaterialTile, SwitchTile
-from ui.dialogs.game_details.hero_header import get_last_checked
+from utils.build_identity import read_acf_build, read_installed_build, stamp_installed_build
+from ui.dialogs.game_details.hero_header import get_last_checked, refresh_status_line
 from ui.progress_button import ProgressButton
 from utils.helpers import get_base_path
-from utils.steam_install_paths import (
+from utils.steam_acf import (
     ACF_INSTALL_DIR_KEY,
     TRACKED_INSTALL_KEY,
     describe_untracked_install,
@@ -47,8 +57,199 @@ from utils.i18n import tr
 logger = logging.getLogger(__name__)
 
 
+def _adopt(layout, widget, stretch=0, alignment=0):
+    """Move ``widget`` into ``layout``, detaching it from any current layout.
+
+    The hero builds the metadata widgets (AppID, snippets, SteamDB) first;
+    the Info tab adopts them into the aside / title row. addWidget alone
+    would leave the old layout holding the item.
+    """
+    parent = widget.parentWidget()
+    if parent is not None and parent.layout() is not None:
+        old = parent.layout()
+        if old.indexOf(widget) >= 0:
+            old.removeWidget(widget)
+    if alignment:
+        layout.addWidget(widget, stretch, alignment)
+    else:
+        layout.addWidget(widget, stretch)
+
+
+def _style_header_button(btn, *, background, color, border="none", font_weight="600",
+                         hover_background=None, hover_border=None, pressed_background=None,
+                         focus_border=None, disabled_background=None, disabled_color=None,
+                         disabled_border=None):
+    """One shape for the title-row buttons: 36px high, min-width 150, 8px radius
+    in every state. Callers keep only their fill (accent vs neutral)."""
+    btn.setFixedHeight(36)
+    btn.setMinimumWidth(150)
+    hover = "border-radius: 8px;"
+    if hover_background:
+        hover += f" background-color: {hover_background};"
+    if hover_border:
+        hover += f" border-color: {hover_border};"
+    pressed = ""
+    if pressed_background:
+        pressed = f"QPushButton:pressed {{ background-color: {pressed_background}; border-radius: 8px; }}"
+    focus = ""
+    if focus_border:
+        focus = f"QPushButton:focus {{ border: 2px solid {focus_border}; border-radius: 8px; }}"
+    disabled = "border-radius: 8px;"
+    disabled += f" background-color: {disabled_background or background}; color: {disabled_color or color};"
+    if disabled_border:
+        disabled += f" border: {disabled_border};"
+    btn.setStyleSheet(
+        f"QPushButton {{ background-color: {background}; border: {border}; border-radius: 8px;"
+        f" color: {color}; font-weight: {font_weight}; font-size: 9.5pt; }}"
+        f"QPushButton:hover {{ {hover} }}"
+        f"{pressed}{focus}"
+        f"QPushButton:disabled {{ {disabled} }}"
+    )
+    return btn
+
+
+_STUCK_FAILSAFE_MS = 20000
+
+
+def _task_manager_processing(dialog, appid) -> bool:
+    parent = getattr(dialog, "parent_window", None)
+    owners = [parent, getattr(parent, "main_window", None) if parent else None]
+    for owner in owners:
+        tm = getattr(owner, "task_manager", None) if owner else None
+        if tm is None:
+            continue
+        processing = getattr(tm, "is_processing", None)
+        if processing is not None:
+            try:
+                if bool(processing() if callable(processing) else processing):
+                    return True
+            except Exception as e:
+                logger.debug(f"[GameDetails] Could not read task_manager processing state: {e}")
+            continue
+        job = getattr(tm, "game_data", None)
+        if isinstance(job, dict) and appid and str(job.get("appid")) == appid:
+            return True
+    return False
+
+
+def _reset_stuck_header_buttons_if_idle(dialog) -> bool:
+    """Failsafe for buttons left busy/disabled after a click that never started
+    real work. Never touches a button while a fetch/job for this game runs."""
+    appid = str(getattr(dialog, "appid", "") or "")
+    parent = getattr(dialog, "parent_window", None)
+    active = getattr(parent, "_active_fetches", None) if parent else None
+    try:
+        has_fetch = bool(active and (appid in active or getattr(dialog, "appid", None) in active))
+    except Exception as e:
+        logger.debug(f"[GameDetails] Could not read active fetches: {e}")
+        has_fetch = False
+    if has_fetch or _task_manager_processing(dialog, appid):
+        return False
+    reset = False
+    validate_btn = getattr(dialog, "validate_btn", None)
+    if (getattr(dialog, "_validate_click_pending", False) and validate_btn is not None
+            and getattr(validate_btn, "_is_loading", False)):
+        logger.warning(f"Stuck-button failsafe: resetting validate button for AppID {appid} (no fetch/job started)")
+        validate_btn.set_loading(False)
+        dialog._validate_click_pending = False
+        try:
+            update_validate_button(dialog)
+        except Exception as e:
+            logger.debug(f"Could not refresh validate button after failsafe reset: {e}")
+        reset = True
+    check_btn = getattr(dialog, "check_updates_btn", None)
+    if (getattr(dialog, "_check_click_pending", False) and check_btn is not None
+            and not check_btn.isEnabled()):
+        try:
+            vapor = _is_vapor_mode(dialog)
+        except Exception as e:
+            logger.debug(f"[GameDetails] Could not read vapor state for failsafe: {e}")
+            vapor = False
+        if not vapor:
+            logger.warning(f"Stuck-button failsafe: re-enabling Check for Updates for AppID {appid} (no fetch/job started)")
+            check_btn.setEnabled(True)
+            dialog._check_click_pending = False
+            reset = True
+    return reset
+
+
+def _arm_stuck_header_failsafe(dialog):
+    """Arm (or coalesce-restart) the one dialog-owned single-shot failsafe."""
+    timer = getattr(dialog, "_stuck_header_failsafe_timer", None)
+    if timer is None:
+        try:
+            timer = QTimer(dialog)
+        except Exception:
+            timer = QTimer()
+        timer.setSingleShot(True)
+        timer.timeout.connect(lambda: _reset_stuck_header_buttons_if_idle(dialog))
+        dialog._stuck_header_failsafe_timer = timer
+    timer.start(_STUCK_FAILSAFE_MS)
+    return timer
+
+
+class _InfoResponsiveFilter(QObject):
+    """Aside beside the main column when wide, stacked below it when compact."""
+
+    COMPACT_WIDTH = 720
+
+    def __init__(self, dialog, outer_layout, columns_layout, aside):
+        super().__init__(dialog)
+        self._dialog = dialog
+        self._outer = outer_layout
+        self._columns = columns_layout
+        self._aside = aside
+        self._compact = None
+
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Type.Resize and obj is self._dialog:
+            self._apply(obj.width())
+        return False
+
+    def apply_now(self):
+        self._apply(self._dialog.width())
+
+    def _apply(self, width):
+        compact = width < self.COMPACT_WIDTH
+        if compact == self._compact:
+            return
+        self._compact = compact
+        if compact:
+            if self._columns.indexOf(self._aside) >= 0:
+                self._columns.removeWidget(self._aside)
+            self._outer.addWidget(self._aside)
+        else:
+            if self._outer.indexOf(self._aside) >= 0:
+                self._outer.removeWidget(self._aside)
+            if self._columns.indexOf(self._aside) < 0:
+                self._columns.addWidget(self._aside, 1, Qt.AlignmentFlag.AlignTop)
+
+
+def _ensure_dialog_install_path(dialog) -> Optional[str]:
+    """Resolve and cache ``dialog.game_data['install_path']`` on demand."""
+    gd = getattr(dialog, "game_data", None)
+    if not isinstance(gd, dict):
+        return None
+    p = gd.get("install_path")
+    if p and os.path.isdir(str(p)):
+        return str(p)
+    try:
+        from utils.game_modes import resolve_installed_game_location
+
+        resolved = resolve_installed_game_location(getattr(dialog, "appid", ""), gd)
+        if resolved and resolved.get("install_path") and os.path.isdir(str(resolved["install_path"])):
+            for key, val in resolved.items():
+                if val is not None and (key not in gd or not gd.get(key) or key in ("is_installed", "installed", "install_path", "library_path", "source")):
+                    gd[key] = val
+            return str(resolved["install_path"])
+    except Exception as e:
+        logger.debug(f"[InfoTab] Could not resolve install path for {getattr(dialog, 'appid', '')}: {e}")
+    return str(p) if p else None
+
+
 def _install_drive_label(dialog) -> str:
     """Which drive the game is on ("Primary", "SD Card", ...)."""
+    _ensure_dialog_install_path(dialog)
     path = dialog.game_data.get("library_path") or dialog.game_data.get("install_path") or ""
     if not path:
         return tr('Not found')
@@ -80,21 +281,310 @@ def _is_vapor_mode(dialog, status: Optional[str] = None) -> bool:
     )
 
 
+def _game_tier(dialog) -> str:
+    """Resolve (and cache) the game's capability tier for this dialog.
+
+    Details can be opened without any library row context (updates panel,
+    terminal), so the tier must come from the record and the DLC-only setting.
+    """
+    tier = getattr(dialog, "_game_tier", None)
+    if tier:
+        return tier
+    try:
+        from utils.game_modes import resolve_game_tier
+
+        tier = resolve_game_tier(getattr(dialog, "game_data", {}) or {})
+    except Exception as e:
+        logger.debug(f"[InfoTab] Tier resolution failed for {getattr(dialog, 'appid', '')}: {e}")
+        tier = "catalog"
+    dialog._game_tier = tier
+    return tier
+
+
+def _refresh_branch_visibility(dialog) -> None:
+    """Show the branch selector only with >1 real choice; ownership always hides it.
+
+    Called at creation (single placeholder item, so hidden until branches
+    arrive) and after every branch load/refresh, so an async refresh that
+    brings (or removes) choices shows/hides the whole selector accordingly.
+    """
+    combo = getattr(dialog, "branch_combo", None)
+    if combo is None:
+        return
+    from utils.game_modes import TIER_MANAGED
+
+    combo.setVisible(
+        combo.count() > 1
+        and _game_tier(dialog) == TIER_MANAGED
+        and not _is_vapor_mode(dialog)
+    )
+
+
+def _require_managed_tier(dialog, action_label: str) -> bool:
+    """Refuse an ASSella-managed action on a Steam-owned install, with a reason."""
+    from utils.game_modes import TIER_DLC_ONLY, TIER_MANAGED
+    from ui.dialogs.themed_message_box import ThemedMessageBox
+
+    tier = _game_tier(dialog)
+    if tier == TIER_MANAGED:
+        return True
+
+    name = dialog.game_data.get("game_name") or f"App {dialog.appid}"
+    if tier == TIER_DLC_ONLY:
+        message = (
+            f"'{name}' is in DLC-Only mode.\n\n"
+            "Its base game stays managed by Steam, so ASSella cannot "
+            f"{action_label} it.\n\n"
+            "Use Manage DLCs on the library row to change its DLC depots."
+        )
+    else:
+        message = (
+            f"Steam manages '{name}'.\n\n"
+            f"ASSella cannot {action_label} it. Use Download DLCs on the "
+            "library row to configure its DLC depots."
+        )
+    ThemedMessageBox.information(dialog, "Not Available", message)
+    return False
+
+
+def _branch_bid(dialog, branch: str) -> str:
+    """Build id recorded for ``branch`` in the loaded branches dict (or "")."""
+    b_dict = getattr(dialog, "_branches_dict", {})
+    if isinstance(b_dict, dict):
+        b_info = b_dict.get(branch, {})
+        if isinstance(b_info, dict):
+            return str(b_info.get("buildid", ""))
+    return ""
+
+
+_PLATFORM_ORDER = ("windows", "linux", "macos", "android")
+_PLATFORM_DISPLAY = {
+    "windows": "Windows",
+    "linux": "Linux",
+    "macos": "macOS",
+    "android": "Android",
+}
+
+
+def _installed_platforms(dialog) -> tuple:
+    """Platforms of this game's installed depots, from depot data only.
+
+    Each installed depot id is resolved against this game's own depot
+    records (installed entry, then the game's depot catalog); the most
+    specific (smallest) non-empty candidate per depot wins, so a shared
+    Win/Linux depot contributes both. An unmarked/shared candidate
+    (``ALL_PLATFORMS``) contributes nothing - alone or beside a specific
+    one - rather than claiming every OS. The host OS is never consulted,
+    so an unknown platform stays unknown.
+    """
+    try:
+        from utils.depot_platforms import platforms_for_depot
+    except Exception:
+        return ()
+    gd = getattr(dialog, "game_data", None) or {}
+    installed = gd.get("installed_depots") if isinstance(gd.get("installed_depots"), dict) else {}
+    catalog = gd.get("depots") if isinstance(gd.get("depots"), dict) else {}
+
+    def _entry(source, depot_id):
+        if not isinstance(source, dict):
+            return None
+        if depot_id in source:
+            return source[depot_id]
+        if depot_id.isdigit() and int(depot_id) in source:
+            return source[int(depot_id)]
+        return None
+
+    ids = [str(k) for k in installed.keys()]
+    if not ids:
+        selected = gd.get("selected_depots")
+        if isinstance(selected, (list, tuple, set, frozenset)):
+            ids = [str(s) for s in selected if isinstance(s, (str, int))]
+    found = set()
+    for depot_id in ids:
+        candidates = []
+        for entry in (_entry(installed, depot_id), _entry(catalog, depot_id)):
+            if not isinstance(entry, dict):
+                continue
+            try:
+                plats = platforms_for_depot(entry) or ()
+            except Exception:
+                plats = ()
+            names = {str(p).lower() for p in plats if isinstance(p, str)}
+            names.intersection_update(_PLATFORM_ORDER)
+            if names:
+                candidates.append(names)
+        # ALL_PLATFORMS == _PLATFORM_ORDER here: shared/unmarked never claims
+        # a platform in the aside; smallest specific candidate wins (ties
+        # keep installed-first order).
+        specific = [c for c in candidates if c != set(_PLATFORM_ORDER)]
+        if specific:
+            found.update(min(specific, key=len))
+    return tuple(p for p in _PLATFORM_ORDER if p in found)
+
+
+def refresh_details_aside(dialog) -> None:
+    """Fill the aside's Details rows (status/builds/branch/platform)."""
+    status_lbl = getattr(dialog, "_install_status_lbl", None)
+    if status_lbl is None:
+        return
+    gd = getattr(dialog, "game_data", None) or {}
+
+    resolved = _ensure_dialog_install_path(dialog)
+    is_installed = bool(resolved and os.path.isdir(str(resolved))) and gd.get("is_installed", True) is not False
+    status = str(gd.get("update_status") or "")
+    if _is_vapor_mode(dialog, status or None):
+        status_text = "Managed by Steam"
+    elif not is_installed:
+        status_text = "Not installed"
+    elif status == "update_available":
+        status_text = "Update available"
+    elif status == "checking":
+        status_text = "Checking…"
+    elif status == "up_to_date":
+        status_text = "Up to date"
+    else:
+        status_text = "Installed"
+    status_lbl.setText(status_text)
+    status_lbl.setToolTip(str(resolved or gd.get("install_path") or ""))
+
+    installed_bid = ""
+    if getattr(dialog, "settings", None):
+        installed_bid = read_installed_build(dialog.appid, settings=dialog.settings) or ""
+    if not installed_bid:
+        installed_bid = str(gd.get("buildid") or "")
+    if installed_bid == "Unknown":
+        installed_bid = ""
+    if hasattr(dialog, "_installed_build_lbl"):
+        dialog._installed_build_lbl.setText(installed_bid or "—")
+
+    combo = getattr(dialog, "branch_combo", None)
+    sel_branch = (combo.currentData() if combo is not None else None) or str(gd.get("selected_branch") or "")
+    installed_branch = ""
+    if getattr(dialog, "settings", None):
+        installed_branch = dialog.settings.value(f"installed_branch/{dialog.appid}", "", type=str) or ""
+    if not installed_branch:
+        installed_branch = str(gd.get("installed_branch") or "public")
+    if not sel_branch:
+        sel_branch = installed_branch
+    latest_bid = _branch_bid(dialog, sel_branch) or str(
+        gd.get("latest_buildid") or gd.get("buildid") or ""
+    )
+    if latest_bid == "Unknown":
+        latest_bid = ""
+    if hasattr(dialog, "_latest_build_lbl"):
+        latest_text = (f"{latest_bid} ({sel_branch})" if sel_branch != "public" else latest_bid) or "—"
+        _size_est = gd.get("update_size_estimate")
+        if status == "update_available" and _size_est:
+            from utils.text_format import format_size
+
+            latest_text += f" \u00b7 ~{format_size(_size_est)} patch"
+        dialog._latest_build_lbl.setText(latest_text)
+    if hasattr(dialog, "_installed_branch_lbl"):
+        branch_text = installed_branch
+        if sel_branch != installed_branch:
+            branch_text += f" (selected: {sel_branch})"
+        dialog._installed_branch_lbl.setText(branch_text)
+        dialog._installed_branch_lbl.setToolTip(
+            f"Installed branch: {installed_branch}\nSelected branch: {sel_branch}"
+        )
+    if hasattr(dialog, "_platform_lbl"):
+        platforms = _installed_platforms(dialog)
+        dialog._platform_lbl.setText(
+            ", ".join(_PLATFORM_DISPLAY.get(p, p.title()) for p in platforms) or "Unknown"
+        )
+        dialog._platform_lbl.setToolTip("Platforms of this game's installed depots")
+
+
+def _append_duplicate_install_banner(dialog, lay) -> None:
+    """Warn that this dialog is showing a folder Steam does not track.
+
+    Two folders can claim one AppID (a renamed install next to its copy).
+    Both appear in the library, but only one is launched, updated and
+    uninstalled by Steam, and every action taken from this dialog follows the
+    tracked one. Saying so here, with both paths, is the difference between a
+    user deleting a stale copy and deleting the install they are playing.
+    """
+    if dialog.game_data.get(TRACKED_INSTALL_KEY) is not False:
+        return
+
+    install_path = str(dialog.game_data.get("install_path") or "")
+    tracked_installdir = dialog.game_data.get(ACF_INSTALL_DIR_KEY)
+    library_path = str(dialog.game_data.get("library_path") or "")
+    tracked_path = ""
+    if tracked_installdir and library_path:
+        tracked_path = os.path.join(
+            library_path, "steamapps", "common", str(tracked_installdir)
+        )
+
+    banner = QFrame()
+    banner.setObjectName("duplicateInstallBanner")
+    banner.setStyleSheet(
+        "#duplicateInstallBanner {"
+        " background-color: rgba(255, 183, 77, 0.10);"
+        " border: 1px solid rgba(255, 183, 77, 0.35);"
+        " border-radius: 8px;"
+        " }"
+        "#duplicateInstallBanner QLabel {"
+        " background: transparent;"
+        " border: none;"
+        " }"
+    )
+    from utils.color_utils import surface_overlay_rgb as _ov_rgb
+
+    _ov = _ov_rgb(str(getattr(dialog, "background_color", "#111318")))
+    banner_layout = QVBoxLayout(banner)
+    banner_layout.setContentsMargins(12, 10, 12, 10)
+    banner_layout.setSpacing(4)
+
+    title = QLabel("Duplicate install of this game")
+    title.setStyleSheet("color: #FFB74D; font-size: 11pt; font-weight: bold;")
+    banner_layout.addWidget(title)
+
+    body = QLabel(describe_untracked_install(install_path, tracked_installdir))
+    body.setWordWrap(True)
+    body.setStyleSheet(f"color: rgba({_ov},0.75); font-size: 9pt;")
+    banner_layout.addWidget(body)
+
+    if install_path:
+        this_path = QLabel(
+            f"<span style='color:rgba({_ov},0.45)'>This folder:</span> "
+            f"{html.escape(install_path)}"
+        )
+        this_path.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        this_path.setWordWrap(True)
+        this_path.setStyleSheet(f"color: rgba({_ov},0.85); font-size: 9pt;")
+        banner_layout.addWidget(this_path)
+
+    if tracked_path:
+        tracked_lbl = QLabel(
+            f"<span style='color:rgba({_ov},0.45)'>Steam's folder:</span> "
+            f"{html.escape(tracked_path)}"
+        )
+        tracked_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        tracked_lbl.setWordWrap(True)
+        tracked_lbl.setStyleSheet(f"color: rgba({_ov},0.85); font-size: 9pt;")
+        banner_layout.addWidget(tracked_lbl)
+
+    lay.addWidget(banner)
+    lay.addSpacing(14)
+
+
 def _build_uninstall_tile(dialog, is_vapor_mode: bool) -> MaterialTile:
     """Uninstall tile: opens the unified uninstallation modal."""
-    from utils.dlc_helpers import is_dlc_only_mode
-
-    tile = MaterialTile(tr('Uninstall'), tr('Standard'), dialog, is_toggle=False)
-    tile.update_state(False, dialog.accent_color, inactive_sub=tr('Standard'))
+    tile = MaterialTile("Uninstall", "Standard", dialog, is_toggle=False)
+    tile.update_state(False, dialog.accent_color, inactive_sub="Standard")
     tile.title_lbl.setStyleSheet("font-weight: bold; font-size: 8.5pt; color: #E57373; background: transparent;")
-    is_vapor_dlc = is_vapor_mode and (
-        is_dlc_only_mode(dialog.appid)
-        or bool(dialog.game_data.get("dlc_only"))
-        or bool(dialog.game_data.get("is_dlc_only"))
-    )
-    if is_vapor_dlc:
+
+    from utils.game_modes import TIER_DLC_ONLY, TIER_MANAGED
+
+    tier = _game_tier(dialog)
+    if tier != TIER_MANAGED:
         tile.setEnabled(False)
-        tile.setToolTip(tr("Uninstall DLC-only AT0-M games from Steam."))
+        tile.setToolTip(
+            "DLC-Only games are uninstalled through the library's DLC actions."
+            if tier == TIER_DLC_ONLY
+            else "ASSella cannot uninstall a Steam-managed installation."
+        )
         return tile
 
     tile.setToolTip(tr("Uninstall game files and configure cleanup options."))
@@ -166,38 +656,175 @@ def _append_duplicate_install_banner(dialog, lay) -> None:
 
 
 def init_info_tab(dialog) -> None:
-    """Initialize the Info tab with actions, material tiles, and uninstall drawer."""
+    """Info tab: main column (toggle rows + Online grouped rows) beside a rounded
+    metadata/action aside; wide screens side-by-side, compact stacked."""
     inner = QWidget()
     inner.setStyleSheet("background: transparent;")
     lay = QVBoxLayout(inner)
-    lay.setContentsMargins(14, 12, 14, 12)
+    lay.setContentsMargins(20, 16, 20, 16)
     lay.setSpacing(0)
 
     _append_duplicate_install_banner(dialog, lay)
+
     scroll = QScrollArea()
     scroll.setWidget(inner)
     scroll.setWidgetResizable(True)
     scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
     dialog.uninstall_scroll = scroll
 
-    # ── Actions (Select Branch, Build & Validate) ────────────
-    actions_row = QHBoxLayout()
-    actions_row.setSpacing(8)
+    # ── Columns: main (Updates/Online rows) + aside (metadata/actions) ───
+    columns_widget = QWidget()
+    columns_widget.setStyleSheet("background: transparent;")
+    columns_layout = QHBoxLayout(columns_widget)
+    columns_layout.setContentsMargins(0, 0, 0, 0)
+    columns_layout.setSpacing(24)
+    dialog._info_columns_layout = columns_layout
+
+    main_wrap = QWidget()
+    main_wrap.setStyleSheet("background: transparent;")
+    main_layout = QVBoxLayout(main_wrap)
+    main_layout.setContentsMargins(0, 0, 0, 0)
+    main_layout.setSpacing(8)
+    # Top-packed at its natural height: the aside drives the scroll height,
+    # the main column must not stretch to match it (huge gaps between rows).
+    columns_layout.addWidget(main_wrap, 3, Qt.AlignmentFlag.AlignTop)
+
+    aside = QFrame()
+    aside.setObjectName("gameDetailsAside")
+    aside.setMinimumWidth(230)
+    dialog._info_aside = aside
+    aside_layout = QVBoxLayout(aside)
+    aside_layout.setContentsMargins(18, 16, 18, 16)
+    aside_layout.setSpacing(8)
+    columns_layout.addWidget(aside, 1, Qt.AlignmentFlag.AlignTop)
+    dialog._info_aside_layout = aside_layout
+    dialog._info_aside_owns_chrome = True
+
+    from utils.color_utils import get_raised_surface_tokens as _aside_tokens
+
+    _at = _aside_tokens(getattr(dialog, "background_color", "#111318"))
+
+    def _dl_row(key, value_widget):
+        row = QWidget()
+        row.setStyleSheet("background: transparent;")
+        row_layout = QHBoxLayout(row)
+        row_layout.setContentsMargins(0, 6, 0, 6)
+        row_layout.setSpacing(12)
+        key_lbl = QLabel(key)
+        key_lbl.setObjectName("asideMetaKey")
+        row_layout.addWidget(key_lbl, 0, Qt.AlignmentFlag.AlignLeft)
+        row_layout.addStretch(1)
+        _adopt(row_layout, value_widget, 0, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        aside_layout.addWidget(row)
+        return row
+
+    # Existing hero widgets become the aside's metadata rows (no new data).
+    if hasattr(dialog, "appid_lbl"):
+        if isinstance(dialog.appid_lbl, QPushButton):
+            dialog.appid_lbl.setStyleSheet(
+                "QPushButton { background: transparent; border: none; padding: 0; text-align: right;"
+                f" color: {_at['ink']}; font-size: 9.5pt; font-weight: 600; }}"
+                f"QPushButton:hover {{ color: {dialog.accent_color}; text-decoration: underline; }}"
+            )
+        _dl_row("App ID", dialog.appid_lbl)
+    if hasattr(dialog, "size_val_lbl"):
+        _dl_row("Size", dialog.size_val_lbl)
+    if hasattr(dialog, "build_val_lbl"):
+        _dl_row("Build", dialog.build_val_lbl)
+    if hasattr(dialog, "date_val_lbl"):
+        _date_row = _dl_row("Date", dialog.date_val_lbl)
+        if dialog.date_val_lbl.isHidden():
+            _date_row.setVisible(False)
+    from utils.game_modes import TIER_DLC_ONLY as _TIER_DLC_ONLY, TIER_MANAGED as _TIER_MANAGED
+
+    _tier_now = _game_tier(dialog)
+    if _is_vapor_mode(dialog):
+        _mode_label, _mode_tip = "<b>AT0-M</b>", "Steam handles updates for AT0-M games."
+    elif _tier_now == _TIER_MANAGED:
+        _mode_label, _mode_tip = "<b>ASSella</b>", "Updates come from ASSella."
+    elif _tier_now == _TIER_DLC_ONLY:
+        _mode_label, _mode_tip = "Steam (DLC-Only)", "The base game belongs to Steam; ASSella manages DLC depots only."
+    else:
+        _mode_label, _mode_tip = "Steam", "Steam manages this installation."
+    _mode_text = QLabel(_mode_label)
+    dialog._managed_by_lbl = _mode_text
+    _mode_text.setStyleSheet(f"color: {_at['ink']}; font-size: 9.5pt; font-weight: 600; background: transparent;")
+    _mode_text.setToolTip(_mode_tip)
+    _mode_value = QWidget()
+    _mode_value.setStyleSheet("background: transparent;")
+    _mode_value_layout = QHBoxLayout(_mode_value)
+    _mode_value_layout.setContentsMargins(0, 0, 0, 0)
+    _mode_value_layout.setSpacing(6)
+    if hasattr(dialog, "mode_logo_lbl"):
+        _adopt(_mode_value_layout, dialog.mode_logo_lbl, 0, Qt.AlignmentFlag.AlignVCenter)
+    _mode_value_layout.addWidget(_mode_text, 0, Qt.AlignmentFlag.AlignVCenter)
+    _dl_row("Managed by", _mode_value)
+
+    # Explicit status check (existing check path, tier gating unchanged:
+    # disabled for AT0-M, where Steam checks updates itself). It sits in the
+    # title row immediately left of Verify (added below, once the title
+    # actions layout exists), sized to match it: 36px high, same min-width.
+    dialog.check_updates_btn = QPushButton("Check for Updates", dialog)
+    dialog.check_updates_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    dialog.check_updates_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+    _style_header_button(
+        dialog.check_updates_btn,
+        background=_at["tint"], color=_at["ink"], border=f"1px solid {_at['border']}",
+        hover_background=_at["tint_hover"], hover_border=_at["border_hover"],
+        disabled_background=_at["tint_disabled"], disabled_color=_at["ink_disabled"],
+    )
+    dialog.check_updates_btn.setToolTip("Check Steam for updates")
+    dialog.check_updates_btn.clicked.connect(lambda: on_status_btn_clicked(dialog))
+    if _is_vapor_mode(dialog):
+        dialog.check_updates_btn.setEnabled(False)
+        dialog.check_updates_btn.setToolTip("AT0-M games are updated natively by the Steam client.")
+
+    def _detail_value_lbl(attr):
+        lbl = QLabel("—")
+        lbl.setStyleSheet(f"color: {_at['ink']}; font-size: 9.5pt; font-weight: 600; background: transparent;")
+        setattr(dialog, attr, lbl)
+        return lbl
+
+    _dl_row("Status", _detail_value_lbl("_install_status_lbl"))
+    _dl_row("Installed build", _detail_value_lbl("_installed_build_lbl"))
+    _dl_row("Latest build", _detail_value_lbl("_latest_build_lbl"))
+    _dl_row("Branch", _detail_value_lbl("_installed_branch_lbl"))
+    _dl_row("Platform", _detail_value_lbl("_platform_lbl"))
+    aside_layout.addSpacing(10)
+
+    # Title-row action (Verify, hero right side); legacy hero falls back to a
+    # row at the top of the main column. Open folder lives in the aside.
+    _title_actions = getattr(dialog, "_title_actions_layout", None)
+    _fallback_actions = QHBoxLayout() if _title_actions is None else None
+    if _fallback_actions is not None:
+        _fallback_actions.setContentsMargins(0, 0, 0, 0)
+        _fallback_actions.setSpacing(8)
+        main_layout.addLayout(_fallback_actions)
+
+    def _add_title_action(widget, insert_first=False):
+        target = _title_actions if _title_actions is not None else _fallback_actions
+        _adopt(target, widget, 0, Qt.AlignmentFlag.AlignVCenter)
+        if insert_first and _title_actions is not None:
+            target.removeWidget(widget)
+            target.insertWidget(0, widget, 0, Qt.AlignmentFlag.AlignVCenter)
+
+    lay.addWidget(columns_widget)
 
     installed_branch = dialog.settings.value(f"installed_branch/{dialog.appid}", "", type=str) if dialog.settings else ""
     if not installed_branch:
         installed_branch = dialog.game_data.get("installed_branch", "public")
     acf_bid = str(dialog.game_data.get("buildid") or "").strip()
-    installed_bid = dialog.settings.value(
-        f"installed_buildid/{dialog.appid}/{installed_branch}",
-        dialog.settings.value(f"installed_buildid/{dialog.appid}", acf_bid, type=str) if dialog.settings else acf_bid,
-        type=str) if dialog.settings else acf_bid
+    installed_bid = acf_bid
+    if dialog.settings:
+        installed_bid = read_installed_build(
+            dialog.appid, branch=installed_branch, settings=dialog.settings
+        ) or acf_bid
     if acf_bid and acf_bid != "Unknown" and acf_bid != installed_bid:
         installed_bid = acf_bid
         if dialog.settings:
-            dialog.settings.setValue(f"installed_buildid/{dialog.appid}", acf_bid)
-            if installed_branch:
-                dialog.settings.setValue(f"installed_buildid/{dialog.appid}/{installed_branch}", acf_bid)
+            stamp_installed_build(
+                dialog.appid, acf_bid, branch=installed_branch, settings=dialog.settings
+            )
 
     saved_b = dialog.settings.value(f"selected_branch/{dialog.appid}", "", type=str) if dialog.settings else ""
     if not saved_b or (installed_branch and installed_branch != "public" and saved_b == "public"):
@@ -206,6 +833,10 @@ def init_info_tab(dialog) -> None:
         dialog.settings.setValue(f"selected_branch/{dialog.appid}", saved_b)
 
     is_vapor_mode = _is_vapor_mode(dialog)
+    from utils.game_modes import TIER_DLC_ONLY, TIER_MANAGED
+
+    tier = _game_tier(dialog)
+    is_steam_owned = tier != TIER_MANAGED
 
     if is_vapor_mode:
         saved_b = "public"
@@ -218,55 +849,99 @@ def init_info_tab(dialog) -> None:
 
     dialog.branch_combo = CenteredComboBox()
     dialog.branch_combo.addItem(f"{saved_b} ({installed_bid})" if (installed_bid and not is_vapor_mode) else saved_b, saved_b)
-    dialog.branch_combo.setFixedHeight(32)
+    # Aside action column (branch → SteamDB → move → uninstall) shares one
+    # actual height and width; every member is Expanding/Fixed at 36px.
+    dialog.branch_combo.setFixedHeight(36)
+    dialog.branch_combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    dialog.branch_combo.setMinimumWidth(0)
     dialog.branch_combo.setMaxVisibleItems(5)
-    if is_vapor_mode:
+    if is_vapor_mode or is_steam_owned:
         dialog.branch_combo.setEnabled(False)
-        dialog.branch_combo.setToolTip(tr("Branch selection is disabled for AT0-M games."))
-    actions_row.addWidget(dialog.branch_combo, 1)  # equal halves with the action button
+        dialog.branch_combo.setToolTip(
+            "Branch selection is disabled for AT0-M games."
+            if is_vapor_mode
+            else "Branch selection is disabled: Steam manages this installation."
+        )
+    aside_layout.addWidget(dialog.branch_combo)
+    _refresh_branch_visibility(dialog)  # one placeholder item yet: hidden
 
-    dialog.validate_btn = ProgressButton(tr("Verify Build") if is_vapor_mode else tr("Verify Files"), dialog)
-    dialog.validate_btn.setFixedHeight(32)
-    if is_vapor_mode:
+    # The existing SteamDB badge becomes the aside's full-width button.
+    _steamdb_btn = getattr(dialog, "_steamdb_btn", None)
+    if _steamdb_btn is not None:
+        _steamdb_btn.setMinimumSize(0, 36)
+        _steamdb_btn.setMaximumSize(16777215, 16777215)
+        _steamdb_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        _steamdb_btn.setFixedHeight(36)
+        _steamdb_btn.setIcon(QIcon())
+        _steamdb_btn.setText("SteamDB")
+        _adopt(aside_layout, _steamdb_btn)
+
+    dialog.validate_btn = ProgressButton(
+        validate_operation_label(
+            ValidateOperation.VERIFY_BUILD if is_vapor_mode else ValidateOperation.VERIFY_REPAIR
+        ),
+        dialog,
+    )
+    dialog._validate_operation = (
+        ValidateOperation.VERIFY_BUILD if is_vapor_mode else ValidateOperation.VERIFY_REPAIR
+    )
+    if is_vapor_mode or is_steam_owned:
         dialog.validate_btn.setEnabled(False)
-        dialog.validate_btn.setToolTip(tr("Build verification is not available for AT0-M games."))
-        dialog.validate_btn.setStyleSheet("""
-            QPushButton, QPushButton:disabled {
-                background-color: rgba(255, 255, 255, 0.04);
-                color: rgba(255, 255, 255, 0.3);
-                font-weight: bold;
-                border: 1px solid rgba(255, 255, 255, 0.08);
-                border-radius: 6px;
-            }
-        """)
+        if tier == TIER_DLC_ONLY:
+            dialog.validate_btn.setToolTip("DLC-Only mode: the base game stays managed by Steam.")
+        elif is_vapor_mode:
+            dialog.validate_btn.setToolTip("Build verification is not available for AT0-M games.")
+        else:
+            dialog.validate_btn.setToolTip("Steam manages this installation; ASSella cannot install or verify it.")
+        _style_header_button(
+            dialog.validate_btn,
+            background="rgba(255, 255, 255, 0.04)", color="rgba(255, 255, 255, 0.3)",
+            border="1px solid rgba(255, 255, 255, 0.08)", font_weight="bold",
+            disabled_background="rgba(255, 255, 255, 0.04)", disabled_color="rgba(255, 255, 255, 0.3)",
+            disabled_border="1px solid rgba(255, 255, 255, 0.08)",
+        )
     else:
         dialog.validate_btn.setEnabled(True)
-        dialog.validate_btn.setStyleSheet("font-weight: bold; background: rgba(255, 255, 255, 0.047); color: rgba(255, 255, 255, 0.294); border: none;")
-    actions_row.addWidget(dialog.validate_btn, 1)
+        _style_header_button(
+            dialog.validate_btn,
+            background="rgba(255, 255, 255, 0.047)", color="rgba(255, 255, 255, 0.294)",
+            font_weight="bold",
+        )
+    _add_title_action(dialog.check_updates_btn)
+    _add_title_action(dialog.validate_btn)
 
-    if is_vapor_mode:
-        # Steam owns branch, updates and verification for AT0-M games.
+    if is_vapor_mode or is_steam_owned:
+        # Steam owns branch, updates and verification for AT0-M, DLC-only and
+        # unmanaged Steam installs alike.
         dialog.branch_combo.setVisible(False)
         dialog.validate_btn.setVisible(False)
-        note = QLabel(tr("Steam client manages the properties of the game."))
+        if tier == TIER_DLC_ONLY:
+            note_text = (
+                "DLC-Only mode: the base game and its files belong to Steam. "
+                "DLC depots are configured from the library's Manage DLCs action."
+            )
+        elif is_vapor_mode:
+            note_text = "Steam client manages the properties of the game."
+        else:
+            note_text = (
+                "Steam manages this installation. ASSella cannot install, verify or move it; "
+                "use Download DLCs on the library row to configure its DLC depots."
+            )
+        note = QLabel(note_text)
         note.setWordWrap(True)
         note.setStyleSheet("color: rgba(255,255,255,0.6); font-size: 9pt; border: 1px dashed rgba(255,255,255,0.14);"
                            " border-radius: 8px; padding: 8px 12px; background: transparent;")
-        actions_row.addWidget(note, 1)
-    lay.addLayout(actions_row)
-    lay.addSpacing(14)
+        main_layout.addWidget(note)
+        main_layout.addSpacing(6)
 
-    # ── Tiles: Open folder · Pin build · Uninstall ▾ (left-aligned) ───
-    # The status, DLC-mode and Update-All tiles still exist (their logic and
-    # settings are unchanged) but are not shown: status lives in the header's
-    # build snippet, DLC mode is chosen elsewhere now.
-    top_tiles_widget = QWidget()
-    top_tiles_layout = QHBoxLayout(top_tiles_widget)
-    top_tiles_layout.setContentsMargins(0, 0, 0, 0)
-    top_tiles_layout.setSpacing(8)
+    # ── Tiles: Open folder (aside, below branch) · toggle rows · Uninstall (aside) ───
+    # The status and DLC-mode tiles still exist (their logic and settings are
+    # unchanged) but are not shown: status lives in the hero status line,
+    # DLC mode is chosen elsewhere now.
     hidden_tiles = QWidget()
     hidden_tiles.setVisible(False)
     hidden_layout = QHBoxLayout(hidden_tiles)
+    main_layout.addWidget(hidden_tiles)
 
     dialog.status_tile = MaterialTile(tr('STATUS UNKNOWN'), tr('Click to check'), dialog, is_toggle=False)
     dialog.status_tile.clicked.connect(lambda: on_status_btn_clicked(dialog))
@@ -276,19 +951,26 @@ def init_info_tab(dialog) -> None:
     dialog.folder_tile.update_state(False, dialog.accent_color, inactive_sub=_install_drive_label(dialog))
 
     def _open_game_folder():
-        p = dialog.game_data.get("install_path")
+        p = _ensure_dialog_install_path(dialog)
         if not p or not os.path.isdir(p):
-            if _is_vapor_mode(dialog):
-                from utils.plugin_games import get_atom_game_install_path
-                resolved = get_atom_game_install_path(dialog.appid)
-                if resolved:
-                    p = resolved
-                    dialog.game_data["install_path"] = resolved
+            logger.info(f"[InfoTab] Game folder not found for AppID {dialog.appid}: {p!r}")
         if hasattr(dialog, "parent_window") and dialog.parent_window:
             dialog.parent_window._open_folder(p)
 
     dialog.folder_tile.clicked.connect(_open_game_folder)
-    top_tiles_layout.addWidget(dialog.folder_tile, 1)
+    dialog.folder_tile.setFixedHeight(36)
+    dialog.folder_tile.setMinimumWidth(0)
+    dialog.folder_tile.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    dialog.folder_tile.sub_lbl.setVisible(False)
+    # Full-width aside button directly below the branch selector (equal size
+    # to the other aside actions); a direct aside child, so it stays visible
+    # and accessible when the branch selector is hidden. Verify stays in the
+    # title row above.
+    _branch_idx = aside_layout.indexOf(dialog.branch_combo)
+    if _branch_idx >= 0:
+        aside_layout.insertWidget(_branch_idx + 1, dialog.folder_tile)
+    else:
+        aside_layout.addWidget(dialog.folder_tile)
     dialog.folder_tile.setToolTip(str(dialog.game_data.get("install_path") or ""))
 
     dialog.dlc_tile = MaterialTile(tr('DLC Mode'), tr('Inactive'), dialog, is_toggle=True)
@@ -297,18 +979,19 @@ def init_info_tab(dialog) -> None:
     dialog.dlc_tile.clicked.connect(lambda: on_dlc_only_toggled(dialog, dialog.dlc_tile.isChecked()))
     hidden_layout.addWidget(dialog.dlc_tile)
 
-    dialog.pin_tile = MaterialTile(tr('Pin Build'), tr('Inactive'), dialog, is_toggle=True)
+    dialog.pin_tile = MaterialTile("Keep custom build", "Inactive", dialog, is_toggle=True, row_mode=True)
     if is_vapor_mode:
+        # A pinned build is a ManifestIds entry in config.yaml; QSettings only
+        # remembers builds pinned from the details dialog itself.
         from core.native_steam.steam_manifest_pinning import is_atom_game_pinned_in_config
         is_pinned = is_atom_game_pinned_in_config(dialog.appid, game_data=dialog.game_data)
     else:
         is_pinned = dialog.settings.value(f"pin_build/{dialog.appid}", False, type=bool) if dialog.settings else False
     dialog.pin_tile.update_state(is_pinned, dialog.accent_color)
     dialog.pin_tile.clicked.connect(lambda: on_pin_build_toggled(dialog, dialog.pin_tile.isChecked()))
-    top_tiles_layout.addWidget(dialog.pin_tile, 1)
 
     is_exclude = dialog.settings.value(f"exclude_from_update_all/{dialog.appid}", False, type=bool) if dialog.settings else False
-    dialog.update_all_tile = MaterialTile(tr('Update-All'), tr('Include') if not is_exclude else tr('Exclude'), dialog, is_toggle=True)
+    dialog.update_all_tile = MaterialTile("Include in bulk updates", "Include" if not is_exclude else "Exclude", dialog, is_toggle=True, row_mode=True)
     dialog.exclude_tile = dialog.update_all_tile
     dialog.update_all_tile.setChecked(not is_exclude)
     dialog.update_all_tile.update_state(not is_exclude, dialog.accent_color if not is_exclude else "#e05a47", active_sub=tr('Include'), inactive_sub=tr('Exclude'))
@@ -343,36 +1026,43 @@ def init_info_tab(dialog) -> None:
             dialog.settings.setValue(f"exclude_from_update_all/{dialog.appid}", is_exc)
 
     dialog.update_all_tile.clicked.connect(lambda: _update_all_toggled(dialog.update_all_tile.isChecked()))
-    top_tiles_layout.addWidget(dialog.update_all_tile, 1)
+    main_layout.addWidget(dialog.update_all_tile)
+    main_layout.addWidget(dialog.pin_tile)
 
     dialog.uninstall_tile = _build_uninstall_tile(dialog, is_vapor_mode)
-    top_tiles_layout.addWidget(dialog.uninstall_tile, 1)
-
-    lay.addWidget(top_tiles_widget)
-    lay.addWidget(hidden_tiles)
-    lay.addSpacing(14)
+    dialog.uninstall_tile.setFixedHeight(36)
+    dialog.uninstall_tile.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    dialog.uninstall_tile.setMinimumWidth(0)
+    # Added to the aside after the Move buttons below (aside order).
 
 
     # ── Online: SLSonline · Id · Netsock · EOS Proxy · EOS Experimental ───
-    online_lbl = QLabel(tr("ONLINE"))
-    online_lbl.setStyleSheet("color: rgba(255,255,255,0.45); font-size: 7.5pt; font-weight: 700; letter-spacing: 1px; background: transparent;")
-    lay.addWidget(online_lbl)
-    lay.addSpacing(6)
+    # Grouped full-width rows: label + state text left, switch right.
+    main_layout.addSpacing(8)
+    online_lbl = QLabel("Online")
+    online_lbl.setObjectName("infoSectionTitle")
+    main_layout.addWidget(online_lbl)
     bottom_tiles_widget = QWidget()
+    bottom_tiles_widget.setStyleSheet("background: transparent;")
     dialog.bottom_tiles_widget = bottom_tiles_widget
     online_col = QVBoxLayout(bottom_tiles_widget)
     online_col.setContentsMargins(0, 0, 0, 0)
     online_col.setSpacing(8)
-    dialog.bottom_tiles_layout = QHBoxLayout()
-    dialog.bottom_tiles_layout.setSpacing(8)
-    eos_row = QHBoxLayout()
-    eos_row.setSpacing(8)
-    online_col.addLayout(dialog.bottom_tiles_layout)
-    online_col.addLayout(eos_row)
+    dialog.bottom_tiles_layout = online_col
+    main_layout.addWidget(bottom_tiles_widget)
+
+    def _online_row(tile):
+        tile.setFixedHeight(52)
+        tile.sub_lbl.setVisible(True)
+        tile_layout = tile.layout()
+        if tile_layout is not None and tile_layout.indexOf(tile.knob) == 0:
+            tile_layout.removeWidget(tile.knob)
+            tile_layout.addWidget(tile.knob, 0, Qt.AlignmentFlag.AlignVCenter)
+        online_col.addWidget(tile)
 
     dialog.sls_container = QFrame()  # kept for older callers
-    dialog.sls_tile = SwitchTile(tr('SLSonline'), tr('Inactive'), dialog, is_toggle=True)
-    dialog.bottom_tiles_layout.addWidget(dialog.sls_tile)
+    dialog.sls_tile = SwitchTile("SLSonline", "Inactive", dialog, is_toggle=True, row_mode=True)
+    _online_row(dialog.sls_tile)
 
     dialog.sls_input_container = QFrame()
     dialog.sls_input_container.setFixedHeight(34)
@@ -390,7 +1080,7 @@ def init_info_tab(dialog) -> None:
     dialog.sls_input.setFixedSize(64, 24)
     dialog.sls_input.setToolTip(tr("Fake AppID SLSonline uses for this game"))
     dialog.sls_input.setStyleSheet(f"""
-        QLineEdit {{ background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15); border-radius: 5px;
+        QLineEdit {{ background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px;
             color: #FFFFFF; font-size: 9pt; font-weight: 600; padding: 0 6px; }}
         QLineEdit:focus {{ border-color: {dialog.accent_color}; }}
         QLineEdit:read-only {{ color: rgba(255,255,255,0.55); }}
@@ -398,50 +1088,52 @@ def init_info_tab(dialog) -> None:
     sls_input_lay.addWidget(fl)
     sls_input_lay.addWidget(dialog.sls_input)
     dialog.sls_input_container.setVisible(False)
-    dialog.bottom_tiles_layout.addWidget(dialog.sls_input_container)
+    sls_input_lay.addStretch(1)
+    online_col.addWidget(dialog.sls_input_container)
 
-    dialog.netsock_tile = SwitchTile(tr('Netsock'), tr('Inactive'), dialog, is_toggle=True)
+    dialog.netsock_tile = SwitchTile("Netsock", "Inactive", dialog, is_toggle=True, row_mode=True)
     dialog.netsock_tile.setVisible(False)
-    dialog.bottom_tiles_layout.addWidget(dialog.netsock_tile)
+    _online_row(dialog.netsock_tile)
 
-    dialog.eos_tile = SwitchTile(tr('EOS Proxy'), tr('Inactive'), dialog, is_toggle=True)
+    dialog.eos_tile = SwitchTile("EOS Proxy", "Inactive", dialog, is_toggle=True, row_mode=True)
     dialog.eos_tile.setVisible(False)
-    dialog.bottom_tiles_layout.addWidget(dialog.eos_tile)
+    _online_row(dialog.eos_tile)
 
-    dialog.bypass_tile = SwitchTile(tr('Bypass'), tr('Inactive'), dialog, is_toggle=True)
-    dialog.bypass_tile.setVisible(False)
-    dialog.bottom_tiles_layout.addWidget(dialog.bypass_tile)
-
-    dialog.eos_exp_tile = SwitchTile(tr('EOS Experimental'), "", dialog, is_toggle=False)
+    dialog.eos_exp_tile = SwitchTile("EOS Experimental", "", dialog, is_toggle=False, row_mode=True)
     dialog.eos_exp_tile.setEnabled(False)
     dialog.eos_exp_tile.setToolTip(tr("Experimental EOS proxy (coming later)"))
     dialog.eos_exp_tile.setVisible(False)
-    eos_row.addWidget(dialog.eos_exp_tile)  # not offered yet; stays hidden
-    dialog.bottom_tiles_layout.addStretch(1)
+    _online_row(dialog.eos_exp_tile)  # not offered yet; stays hidden
+
+    dialog.bypass_tile = SwitchTile("Launcher Bypass", "Inactive", dialog, is_toggle=True, row_mode=True)
+    dialog.bypass_tile.setVisible(False)
+    _online_row(dialog.bypass_tile)
     for _t in (dialog.sls_tile, dialog.netsock_tile, dialog.eos_tile, dialog.eos_exp_tile, dialog.bypass_tile):
         _t.update_state(False, dialog.accent_color)
-
-    lay.addWidget(bottom_tiles_widget)
-    lay.addSpacing(14)
     # ── AT0-M Mode Transition Buttons (Move to AT0-M / Move to ASSella) ───
-    vapor_actions_widget = QWidget()
-    vapor_actions_layout = QHBoxLayout(vapor_actions_widget)
-    vapor_actions_widget.setObjectName("modeLine")
-    vapor_actions_widget.setStyleSheet(
-        "QWidget#modeLine { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }"
-    )
-    vapor_actions_layout.setContentsMargins(12, 6, 6, 6)
-    vapor_actions_layout.setSpacing(10)
-
-    dialog.move_to_vapor_btn = QPushButton(tr("Move to AT0-M"))
-    dialog.move_to_vapor_btn.setFixedHeight(30)
+    # (The "Managed by" text lives in the aside's metadata rows above.)
+    dialog.move_to_vapor_btn = QPushButton("Move to AT0-M")
+    dialog.move_to_vapor_btn.setFixedHeight(36)
+    dialog.move_to_vapor_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    dialog.move_to_vapor_btn.setMinimumWidth(0)
     dialog.move_to_vapor_btn.setCursor(Qt.CursorShape.PointingHandCursor if not is_vapor_mode else Qt.CursorShape.ArrowCursor)
 
-    dialog.remove_from_vapor_btn = QPushButton(tr("Move to ASSella"))
-    dialog.remove_from_vapor_btn.setFixedHeight(30)
+    dialog.remove_from_vapor_btn = QPushButton("Move to ASSella")
+    dialog.remove_from_vapor_btn.setFixedHeight(36)
+    dialog.remove_from_vapor_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    dialog.remove_from_vapor_btn.setMinimumWidth(0)
     dialog.remove_from_vapor_btn.setCursor(Qt.CursorShape.PointingHandCursor if is_vapor_mode else Qt.CursorShape.ArrowCursor)
 
     accent_hex = dialog.accent_color or "#C06C84"
+    # Hover ink readable on the accent tint in either polarity (was white:
+    # invisible on a light surface's pale tint).
+    from utils.color_utils import get_best_foreground_color as _best_fg
+
+    accent_hover_ink = _best_fg(
+        str(getattr(dialog, "background_color", "#111318")),
+        dark_color="#121214",
+        light_color="#FFFFFF",
+    )
     try:
         qc = QColor(accent_hex)
         r, g, b, _ = qc.getRgb()
@@ -461,10 +1153,14 @@ def init_info_tab(dialog) -> None:
         QPushButton:hover {{
             background-color: rgba({r}, {g}, {b}, 0.28);
             border-color: {accent_hex};
-            color: #FFFFFF;
+            color: {accent_hover_ink};
         }}
         QPushButton:pressed {{
             background-color: rgba({r}, {g}, {b}, 0.38);
+            color: {accent_hover_ink};
+        }}
+        QPushButton:focus {{
+            border: 2px solid {accent_hex};
         }}
     """
 
@@ -481,7 +1177,20 @@ def init_info_tab(dialog) -> None:
     """
 
     from utils.game_modes import is_standalone_game
-    if is_standalone_game(dialog.game_data):
+    if is_steam_owned:
+        reason = (
+            "This game is DLC-only: its base game belongs to Steam. Manage DLCs from the library."
+            if tier == TIER_DLC_ONLY
+            else "Steam manages this installation; ASSella cannot move it to AT0-M."
+        )
+        dialog.move_to_vapor_btn.setEnabled(False)
+        dialog.move_to_vapor_btn.setStyleSheet(trans_disabled_style)
+        dialog.move_to_vapor_btn.setToolTip(reason)
+
+        dialog.remove_from_vapor_btn.setEnabled(False)
+        dialog.remove_from_vapor_btn.setStyleSheet(trans_disabled_style)
+        dialog.remove_from_vapor_btn.setToolTip(reason)
+    elif is_standalone_game(dialog.game_data):
         dialog.move_to_vapor_btn.setEnabled(False)
         dialog.move_to_vapor_btn.setStyleSheet(trans_disabled_style)
         dialog.move_to_vapor_btn.setToolTip(tr("Standalone custom folder games cannot be moved to AT0-M."))
@@ -509,20 +1218,17 @@ def init_info_tab(dialog) -> None:
     dialog.move_to_vapor_btn.clicked.connect(lambda: on_move_to_vapor_clicked(dialog))
     dialog.remove_from_vapor_btn.clicked.connect(lambda: on_remove_from_vapor_clicked(dialog))
 
-    mode_text = QLabel(
-        tr("Managed by <b>AT0-M</b> (Steam native).") if is_vapor_mode
-        else tr("Managed by <b>ASSella</b>. Updates come from ASSella.")
-    )
-    mode_text.setStyleSheet("color: rgba(255,255,255,0.6); font-size: 9pt; background: transparent; border: none;")
-    vapor_actions_layout.addWidget(mode_text, 1)
     dialog.move_to_vapor_btn.setVisible(not is_vapor_mode)
     dialog.remove_from_vapor_btn.setVisible(is_vapor_mode)
-    vapor_actions_layout.addWidget(dialog.move_to_vapor_btn, 0)
-    vapor_actions_layout.addWidget(dialog.remove_from_vapor_btn, 0)
+    aside_layout.addWidget(dialog.move_to_vapor_btn)
+    aside_layout.addWidget(dialog.remove_from_vapor_btn)
+    aside_layout.addWidget(dialog.uninstall_tile)
+    aside_layout.addStretch(1)
 
-    lay.addWidget(vapor_actions_widget)
-    lay.addStretch(1)
     dialog._info_inner = inner
+    dialog._info_responsive_filter = _InfoResponsiveFilter(dialog, lay, columns_layout, aside)
+    dialog.installEventFilter(dialog._info_responsive_filter)
+    dialog._info_responsive_filter.apply_now()
 
     dialog.validate_btn.clicked.connect(lambda: on_validate_btn_clicked(dialog))
     dialog.branch_combo.currentIndexChanged.connect(lambda: on_branch_combo_changed(dialog))
@@ -532,18 +1238,13 @@ def init_info_tab(dialog) -> None:
 
     if dialog.parent_window and hasattr(dialog.parent_window, "game_manager") and dialog.parent_window.game_manager:
         dialog.parent_window.game_manager.game_update_status_changed.connect(dialog._on_status_changed)
-        dialog.parent_window.game_manager.game_hubcap_status_checked.connect(dialog._on_hubcap_status_changed)
 
         def _cleanup_signals():
             if dialog.parent_window and hasattr(dialog.parent_window, "game_manager") and dialog.parent_window.game_manager:
                 try:
                     dialog.parent_window.game_manager.game_update_status_changed.disconnect(dialog._on_status_changed)
                 except Exception as e:
-                    logger.debug(tr('[GameDetails] Could not disconnect game_update_status_changed: {0}').format(e))
-                try:
-                    dialog.parent_window.game_manager.game_hubcap_status_checked.disconnect(dialog._on_hubcap_status_changed)
-                except Exception as e:
-                    logger.debug(tr('[GameDetails] Could not disconnect game_hubcap_status_checked: {0}').format(e))
+                    logger.debug(f"[GameDetails] Could not disconnect game_update_status_changed: {e}")
         dialog.finished.connect(_cleanup_signals)
 
     info_tab_container = QWidget()
@@ -668,10 +1369,9 @@ def on_branches_loaded(dialog, branches_dict: dict) -> None:
                 saved_branch = installed_branch or "public"
 
             if saved_branch and saved_branch not in branches_dict:
-                installed_bid = dialog.settings.value(
-                    f"installed_buildid/{dialog.appid}/{saved_branch}",
-                    dialog.settings.value(f"installed_buildid/{dialog.appid}", "", type=str) if dialog.settings else "",
-                    type=str) if dialog.settings else ""
+                installed_bid = read_installed_build(
+                    dialog.appid, branch=saved_branch, settings=dialog.settings
+                ) if dialog.settings else ""
                 branches_dict[saved_branch] = {"buildid": installed_bid or ""}
                 sorted_keys.append(saved_branch)
                 logger.info(
@@ -695,10 +1395,11 @@ def on_branches_loaded(dialog, branches_dict: dict) -> None:
         logger.error(tr('Error in _on_branches_loaded: {0}').format(e), exc_info=True)
         dialog.branch_combo.clear()
         fallback_branch = dialog.settings.value(f"selected_branch/{dialog.appid}", "", type=str) if dialog.settings else "public"
-        installed_bid = dialog.settings.value(f"installed_buildid/{dialog.appid}", str(dialog.game_data.get("buildid") or "")) if dialog.settings else ""
+        installed_bid = (read_installed_build(dialog.appid, settings=dialog.settings) or str(dialog.game_data.get("buildid") or "")) if dialog.settings else ""
         dialog.branch_combo.addItem(f"{fallback_branch} ({installed_bid})" if installed_bid else fallback_branch, fallback_branch)
     finally:
         dialog.branch_combo.blockSignals(False)
+        _refresh_branch_visibility(dialog)
         try:
             on_branch_combo_changed(dialog)
         except Exception as e:
@@ -726,8 +1427,7 @@ def on_branch_combo_changed(dialog) -> None:
     installed_bid = dialog._get_installed_buildid()
     installed_branch = dialog.settings.value(f"installed_branch/{dialog.appid}", "public", type=str) if dialog.settings else "public"
     if installed_bid and installed_branch == sel_branch and dialog.settings:
-        dialog.settings.setValue(f"installed_buildid/{dialog.appid}/{sel_branch}", installed_bid)
-        dialog.settings.setValue(f"installed_buildid/{dialog.appid}", installed_bid)
+        stamp_installed_build(dialog.appid, installed_bid, branch=sel_branch, settings=dialog.settings)
 
     # Format human-readable date if branch timebuildupdated/timeupdated is present
     branch_date_str = ""
@@ -755,7 +1455,14 @@ def on_branch_combo_changed(dialog) -> None:
                     is_older = (branch_bid != installed_bid)
             if is_older:
                 set_build_snippet(dialog, installed_bid, "update",
-                                  tr('Installed build {0}\nLatest on Steam ({1}): {2}{3}').format(installed_bid, sel_branch, branch_bid, date_part))
+                                  f"Installed build {installed_bid}\nLatest on Steam ({sel_branch}): {branch_bid}{date_part}")
+            elif sel_branch != installed_branch:
+                # A different branch is selected, so the installed public build
+                # cannot be called "up to date"; installing this branch swaps
+                # the files.
+                set_build_snippet(dialog, installed_bid, "unknown",
+                                  f"Installed build {installed_bid} on {installed_branch}\n"
+                                  f"Selected branch {sel_branch}: {branch_bid or 'unknown build'}{date_part}")
             else:
                 set_build_snippet(dialog, installed_bid, "ok", tr('Installed build {0}{1} - up to date').format(installed_bid, date_part))
         elif branch_bid:
@@ -763,6 +1470,7 @@ def on_branch_combo_changed(dialog) -> None:
         else:
             set_build_snippet(dialog, "", "unknown")
 
+    refresh_details_aside(dialog)
     update_validate_button(dialog)
 
 
@@ -770,26 +1478,43 @@ def update_validate_button(dialog) -> None:
     if not hasattr(dialog, "validate_btn") or not dialog.validate_btn:
         return
 
+    from utils.game_modes import TIER_MANAGED
+
+    if _game_tier(dialog) != TIER_MANAGED:
+        dialog._validate_operation = ValidateOperation.NONE
+        dialog.validate_btn.setEnabled(False)
+        return
+
     is_vm = _is_vapor_mode(dialog)
     if is_vm:
+        dialog._validate_operation = ValidateOperation.VERIFY_BUILD
         dialog.validate_btn.setEnabled(False)
-        dialog.validate_btn.setText(tr("Verify Build"))
-        dialog.validate_btn.setToolTip(tr("Build verification is not available for AT0-M games."))
-        dialog.validate_btn.setStyleSheet("""
-            QPushButton, QPushButton:disabled {
-                background-color: rgba(255, 255, 255, 0.04);
-                color: rgba(255, 255, 255, 0.3);
-                font-weight: bold;
-                border: 1px solid rgba(255, 255, 255, 0.08);
-                border-radius: 6px;
-            }
-        """)
+        dialog.validate_btn.setText(validate_operation_label(ValidateOperation.VERIFY_BUILD))
+        dialog.validate_btn.setToolTip("Build verification is not available for AT0-M games.")
+        _style_header_button(
+            dialog.validate_btn,
+            background="rgba(255, 255, 255, 0.04)", color="rgba(255, 255, 255, 0.3)",
+            border="1px solid rgba(255, 255, 255, 0.08)", font_weight="bold",
+            disabled_background="rgba(255, 255, 255, 0.04)", disabled_color="rgba(255, 255, 255, 0.3)",
+            disabled_border="1px solid rgba(255, 255, 255, 0.08)",
+        )
         return
 
     if getattr(dialog, "_is_fetching_branches", False):
+        dialog._validate_operation = ValidateOperation.FETCHING
         dialog.validate_btn.setEnabled(False)
-        dialog.validate_btn.setText(tr('Fetching...'))
-        dialog.validate_btn.setToolTip(tr("Fetching branch and depot data from Steam..."))
+        dialog.validate_btn.setText(validate_operation_label(ValidateOperation.FETCHING))
+        dialog.validate_btn.setToolTip("Fetching branch and depot data from Steam...")
+        return
+
+    # A fetch/update is already running or just started. Recomputing the label
+    # here used to clear the spinner (set_progress(0.0) / setEnabled(True)) and
+    # made the button look dead until the job actually started.
+    if getattr(dialog.validate_btn, "_is_loading", False):
+        return
+    parent_window = getattr(dialog, "parent_window", None)
+    active_fetches = getattr(parent_window, "_active_fetches", None) if parent_window else None
+    if active_fetches and str(dialog.appid) in active_fetches:
         return
 
     sel_branch = dialog.branch_combo.currentData() or "public" if hasattr(dialog, "branch_combo") else "public"
@@ -797,7 +1522,7 @@ def update_validate_button(dialog) -> None:
     pinned = dialog.settings.value(f"pin_build/{dialog.appid}", False, type=bool) if dialog.settings else False
     if pinned:
         reconstruct_manifests_from_depotcache(dialog)
-    installed_bid = dialog.settings.value(f"installed_buildid/{dialog.appid}", "") if dialog.settings else ""
+    installed_bid = read_installed_build(dialog.appid, settings=dialog.settings) if dialog.settings else ""
 
     manifests_dir = get_base_path() / "hubcap_manifests"
     specific_zip = manifests_dir / f"accela_fetch_{dialog.appid}_build_{installed_bid}.zip" if installed_bid else None
@@ -847,63 +1572,39 @@ def update_validate_button(dialog) -> None:
         from utils.color_utils import get_dark_container_color
         disabled_bg = get_dark_container_color(base_hex)
 
-        dialog.validate_btn.setStyleSheet(f"""
-            QPushButton {{
-                background-color: {base_hex};
-                color: {text_hex};
-                font-weight: bold;
-                border: none;
-                border-radius: 6px;
-            }}
-            QPushButton:hover {{ background-color: {hover_qcolor.name()}; }}
-            QPushButton:pressed {{ background-color: {pressed_qcolor.name()}; }}
-            QPushButton:disabled {{
-                background-color: {disabled_bg};
-                color: rgba(255, 255, 255, 0.4);
-            }}
-        """)
+        _style_header_button(
+            dialog.validate_btn,
+            background=base_hex, color=text_hex, font_weight="bold",
+            hover_background=hover_qcolor.name(), pressed_background=pressed_qcolor.name(),
+            focus_border=text_hex, disabled_background=disabled_bg,
+            disabled_color="rgba(255, 255, 255, 0.4)",
+        )
         palette = dialog.validate_btn.palette()
         palette.setColor(QPalette.ColorRole.Highlight, base_qcolor)
         dialog.validate_btn.setPalette(palette)
 
-    is_installed = dialog.game_data.get("is_installed", True) and bool(dialog.game_data.get("install_path"))
+    resolved_path = _ensure_dialog_install_path(dialog)
+    is_installed = bool(resolved_path and os.path.isdir(resolved_path)) and dialog.game_data.get("is_installed", True)
 
-    if not is_installed:
-        dialog.validate_btn.setText(tr("Install Game"))
-        set_btn_style(accent_hex)
-    elif pinned and has_cache and not is_missing_manifest_or_lua:
-        dialog.validate_btn.setText(tr("Verify Pinned Build"))
-        set_btn_style(accent_hex)
-    elif not same_branch:
-        b_dict = getattr(dialog, "_branches_dict", {})
-        branch_bid = ""
-        if isinstance(b_dict, dict):
-            b_info = b_dict.get(sel_branch, {})
-            if isinstance(b_info, dict):
-                branch_bid = str(b_info.get("buildid", ""))
-        label = f"Install {sel_branch}"
-        if branch_bid:
-            label += f" ({branch_bid})"
-        dialog.validate_btn.setText(label)
-        set_btn_style(accent_hex)
-    elif is_missing_manifest_or_lua:
-        dialog.validate_btn.setText(tr("Refetch"))
-        set_btn_style(accent_hex)
-    elif dialog.game_data.get("update_status") == "update_available":
-        b_dict = getattr(dialog, "_branches_dict", {})
-        branch_bid = ""
-        if isinstance(b_dict, dict):
-            b_info = b_dict.get(sel_branch, {})
-            if isinstance(b_info, dict):
-                branch_bid = str(b_info.get("buildid", ""))
-        if not branch_bid:
-            branch_bid = str(dialog.game_data.get("latest_buildid") or dialog.game_data.get("buildid") or "")
-        label = f"Download Update ({branch_bid})" if branch_bid else "Download Update"
-        dialog.validate_btn.setText(label)
-        set_btn_style(accent_hex)
-    else:
-        dialog.validate_btn.setText(tr("Verify Files"))
-        set_btn_style(accent_hex)
+    branch_bid = _branch_bid(dialog, sel_branch)
+    latest_bid = branch_bid or str(
+        dialog.game_data.get("latest_buildid") or dialog.game_data.get("buildid") or ""
+    )
+    operation = decide_validate_operation(
+        is_installed=is_installed,
+        pinned=pinned,
+        has_cache=has_cache,
+        has_keys=has_keys,
+        same_branch=same_branch,
+        update_available=dialog.game_data.get("update_status") == "update_available",
+    )
+    dialog._validate_operation = operation
+    dialog.validate_btn.setText(
+        validate_operation_label(
+            operation, branch=sel_branch, branch_bid=branch_bid, latest_bid=latest_bid
+        )
+    )
+    set_btn_style(accent_hex)
 
 
 def on_validate_btn_clicked(dialog) -> None:
@@ -912,30 +1613,48 @@ def on_validate_btn_clicked(dialog) -> None:
         logger.warning(tr('parent_window._fetch_game_manifest unavailable for AppID {0}').format(dialog.appid))
         return
 
+    if not _require_managed_tier(dialog, "install or verify"):
+        return
+
     sel_branch = dialog.branch_combo.currentData() or "public" if hasattr(dialog, "branch_combo") else "public"
-    btn_text = dialog.validate_btn.text()
+
+    # Explicit operation recorded by update_validate_button; the button's
+    # current wording is display-only and never inspected here.
+    operation = getattr(dialog, "_validate_operation", None)
+    if not isinstance(operation, ValidateOperation):
+        try:
+            operation = ValidateOperation(operation) if operation is not None else None
+        except (ValueError, TypeError):
+            operation = None
+    if operation is None or operation is ValidateOperation.NONE:
+        update_validate_button(dialog)
+        operation = getattr(dialog, "_validate_operation", None)
+        if not isinstance(operation, ValidateOperation) or operation is ValidateOperation.NONE:
+            operation = ValidateOperation.VERIFY_REPAIR
+    branch_bid = _branch_bid(dialog, sel_branch)
+    latest_bid = branch_bid or str(
+        dialog.game_data.get("latest_buildid") or dialog.game_data.get("buildid") or ""
+    )
+    operation_label = validate_operation_label(
+        operation, branch=sel_branch, branch_bid=branch_bid, latest_bid=latest_bid
+    )
 
     dialog.validate_btn.set_loading(True)
     dialog.validate_btn.setEnabled(False)
-    dialog.validate_btn.setToolTip(tr("Task in progress..."))
-    if "Install" in btn_text:
-        dialog.validate_btn.setText(tr("Starting Installation..."))
-    elif "Update" in btn_text:
-        dialog.validate_btn.setText(tr("Preparing Update..."))
-    elif btn_text == "Refetch":
-        dialog.validate_btn.setText(tr('Refetching...'))
-    else:
-        dialog.validate_btn.setText(tr('Verifying...'))
+    dialog.validate_btn.setToolTip("Task in progress...")
+    dialog.validate_btn.setText(busy_operation_label(operation))
+    dialog._validate_click_pending = True
+    _arm_stuck_header_failsafe(dialog)
 
-    is_verify_action = "Verify" in btn_text
+    is_verify_action = is_verify_operation(operation)
     try:
-        if btn_text == "Refetch":
+        if operation is ValidateOperation.REFRESH_MANIFESTS:
             parent._fetch_game_manifest(
                 dialog.game_data, dialog, branch=sel_branch, download_only=True
             )
         else:
             pinned = dialog.settings.value(f"pin_build/{dialog.appid}", False, type=bool) if dialog.settings else False
-            installed_bid = dialog.settings.value(f"installed_buildid/{dialog.appid}", "") if dialog.settings else ""
+            installed_bid = read_installed_build(dialog.appid, settings=dialog.settings) if dialog.settings else ""
             manifests_dir = get_base_path() / "hubcap_manifests"
             specific_zip = manifests_dir / f"accela_fetch_{dialog.appid}_build_{installed_bid}.zip" if installed_bid else None
 
@@ -952,10 +1671,11 @@ def on_validate_btn_clicked(dialog) -> None:
                 is_verify=is_verify_action
             )
     except Exception as e:
-        logger.error(tr('Failed to start manifest fetch/action for AppID {0}: {1}').format(dialog.appid, e), exc_info=True)
+        logger.error(f"Failed to start manifest fetch/action for AppID {dialog.appid}: {e}", exc_info=True)
+        dialog._validate_click_pending = False
         dialog.validate_btn.set_loading(False)
         dialog.validate_btn.setEnabled(True)
-        dialog.validate_btn.setText(btn_text)
+        dialog.validate_btn.setText(operation_label)
         dialog.validate_btn.setToolTip("")
         try:
             update_validate_button(dialog)
@@ -1083,9 +1803,19 @@ def trigger_rollback_job(dialog, depot_id, build_id: str, manifest_id: str = Non
     global_manifests_dir = get_base_path() / "manifests"
     global_manifests_dir.mkdir(parents=True, exist_ok=True)
 
+    from utils.manifest_resolver import validate_manifest_identity, write_validated_manifest_bytes
+
     missing_manifests = {
         did: mid for did, mid in depots_map.items()
-        if not (global_manifests_dir / f"{did}_{mid}.manifest").exists()
+        if not (
+            (global_manifests_dir / f"{did}_{mid}.manifest").is_file()
+            and validate_manifest_identity(
+                global_manifests_dir / f"{did}_{mid}.manifest",
+                expected_depot_id=did,
+                expected_manifest_id=mid,
+                allow_zip=True,
+            ).valid
+        )
     }
 
     if not missing_manifests:
@@ -1093,7 +1823,7 @@ def trigger_rollback_job(dialog, depot_id, build_id: str, manifest_id: str = Non
         return
 
     from ui.dialogs.themed_progress_dialog import ThemedProgressDialog
-    progress = ThemedProgressDialog(tr('Generating {0} manifest(s) from Hubcap...').format(len(missing_manifests),), None, 0, len(missing_manifests), dialog)
+    progress = ThemedProgressDialog(f"Generating {len(missing_manifests)} manifest(s)...", None, 0, len(missing_manifests), dialog)
     progress.setWindowModality(Qt.WindowModality.WindowModal)
     progress.setCancelButton(None)
     progress.show()
@@ -1101,30 +1831,39 @@ def trigger_rollback_job(dialog, depot_id, build_id: str, manifest_id: str = Non
     def _fetch_thread():
         error_msg = None
         try:
-            from core.morrenus_api import get_session, _get_headers
-            from utils.isp_bypass import execute_hubcap_request
-            headers = _get_headers()
-            if not headers:
-                error_msg = tr("API key not configured in settings.")
-            else:
-                for idx, (d_id, m_id) in enumerate(missing_manifests.items()):
-                    mf_dest = global_manifests_dir / f"{d_id}_{m_id}.manifest"
-                    if mf_dest.exists():
-                        continue
-                    url = f"https://hubcapmanifest.com/api/v1/generate/manifest?depot_id={d_id}&manifest_id={m_id}"
-                    r = execute_hubcap_request(get_session(), "GET", url, headers=headers, timeout=30)
-                    if r.status_code == 200:
-                        with open(mf_dest, "wb") as f:
-                            f.write(r.content)
-                    else:
-                        try:
-                            detail = r.json().get("detail", r.text)
-                        except Exception:
-                            detail = r.text
-                        error_msg = tr('Hubcap returned status code {0} for depot {1}: {2}').format(r.status_code, d_id, detail)
-                        break
+            from core.manifest_provider import generate_single_manifest
+            for d_id, m_id in missing_manifests.items():
+                mf_dest = global_manifests_dir / f"{d_id}_{m_id}.manifest"
+                if mf_dest.is_file() and validate_manifest_identity(
+                    mf_dest,
+                    expected_depot_id=d_id,
+                    expected_manifest_id=m_id,
+                    allow_zip=True,
+                ).valid:
+                    continue
+                data, err = generate_single_manifest(d_id, m_id)
+                if not data:
+                    error_msg = (
+                        f"Could not generate manifest for depot {d_id} "
+                        f"(GID {m_id}): {err or 'the configured provider returned no data'}"
+                    )
+                    break
+                ok, v_reason, _ = write_validated_manifest_bytes(
+                    mf_dest,
+                    data,
+                    expected_depot_id=d_id,
+                    expected_manifest_id=m_id,
+                    allow_zip=True,
+                    sanitize=True,
+                )
+                if not ok:
+                    error_msg = (
+                        f"Generated manifest for depot {d_id} "
+                        f"(GID {m_id}) failed validation: {v_reason}"
+                    )
+                    break
         except Exception as e:
-            logger.error(tr('Error generating manifests from Hubcap: {0}').format(e), exc_info=True)
+            logger.error(f"Error generating manifests: {e}", exc_info=True)
             error_msg = str(e)
 
         def _finish_on_main():
@@ -1134,7 +1873,7 @@ def trigger_rollback_job(dialog, depot_id, build_id: str, manifest_id: str = Non
                 except Exception as e:
                     logger.debug(tr('[GameDetails] Could not close the progress dialog: {0}').format(e))
             if error_msg:
-                ThemedMessageBox.critical(dialog, tr("Manifest Retrieval Failed"), tr('Failed to download manifest from Hubcap:\n\n{0}').format(error_msg,))
+                ThemedMessageBox.critical(dialog, "Manifest Retrieval Failed", f"Failed to generate the manifest:\n\n{error_msg}")
                 return
             do_package_and_submit_manual_job(dialog, None, None, depots_map, build_id, pin_build=pin_build)
 
@@ -1158,8 +1897,12 @@ def on_manifest_fetch_completed(dialog, error_msg, src_manifest_path_str, manife
         global_manifests_dir = get_base_path() / "manifests"
         ThemedMessageBox.critical(
             dialog,
-            tr("Manifest Retrieval Failed"),
-            tr("Failed to automatically download manifest from Hubcap.\n\nError: {0}\n\nPlease manually place your manifest file '{1}' into:\n{2}/\n\nThen try again.").format(error_msg, manifest_filename, global_manifests_dir)
+            "Manifest Retrieval Failed",
+            f"Failed to automatically download the manifest.\n\n"
+            f"Error: {error_msg}\n\n"
+            f"Please manually place your manifest file '{manifest_filename}' into:\n"
+            f"{global_manifests_dir}/\n\n"
+            "Then try again."
         )
         return
 
@@ -1195,7 +1938,7 @@ def do_package_and_submit_manual_job(dialog, src_manifest_path, manifest_filenam
         if dialog.settings:
             dialog.settings.setValue(f"pin_build/{dialog.appid}", pin_build)
             dialog.settings.setValue(f"exclude_from_update_all/{dialog.appid}", bool(pin_build))
-            dialog.settings.setValue(f"installed_buildid/{dialog.appid}", build_id)
+            stamp_installed_build(dialog.appid, build_id, settings=dialog.settings)
         if hasattr(dialog, "pin_tile") and dialog.pin_tile:
             dialog.pin_tile.setChecked(bool(pin_build))
             dialog.pin_tile.update_state(bool(pin_build), dialog.accent_color)
@@ -1444,14 +2187,7 @@ def update_eos_btn_state(dialog) -> None:
             dialog.eos_exp_tile.setToolTip(tr("Not available in DLC-Only mode"))
         return
 
-    install_path = dialog.game_data.get("install_path")
-    if not install_path or not os.path.exists(install_path):
-        if _is_vapor_mode(dialog):
-            from utils.plugin_games import get_atom_game_install_path
-            resolved = get_atom_game_install_path(dialog.appid)
-            if resolved and os.path.exists(resolved):
-                install_path = resolved
-                dialog.game_data["install_path"] = resolved
+    install_path = _ensure_dialog_install_path(dialog)
 
     # EOS status requires an existing installation folder
     if not install_path or not os.path.exists(install_path):
@@ -1667,14 +2403,7 @@ def on_bypass_btn_clicked(dialog) -> None:
 
     current_bypass_exe = extract_bypass_exe(cur_opt)
 
-    install_path = dialog.game_data.get("install_path")
-    if not install_path or not os.path.exists(install_path):
-        if _is_vapor_mode(dialog):
-            from utils.plugin_games import get_atom_game_install_path
-            resolved = get_atom_game_install_path(dialog.appid)
-            if resolved and os.path.exists(resolved):
-                install_path = resolved
-                dialog.game_data["install_path"] = resolved
+    install_path = _ensure_dialog_install_path(dialog)
 
     if (not install_path or not os.path.isdir(install_path)) and not current_bypass_exe:
         ThemedMessageBox.warning(dialog, tr("Folder Not Found"), tr("Game installation folder could not be located on disk."))
@@ -1895,6 +2624,8 @@ def on_status_btn_clicked(dialog) -> None:
         dialog.status_tile.setEnabled(False)
         update_status_ui(dialog, "checking")
         load_branches_async(dialog, force_refresh=True)
+        dialog._check_click_pending = True
+        _arm_stuck_header_failsafe(dialog)
         dialog.parent_window.game_manager.check_single_game_update(dialog.appid)
 
 
@@ -1906,6 +2637,11 @@ def update_status_ui(dialog, status) -> None:
     from utils.color_utils import get_semantic_colors
     sem_colors = get_semantic_colors(ac)
     is_vm = _is_vapor_mode(dialog, status)
+    _status_line = {
+        "update_available": "Update available",
+        "up_to_date": "Up to date",
+        "checking": "Checking…",
+    }.get(str(status or ""), "Managed by Steam" if is_vm else "")
     if is_vm:
         title = "AT0-M"
         sub = tr("Updates Managed by Steam")
@@ -1940,6 +2676,11 @@ def update_status_ui(dialog, status) -> None:
             dialog.status_tile.title_lbl.setStyleSheet(f"font-weight: bold; font-size: 8.5pt; color: {purple_text}; background: transparent;")
             dialog.status_tile.sub_lbl.setStyleSheet("font-size: 7.5pt; font-style: italic; color: rgba(225, 190, 231, 0.85); background: transparent;")
         dialog.status_tile.setEnabled(False)
+        if hasattr(dialog, "check_updates_btn") and dialog.check_updates_btn:
+            dialog.check_updates_btn.setEnabled(False)
+            dialog.check_updates_btn.setToolTip("AT0-M games are updated natively by the Steam client.")
+        refresh_details_aside(dialog)
+        refresh_status_line(dialog, _status_line)
         update_validate_button(dialog)
         return
 
@@ -1999,26 +2740,30 @@ def update_status_ui(dialog, status) -> None:
         dialog.status_tile.update_state(False, ac, inactive_sub=sub)
         dialog.status_tile.setEnabled(True)
 
+    if hasattr(dialog, "check_updates_btn") and dialog.check_updates_btn:
+        dialog.check_updates_btn.setEnabled(status != "checking")
+        if status != "checking":
+            dialog.check_updates_btn.setToolTip("Check Steam for updates")
+    refresh_details_aside(dialog)
+    refresh_status_line(dialog, _status_line)
     update_validate_button(dialog)
 
 
 def on_status_changed(dialog, changed_appid, new_status) -> None:
-    if changed_appid != dialog.appid:
+    if str(changed_appid) != str(dialog.appid):
         return
     if _is_vapor_mode(dialog, new_status):
         new_status = "at0m"
     dialog.game_data["update_status"] = new_status
+    if new_status != "checking":
+        if hasattr(dialog, "_check_click_pending"):
+            dialog._check_click_pending = False
+        if not getattr(dialog, "_validate_click_pending", False):
+            timer = getattr(dialog, "_stuck_header_failsafe_timer", None)
+            if timer is not None:
+                timer.stop()
     update_status_ui(dialog, new_status)
 
-
-def on_hubcap_status_changed(dialog, changed_appid, needs_update, update_in_progress) -> None:
-    if changed_appid != dialog.appid:
-        return
-    if _is_vapor_mode(dialog):
-        return
-    dialog.game_data["hubcap_needs_update"] = needs_update
-    dialog.game_data["hubcap_update_in_progress"] = update_in_progress
-    update_status_ui(dialog, dialog.game_data.get("update_status"))
 
 
 def on_pin_build_toggled(dialog, pinned: bool) -> None:
@@ -2065,7 +2810,7 @@ def on_pin_build_toggled(dialog, pinned: bool) -> None:
         try:
             from core.morrenus_api import get_manifest_zip_path
             manifests_dir = get_base_path() / "hubcap_manifests"
-            installed_bid = dialog.settings.value(f"installed_buildid/{dialog.appid}", "") if dialog.settings else ""
+            installed_bid = read_installed_build(dialog.appid, settings=dialog.settings) if dialog.settings else ""
             installed_branch = dialog.settings.value(f"installed_branch/{dialog.appid}", "public", type=str) if dialog.settings else "public"
             if installed_bid:
                 specific_zip = manifests_dir / f"accela_fetch_{dialog.appid}_build_{installed_bid}.zip"
@@ -2135,68 +2880,84 @@ def reconstruct_manifests_from_depotcache(dialog) -> None:
             else:
                 return
 
-        manifests_map = {}
+        # The depotcache is shared by every Steam library game, so only
+        # manifests for depots known to belong to *this* game may be
+        # imported; anything else is another game's file. Known manifests
+        # (already recorded, or pinned by the installed-depot record) are
+        # never overwritten, and a depot with several cached manifests is
+        # ambiguous -- skip it rather than guess.
+        gd = dialog.game_data
+        known_ids = set()
+        for key in ("installed_depots", "depots"):
+            records = gd.get(key)
+            if isinstance(records, dict):
+                known_ids.update(str(k) for k in records.keys())
+        selected = gd.get("selected_depots")
+        if isinstance(selected, (list, tuple, set, frozenset)):
+            known_ids.update(str(s) for s in selected if isinstance(s, (str, int)))
+        if not known_ids:
+            return
+
+        existing = gd.get("manifests") if isinstance(gd.get("manifests"), dict) else {}
+        installed_manifests = {}
+        installed_records = gd.get("installed_depots")
+        if isinstance(installed_records, dict):
+            for did, info in installed_records.items():
+                if isinstance(info, dict) and info.get("manifest"):
+                    installed_manifests[str(did)] = str(info["manifest"])
+
+        by_depot: dict = {}
         for f in depotcache_dir.glob("*.manifest"):
             parts = f.name.replace(".manifest", "").split("_")
             if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
-                manifests_map[parts[0]] = parts[1]
+                if parts[0] in known_ids:
+                    by_depot.setdefault(parts[0], set()).add(parts[1])
+
+        manifests_map = {}
+        for depot_id, manifest_ids in by_depot.items():
+            if depot_id in existing or depot_id in installed_manifests:
+                continue
+            if len(manifest_ids) != 1:
+                logger.debug(
+                    f"Skipping ambiguous depotcache manifests for depot {depot_id}: {sorted(manifest_ids)}"
+                )
+                continue
+            manifests_map[depot_id] = next(iter(manifest_ids))
 
         if manifests_map:
-            dialog.game_data.setdefault("manifests", {}).update(manifests_map)
-            logger.info(tr('Reconstructed {0} manifests from depotcache: {1}').format(len(manifests_map), manifests_map))
+            if not isinstance(gd.get("manifests"), dict):
+                gd["manifests"] = {}
+            gd["manifests"].update(manifests_map)
+            logger.info(f"Reconstructed {len(manifests_map)} manifests from depotcache: {manifests_map}")
     except Exception as e:
         logger.warning(tr('Failed to reconstruct manifests from depotcache: {0}').format(e))
 
 
 def get_installed_buildid(dialog) -> str:
-    # 1. Prefer verified installed_buildid from QSettings for the installed branch
+    """Resolve the installed build id and record it on the dialog.
+
+    Order: the stamped record (branch-scoped, then flat), Steam's appmanifest,
+    the dialog's own metadata, then the manifest metadata cache.
+    """
     if dialog.settings and dialog.appid:
-        installed_branch = dialog.settings.value(f"installed_branch/{dialog.appid}", "", type=str)
-        if installed_branch:
-            saved = dialog.settings.value(f"installed_buildid/{dialog.appid}/{installed_branch}", "", type=str)
-            if saved and str(saved).isdigit() and str(saved) != "0":
-                dialog.game_data["buildid"] = str(saved)
-                return str(saved)
-        saved = dialog.settings.value(f"installed_buildid/{dialog.appid}", "", type=str)
-        if saved and str(saved).isdigit() and str(saved) != "0":
-            dialog.game_data["buildid"] = str(saved)
-            return str(saved)
+        saved = read_installed_build(dialog.appid, settings=dialog.settings)
+        if saved:
+            dialog.game_data["buildid"] = saved
+            return saved
 
-    # 2. Check ACF on disk (Steam manifest registered build)
-    acf_path = dialog.game_data.get("appmanifest_path")
-    if not acf_path and dialog.appid and dialog.appid not in ("0", "N/A", "unknown"):
-        from core.steam_helpers import get_steam_libraries
-        try:
-            for lib in get_steam_libraries():
-                p = Path(lib) / "steamapps" / f"appmanifest_{dialog.appid}.acf"
-                if p.exists():
-                    acf_path = str(p)
-                    dialog.game_data["appmanifest_path"] = acf_path
-                    break
-        except Exception as e:
-            logger.debug(tr('[GameDetails] Could not locate the app manifest for {0}: {1}').format(dialog.appid, e))
+    acf_bid = read_acf_build(dialog.appid, dialog.game_data) if dialog.appid else ""
+    if acf_bid:
+        dialog.game_data["buildid"] = acf_bid
+        return acf_bid
 
-    if acf_path and os.path.exists(acf_path):
-        try:
-            with open(acf_path, "r", encoding="utf-8", errors="ignore") as f:
-                content = f.read()
-            m = re.search(r'"buildid"\s+"([^"]+)"', content)
-            if m and m.group(1).strip() and m.group(1).strip() != "0":
-                found_bid = m.group(1).strip()
-                dialog.game_data["buildid"] = found_bid
-                return found_bid
-        except Exception as e:
-            logger.debug(tr('[GameDetails] Could not read the build id from the app manifest: {0}').format(e))
-
-    # 3. Fall back to game_data["buildid"]
     bid = str(dialog.game_data.get("buildid") or "").strip()
     if bid and bid.isdigit() and bid != "0":
         return bid
 
-    # 4. Fall back to metadata directory
     if dialog.appid and dialog.appid not in ("0", "N/A", "unknown"):
         try:
             import json
+
             meta_path = get_base_path() / "metadata" / f"{dialog.appid}.json"
             if meta_path.exists():
                 with open(meta_path, "r", encoding="utf-8") as f:
@@ -2298,6 +3059,9 @@ def _run_atom_move_with_progress(dialog, game_data: dict, game_name: str) -> dic
 
 
 def on_move_to_vapor_clicked(dialog) -> None:
+    if not _require_managed_tier(dialog, "move to AT0-M"):
+        return
+
     game_data = dialog.game_data
     appid = str(dialog.appid)
     game_name = game_data.get("game_name") or f"App {appid}"
@@ -2343,7 +3107,8 @@ def on_move_to_vapor_clicked(dialog) -> None:
             return
 
     # Check for AT0-M readiness and complications before moving
-    from utils.plugin_games import can_use_atom_mode, detect_migration_complications, migrate_game_to_atom
+    from utils.atom_migration_plan import MigrationSource, build_migration_plan
+    from utils.plugin_games import can_use_atom_mode, migrate_game_to_atom
 
     can_atom, atom_err = can_use_atom_mode(auto_seed=False)
     if not can_atom and "section" in atom_err:
@@ -2366,7 +3131,21 @@ def on_move_to_vapor_clicked(dialog) -> None:
         )
         return
 
-    complications = detect_migration_complications(game_data, dialog.settings)
+    plan = build_migration_plan(
+        [game_data],
+        source=MigrationSource.GAME_DETAILS,
+        settings=dialog.settings,
+    )
+    if not plan.eligible_games:
+        reason = plan.skipped_games[0][1] if plan.skipped_games else "Unknown reason"
+        ThemedMessageBox.warning(
+            dialog,
+            "Cannot Move to AT0-M",
+            f"'{game_name}' cannot be moved to AT0-M mode:\n\n{reason}",
+        )
+        return
+    game_data = plan.eligible_games[0]
+    complications = plan.complications_for(game_data)
     if complications.get("has_complications"):
         from ui.dialogs.atom_complications_dialog import AtomMigrationComplicationsDialog
         from PyQt6.QtWidgets import QDialog
@@ -2431,6 +3210,9 @@ def on_move_to_vapor_clicked(dialog) -> None:
 
 
 def on_remove_from_vapor_clicked(dialog) -> None:
+    if not _require_managed_tier(dialog, "move back to ASSella"):
+        return
+
     game_data = dialog.game_data
     appid = str(dialog.appid)
     game_name = game_data.get("game_name") or f"App {appid}"

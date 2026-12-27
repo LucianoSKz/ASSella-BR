@@ -17,14 +17,24 @@ class ProgressButton(QPushButton):
         self._is_loading = False
         self._loading_offset = 0
         self._loading_timer = None
+        # Owned 60s watchdog (single-shot): created once so a stale shot from a
+        # previous loading session can never reset a later one.
+        self._safety_timer = QTimer(self)
+        self._safety_timer.setSingleShot(True)
+        self._safety_timer.timeout.connect(self._safety_timeout_reset)
 
     def set_progress(self, progress: float):
         """Set progress between 0.0 and 1.0. Automatically stops loading animation."""
+        was_loading = self._is_loading
         self._progress = max(0.0, min(1.0, progress))
         self._is_loading = False
         if self._loading_timer:
             self._loading_timer.stop()
             self._loading_timer = None
+        self._safety_timer.stop()
+        if was_loading:
+            # Progress while loading is activity: restart the watchdog from now.
+            self._safety_timer.start(60000)
         self.update()
 
     def set_loading(self, loading: bool):
@@ -44,8 +54,9 @@ class ProgressButton(QPushButton):
                 self._loading_timer = QTimer(self)
                 self._loading_timer.timeout.connect(self._animate_loading)
                 self._loading_timer.start(30)
-            # 60-second safety timeout fallback so button never gets stuck permanently
-            QTimer.singleShot(60000, self._safety_timeout_reset)
+            # 60-second safety timeout fallback so button never gets stuck permanently;
+            # start() on the live single-shot timer restarts the countdown.
+            self._safety_timer.start(60000)
         else:
             if getattr(self, "_saved_icon", None) is not None:
                 if not self._saved_icon.isNull():
@@ -55,6 +66,7 @@ class ProgressButton(QPushButton):
             if self._loading_timer:
                 self._loading_timer.stop()
                 self._loading_timer = None
+            self._safety_timer.stop()
         self.update()
 
     def _safety_timeout_reset(self):
@@ -96,12 +108,10 @@ class ProgressButton(QPushButton):
             from PyQt6.QtGui import QPen
 
             is_compact = (not self.text()) or (self.width() <= 48)
-            spinner_size = min(16, min(self.width(), self.height()) - 10) if is_compact else 14
-            
-            if is_compact:
-                x = (self.width() - spinner_size) / 2.0
-            else:
-                x = 12.0
+            if not is_compact:
+                return  # labeled buttons show clean text only, no spinner arc
+            spinner_size = min(16, min(self.width(), self.height()) - 10)
+            x = (self.width() - spinner_size) / 2.0
             y = (self.height() - spinner_size) / 2.0
             
             # Use self._loading_offset to animate the rotation angle

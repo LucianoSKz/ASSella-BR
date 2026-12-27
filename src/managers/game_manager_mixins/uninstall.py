@@ -12,6 +12,7 @@ import zipfile
 from pathlib import Path
 
 from core.steam_helpers import find_steam_install, get_steam_libraries
+from utils.depot_selection_store import clear_depot_selection
 from utils.helpers import get_base_path, get_dotnet_env, get_dotnet_path
 from utils.lua_parsing import is_placeholder_key, iter_live_matches
 from utils.paths import Paths
@@ -300,18 +301,65 @@ class GameManagerUninstallMixin:
         return confirm_msg
 
     def _delete_single_dlc_depot(self, install_path, base_appid, dlc_appid, manifest_id):
-        """Uses DepotDownloader to get files list for DLC depot and deletes only those files."""
-        depotdownloader_path = Paths.depot_downloader_dll()
-        if not depotdownloader_path.exists():
-            logger.warning(tr('DepotDownloader.dll not found, cannot delete DLC files'))
-            return
+        """Uses omega_factor (when local manifest+key exist) or DepotDownloader to list & delete DLC depot files."""
+        from core.download_engine import resolve_active_omega_binary
 
-        dotnet = get_dotnet_path()
-        if not dotnet:
-            logger.warning(tr('.NET runtime not found, cannot delete DLC files'))
-            return
-
+        omega_bin = resolve_active_omega_binary()
         with tempfile.TemporaryDirectory() as temp_dir:
+            txt_path = Path(temp_dir) / f"manifest_{dlc_appid}_{manifest_id}.txt"
+            used_omega = False
+            if omega_bin:
+                local_candidates = [
+                    Path(install_path) / ".DepotDownloader" / f"{dlc_appid}_{manifest_id}.manifest",
+                    Path(install_path).parent.parent / "depotcache" / f"{dlc_appid}_{manifest_id}.manifest",
+                    Path(get_base_path()) / "manifests" / f"{dlc_appid}_{manifest_id}.manifest",
+                ]
+                local_mf = next((p for p in local_candidates if p.is_file() and p.stat().st_size > 0), None)
+                dlc_key = ""
+                if local_mf is not None:
+                    try:
+                        from managers.depot_key_manager import DepotKeyManager
+
+                        keys = DepotKeyManager().get_depot_keys(str(base_appid)) or {}
+                        dlc_key = keys.get(str(dlc_appid), "")
+                    except Exception as key_err:
+                        logger.debug(f"Could not look up DLC depot key for {dlc_appid}: {key_err}")
+                if local_mf is not None and dlc_key:
+                    keys_tmp = Path(temp_dir) / "dlc.keys"
+                    keys_tmp.write_text(f"{dlc_appid};{dlc_key}\n", encoding="utf-8")
+                    res = subprocess.run(
+                        [
+                            omega_bin,
+                            "list",
+                            "-app",
+                            str(base_appid),
+                            "-depot",
+                            str(dlc_appid),
+                            "-manifest",
+                            str(manifest_id),
+                            "-manifestfile",
+                            str(local_mf),
+                            "-depotkeys",
+                            str(keys_tmp),
+                            "-dir",
+                            temp_dir,
+                        ],
+                        capture_output=True,
+                        text=True,
+                    )
+                    if res.returncode == 0 and txt_path.exists():
+                        used_omega = True
+
+            depotdownloader_path = Paths.depot_downloader_dll()
+            dotnet = get_dotnet_path() if not used_omega else None
+            if not used_omega:
+                if not depotdownloader_path.exists():
+                    logger.warning("DepotDownloader.dll not found, cannot delete DLC files")
+                    return
+                if not dotnet:
+                    logger.warning(".NET runtime not found, cannot delete DLC files")
+                    return
+
             cmd = [
                 str(dotnet),
                 str(depotdownloader_path),
@@ -324,17 +372,17 @@ class GameManagerUninstallMixin:
                 "-manifest-only",
                 "-dir",
                 temp_dir,
-            ]
+            ] if not used_omega else None
             proxy_mgr = None
             try:
-                from utils.kuroko import resolve_stealth_proxy_url
-                proxy_url, proxy_mgr = resolve_stealth_proxy_url()
-                if proxy_url:
-                    cmd.extend(["-proxy", proxy_url])
+                if not used_omega and cmd is not None:
+                    from utils.kuroko import resolve_stealth_proxy_url
+                    proxy_url, proxy_mgr = resolve_stealth_proxy_url()
+                    if proxy_url:
+                        cmd.extend(["-proxy", proxy_url])
 
-                env = get_dotnet_env()
-                subprocess.run(cmd, capture_output=True, text=True, check=True, env=env)
-                txt_path = Path(temp_dir) / f"manifest_{dlc_appid}_{manifest_id}.txt"
+                    env = get_dotnet_env()
+                    subprocess.run(cmd, capture_output=True, text=True, check=True, env=env)
                 if txt_path.exists():
                     start_parsing = False
                     files_deleted = 0
@@ -443,8 +491,9 @@ class GameManagerUninstallMixin:
         Returns (success: bool, error_message: str)
         """
         if wipe_sls_only or game_data.get("wipe_sls_only"):
-            from ui.dialogs.library.actions import LibraryActionsMixin
-            return LibraryActionsMixin._wipe_sls_only(game_data)
+            from core.deintegration import wipe_sls_only
+
+            return wipe_sls_only(game_data)
 
         game_name = game_data.get("game_name", "Unknown")
         install_path = game_data.get("install_path")
@@ -511,17 +560,19 @@ class GameManagerUninstallMixin:
                 DatabaseManager().remove_standalone_game(str(appid))
 
                 try:
+                    from utils.build_identity import clear_installed_build
+
                     settings = get_settings()
                     for key in (
                         f"installed_branch/{appid}",
                         f"selected_branch/{appid}",
-                        f"installed_buildid/{appid}",
                         f"pin_build/{appid}",
                         f"exclude_from_update_all/{appid}",
                         f"game_update_status/{appid}",
-                        f"depot_selection/{appid}",
                     ):
                         settings.remove(key)
+                    clear_depot_selection(appid, settings)
+                    clear_installed_build(appid, settings=settings)
                 except Exception as e:
                     logger.debug(tr('Failed to clear settings for standalone appid {0}: {1}').format(appid, e))
 
@@ -609,6 +660,7 @@ class GameManagerUninstallMixin:
                         ".DepotDownloader",
                         ".accela",
                         ".ACCELA",
+                        ".omega",
                     ):
                         m_path = os.path.join(install_path, m_name)
                         if os.path.exists(m_path):
@@ -806,12 +858,10 @@ class GameManagerUninstallMixin:
                     f"latest_steam_manifest_id/{appid}",
                     f"installed_branch/{appid}",
                     f"selected_branch/{appid}",
-                    f"installed_buildid/{appid}",
                     f"pin_build/{appid}",
                     f"exclude_from_update_all/{appid}",
                     f"auto_update_manifest/{appid}",
                     f"game_update_status/{appid}",
-                    f"depot_selection/{appid}",
                     f"dlc_only_mode/{appid}",
                     f"at0m_no_depots/{appid}",
                     f"auto_update_enabled/{appid}",
@@ -822,8 +872,12 @@ class GameManagerUninstallMixin:
                     f"last_check_reason/{appid}",
                 ):
                     settings.remove(key)
+                clear_depot_selection(appid, settings)
+                from utils.build_identity import clear_installed_build
+
+                clear_installed_build(appid, settings=settings)
                 for k in list(settings.allKeys()):
-                    if k.startswith(f"installed_buildid/{appid}/") or k.startswith(f"depot_selection/{appid}/"):
+                    if k.startswith(f"depot_selection/{appid}/"):
                         settings.remove(k)
             except Exception as e:
                 logger.debug(tr('Failed to clear settings keys for appid {0}: {1}').format(appid, e))

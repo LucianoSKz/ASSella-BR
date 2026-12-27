@@ -16,8 +16,8 @@ Você pode mover um jogo entre os dois depois, na página de [Detalhes do jogo](
 Se você só quer baixar ou desbloquear DLCs de um jogo que já possui, veja nosso [guia do Modo somente DLC](/guides/dlc-only).
 :::
 
-::: tip Antes de começar
-Termine primeiro o [Guia de instalação](/install): sua chave do Hubcap precisa estar salva em **Configurações → Provedores**. Para o jeito AT0-M, ative também **Configurações → at0-m → Ativar plugins** ([configuração do AT0-M](/at0m-guide)).
+::: tip Before you start
+Finish the [Installation Guide](/install) first: your Hubcap key must be saved in **Settings → Providers**. For the AT0-M way, also turn on **Settings → at0-m → Enable plugins** ([AT0-M setup](/at0m-guide)).
 :::
 
 ---

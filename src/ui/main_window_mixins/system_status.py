@@ -1,12 +1,23 @@
 import logging
 import os
-import random
+import re
 import threading
 import time
 
-from PyQt6.QtCore import Q_ARG, QMetaObject, Qt, pyqtSlot
-from PyQt6.QtGui import QFontMetrics
+from PyQt6.QtCore import Q_ARG, QMetaObject, QRectF, Qt, pyqtSlot
+from PyQt6.QtGui import QColor, QPainter, QPen
+from PyQt6.QtWidgets import (
+    QButtonGroup,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QSizePolicy,
+    QVBoxLayout,
+    QWidget,
+)
 
+from ui.shell_pages import SHELL_PAGES
 from utils.task_runner import TaskRunner
 from utils.version import app_version
 from utils.i18n import tr
@@ -14,8 +25,54 @@ from utils.i18n import tr
 logger = logging.getLogger(__name__)
 
 
+class _StatusDot(QWidget):
+    """Tiny decorative semantic ring beside a Home status name.
+
+    Painted rather than styled so it stays a crisp circle at any DPI and
+    never participates in clicks or focus: the neighbouring name label
+    keeps the whole tooltip/click behaviour.
+    """
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._color = QColor("#888888")
+        self.setFixedSize(6, 6)
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setAccessibleName("")
+
+    def set_color(self, color) -> None:
+        color = QColor(color)
+        if color.isValid() and color != self._color:
+            self._color = color
+            self.update()
+
+    def paintEvent(self, event) -> None:  # noqa: N802 - Qt naming
+        super().paintEvent(event)
+        painter = QPainter(self)
+        try:
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            # Small hollow ring in the status colour (never filled): the
+            # centre stays transparent so the dot reads as an outline
+            # marker beside every strip name, whatever the state.
+            pen_width = 1.5
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.setPen(QPen(self._color, pen_width))
+            inset = pen_width / 2.0
+            painter.drawEllipse(
+                QRectF(
+                    inset,
+                    inset,
+                    float(self.width()) - pen_width,
+                    float(self.height()) - pen_width,
+                )
+            )
+        finally:
+            painter.end()
+
+
 class MainWindowSystemStatusMixin:
-    """Mixin handling system status telemetry, Hubcap stats, SteamDB status, and footer quotes."""
+    """Mixin handling system status telemetry, Hubcap stats and SteamDB status."""
 
     def check_steam_updates_blocked(self) -> bool:
         """Check if steam updates are blocked via steam.cfg."""
@@ -40,7 +97,468 @@ class MainWindowSystemStatusMixin:
         }
 
         c = color_map.get(state.lower(), "#888888")
-        return f"color: {c} !important; font-size: 11px; font-weight: bold; border: none; background: transparent;"
+        # Semantic colours are M3 pastels tuned for dark surfaces; on a
+        # light canvas they vanish. Nudge toward black/white until they
+        # pass AA on the actual background (unchanged on dark themes).
+        try:
+            from PyQt6.QtGui import QColor
+
+            from ui.theme import _readable_on
+
+            bg_hex = str(getattr(self, "background_color", None) or "")
+            if not bg_hex:
+                bg_hex = str(self.settings.value("background_color", "#111318", type=str) or "#111318")
+            bg_color = QColor(bg_hex)
+            if not bg_color.isValid():
+                bg_color = QColor("#111318")
+            ink_color = QColor(c)
+            if ink_color.isValid():
+                c = _readable_on(ink_color, bg_color, 4.5).name()
+        except Exception:
+            logger.debug("Could not adjust status text contrast", exc_info=True)
+        return f"color: {c} !important; font-size: 11px; font-weight: 600; border: none; background: transparent;"
+
+    # -- Shell chrome (persistent header + slim Home status summary) -------
+    # Built once by _install_shell_chrome() at the end of _setup_ui, after
+    # every existing widget exists. _sync_shell_chrome() is cheap and only
+    # flips checked/visibility state; stylesheets are applied by
+    # _apply_shell_chrome_style() (cached on the bg/accent pair) which the
+    # old titlebar's update_style() re-invokes on a theme refresh.
+
+    def _shell_tokens(self):
+        bg = str(getattr(self, "background_color", None) or "")
+        accent = str(getattr(self, "accent_color", None) or "")
+        settings = getattr(self, "settings", None)
+        try:
+            if not bg and settings is not None:
+                bg = str(settings.value("background_color", "#111318", type=str) or "#111318")
+            if not accent and settings is not None:
+                accent = str(settings.value("accent_color", "#C06C84", type=str) or "#C06C84")
+        except Exception:
+            logger.debug("Could not read shell theme settings", exc_info=True)
+        bg = bg or "#111318"
+        accent = accent or "#C06C84"
+        from utils.color_utils import get_raised_surface_tokens, surface_overlay_rgb
+
+        return bg, accent, surface_overlay_rgb(bg), get_raised_surface_tokens(bg)
+
+    def _install_shell_chrome(self) -> None:
+        """Wire the single titlebar's tabs and flatten the Home status strip.
+
+        Idempotent: a second call only re-syncs navigation state. The
+        BottomTitleBar already hosts the Home/Health/Library/Settings/
+        Downloads tabs (no wordmark, no duplicated Steam label); this only
+        hides its legacy nav icons and restructures the dashboard.
+        """
+        if getattr(self, "_shell_chrome_installed", False):
+            self._sync_shell_chrome()
+            return
+
+        titlebar = getattr(self, "bottom_titlebar", None)
+        if titlebar is not None and hasattr(titlebar, "set_shell_navigation_hidden"):
+            try:
+                titlebar.set_shell_navigation_hidden(True)
+            except Exception as e:
+                logger.debug(f"[Shell] Titlebar nav hide skipped: {e}")
+        # Compat refs for callers/tests that addressed the titlebar tabs
+        # through the main window.
+        if titlebar is not None:
+            for page_id in SHELL_PAGES:
+                attr = f"shell_{page_id}_button"
+                value = getattr(titlebar, attr, None)
+                if value is not None:
+                    setattr(self, attr, value)
+            group = getattr(titlebar, "shell_tab_group", None)
+            if group is not None:
+                setattr(self, "shell_tab_group", group)
+
+        dashboard = getattr(self, "dashboard_widget", None)
+        if dashboard is not None:
+            try:
+                self._install_shell_dashboard_summary(dashboard)
+            except Exception as e:
+                logger.debug(f"[Shell] Dashboard summary install skipped: {e}")
+
+        self._shell_chrome_installed = True
+        self._apply_shell_chrome_style(force=True)
+        self._sync_shell_chrome()
+
+    def _on_shell_downloads_toggled(self, _checked: bool = False) -> None:
+        self._sync_shell_chrome()
+
+    def _install_shell_dashboard_summary(self, dashboard) -> None:
+        # One flat status strip at the bottom of Home (below the lists,
+        # above the separate active-download bar): compact coloured
+        # name:value items synced live from the existing value widgets.
+        # No expand toggle, no stacked details, and no Library/SteamDB
+        # (previous preference) — those value widgets stay alive hidden.
+        if getattr(self, "_shell_dashboard_restructured", False):
+            return
+        layout = getattr(self, "layout", None)
+        bottom_widget = getattr(self, "bottom_widget", None)
+        if layout is not None and bottom_widget is not None:
+            parent_layout = dashboard.parentWidget().layout() if dashboard.parentWidget() else None
+            if parent_layout is not None:
+                parent_layout.removeWidget(dashboard)
+            index = layout.indexOf(bottom_widget)
+            if index >= 0:
+                layout.insertWidget(index + 1, dashboard, 0)
+            else:
+                layout.addWidget(dashboard, 0)
+
+        dash_layout = dashboard.layout()
+        if dash_layout is None:
+            dash_layout = QVBoxLayout(dashboard)
+
+        def _clear_layout(sub):
+            while sub.count():
+                item = sub.takeAt(0)
+                if item is None:
+                    continue
+                if item.widget() is not None:
+                    continue
+                sub_layout = item.layout()
+                if sub_layout is not None:
+                    _clear_layout(sub_layout)
+                    try:
+                        sub_layout.deleteLater()
+                    except Exception:
+                        logger.debug("Could not dispose old Visor layout", exc_info=True)
+
+        _clear_layout(dash_layout)
+        # Every original caption/value widget stays parented as a live data
+        # holder but leaves the layout; hide it so it cannot paint stray
+        # text over the strip at its stale geometry.
+        for widget in dashboard.findChildren(QWidget):
+            widget.hide()
+
+        dash_layout.setContentsMargins(14, 4, 14, 4)
+        dash_layout.setSpacing(0)
+
+        strip = QWidget(dashboard)
+        strip.setObjectName("shell_status_strip")
+        strip_layout = QHBoxLayout(strip)
+        strip_layout.setContentsMargins(0, 0, 0, 0)
+        # Tight dot-to-name gap; the group gap is an explicit spacer below.
+        strip_layout.setSpacing(4)
+        # Generous, balanced side space keeps the item group centred.
+        strip_layout.addStretch(1)
+
+        # Handlers are void: a mousePressEvent returning the dialog from
+        # open_settings/open_health crashes Qt's sip result catcher
+        # (TypeError: invalid argument to sipBadCatcherResult()).
+        def _open_health():
+            fn = getattr(self, "open_health", None)
+            if callable(fn):
+                fn()
+            else:
+                self.open_settings(initial_tab="Health")
+
+        def _open(tab):
+            def _handler():
+                self.open_settings(initial_tab=tab)
+
+            return _handler
+
+        # (kind, object name, accessible name, click handler or None)
+        item_defs = [
+            ("health", "shell_health_name", "Health status", _open_health),
+            ("stealth", "shell_stealth_name", "Stealth status", _open("stealth")),
+            ("api", "shell_api_name", "API status", _open("Providers")),
+            ("sls", "shell_sls_name", "SLSsteam status", _open_health),
+            ("steam", "shell_steam_name", "Steam status", None),
+            ("provider", "shell_provider_name", "Provider status", _open("Providers")),
+            ("assella", "shell_assella_name", "ASSella update status", None),
+        ]
+        self._shell_status_items = []
+        self.shell_status_labels = {}
+        # kind -> tiny semantic dot painted beside the name (never a QLabel,
+        # so strip.findChildren(QLabel) still yields only the names).
+        self.shell_status_dots = {}
+        for index, (kind, object_name, accessible, handler) in enumerate(item_defs):
+            dot = _StatusDot(strip)
+            dot.setObjectName(f"{object_name}_dot")
+            strip_layout.addWidget(dot, 0, Qt.AlignmentFlag.AlignVCenter)
+            self.shell_status_dots[kind] = dot
+
+            lbl = QLabel("", dashboard)
+            lbl.setObjectName(object_name)
+            lbl.setAccessibleName(accessible)
+            if handler is not None:
+                lbl.setCursor(Qt.CursorShape.PointingHandCursor)
+
+                def _press(_event, _h=handler):
+                    _h()
+
+                lbl.mousePressEvent = _press
+            strip_layout.addWidget(lbl, 0, Qt.AlignmentFlag.AlignVCenter)
+            if index != len(item_defs) - 1:
+                strip_layout.addSpacing(12)
+            self._shell_status_items.append((lbl, kind))
+            self.shell_status_labels[kind] = lbl
+        strip_layout.addStretch(1)
+        dash_layout.addWidget(strip)
+
+        dashboard.setFixedHeight(36)
+        dashboard.setVisible(True)
+
+        self.shell_status_strip = strip
+        self.shell_status_summary = strip
+        self.shell_health_name = self.shell_status_labels.get("health")
+        self.shell_stealth_name = self.shell_status_labels.get("stealth")
+        self._shell_dashboard_restructured = True
+
+        # QLabel has no textChanged signal, so the strip is repainted only
+        # by the explicit _sync_shell_status_strip() calls at the end of
+        # every live refresh path (system status, hubcap stats/results,
+        # connection checks, theme styling).
+        self._sync_shell_status_strip()
+
+    def _sync_shell_status_strip(self) -> None:
+        # Coloured names only (Health/Stealth/SLS/Steam/Provider/ASSella):
+        # the name takes its live value's semantic colour and the full
+        # value lives in the item's tooltip/accessible description. The
+        # API item keeps its numeric quota on screen.
+        items = getattr(self, "_shell_status_items", None)
+        if not items:
+            return
+        steamdb_container = getattr(self, "steamdb_container", None)
+        if steamdb_container is not None:
+            steamdb_container.hide()
+        # kind -> (value attr, fixed name or None, max API-quota chars,
+        #           extra tooltip source attr, caption source attr)
+        specs = {
+            "health": ("health_status_value", "Health", 24, None, None),
+            "stealth": ("stealth_status_value", "Stealth", 24, None, None),
+            "api": ("hubcap_api_value", None, 24, None, None),
+            "sls": ("slssteam_status_value", "SLS", 24, "sls_status_value", None),
+            "steam": ("steam_conn_value", "Steam", 24, None, None),
+            "provider": ("hubcap_conn_value", None, 24, None, "hubcap_conn_lbl"),
+            "assella": ("assella_status_value", "ASSella", 24, None, None),
+        }
+        fallback_color = None
+        for label, kind in items:
+            spec = specs.get(kind)
+            if spec is None:
+                continue
+            value_attr, fixed_name, max_len, extra_attr, caption_attr = spec
+            value_widget = getattr(self, value_attr, None)
+            if value_widget is None:
+                continue
+            try:
+                raw = re.sub(r"<[^>]+>", "", value_widget.text() or "").strip()
+                raw = raw.replace("&nbsp;", " ").strip()
+                display = raw.replace("...", "…")
+                if len(display) > max_len:
+                    display = display[: max_len - 1].rstrip() + "…"
+                if kind == "provider":
+                    caption = getattr(self, caption_attr, None) if caption_attr else None
+                    cap_text = (caption.text() if caption is not None else "") or ""
+                    name = cap_text.strip().rstrip(":").strip() or "Provider"
+                elif kind == "api":
+                    name = "API"
+                else:
+                    name = fixed_name or kind
+                if kind == "api":
+                    # The one item that keeps its (numeric) value visible.
+                    text = display or "API: …"
+                else:
+                    text = name
+                if label.text() != text:
+                    label.setText(text)
+                sheet = value_widget.styleSheet() or ""
+                match = re.search(r"(color:\s*)(#[0-9a-fA-F]{6})", sheet)
+                if match:
+                    color = match.group(2)
+                else:
+                    if fallback_color is None:
+                        fallback_color = self._shell_tokens()[3]["ink"]
+                    color = fallback_color
+                label.setStyleSheet(
+                    f"color: {color}; font-size: 11px; font-weight: 600;"
+                    " background: transparent; border: none;"
+                )
+                dot = getattr(self, "shell_status_dots", {}).get(kind)
+                if dot is not None:
+                    dot.set_color(color)
+                if kind == "api":
+                    tip_lines = [raw] if raw else ["API"]
+                else:
+                    tip_lines = [f"{name}: {raw}" if raw else name]
+                value_tip = (value_widget.toolTip() or "").strip()
+                if value_tip and value_tip != raw:
+                    tip_lines.append(value_tip)
+                if extra_attr:
+                    extra = getattr(self, extra_attr, None)
+                    if extra is not None:
+                        extra_raw = re.sub(r"<[^>]+>", "", extra.text() or "").strip()
+                        if extra_raw:
+                            tip_lines.append(f"SLS Config: {extra_raw}")
+                        extra_tip = (extra.toolTip() or "").strip()
+                        if extra_tip and extra_tip != extra_raw:
+                            tip_lines.append(extra_tip)
+                label.setToolTip("\n".join(tip_lines))
+                label.setAccessibleDescription(f"{name}: {raw}" if raw else name)
+            except Exception:
+                logger.debug("Could not sync shell status strip item", exc_info=True)
+
+    def _sync_shell_chrome(self, page=None) -> None:
+        """Sync titlebar tabs + Home status-strip visibility after navigation."""
+        if isinstance(page, bool):
+            page = None
+        # Cached: re-QSS only when bg/accent actually changed (theme refresh
+        # may reach us through _sync instead of the titlebar hook).
+        self._apply_shell_chrome_style()
+        raw_page = page if page is not None else getattr(self, "_shell_page", "")
+        effective = str(raw_page or "home").strip().lower()
+        if effective not in SHELL_PAGES:
+            effective = "home"
+        if getattr(self, "_downloads_open", False):
+            effective = "downloads"
+
+        tabs = {
+            page_id: getattr(self, f"shell_{page_id}_button", None)
+            for page_id in SHELL_PAGES
+        }
+        # An exclusive group refuses to uncheck its last button, so clear
+        # under a relaxed group first.
+        group = getattr(self, "shell_tab_group", None)
+        if group is not None:
+            group.setExclusive(False)
+        for btn in tabs.values():
+            if btn is not None:
+                btn.setChecked(False)
+        target = tabs.get(effective)
+        if target is not None:
+            target.setChecked(True)
+        if group is not None:
+            group.setExclusive(True)
+
+        dashboard = getattr(self, "dashboard_widget", None)
+        if dashboard is not None and getattr(self, "_shell_dashboard_restructured", False):
+            dashboard.setVisible(effective == "home")
+
+
+    def _shell_readable_sheet(self, sheet: str, bg: str) -> str:
+        """Same stylesheet with its first hex colour made AA-readable on ``bg``."""
+        if not sheet:
+            return sheet
+        match = re.search(r"(color:\s*)(#[0-9a-fA-F]{6})", sheet)
+        if not match:
+            return sheet
+        try:
+            from ui.theme import _readable_on
+
+            bg_color = QColor(bg)
+            ink_color = QColor(match.group(2))
+            if not bg_color.isValid() or not ink_color.isValid():
+                return sheet
+            adjusted = _readable_on(ink_color, bg_color, 4.5).name()
+            if adjusted.lower() == match.group(2).lower():
+                return sheet
+            return sheet[: match.start(2)] + adjusted + sheet[match.end(2) :]
+        except Exception:
+            return sheet
+
+    def _apply_shell_chrome_style(self, force: bool = False) -> None:
+        """Apply theme styles to titlebar tabs + status strip, cached by colours."""
+        bg, accent, overlay, toks = self._shell_tokens()
+        key = (bg, accent)
+        if not force and getattr(self, "_shell_style_key", None) == key:
+            return
+        self._shell_style_key = key
+        ink = toks["ink"]
+        # Muted ink with guaranteed AA contrast on this canvas (the raw
+        # overlay-alpha token can dip below threshold on mid-tone themes).
+        muted = toks["ink_muted"]
+        try:
+            from PyQt6.QtGui import QColor
+
+            from ui.theme import _mix, _readable_on
+
+            _bg_color = QColor(bg)
+            if _bg_color.isValid():
+                # Subdued inactive labels: quiet ink, still AA on this canvas.
+                muted = _readable_on(_mix(_bg_color, QColor(ink), 0.50), _bg_color, 4.5).name()
+        except Exception:
+            logger.debug("Could not adjust muted shell contrast", exc_info=True)
+        if not getattr(self, "_shell_dashboard_restructured", False) and all(
+            getattr(self, f"shell_{page_id}_button", None) is None
+            for page_id in SHELL_PAGES
+        ):
+            return
+
+        # Flat tabs: no box/fill for the selection — the checked label
+        # takes the accent ink and _ShellTabButton paints a fine,
+        # subtly glowing underline; keyboard focus rings in the same
+        # paint pass. Ink colours are AA-adjusted on this canvas.
+        try:
+            from PyQt6.QtGui import QColor as _QC
+
+            from ui.theme import _readable_on as _ro
+
+            _bg_c = _QC(bg)
+            _acc_c = _QC(accent)
+            accent_ink = (
+                _ro(_acc_c, _bg_c, 4.5).name()
+                if _bg_c.isValid() and _acc_c.isValid()
+                else accent
+            )
+        except Exception:
+            logger.debug("Could not derive accent tab ink", exc_info=True)
+            accent_ink = accent
+        tab_style = f"""
+            QPushButton {{
+                background: transparent; border: none; border-radius: 6px;
+                color: {muted}; font-size: 13px; font-weight: 500; padding: 5px 12px 6px 12px;
+            }}
+            QPushButton:hover {{ color: {ink}; background: transparent; }}
+            QPushButton:pressed {{ color: {ink}; background: transparent; }}
+            QPushButton:focus {{
+                color: {ink}; border: none; background: transparent;
+            }}
+            QPushButton:checked {{
+                background: transparent; color: {accent_ink}; font-weight: 600;
+            }}
+            QPushButton:disabled {{ color: rgba({overlay}, 0.38); }}
+        """
+        for page_id in SHELL_PAGES:
+            btn = getattr(self, f"shell_{page_id}_button", None)
+            if btn is not None:
+                btn.setStyleSheet(tab_style)
+                # Cache the accent for the painted underline/focus ring.
+                set_accent = getattr(btn, "set_accent", None)
+                if callable(set_accent):
+                    set_accent(accent)
+
+        dashboard = getattr(self, "dashboard_widget", None)
+        if dashboard is not None and getattr(self, "_shell_dashboard_restructured", False):
+            dashboard.setStyleSheet(
+                f"#dashboard_widget {{ background: transparent; border: none; "
+                f"border-top: 1px solid rgba({overlay}, 0.14); margin: 0px; }}"
+                "#shell_status_strip { background: transparent; }"
+            )
+            # Semantic status values keep their hue but must pass AA on the
+            # new canvas even before the next status refresh repaints them.
+            for _attr in (
+                "health_status_value",
+                "stealth_status_value",
+                "steam_conn_value",
+                "slssteam_status_value",
+                "sls_status_value",
+                "assella_status_value",
+                "hubcap_conn_value",
+                "steamdb_status_value",
+                "steam_updates_value",
+            ):
+                _widget = getattr(self, _attr, None)
+                if _widget is not None:
+                    _sheet = _widget.styleSheet()
+                    _adjusted = self._shell_readable_sheet(_sheet, bg)
+                    if _adjusted != _sheet:
+                        _widget.setStyleSheet(_adjusted)
+            # Strip items inherit the AA-adjusted value colours/tooltips.
+            self._sync_shell_status_strip()
 
     @pyqtSlot()
     def notify_sls_filewatcher_crashed(self) -> None:
@@ -101,32 +619,81 @@ class MainWindowSystemStatusMixin:
             if not st_enabled:
                 self.stealth_status_value.setText(tr("Inactive"))
                 self.stealth_status_value.setStyleSheet(self._get_status_style("neutral"))
+                self.stealth_status_value.setToolTip("Stealth proxy is disabled. Click to configure.")
             else:
-                rotation = st_settings.value("stealth_rotation_enabled", False, type=bool)
-                if rotation:
-                    from utils.kuroko import StealthPoolManager
-                    candidates = StealthPoolManager.get_pool_candidates(st_settings)
-                    st_label = f"Pool ({len(candidates)})" if candidates else "Pool (Empty)"
+                from utils.kuroko import (
+                    StealthPoolManager,
+                    get_stealth_fallback_info,
+                    get_stealth_status,
+                    get_stealth_warmup_state,
+                )
+                warm_state = get_stealth_warmup_state()
+                stealth_status = get_stealth_status()
+                if warm_state == "warming":
+                    self.stealth_status_value.setText("Warming...")
+                    self.stealth_status_value.setStyleSheet(self._get_status_style("warning"))
+                    self.stealth_status_value.setToolTip("Stealth proxy is warming up in the background...")
+                elif stealth_status.get("backoff_remaining", 0) > 0:
+                    remaining = int(stealth_status["backoff_remaining"]) + 1
+                    self.stealth_status_value.setText("Bypassing")
+                    self.stealth_status_value.setStyleSheet(self._get_status_style("error"))
+                    tip = (
+                        f"Stealth proxy failed; requests go direct for the next {remaining}s "
+                        "before retrying the tunnel."
+                    )
+                    if stealth_status.get("last_error"):
+                        tip += f"\nLast error: {stealth_status['last_error']}"
+                    self.stealth_status_value.setToolTip(tip)
+                elif warm_state == "offline":
+                    self.stealth_status_value.setText("Offline")
+                    self.stealth_status_value.setStyleSheet(self._get_status_style("error"))
+                    tip = "Stealth proxy failed to connect. Requests will fall back to direct."
+                    if stealth_status.get("last_error"):
+                        tip += f"\nLast error: {stealth_status['last_error']}"
+                    self.stealth_status_value.setToolTip(tip)
                 else:
-                    mode = st_settings.value("stealth_proxy_mode", "warp", type=str).lower().strip()
-                    if mode == "warp":
-                        st_label = "WARP"
-                    elif mode == "wireguard":
-                        st_label = "WireGuard"
-                    elif mode == "custom":
-                        custom_url = st_settings.value("stealth_proxy_custom_url", "", type=str).strip().lower()
-                        if custom_url.startswith("socks5"):
-                            st_label = "SOCKS5"
-                        elif custom_url.startswith("https://"):
-                            st_label = "HTTPS"
-                        elif custom_url.startswith("http://"):
-                            st_label = "HTTP"
+                    rotation = st_settings.value("stealth_rotation_enabled", False, type=bool)
+                    if rotation:
+                        candidates = StealthPoolManager.get_pool_candidates(st_settings)
+                        st_label = f"Pool ({len(candidates)})" if candidates else "Pool (Empty)"
+                    else:
+                        mode = st_settings.value("stealth_proxy_mode", "warp", type=str).lower().strip()
+                        if mode == "warp":
+                            st_label = "WARP"
+                        elif mode == "wireguard":
+                            st_label = "WireGuard"
+                        elif mode == "custom":
+                            custom_url = st_settings.value("stealth_proxy_custom_url", "", type=str).strip().lower()
+                            if custom_url.startswith("socks5"):
+                                st_label = "SOCKS5"
+                            elif custom_url.startswith("https://"):
+                                st_label = "HTTPS"
+                            elif custom_url.startswith("http://"):
+                                st_label = "HTTP"
+                            else:
+                                st_label = "Active"
                         else:
                             st_label = "Active"
-                    else:
-                        st_label = "Active"
-                self.stealth_status_value.setText(st_label)
-                self.stealth_status_value.setStyleSheet(self._get_status_style("success"))
+                    self.stealth_status_value.setText(st_label)
+                    self.stealth_status_value.setStyleSheet(self._get_status_style("success"))
+                    st_tip = f"Stealth proxy active ({st_label}). Click to configure."
+                    verified_age = stealth_status.get("last_verified_age_s")
+                    if verified_age is not None:
+                        if verified_age > 180:
+                            self.stealth_status_value.setStyleSheet(self._get_status_style("warning"))
+                            st_tip += (
+                                f"\nTunnel peer last verified {int(verified_age)}s ago — "
+                                "may be stale; re-verification runs automatically."
+                            )
+                        else:
+                            st_tip += f"\nTunnel peer verified {int(verified_age)}s ago."
+                    fb = get_stealth_fallback_info()
+                    if fb.get("count"):
+                        st_tip += (
+                            f"\n{fb['count']} request(s) fell back to a direct connection. "
+                            f"Last: {fb.get('last_error') or 'unknown'}"
+                        )
+                    self.stealth_status_value.setToolTip(st_tip)
 
         if hasattr(self, "steam_updates_value") and self.steam_updates_value:
             blocked = self.check_steam_updates_blocked()
@@ -204,6 +771,7 @@ class MainWindowSystemStatusMixin:
             try:
                 import utils.assfixer as assfixer
                 from utils.slssteam_integration import check_slssteam_binary_is_latest
+                from utils.visor_health import HealthIssue, evaluate_visor_health
 
                 sls_detected = sls_paths.get("detected", False)
                 # cached_only: this runs on the GUI thread and must never wait
@@ -211,62 +779,77 @@ class MainWindowSystemStatusMixin:
                 ver_res = check_slssteam_binary_is_latest(cached_only=True)
                 ver_status = ver_res.get("status", "error")
                 version_ok = (ver_status == "up_to_date")
+                extra_issues = []
+                if ver_status == "error" or (ver_status == "no_local" and sls_detected):
+                    # Error/offline, or a cached "no_local" for a binary that
+                    # is detected now: freshness is unverifiable, which is a
+                    # terminal Attention — never "Checking..." forever and
+                    # never the evaluator's outdated issue. version_ok=True
+                    # only suppresses that builtin issue; the extra issue
+                    # below carries the finding (and blocks any Good).
+                    version_ok = True
+                    extra_issues.append(HealthIssue(
+                        "sls_version", "SLSsteam version could not be verified",
+                    ))
 
                 cfg_boot_status = getattr(assfixer, "boot_status", None)
                 config_ok = (cfg_boot_status == "optimal")
 
                 sls_api_enabled = self.settings.value("experimental_acf_independent", False, type=bool) if self.settings else False
-                sls_api_active = sls_api_enabled and is_slssteam_process_active()
+                # Only a genuinely pending boot/version check reads as
+                # checking; "no_local" with nothing detected is terminal
+                # (binary-not-found), with detection it is unverifiable.
+                checking = cfg_boot_status in ("checking", None) or (
+                    ver_status == "checking" and sls_detected
+                )
+                # Sample the process state once so the badge cannot disagree
+                # with itself if Steam exits between two probe calls.
+                steam_running = is_steam_process_running()
+                sls_process_active = is_slssteam_process_active()
                 watcher_dead = is_sls_filewatcher_dead()
 
-                if cfg_boot_status in ("checking", None) or ver_status == "checking":
-                    self.health_status_value.setText(tr('Checking...'))
-                    self.health_status_value.setStyleSheet(self._get_status_style("neutral"))
-                    self.health_status_value.setToolTip(tr("Checking System & SLS Health status..."))
-                elif sls_detected and version_ok and config_ok and sls_api_active and not watcher_dead:
-                    self.health_status_value.setText(tr("Good"))
-                    self.health_status_value.setStyleSheet(self._get_status_style("success"))
-                    self.health_status_value.setToolTip(
-                        tr('Health: Good\n• SLSsteam Binary: Detected\n• SLSsteam Version: Up to date ({0})\n• SLS Config: Optimal\n• SLS Native API: Active\n\nClick to open Health settings.').format(ver_res.get('release_tag', ''),)
+                health = evaluate_visor_health(
+                    sls_detected=sls_detected,
+                    version_ok=version_ok,
+                    config_ok=config_ok,
+                    sls_api_enabled=sls_api_enabled,
+                    steam_running=steam_running,
+                    sls_process_active=sls_process_active,
+                    watcher_dead=watcher_dead,
+                    checking=checking,
+                    version_label=ver_res.get("release_tag", ""),
+                    extra_issues=tuple(extra_issues),
+                )
+                self.health_status_value.setText(health.label)
+                self.health_status_value.setStyleSheet(
+                    self._get_status_style(
+                        "success" if health.state == "good" else
+                        "warning" if health.state == "attention" else
+                        "neutral"
                     )
-                else:
-                    issues = []
-                    if not sls_detected:
-                        issues.append(tr("SLSsteam binary not found"))
-                    elif not version_ok:
-                        tag = ver_res.get("release_tag", "")
-                        issues.append(tr('SLSsteam update available ({0})').format(tag) if tag else "SLSsteam outdated")
-                    if not config_ok:
-                        issues.append(tr("SLS config needs repair/resync"))
-                    if not sls_api_active:
-                        if not sls_api_enabled:
-                            issues.append(tr("SLS Native API disabled in settings"))
-                        elif not is_slssteam_process_active():
-                            if not is_steam_process_running():
-                                issues.append(tr("Steam not running (SLS not injected)"))
-                            else:
-                                issues.append(tr("SLS process not injected into Steam"))
-                    if watcher_dead:
-                        issues.append(tr("SLS filewatcher crashed (Restart Steam)"))
-
-                    self.health_status_value.setText(tr("Attention") if issues else tr("Checking..."))
-                    self.health_status_value.setStyleSheet(self._get_status_style("warning"))
-                    tooltip = tr("Health: Attention required\n") + "\n".join(f"• {iss}" for iss in issues) + tr("\n\nClick to open Health settings.")
-                    self.health_status_value.setToolTip(tooltip)
+                )
+                self.health_status_value.setToolTip(health.tooltip)
             except Exception as e:
-                logger.debug(tr('Error updating Health visor status: {0}').format(e))
-                self.health_status_value.setText(tr('Checking...'))
-                self.health_status_value.setStyleSheet(self._get_status_style("neutral"))
+                logger.debug(f"Error updating Health visor status: {e}")
+                # A failed evaluation is not "Checking..." forever and
+                # never a false Good: surface it as Attention.
+                self.health_status_value.setText("Attention")
+                self.health_status_value.setStyleSheet(self._get_status_style("warning"))
+                self.health_status_value.setToolTip(
+                    "Health: Attention required\n"
+                    f"• Health check failed: {e}\n\n"
+                    "Click to open Health settings."
+                )
 
         # SteamDB Visor Sync (never probe Byparr HTTP/PID synchronously on GUI thread)
         if hasattr(self, "steamdb_container") and hasattr(self, "steamdb_status_value"):
             try:
                 from core.steamdb_scraper import ByparrManager
                 has_byparr = ByparrManager.is_available()
-                if not has_byparr:
-                    self.steamdb_container.setVisible(False)
-                else:
-                    self.steamdb_container.setVisible(True)
+                # The Home strip never shows SteamDB (previous preference);
+                # the value widget stays updated for non-strip surfaces.
+                self.steamdb_container.setVisible(False)
+                if has_byparr:
                     is_running = bool(getattr(self, "_byparr_running_cached", False))
                     self._apply_steamdb_visor_running(is_running)
 
@@ -337,51 +920,9 @@ class MainWindowSystemStatusMixin:
                 total_gb = total_bytes / 1_073_741_824
                 self.library_size_value.setText(tr('{0:.1f} GB ({1} games)').format(total_gb, total_games))
 
-    def rotate_quote(self) -> None:
-        if not hasattr(self, "quote_label") or not self.quote_label:
-            return
-        current_text = self._quote_text
-        available_quotes = [q for q in self.quotes if q[0] != current_text]
-        if available_quotes:
-            self._quote_text, self._quote_source = random.choice(available_quotes)
-            if hasattr(self, "quote_source_label") and self.quote_source_label:
-                self.quote_source_label.setText(f"— {self._quote_source}")
-            self._refresh_quote_display()
+        # The strip mirrors the (just refreshed) live values.
+        self._sync_shell_status_strip()
 
-    def _refresh_quote_display(self) -> None:
-        """Draw the rotating quote elided to the footer width.
-
-        Formats the quote inside typographic quotation marks and the source game in italics.
-        Eliding ensures long quotes never force minimum width on the window.
-        """
-        if not getattr(self, "quote_label", None) or not getattr(
-            self, "footer_widget", None
-        ):
-            return
-
-        layout = self.footer_widget.layout()
-        margins = layout.contentsMargins() if layout else None
-        left_m = margins.left() if margins else 15
-        right_m = margins.right() if margins else 15
-
-        # Available horizontal space inside the footer widget
-        available = max(100, self.footer_widget.width() - left_m - right_m)
-        metrics = QFontMetrics(self.quote_label.font())
-
-        source_str = f" — {self._quote_source}"
-        source_width = metrics.horizontalAdvance(source_str) + 30
-        max_quote_width = max(50, available - source_width)
-
-        elided_quote = metrics.elidedText(
-            self._quote_text, Qt.TextElideMode.ElideRight, max_quote_width
-        )
-        html = (
-            f'“{elided_quote}” &nbsp;—&nbsp; '
-            f'<i style="color: rgba(255, 255, 255, 0.55); font-style: italic;">{self._quote_source}</i>'
-        )
-        self.quote_label.setText(html)
-        tooltip = f'“{self._quote_text}” — {self._quote_source}'
-        self.quote_label.setToolTip(tooltip)
 
     def _apply_steamdb_visor_running(self, is_running: bool) -> None:
         if is_running:
@@ -426,28 +967,30 @@ class MainWindowSystemStatusMixin:
         def _worker():
             try:
                 from core.steamdb_scraper import ByparrManager, cffi_requests, verify_steamdb_status
+                from utils.network_status import is_hard_offline
 
                 has_solver = ByparrManager.is_available() or bool(cffi_requests)
-                ok, provider = verify_steamdb_status(timeout_seconds=30)
-                logger.info(tr('[SteamDB Visor] verify_steamdb_status result: {0} ({1})').format(ok, provider))
-                self._main_thread_callable.emit(lambda: self._on_steamdb_status_result(ok, provider, has_solver))
+                if is_hard_offline():
+                    ok, provider = False, "Offline"
+                else:
+                    ok, provider = verify_steamdb_status(timeout_seconds=5)
+                logger.info(f"[SteamDB Visor] verify_steamdb_status result: {ok} ({provider})")
+                self._emit_to_main(lambda: self._on_steamdb_status_result(ok, provider, has_solver))
             except Exception as e:
-                logger.debug(tr('[SteamDB] Error during SteamDB status verification: {0}').format(e))
-                self._main_thread_callable.emit(lambda: self._on_steamdb_status_result(False, "Offline", True))
+                logger.debug(f"[SteamDB] Error during SteamDB status verification: {e}")
+                self._emit_to_main(lambda: self._on_steamdb_status_result(False, "Offline", True))
             finally:
                 self._steamdb_check_running = False
 
         threading.Thread(target=_worker, daemon=True).start()
 
     def _on_steamdb_status_result(self, is_working: bool, provider: str = "", has_solver: bool = True) -> None:
-        """Display SteamDB visor item if SteamDB is working/ready."""
+        """Update the (non-strip) SteamDB value; the Home strip never shows it."""
         self._steamdb_verified = is_working
         if hasattr(self, "steamdb_container") and hasattr(self, "steamdb_status_value"):
+            self.steamdb_container.setVisible(False)
             if not has_solver:
-                self.steamdb_container.setVisible(False)
                 return
-
-            self.steamdb_container.setVisible(True)
             if is_working:
                 self.steamdb_status_value.setText(tr("Ready"))
                 self.steamdb_status_value.setStyleSheet(self._get_status_style("success"))
@@ -469,6 +1012,13 @@ class MainWindowSystemStatusMixin:
         """Fetch user statistics from Hubcap API asynchronously.
         When online, queries are throttled to once every 5 minutes (300s).
         """
+        from core.manifest_provider import active_provider_id
+
+        curr_prov_id = active_provider_id()
+        if curr_prov_id != getattr(self, "_last_stats_provider_id", None):
+            force = True
+        self._last_stats_provider_id = curr_prov_id
+
         now = time.time()
         last_refresh = getattr(self, "_last_hubcap_refresh_time", 0.0)
         current_hubcap = self.hubcap_conn_value.text() if hasattr(self, "hubcap_conn_value") else "Connecting..."
@@ -491,11 +1041,34 @@ class MainWindowSystemStatusMixin:
         if not self.stats_task_runner:
             self.stats_task_runner = TaskRunner(self)
 
-        # Set stats text to loading
+        from core.manifest_provider import get_active_provider_label, active_provider_supports, Capability
+
+        prov_short = get_active_provider_label(full=False)
+        prov_full = get_active_provider_label(full=True)
+        if hasattr(self, "hubcap_conn_lbl") and self.hubcap_conn_lbl:
+            self.hubcap_conn_lbl.setText(f"{prov_short}:")
+
+        if not active_provider_supports(Capability.ACCOUNT_STATS):
+            if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
+                self.hubcap_api_value.setText("API: N/A")
+                self.hubcap_api_value.setStyleSheet(f"color: {self._shell_tokens()[3]['ink_muted']}; font-style: italic;")
+                self.hubcap_api_value.setToolTip(f"No API quota tracked for {prov_full}.")
+            if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:
+                self.active_hubcap_label.setText(f"{prov_short}: Active")
+                self.active_hubcap_label.setStyleSheet(f"color: {self._shell_tokens()[3]['ink_muted']};")
+            self._sync_shell_status_strip()
+            return
+
+        # Set stats text to loading and restore active stylesheet
+        _api_ink = self._shell_tokens()[3]["ink"]
+        _active_api_style = f"color: {_api_ink}; font-size: 11px; font-weight: bold; background: transparent; border: none;"
         if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
-            self.hubcap_api_value.setText(tr('Loading...'))
+            self.hubcap_api_value.setStyleSheet(_active_api_style)
+            self.hubcap_api_value.setText("API: Loading...")
         if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:
-            self.active_hubcap_label.setText(tr("Hubcap: Loading..."))
+            self.active_hubcap_label.setStyleSheet(f"color: {_api_ink}; font-weight: bold;")
+            self.active_hubcap_label.setText(f"{prov_short}: Loading...")
+        self._sync_shell_status_strip()
 
         def get_all_hubcap_stats():
             # Imported on the worker thread: morrenus_api takes ~0.1s to import.
@@ -509,13 +1082,17 @@ class MainWindowSystemStatusMixin:
 
     def _check_network_connections_async(self, force: bool = False) -> None:
         """Run connection check once in background thread."""
+        from core.manifest_provider import active_provider_id
+
+        prov_id = active_provider_id(self.settings) if self.settings else "hubcap"
+
         def run_check():
             try:
                 from utils.network_status import run_connection_check
-                steam_ok, hubcap_ok, hubcap_mode = run_connection_check(force=force)
+                steam_ok, prov_ok, prov_mode = run_connection_check(force=force, provider_id=prov_id)
             except Exception as e:
-                logger.error(tr('Error running network connection check: {0}').format(e))
-                steam_ok, hubcap_ok, hubcap_mode = False, False, "Offline"
+                logger.error(f"Error running network connection check: {e}")
+                steam_ok, prov_ok, prov_mode = False, False, "Offline"
 
             # Update values thread-safely via QMetaObject.invokeMethod
             QMetaObject.invokeMethod(
@@ -523,27 +1100,23 @@ class MainWindowSystemStatusMixin:
                 "_on_connections_checked",
                 Qt.ConnectionType.QueuedConnection,
                 Q_ARG(bool, steam_ok),
-                Q_ARG(bool, hubcap_ok),
-                Q_ARG(str, hubcap_mode),
+                Q_ARG(bool, prov_ok),
+                Q_ARG(str, prov_mode),
             )
 
         threading.Thread(target=run_check, daemon=True).start()
 
     @pyqtSlot(bool, bool, str)
-    def _on_connections_checked(self, steam_ok: bool, hubcap_ok: bool, hubcap_mode: str) -> None:
+    def _on_connections_checked(self, steam_ok: bool, prov_ok: bool, prov_mode: str) -> None:
         """Called thread-safely when background connection check completes."""
-        # 1. Update Hubcap connection label
+        from core.manifest_provider import get_active_provider_label
+
+        prov_short = get_active_provider_label(full=False)
+        if hasattr(self, "hubcap_conn_lbl") and self.hubcap_conn_lbl:
+            self.hubcap_conn_lbl.setText(f"{prov_short}:")
         if hasattr(self, "hubcap_conn_value") and self.hubcap_conn_value:
-            if hubcap_ok:
-                lbl = tr("Online ({0})").format(hubcap_mode) if hubcap_mode and hubcap_mode not in ("Online", "Direct") else tr("Online")
-                if hubcap_mode == "Tor":
-                    lbl = tr("Online (Tor)")
-                elif hubcap_mode == "Wire":
-                    lbl = tr("Online (Wire)")
-                elif hubcap_mode == "DoH":
-                    lbl = tr("Online (DoH)")
-                elif hubcap_mode == "Direct":
-                    lbl = tr("Online (Direct)")
+            if prov_ok:
+                lbl = f"Online ({prov_mode})" if prov_mode and prov_mode not in ("Online", "Direct") else "Online"
                 self.hubcap_conn_value.setText(lbl)
                 self.hubcap_conn_value.setStyleSheet(self._get_status_style("success"))
             else:
@@ -551,84 +1124,112 @@ class MainWindowSystemStatusMixin:
                 self.hubcap_conn_value.setStyleSheet(self._get_status_style("error"))
 
         # If online and tool update check is in checking/offline state, trigger check
-        if (steam_ok or hubcap_ok) and getattr(self, "_tool_update_status", "checking") in ("checking", "offline"):
+        if (steam_ok or prov_ok) and getattr(self, "_tool_update_status", "checking") in ("checking", "offline"):
             if not getattr(self, "_tool_update_check_running", False):
                 self.check_tool_updates()
+
+        # The async connection check has completed: refresh the header's
+        # live Steam mirror from the actual Steam label. ``steam_ok`` is
+        # store reachability, not the client-process label, so the mirror
+        # copies the label rather than inventing a value from it. If that
+        # label is still a placeholder, run the local probe now so the
+        # mirror shows the real process state instead of "Checking...".
+        steam_source = getattr(self, "steam_conn_value", None)
+        if steam_source is not None and steam_source.text() in ("Checking...", "Connecting...", ""):
+            try:
+                self.refresh_system_status_now()
+            except Exception as e:
+                logger.debug(f"[Shell] Steam mirror refresh after connection check skipped: {e}")
+        self._sync_shell_status_strip()
 
     def _on_user_stats_loaded(self, result: dict) -> None:
         """Handle async hubcap stats load success."""
         if not isinstance(result, dict):
             return
 
+        from core.manifest_provider import get_active_provider_label
+        prov_short = get_active_provider_label(full=False)
+        prov_full = get_active_provider_label(full=True)
+
         stats = result.get("user_stats", {})
         _gen_usage = result.get("gen_usage", {})
 
         if not isinstance(stats, dict) or "error" in stats:
             err_msg = stats.get("error", "Unknown error") if isinstance(stats, dict) else "Invalid response"
-            _no_key = "key is not set" in err_msg.lower()
-            err_msg = tr("API Key is not set. Please set it in Settings.") if _no_key else err_msg
-            logger.warning(tr('Failed to load Hubcap user stats: {0}').format(err_msg))
-            val = tr("No Key") if _no_key else "Error"
+            logger.warning(f"Failed to load user stats: {err_msg}")
+            val = "No Key" if "key is not set" in err_msg.lower() else "Error"
             if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
                 self.hubcap_api_value.setText(val)
             if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:
-                self.active_hubcap_label.setText(tr('Hubcap: {0}').format(val,))
+                self.active_hubcap_label.setText(f"{prov_short}: {val}")
+            self._sync_shell_status_strip()
             return
 
         # 1. Daily usage (Manifests)
         usage = stats.get("daily_usage", 0)
         limit = stats.get("daily_limit", 55)
 
-        # 2. Key Expiry and color-coded status
-        from core.morrenus_api import compute_api_key_expiry_info
+        # 2. Key Expiry and color-coded status (only when provider exposes expiry data)
+        expires_at = stats.get("api_key_expires_at")
+        if expires_at is not None or stats.get("is_hubcap_stats", True):
+            from core.morrenus_api import compute_api_key_expiry_info
 
-        api_key = self.settings.value("morrenus_api_key", "", type=str) if self.settings else ""
-        expiry_info = compute_api_key_expiry_info(
-            stats.get("api_key_expires_at"),
-            api_key=api_key,
-            settings=self.settings,
-        )
+            api_key = self.settings.value("morrenus_api_key", "", type=str) if self.settings else ""
+            expiry_info = compute_api_key_expiry_info(
+                expires_at,
+                api_key=api_key,
+                settings=self.settings,
+            )
 
-        time_text = expiry_info["text"]
-        accent_color = self.settings.value("accent_color", "#C06C84", type=str) if self.settings else "#C06C84"
-        from utils.color_utils import get_semantic_colors
-        sem_colors = get_semantic_colors(accent_color)
-        status_key = expiry_info.get("status", "success")
-        color = sem_colors.get(status_key, expiry_info.get("color", "#a8dab5"))
+            time_text = expiry_info["text"]
+            accent_color = self.settings.value("accent_color", "#C06C84", type=str) if self.settings else "#C06C84"
+            from utils.color_utils import get_semantic_colors
+            sem_colors = get_semantic_colors(accent_color)
+            status_key = expiry_info.get("status", "success")
+            color = sem_colors.get(status_key, expiry_info.get("color", "#a8dab5"))
 
-        quota_str = f'API: {usage}/{limit} | <span style="color: {color}; font-weight: bold;">{time_text}</span>'
+            quota_str = f'API: {usage}/{limit} | <span style="color: {color}; font-weight: bold;">{time_text}</span>'
 
-        if expiry_info["is_lifetime"]:
-            exp_desc = tr("Lifetime key (Never expires)")
-        elif expiry_info["is_expired"]:
-            exp_desc = f"{expiry_info['formatted_date']} (Expired)"
-        elif expiry_info["hours"] <= 24:
-            exp_desc = f"{expiry_info['formatted_date']} ({time_text} remaining, {expiry_info['percentage']:.0f}% left)"
+            if expiry_info["is_lifetime"]:
+                exp_desc = "Lifetime key (Never expires)"
+            elif expiry_info["is_expired"]:
+                exp_desc = f"{expiry_info['formatted_date']} (Expired)"
+            elif expiry_info["hours"] <= 24:
+                exp_desc = f"{expiry_info['formatted_date']} ({time_text} remaining, {expiry_info['percentage']:.0f}% left)"
+            else:
+                exp_desc = f"{expiry_info['formatted_date']} ({expiry_info['days']}d remaining, {expiry_info['percentage']:.0f}% left)"
         else:
-            exp_desc = f"{expiry_info['formatted_date']} ({expiry_info['days']}d remaining, {expiry_info['percentage']:.0f}% left)"
+            quota_str = f"API: {usage}/{limit}"
+            exp_desc = "No expiry data"
 
         tooltip_str = (
-            tr('Hubcap API:\n• Daily Manifests: {0} / {1} (resets at 00:00 UTC)\n• API Key Expiry: {2}').format(usage, limit, exp_desc)
+            f"{prov_full} API:\n"
+            f"• Daily Manifests: {usage} / {limit} (resets at 00:00 UTC)\n"
+            f"• API Key Expiry: {exp_desc}"
         )
 
+        _api_ink = self._shell_tokens()[3]["ink"]
+        _active_api_style = f"color: {_api_ink}; font-size: 11px; font-weight: bold; background: transparent; border: none;"
         if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
+            self.hubcap_api_value.setStyleSheet(_active_api_style)
             self.hubcap_api_value.setText(quota_str)
             self.hubcap_api_value.setToolTip(tooltip_str)
         if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:
-            self.active_hubcap_label.setText(tr('Hubcap: {0}').format(quota_str,))
+            self.active_hubcap_label.setText(f"{prov_short}: {quota_str}")
             self.active_hubcap_label.setToolTip(tooltip_str)
 
         # Hubcap is confirmed reachable and functional: ensure visor connection label reflects Online
         if hasattr(self, "hubcap_conn_value") and self.hubcap_conn_value:
             from utils.isp_bypass import connection_status
-            mode = connection_status if connection_status in ("Direct", "DoH", "Tor", "Wire") else "Online"
-            lbl = tr("Online ({0})").format(mode) if mode not in ("Online", "Direct") else tr("Online")
+            mode = connection_status if connection_status in ("Direct", "DoH", "Tor", "Wire", "Stealth", "Proxy") else "Online"
+            lbl = f"Online ({mode})" if mode not in ("Online", "Direct") else "Online"
             self.hubcap_conn_value.setText(lbl)
             self.hubcap_conn_value.setStyleSheet(self._get_status_style("success"))
 
         if getattr(self, "_tool_update_status", "checking") in ("checking", "offline"):
             if not getattr(self, "_tool_update_check_running", False):
                 self.check_tool_updates()
+        self._sync_shell_status_strip()
 
     def _on_user_stats_error(self, err_tuple: tuple) -> None:
         """Handle async hubcap stats load error."""
@@ -636,4 +1237,5 @@ class MainWindowSystemStatusMixin:
         if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
             self.hubcap_api_value.setText(tr("Error"))
         if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:
-            self.active_hubcap_label.setText(tr("Hubcap: Error"))
+            self.active_hubcap_label.setText("Hubcap: Error")
+        self._sync_shell_status_strip()

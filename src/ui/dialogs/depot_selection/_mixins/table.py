@@ -21,6 +21,7 @@ from ui.dialogs.depot_selection.rules import (
     format_size,
     get_smart_default_depots,
 )
+from utils.depot_platforms import ALL_PLATFORMS, platforms_for_depot
 from utils.dlc_helpers import is_dlc_depot, is_base_game_main_depot
 from utils.i18n import tr
 
@@ -47,11 +48,8 @@ class DepotTableMixin:
         for d_data in all_depot_dicts:
             if not isinstance(d_data, dict) or _depot_is_macos(d_data) or _depot_is_android(d_data):
                 continue
-            oslist = (d_data.get("oslist") or "").lower()
-            desc = (d_data.get("desc") or d_data.get("name") or "").lower()
-            is_lin = "linux" in oslist or "[linux]" in desc
-            is_win = "windows" in oslist or "win" in oslist or "[windows]" in desc or ".exe" in desc
-            if is_lin and not is_win:
+            plats = platforms_for_depot(d_data)
+            if plats != ALL_PLATFORMS and "linux" in plats and "windows" not in plats:
                 return True
         return False
 
@@ -131,6 +129,16 @@ class DepotTableMixin:
         """
         if getattr(self, "_release_check_started", False):
             return
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if is_category_masked(
+            Category.THIRD_PARTY, settings=getattr(self, "_settings", None)
+        ):
+            # Release-state verification needs live PICS/Store lookups:
+            # under a masked third-party category the scheduler never
+            # starts (no thread, no network); rows keep their locally
+            # cached release-state UI exactly as-is.
+            return
         unverified = [
             d for d in catalog_ids
             if d.isdigit() and d != str(self.app_id) and not (enrichments.get(d) or {}).get("release_src")
@@ -170,21 +178,14 @@ class DepotTableMixin:
         def get_sort_key(depot_item):
             _depot_id, data = depot_item
 
-            os_val = data.get("oslist")
-            if os_val is None:
-                os_str = ""
-            else:
-                os_str = os_val.lower()
-
-            has_win = "windows" in os_str or "win" in os_str
-            has_lin = "linux" in os_str
-            has_mac = "macosx" in os_str or "macos" in os_str or "apple" in os_str
-            has_and = "android" in os_str
-            plat_count = sum([bool(has_win), bool(has_lin), bool(has_mac), bool(has_and)])
-            is_multi = plat_count >= 2 or "all" in os_str or "shared" in os_str
+            plats = platforms_for_depot(data)
+            has_win = "windows" in plats
+            has_lin = "linux" in plats
+            has_mac = "macos" in plats
+            is_multi = len(plats) >= 2
 
             # Common / multi-OS depots get priority 0 (top of list)
-            if is_multi or os_val is None or not os_str:
+            if is_multi or plats == ALL_PLATFORMS:
                 os_priority = 0
             elif has_win and not has_lin:
                 os_priority = 1
@@ -268,6 +269,22 @@ class DepotTableMixin:
         if self.selected_depots is not None:
             pre_selected_set = set(str(d) for d in self.selected_depots)
         else:
+            _op = getattr(self, "_operation", None)
+            _is_configure = (
+                str(getattr(_op, "value", _op) or "").strip().lower() == "configure"
+                or str(getattr(_op, "name", "") or "").strip().lower() == "configure"
+            )
+            _supported = getattr(self, "_supported_platforms", None)
+
+            def _dlc_only_set():
+                out = set()
+                for did, d_data in self.depots.items():
+                    d_data = d_data if isinstance(d_data, dict) else {}
+                    desc = str(d_data.get("desc") or d_data.get("name") or "")
+                    if is_dlc_depot(did, desc=desc, base_appid=str(self.app_id), depot_meta=d_data) and not is_base_game_main_depot(did, desc, str(self.app_id)):
+                        out.add(str(did))
+                return out
+
             try:
                 from utils.edition_helpers import (
                     get_available_platforms,
@@ -275,53 +292,97 @@ class DepotTableMixin:
                     resolve_multi_platform_editions,
                 )
                 self._available_platforms = get_available_platforms(self.depots, self.app_id, allow_network=False)
-                self._default_platform = get_default_platform(self.depots, self.app_id, allow_network=False)
+                self._default_platform = get_default_platform(
+                    self.depots, self.app_id, allow_network=False,
+                    supported_platforms=_supported,
+                )
                 self._multi_platform_editions = resolve_multi_platform_editions(
                     self.app_id, self.depots, include_store=False, allow_network=False
                 )
 
                 default_eds = self._multi_platform_editions.get(self._default_platform, [])
                 highest_ed = default_eds[0] if default_eds else None
-                if highest_ed and highest_ed.get("depot_ids"):
-                    if getattr(self, "_dlc_only_mode", False):
-                        pre_selected_set = set()
-                        for did, d_data in self.depots.items():
-                            d_data = d_data if isinstance(d_data, dict) else {}
-                            desc = str(d_data.get("desc") or d_data.get("name") or "")
-                            if is_dlc_depot(did, desc=desc, base_appid=str(self.app_id), depot_meta=d_data) and not is_base_game_main_depot(did, desc, str(self.app_id)):
-                                pre_selected_set.add(str(did))
-                    else:
+                if getattr(self, "_dlc_only_mode", False):
+                    pre_selected_set = _dlc_only_set()
+                elif _is_configure:
+                    # Tools > Configure: a saved selection was already handled
+                    # above (selected_depots is None here means none is saved);
+                    # never overwrite it with Steam defaults.
+                    pre_selected_set = set()
+                elif getattr(self, "_is_atom_mode", False):
+                    if highest_ed and highest_ed.get("depot_ids"):
                         pre_selected_set = set(highest_ed["depot_ids"])
-                    if hasattr(self, "edition_button"):
-                        short = highest_ed.get("short_name", "Edition")
-                        if len(self._available_platforms) > 1:
-                            plat_prefix = "Linux: " if self._default_platform == "linux" else "Win: "
-                            self.edition_button.setText(f"{plat_prefix}{short} ▾")
-                        else:
-                            self.edition_button.setText(f"{short} ▾")
-                else:
-                    if getattr(self, "_dlc_only_mode", False):
-                        pre_selected_set = set()
-                        for did, d_data in self.depots.items():
-                            d_data = d_data if isinstance(d_data, dict) else {}
-                            desc = str(d_data.get("desc") or d_data.get("name") or "")
-                            if is_dlc_depot(did, desc=desc, base_appid=str(self.app_id), depot_meta=d_data) and not is_base_game_main_depot(did, desc, str(self.app_id)):
-                                pre_selected_set.add(str(did))
                     else:
                         pre_selected_set = set(get_smart_default_depots(self.depots, target_platform=self._default_platform))
+                else:
+                    _rec = []
+                    try:
+                        from ui.dialogs.depot_selection import selection_policy
+
+                        _rec = selection_policy.recommended_depots(
+                            self.app_id, self.depots,
+                            platform=self._default_platform, use_steam=True,
+                        )
+                    except Exception as _rec_err:
+                        logger.debug(f"[DepotSelection] Steam recommended lookup failed: {_rec_err}")
+                    if _rec:
+                        pre_selected_set = {str(d) for d in _rec}
+                    elif highest_ed and highest_ed.get("depot_ids"):
+                        pre_selected_set = set(highest_ed["depot_ids"])
+                    else:
+                        pre_selected_set = set(get_smart_default_depots(self.depots, target_platform=self._default_platform))
+
+                if (
+                    not _is_configure
+                    and highest_ed and highest_ed.get("depot_ids")
+                    and hasattr(self, "edition_button")
+                ):
+                    short = highest_ed.get("short_name", "Edition")
+                    if len(self._available_platforms) > 1:
+                        plat_prefix = "Linux: " if self._default_platform == "linux" else "Win: "
+                        self.edition_button.setText(f"{plat_prefix}{short} ▾")
+                    else:
+                        self.edition_button.setText(f"{short} ▾")
             except Exception as _e:
                 logger.debug(tr('[DepotSelection] Complete edition initial lookup failed: {0}').format(_e))
                 if getattr(self, "_dlc_only_mode", False):
+                    pre_selected_set = _dlc_only_set()
+                elif _is_configure:
                     pre_selected_set = set()
-                    for did, d_data in self.depots.items():
-                        d_data = d_data if isinstance(d_data, dict) else {}
-                        desc = str(d_data.get("desc") or d_data.get("name") or "")
-                        if is_dlc_depot(did, desc=desc, base_appid=str(self.app_id), depot_meta=d_data) and not is_base_game_main_depot(did, desc, str(self.app_id)):
-                            pre_selected_set.add(str(did))
                 else:
-                    pre_selected_set = set(get_smart_default_depots(self.depots, target_platform="linux"))
+                    # Smart defaults for this game's platforms: reuse the
+                    # resolved default platform when the failure came later
+                    # than its resolution, else re-resolve it (which already
+                    # falls back to Windows when there is no Linux depot).
+                    _target = getattr(self, "_default_platform", "")
+                    if _target not in ("linux", "windows"):
+                        try:
+                            from utils.edition_helpers import get_default_platform
 
-        include_hidden = getattr(self, "_show_hidden_depots", False) and bool(hidden_depots)
+                            _target = get_default_platform(
+                                self.depots, self.app_id, allow_network=False,
+                                supported_platforms=_supported,
+                            )
+                        except (KeyboardInterrupt, SystemExit):
+                            raise
+                        except BaseException as _platform_err:
+                            logger.debug(
+                                f"[DepotSelection] default platform re-resolution failed: {_platform_err!r}"
+                            )
+                            _target = "linux" if self._has_native_linux_depots() else "windows"
+                    pre_selected_set = set(
+                        get_smart_default_depots(self.depots, target_platform=_target)
+                    )
+
+        # The classic view keeps hidden depots behind its expander, and only
+        # when the show-hidden setting asks for them. The modern content view
+        # (_modern_content_view, set before super().__init__) always carries
+        # the rows so its Advanced page can show them with their real source
+        # row mapping; its content page filters them out itself.
+        include_hidden = bool(hidden_depots) and (
+            getattr(self, "_show_hidden_depots", False)
+            or getattr(self, "_modern_content_view", False)
+        )
 
         # Collect depotless DLCs, unreleased DLCs, and missing key content depots from dlc_catalog
         from managers.db_manager import DatabaseManager
@@ -708,18 +769,18 @@ class DepotTableMixin:
                 tag = UNRELEASED_TAG
                 tip = unreleased_tooltip(str(did))
             elif getattr(self, "_is_checking_missing_contents", False):
-                tag = tr('[Checking]')
-                tip = tr('Checking Hubcap for depot {0}...').format(did)
+                tag = "[Checking]"
+                tip = f"Checking provider for depot {did}..."
             elif hubcap_status == "missing_key" and h_state == STATE_PENDING:
-                tag = tr('[Awaiting Key]')
-                tip = tr('Depot {0} is released on Steam, but its AES key is still pending on Hubcap.').format(did)
+                tag = "[Awaiting Key]"
+                tip = f"Depot {did} is released on Steam, but its AES key is still pending."
             elif hubcap_status == "missing_key":
-                tag = tr('[No Key]')
-                tip = tr('Depot {0} has no AES decryption key on Hubcap. It cannot be downloaded or injected.').format(did)
+                tag = "[No Key]"
+                tip = f"Depot {did} has no AES decryption key. It cannot be downloaded or injected."
             else:
                 tag = tr('[Missing]')
                 tip = (
-                    tr('Depot {0} has a key on Hubcap, but its manifest is not in the Hubcap bundle yet.').format(did)
+                    f"Depot {did} has a key, but its manifest is not in the bundle yet."
                 )
 
             base_mcfg = self._build_config_text(did, minfo)
@@ -1038,7 +1099,14 @@ class DepotTableMixin:
             self.status_summary_label.setText(summary_text)
 
         if hasattr(self, "download_btn"):
-            prefix = "Register to AT0-M" if getattr(self, "_is_atom_mode", False) else "Download"
+            # The caller owns the operation wording (_operation_label, set
+            # before this UI is built); AT0-M registration keeps its label.
+            operation = str(getattr(self, "_operation_label", "") or "Download").strip() or "Download"
+            prefix = "Register to AT0-M" if getattr(self, "_is_atom_mode", False) else operation
+            # Button text only: '&&' renders one literal '&' (a single '&'
+            # would become a mnemonic and show as '_'). Titles/headings that
+            # reuse _operation_label keep the single '&'.
+            prefix = prefix.replace("&", "&&")
             if total_count > 0:
                 self.download_btn.setText(f"{prefix} ({sel_count}/{total_count})")
             else:

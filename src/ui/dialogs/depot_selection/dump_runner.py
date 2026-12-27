@@ -16,6 +16,7 @@ import logging
 import os
 import subprocess
 import threading
+from pathlib import Path
 from typing import Optional
 
 from PyQt6.QtCore import QObject, Qt, QThread, pyqtSignal
@@ -56,22 +57,111 @@ class _DumpThread(QThread):
                     self.finished_signal.emit(False, str(me), None)
                     return
 
+            from core.download_engine import resolve_active_omega_binary
             from utils.helpers import get_dotnet_path, resource_path, get_dotnet_env
-            cmd = dump.command(
-                get_dotnet_path(),
-                resource_path(os.path.join("deps", "DepotDownloader.dll")),
-            )
 
-            from utils.kuroko import resolve_stealth_proxy_url
-            try:
-                proxy_url, proxy_mgr = resolve_stealth_proxy_url()
-                if proxy_url:
-                    cmd.extend(["-proxy", proxy_url])
-            except Exception as proxy_err:
-                logger.warning(
-                    tr('[DumpRunner] Stealth proxy setup failed for manifest dump, proceeding direct: {0}').format(proxy_err)
+            manifest_file = getattr(dump, "manifest_file", None)
+            omega_bin = resolve_active_omega_binary()
+            using_omega = bool(
+                omega_bin
+                and manifest_file
+                and os.path.isfile(manifest_file)
+                and os.path.getsize(manifest_file) > 0
+            )
+            if (
+                omega_bin
+                and not using_omega
+                and dump is not None
+                and getattr(dump, "temp_dir", None)
+                and os.path.isdir(dump.temp_dir)
+                and getattr(dump, "manifest_file", None)
+                and getattr(dump, "keys_path", None)
+                and os.path.isfile(dump.keys_path)
+            ):
+                # No local manifest file on a real prepared dump: generate
+                # one via the configured provider (at0-m/Steam CDN) instead
+                # of falling straight back to the dotnet DDM listing path.
+                # prepare_manifest_dump normally does this already; this
+                # covers a file that vanished between prepare and run.
+                # Gated on a real 64-hex key in the keys file so hermetic
+                # fakes never trigger provider/network machinery.
+                try:
+                    import re as _re
+
+                    keys_text = Path(dump.keys_path).read_text(
+                        encoding="utf-8", errors="ignore"
+                    )
+                    m = _re.search(
+                        rf"{int(dump.depot_id)};([0-9a-fA-F]{{64}})", keys_text
+                    )
+                    depot_key = m.group(1) if m else None
+                    if not depot_key:
+                        raise ValueError("no usable depot key in dump keys file")
+                    from core.manifest_provider import generate_single_manifest
+
+                    raw_manifest, gen_err = generate_single_manifest(
+                        str(dump.depot_id),
+                        str(dump.manifest_id),
+                        depot_key=depot_key,
+                    )
+                    if raw_manifest:
+                        from utils.manifest_resolver import write_validated_manifest_bytes
+
+                        candidate_file = os.path.join(
+                            dump.temp_dir,
+                            f"{dump.depot_id}_{dump.manifest_id}.manifest",
+                        )
+                        ok, reason, _ = write_validated_manifest_bytes(
+                            candidate_file,
+                            raw_manifest,
+                            expected_depot_id=dump.depot_id,
+                            expected_manifest_id=dump.manifest_id,
+                            allow_zip=True,
+                            sanitize=True,
+                        )
+                        if ok:
+                            manifest_file = candidate_file
+                            using_omega = os.path.isfile(manifest_file)
+                        else:
+                            logger.warning(
+                                f"[DumpRunner] Rejected invalid generated manifest for {dump.depot_id}_{dump.manifest_id}: {reason}"
+                            )
+                    else:
+                        logger.debug(
+                            f"[DumpRunner] Provider manifest generation unavailable ({gen_err}); falling back to DepotDownloader listing"
+                        )
+                except Exception as gen_exc:
+                    logger.debug(
+                        f"[DumpRunner] Provider manifest generation failed: {gen_exc}"
+                    )
+            if using_omega:
+                cmd = [
+                    omega_bin,
+                    "list",
+                    "-app", str(dump.app_id),
+                    "-depot", str(dump.depot_id),
+                    "-manifest", str(dump.manifest_id),
+                    "-manifestfile", str(manifest_file),
+                    "-depotkeys", str(dump.keys_path),
+                    "-dir", str(dump.temp_dir),
+                ]
+            else:
+                cmd = dump.command(
+                    get_dotnet_path(),
+                    resource_path(os.path.join("deps", "DepotDownloader.dll")),
                 )
-                proxy_mgr = None
+
+            if not using_omega:
+                from utils.kuroko import resolve_stealth_proxy_url
+                try:
+                    proxy_url, proxy_mgr = resolve_stealth_proxy_url()
+                    if proxy_url:
+                        cmd.extend(["-proxy", proxy_url])
+                except Exception as proxy_err:
+                    logger.warning(
+                        f"[DumpRunner] Stealth proxy setup failed for manifest dump, proceeding direct: {proxy_err}"
+                    )
+                    proxy_mgr = None
 
             env = get_dotnet_env()
             self._proc = subprocess.Popen(

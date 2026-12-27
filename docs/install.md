@@ -2,9 +2,12 @@
 
 Leia as instruções com atenção antes de começar!
 
-::: warning Tenha um teclado USB à mão (SteamOS / Modo Jogo)
-É fortemente recomendado ter um **teclado USB conectado** durante a instalação. A instalação às vezes pode travar na tela de boot/carregamento do **SteamOS no Modo Jogo**, e você vai precisar de um teclado físico para abrir um TTY e sair dela usando o nosso **[Guia de recuperação do loop de boot do Modo Jogo (TTY)](/recovery-tty)**.
+::: warning Have a USB Keyboard Ready (SteamOS / Game Mode)
+It is strongly recommended to have a **USB keyboard plugged in** during setup. The installation can occasionally get stuck on the **SteamOS Game Mode** boot/loading screen, and you will need a physical keyboard to open a TTY and escape from it using our **[Game Mode Boot Loop Fix (TTY Recovery Guide)](/recovery-tty)**.
 :::
+
+::: tip Already using ACCELA or previously ran the Into the Wired (ETW) installation script?
+You can skip the Headcrab reset and setup steps and go directly to **[Step 5 — Install ASSella](#_5-install-assella)** to replace ACCELA with ASSella.
 
 ::: tip Já usa o ACCELA ou já rodou o script de instalação do Into the Wired (ETW)?
 Você pode pular as etapas de reset e instalação do Headcrab e ir direto ao **[Passo 5 — Instalar o ASSella](#_5-install-assella)** para substituir o ACCELA pelo ASSella.
@@ -263,18 +266,18 @@ O instalador AppImage cria um atalho do usuário em `~/.local/share/applications
 
 ## 6. Lista de verificação final
 
-::: danger Importante para usuários do SteamOS / Modo Jogo (e Big Picture)
-Antes de voltar ao **Modo Jogo** (ou Big Picture), **verifique no Modo Desktop** se **SLSsteam + ASSella + plugins do AT0-M** estão todos funcionando primeiro (veja **Configurações → Saúde** no ASSella e confirme que o Steam abre normalmente no Modo Desktop). Voltar ao Modo Jogo antes de verificar isso no Modo Desktop tem grande chance de provocar um **loop de boot do Modo Jogo**.
+::: danger Important for SteamOS / Game Mode (and Big Picture) Users
+Before booting back into **Game Mode** (or Big Picture), **verify in Desktop Mode** that **SLSsteam + ASSella + AT0-M plugins** are all working properly first (check **Settings → Health** in ASSella and confirm Steam launches cleanly in Desktop Mode). Returning to Game Mode before verifying this in Desktop Mode carries a high chance of triggering a **Game Mode boot loop**.
 
-Se você ficar preso em um loop de boot, use um teclado USB e siga o **[Guia de recuperação do TTY](/recovery-tty)** para voltar ao Modo Desktop.
+If you do get stuck in a boot loop, use a USB keyboard and follow the **[TTY Recovery Guide](/recovery-tty)** to boot back into Desktop Mode.
 :::
 
-- [x] Obteve sua chave de API do Hubcap Manifest.
-- [x] Instalou ou atualizou o Headcrab, se necessário.
-- [x] Instalou o ASSella.
-- [x] Configurou sua chave de API do Hubcap Manifest no ASSella.
-- [x] Verificou que SLSsteam, ASSella e plugins funcionam no **Modo Desktop** antes de trocar para o Modo Jogo.
-- [x] Confirmou que o aplicativo abre corretamente.
+- [x] Obtained your Hubcap Manifest API key.
+- [x] Installed or updated Headcrab if required.
+- [x] Installed ASSella.
+- [x] Configured your Hubcap Manifest API key in ASSella.
+- [x] Verified SLSsteam, ASSella, and plugins work in **Desktop Mode** before switching to Game Mode.
+- [x] Confirmed that the application launches correctly.
 
 ---
 

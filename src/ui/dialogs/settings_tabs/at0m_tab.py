@@ -204,6 +204,289 @@ def is_plugin_detected(filename: str) -> bool:
     return get_plugin_state(filename) != "missing"
 
 
+class _StoreProbe(QThread):
+    """Ask Steam for its CEF port off the GUI thread (3 ports × 450 ms)."""
+
+    done = pyqtSignal(object)
+
+    def run(self):
+        try:
+            from utils import store_patch
+
+            state = store_patch.resolve_store_button_state()
+            self.done.emit({
+                "cef": store_patch.cef_status(),
+                "uran_active": state["owner"] == "uran",
+                "state": state,
+                "sentinel": store_patch.is_cef_sentinel_present(),
+                "pipe_mode": store_patch.is_cef_pipe_mode_active(),
+            })
+        except Exception as e:  # noqa: BLE001 - never leave the card spinning
+            self.done.emit({"error": str(e)})
+
+
+class _SentinelWorker(QThread):
+    """Background worker to create or remove .cef-enable-remote-debugging off the GUI thread."""
+
+    done = pyqtSignal(bool, str, bool)
+
+    def __init__(self, parent, enabled: bool) -> None:
+        super().__init__(parent)
+        self._enabled = bool(enabled)
+
+    def run(self):
+        try:
+            from utils import store_patch
+
+            ok, msg = store_patch.set_cef_sentinel_enabled(self._enabled)
+            present = store_patch.is_cef_sentinel_present()
+            self.done.emit(bool(ok), str(msg), bool(present))
+        except Exception as e:  # noqa: BLE001 - report failure cleanly
+            self.done.emit(False, str(e), False)
+
+
+def _build_store_card(dialog, layout, cfg_path) -> None:
+    """Steam Store button: shared switch, .cef-enable-remote-debugging, and Uran gate."""
+    from utils import store_patch
+
+    card, cl = dialog._create_card_frame("Steam store button")
+    blurb = QLabel(
+        'Adds an "Add to at0-m" button to Steam Store pages. Turning this on '
+        "creates Steam's .cef-enable-remote-debugging file and starts the injector; "
+        "restart Steam once after that. Steps back automatically when Uran (Decky) "
+        "is actively managing it."
+    )
+    blurb.setWordWrap(True)
+    blurb.setStyleSheet("color: #B8BEC9; font-size: 8.5pt; border: none; background: transparent;")
+    cl.addWidget(blurb)
+
+    toggle = create_checkbox_setting(
+        "Show the button inside Steam",
+        store_patch.SETTING_KEY,
+        False,
+        None,
+        tooltip="Shared with Uran and Epsilon. Managed by ASSella when Decky/Uran is not active.",
+        show_description=False,
+    )
+    initial_state = store_patch.resolve_store_button_state()
+    toggle.setChecked(bool(initial_state["enabled"]))
+    dialog.at0m_store_toggle = toggle
+    cl.addWidget(toggle)
+
+    state = QLabel("Checking Steam…")
+    state.setWordWrap(True)
+    state.setStyleSheet("color: #B8BEC9; font-size: 8.5pt; border: none; background: transparent;")
+    cl.addWidget(state)
+
+    row = QHBoxLayout()
+    row.setContentsMargins(2, 2, 2, 2)
+    row.setSpacing(8)
+    check_btn = QPushButton("Check again")
+    cef_btn = QPushButton(
+        "Disable CEF debugging" if store_patch.is_cef_sentinel_present() else "Enable CEF debugging"
+    )
+    for btn in (check_btn, cef_btn):
+        btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        row.addWidget(btn)
+    row.addStretch(1)
+    cl.addLayout(row)
+
+    busy = {"guard": False}
+    last_probe = {
+        "cef": None,
+        "uran_active": bool(initial_state["owner"] == "uran"),
+        "state": initial_state,
+        "sentinel": store_patch.is_cef_sentinel_present(),
+        "pipe_mode": False,
+    }
+
+    def master_on() -> bool:
+        cb = getattr(dialog, "enable_at0m_checkbox", None)
+        try:
+            return bool(cb.isChecked()) if cb is not None else True
+        except Exception as e:
+            logger.debug("[at0m_tab] master_on check failed: %s", e)
+            return True
+
+    def refresh_cef_btn(uran_active: bool, sentinel_present: bool) -> None:
+        if sip.isdeleted(cef_btn):
+            return
+        cef_btn.setText("Disable CEF debugging" if sentinel_present else "Enable CEF debugging")
+        if not master_on():
+            cef_btn.setEnabled(False)
+            cef_btn.setToolTip("Enable the at0-m engine first")
+        elif uran_active:
+            cef_btn.setEnabled(False)
+            cef_btn.setToolTip("Managed by Uran (Decky is running)")
+        elif toggle.isChecked():
+            cef_btn.setEnabled(False)
+            cef_btn.setToolTip("Turn off the Store button before disabling CEF debugging")
+        else:
+            cef_btn.setEnabled(True)
+            cef_btn.setToolTip("Toggle Steam's .cef-enable-remote-debugging file (restart Steam to apply)")
+
+    def paint(data=None) -> None:
+        if sip.isdeleted(state):
+            return
+        if isinstance(data, dict) and "error" not in data:
+            last_probe["cef"] = data.get("cef")
+            last_probe["state"] = data.get("state") or last_probe["state"]
+            last_probe["uran_active"] = bool(data.get("uran_active"))
+            last_probe["sentinel"] = bool(data.get("sentinel"))
+            last_probe["pipe_mode"] = bool(data.get("pipe_mode"))
+
+        state_info = last_probe.get("state") or {}
+        enabled = bool(state_info.get("enabled", False))
+        uran_active = state_info.get("owner") == "uran"
+        sentinel = bool(last_probe["sentinel"])
+        text, severity = store_patch.describe(
+            master_on(),
+            cef=last_probe["cef"],
+            uran_active=uran_active,
+            sentinel_present=sentinel,
+            pipe_mode=last_probe["pipe_mode"],
+            enabled=enabled,
+        )
+        colors = {"ok": "#7ee2a8", "warn": "#FFB74D", "muted": "#B8BEC9"}
+        state.setText(text)
+        state.setStyleSheet(
+            f"color: {colors.get(severity, '#B8BEC9')}; font-size: 8.5pt;"
+            " border: none; background: transparent;"
+        )
+        apply_guard(uran_active=uran_active, enabled=enabled)
+        refresh_cef_btn(uran_active=uran_active, sentinel_present=sentinel)
+
+    def apply_guard(
+        uran_active: Optional[bool] = None,
+        enabled: Optional[bool] = None,
+    ) -> None:
+        """AT0-M off or Uran active gates ASSella's own controls."""
+        if uran_active is None:
+            uran_active = bool(last_probe["uran_active"])
+        if enabled is None:
+            enabled = bool((last_probe.get("state") or {}).get("enabled", False))
+
+        busy["guard"] = True
+        try:
+            toggle.setChecked(enabled)
+        finally:
+            busy["guard"] = False
+
+        if not master_on():
+            toggle.setEnabled(False)
+            toggle.setToolTip("Enable the at0-m engine first")
+            return
+        if uran_active:
+            toggle.setEnabled(False)
+            toggle.setToolTip("Managed by Uran (Decky is running)")
+            return
+        toggle.setEnabled(True)
+        toggle.setToolTip("Shared with Uran and Epsilon. Managed by ASSella when Decky/Uran is not active.")
+
+    def start_probe() -> None:
+        if sip.isdeleted(state):
+            return
+        state.setText("Checking Steam…")
+        probe = _StoreProbe(dialog)
+        probe.done.connect(paint)
+        probe.finished.connect(probe.deleteLater)
+        dialog._at0m_store_probes = [
+            j for j in getattr(dialog, "_at0m_store_probes", []) if not sip.isdeleted(j)
+        ] + [probe]
+        probe.start()
+
+    def run_sentinel_toggle(want: bool, *, quiet_if_already_open: bool = False) -> None:
+        worker = _SentinelWorker(dialog, want)
+
+        def on_done(ok: bool, msg: str, present: bool) -> None:
+            if sip.isdeleted(dialog):
+                return
+            last_probe["sentinel"] = present
+            if not ok and quiet_if_already_open:
+                busy["guard"] = True
+                try:
+                    toggle.setChecked(False)
+                finally:
+                    busy["guard"] = False
+                store_patch.set_enabled(False)
+            refresh_cef_btn(
+                uran_active=bool(last_probe["uran_active"]),
+                sentinel_present=present,
+            )
+            if not ok:
+                ThemedMessageBox.warning(dialog, "CEF debugging", msg)
+            elif not quiet_if_already_open or not (last_probe.get("cef") or {}).get("available"):
+                title = "Steam store button" if quiet_if_already_open else "CEF debugging"
+                ThemedMessageBox.information(dialog, title, msg)
+            start_probe()
+
+        worker.done.connect(on_done)
+        worker.finished.connect(worker.deleteLater)
+        dialog._at0m_store_probes = [
+            j for j in getattr(dialog, "_at0m_store_probes", []) if not sip.isdeleted(j)
+        ] + [worker]
+        worker.start()
+
+    def on_toggled(value: bool) -> None:
+        if busy["guard"]:
+            return
+        if value:
+            reasons = store_patch.blockers(master_on(), cfg_path)
+            if reasons:
+                busy["guard"] = True
+                try:
+                    toggle.setChecked(False)
+                finally:
+                    busy["guard"] = False
+                store_patch.set_enabled(False)
+                ThemedMessageBox.information(dialog, "Steam store button", reasons[0])
+                paint()
+                return
+
+        from utils.cef_store_injector import get_cef_injector
+
+        store_patch.set_enabled(value)
+        if value and not last_probe["uran_active"]:
+            get_cef_injector().start()
+            if not last_probe["sentinel"]:
+                state.setText("On — restart Steam to show the button")
+                run_sentinel_toggle(True, quiet_if_already_open=True)
+                return
+            start_probe()
+            return
+
+        # Stop polling immediately and remove the DOM button before the next probe.
+        try:
+            get_cef_injector().stop()
+        except Exception as e:
+            logger.debug("[at0m_tab] Store injector stop failed: %s", e)
+        if last_probe["sentinel"]:
+            ThemedMessageBox.information(
+                dialog,
+                "Steam store button",
+                "Button hidden. CEF debugging is still enabled because other tools "
+                "may be using it. Use 'Disable CEF debugging' to close Steam's "
+                "debugging port.",
+            )
+        start_probe()
+
+    def on_cef_toggle() -> None:
+        want = not bool(last_probe["sentinel"])
+        run_sentinel_toggle(want, quiet_if_already_open=False)
+
+    toggle.toggled.connect(on_toggled)
+    check_btn.clicked.connect(start_probe)
+    cef_btn.clicked.connect(on_cef_toggle)
+
+    apply_guard()
+    refresh_cef_btn(
+        uran_active=bool(initial_state["owner"] == "uran"),
+        sentinel_present=last_probe["sentinel"],
+    )
+    start_probe()
+    layout.addWidget(card)
+
+
 def create_at0m_tab(dialog) -> QWidget:
     """
     Create the dedicated at0-m settings tab with General and Advanced (Plugins) sub-tabs.
@@ -767,7 +1050,7 @@ def create_at0m_tab(dialog) -> QWidget:
             try:
                 t.deleteLater()
             except RuntimeError as rel_err:
-                logger.debug(tr('_PluginJob release skipped: {0}').format(rel_err))
+                logger.debug(f"_PluginJob release skipped: {rel_err}")
 
         job.finished.connect(_dl_release)
 
@@ -777,9 +1060,8 @@ def create_at0m_tab(dialog) -> QWidget:
                 logger.warning(tr('[at0mTab] {0}: {1}').format(display_name, msg))
                 btn.setToolTip(msg)
 
-        from PyQt6 import sip as _dl_sip
         job.done.connect(
-            lambda ok, msg: None if (_dl_sip.isdeleted(dialog) or _dl_sip.isdeleted(btn)) else _finished(ok, msg)
+            lambda ok, msg: None if (sip.isdeleted(dialog) or sip.isdeleted(btn)) else _finished(ok, msg)
         )
         job.start()
 

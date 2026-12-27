@@ -278,6 +278,307 @@ def main() -> int:
         cache.write_text("{not json", encoding="utf-8")
         check(ec._read_cache()["bundles"] == {}, "a broken cache is ignored")
 
+    print("=== package PICS falls back to the raw request, once ===")
+    from core import steam_api  # noqa: E402
+    from utils import edition_helpers  # noqa: E402
+
+    if steam_api.SteamClient is not None:
+        import vdf as _vdf
+
+        _pkg_buffer = b"\x00\x00\x00\x00" + _vdf.binary_dumps(
+            {"1001": {"appids": {"0": 703080}, "depotids": {"0": 703081}}}
+        )
+
+        class _FakePkg:
+            packageid = 1001
+            buffer = _pkg_buffer
+            missing_token = False
+            change_number = 3
+            sha = b"\x01\x02"
+            size = 42
+
+        class _FakeBody:
+            apps: list = []
+            packages = [_FakePkg()]
+            response_pending = False
+
+        class _FakeMsg:
+            body = _FakeBody()
+
+        class _FakeClient:
+            def __init__(self):
+                self.body = None
+
+            def send_job(self, message):
+                self.body = message.body
+                return "job_1"
+
+            def wait_event(self, job_id, timeout=None, raises=False):
+                return (_FakeMsg(),)
+
+        _client = _FakeClient()
+        _raw = steam_api._raw_pics_get_product_info(_client, packages=[1001])
+        check(
+            [p.packageid for p in _client.body.packages] == [1001],
+            "a package-only raw request names the package",
+        )
+        check(
+            _raw["packages"][1001]["appids"] == {"0": 703080}
+            and _raw["packages"][1001]["depotids"] == {"0": 703081},
+            "a package-only raw request parses the package buffer",
+        )
+    else:
+        print("  [skip] raw PICS proto unavailable in this environment")
+
+    # The package-contents sections below mock the Python PICS worker; stub
+    # the Rust omega attempt so no subprocess or network is touched (a miss
+    # simply degrades to the mocked worker path).
+    import core.omega_query as _omega_query
+    from core.omega_query import OmegaQueryResult as _OmegaQueryResult
+
+    _omega_query.omega_pics = lambda *args, **kwargs: _OmegaQueryResult(
+        ok=False, error_kind="binary_missing", detail="omega disabled in test"
+    )
+
+    class _FakeWorker:
+        def __init__(self):
+            self.calls = []
+
+        def execute(self, func_name, **kwargs):
+            self.calls.append((func_name, kwargs))
+            if func_name == "get_product_info":
+                raise AttributeError(
+                    'Protocol message CMsgClientPICSProductInfoRequest has '
+                    'no "supports_package_tokens" field.'
+                )
+            if func_name == "_assella_raw_pics":
+                return {
+                    "apps": {},
+                    "packages": {
+                        pid: {"appids": {"0": 703080}, "depotids": {"0": 703081}}
+                        for pid in kwargs.get("packages", [])
+                    },
+                }
+            raise AssertionError(func_name)
+
+    _worker = _FakeWorker()
+    _saved_worker_fn = steam_api.get_steam_worker
+    steam_api.get_steam_worker = lambda: _worker  # type: ignore[assignment]
+    try:
+        edition_helpers._PACKAGE_CONTENTS_CACHE.pop("1001", None)
+        edition_helpers._PACKAGE_CONTENTS_CACHE.pop("1002", None)
+        _contents = edition_helpers.fetch_package_contents_batch([1001], timeout=6.0)
+        check(
+            _contents.get("1001", {}).get("appids") == {"703080"}
+            and _contents.get("1001", {}).get("depotids") == {"703081"},
+            "package contents come back through the raw fallback",
+        )
+        _contents2 = edition_helpers.fetch_package_contents_batch([1002], timeout=6.0)
+        check(
+            _contents2.get("1002", {}).get("appids") == {"703080"},
+            "a second package batch still resolves",
+        )
+    finally:
+        steam_api.get_steam_worker = _saved_worker_fn  # type: ignore[assignment]
+    check(
+        [name for name, _kw in _worker.calls]
+        == ["get_product_info", "_assella_raw_pics", "_assella_raw_pics"],
+        "the known steam-py failure is only paid once per worker",
+    )
+    check(
+        _worker.calls[0][1].get("packages") == [1001]
+        and _worker.calls[1][1].get("packages") == [1001]
+        and _worker.calls[2][1].get("packages") == [1002],
+        "both attempts name the requested packages",
+    )
+
+    print("=== a PICS timeout degrades to empty instead of escaping ===")
+
+    class _FakePicsTimeout(BaseException):
+        """gevent-style timeout: derived from BaseException, not Exception."""
+
+    class _FlakyTimeoutWorker:
+        """First raw PICS call times out; the next (post-reconnect) works."""
+
+        def __init__(self):
+            self.calls = []
+            self._pics_package_tokens_unsupported = True
+            self._needs_reconnect = False
+
+        def execute(self, func_name, **kwargs):
+            self.calls.append((func_name, kwargs))
+            if func_name != "_assella_raw_pics":
+                raise AssertionError(func_name)
+            if len(self.calls) == 1:
+                self._needs_reconnect = True
+                raise _FakePicsTimeout("simulated PICS timeout")
+            # The real worker clears its reconnect flag and rebuilds the
+            # client before this dispatch; the fake just clears the flag.
+            self._needs_reconnect = False
+            return {
+                "apps": {},
+                "packages": {
+                    pid: {"appids": {"0": 703080}, "depotids": {"0": 703081}}
+                    for pid in kwargs.get("packages", [])
+                },
+            }
+
+    _flaky = _FlakyTimeoutWorker()
+    steam_api.get_steam_worker = lambda: _flaky  # type: ignore[assignment]
+    try:
+        edition_helpers._PACKAGE_CONTENTS_CACHE.pop("4001", None)
+        edition_helpers._pics_timeout_logged = False
+        try:
+            _timed_out = edition_helpers.fetch_package_contents_batch([4001], timeout=6.0)
+            check(
+                _timed_out == {},
+                "a gevent-style PICS timeout returns {} instead of raising",
+            )
+        except BaseException as _err:
+            check(False, f"fetch_package_contents_batch raised {_err!r} on a PICS timeout")
+        check(
+            _flaky._needs_reconnect is True,
+            "the timed-out worker is left flagged for reconnect",
+        )
+        _after = edition_helpers.fetch_package_contents_batch([4001], timeout=6.0)
+        check(
+            _after.get("4001", {}).get("appids") == {"703080"}
+            and _after.get("4001", {}).get("depotids") == {"703081"},
+            "the next call after the timeout flag still resolves",
+        )
+        check(
+            _flaky._needs_reconnect is False and len(_flaky.calls) == 2,
+            "the post-timeout dispatch ran clean and cleared the flag",
+        )
+    finally:
+        steam_api.get_steam_worker = _saved_worker_fn  # type: ignore[assignment]
+
+    print("=== resolve_multi_platform_editions degrades to {} on timeout ===")
+    _saved_platforms = edition_helpers.get_available_platforms
+    _saved_resolve = edition_helpers.resolve_edition_depots
+
+    def _raising_resolve(*_args, **_kwargs):
+        raise _FakePicsTimeout("simulated timeout in the edition fetcher")
+
+    edition_helpers.get_available_platforms = lambda *_a, **_k: ["windows"]  # type: ignore[assignment]
+    edition_helpers.resolve_edition_depots = _raising_resolve  # type: ignore[assignment]
+    try:
+        try:
+            _multi = edition_helpers.resolve_multi_platform_editions(
+                "2012320",
+                {"1": {"oslist": "windows"}},
+                include_store=False,
+                allow_network=False,
+            )
+            check(
+                _multi == {},
+                "a timeout inside the edition fetcher returns {} instead of raising",
+            )
+        except BaseException as _err:
+            check(False, f"resolve_multi_platform_editions raised {_err!r} on a timeout")
+    finally:
+        edition_helpers.get_available_platforms = _saved_platforms  # type: ignore[assignment]
+        edition_helpers.resolve_edition_depots = _saved_resolve  # type: ignore[assignment]
+
+    print("=== a timed-out raw PICS call marks the real worker for reconnect ===")
+    try:
+        from gevent.timeout import Timeout as _RealGeventTimeout
+    except Exception:
+        _RealGeventTimeout = None  # type: ignore[assignment]
+
+    if steam_api.SteamClient is not None and _RealGeventTimeout is not None:
+        import queue as _queue
+
+        _raw_calls = {"n": 0}
+
+        def _raw_pics(**_kwargs):
+            _raw_calls["n"] += 1
+            if _raw_calls["n"] == 1:
+                raise _RealGeventTimeout(0)
+            return {"apps": {}, "packages": {4003: {}}}
+
+        class _ReconnectFakeClient:
+            _assella_raw_pics = staticmethod(_raw_pics)
+
+        _w = steam_api._SteamClientWorker()
+        _connects: list[int] = []
+
+        def _fake_connect(*_args, **_kwargs):
+            _connects.append(1)
+            _w.client = _ReconnectFakeClient()
+            return True
+
+        _w._connect_and_login = _fake_connect  # type: ignore[assignment]
+        _w._is_alive = lambda *_a, **_k: True  # type: ignore[assignment]
+        _w.client = _ReconnectFakeClient()
+        _w.start()
+        try:
+            _reply: _queue.Queue = _queue.Queue()
+            _w.q.put(("_assella_raw_pics", (), {"packages": [4003]}, _reply))
+            _ok, _res = _reply.get(timeout=5)
+            check(
+                _ok is False and isinstance(_res, _RealGeventTimeout),
+                "the worker replies the PICS timeout error to its caller",
+            )
+            check(
+                getattr(_w, "_needs_reconnect", False) is True,
+                "the worker flag is set after a raw PICS timeout",
+            )
+            _before_reconnect = len(_connects)
+            _reply2: _queue.Queue = _queue.Queue()
+            _w.q.put(("_assella_raw_pics", (), {"packages": [4003]}, _reply2))
+            _ok2, _res2 = _reply2.get(timeout=5)
+            check(
+                _ok2 is True and _res2.get("packages") == {4003: {}},
+                "the next dispatch reconnects first, then runs",
+            )
+            check(
+                len(_connects) == _before_reconnect + 1
+                and getattr(_w, "_needs_reconnect", False) is False,
+                "the reconnect ran once and cleared the flag",
+            )
+        finally:
+            _w.q.put(None)
+            _w.join(timeout=5)
+    else:
+        print("  [skip] real worker reconnect test needs steam[client] + gevent")
+
+    print("=== get_default_platform: Proton-forced and win-only support win ===")
+    import core.native_steam.compat_tool as compat_tool
+
+    _mixed_depots = {
+        "1": {"oslist": "linux", "desc": "Linux content"},
+        "2": {"oslist": "windows", "desc": "Windows content"},
+    }
+    _saved_proton = compat_tool.is_proton_forced
+    try:
+        compat_tool.is_proton_forced = lambda _aid: True
+        check(
+            edition_helpers.get_default_platform(_mixed_depots, "703080") == "windows",
+            "a Proton-forced app defaults to Windows even with a Linux depot",
+        )
+        compat_tool.is_proton_forced = lambda _aid: False
+        check(
+            edition_helpers.get_default_platform(
+                _mixed_depots, "703080", supported_platforms=["windows"]
+            ) == "windows",
+            "explicit win-only support defaults to Windows even with a Linux depot",
+        )
+        check(
+            edition_helpers.get_default_platform(
+                _mixed_depots, "703080", supported_platforms={"windows": True, "linux": False}
+            ) == "windows",
+            "a Steam-style platform dict is read the same way",
+        )
+        check(
+            edition_helpers.get_default_platform(
+                _mixed_depots, "703080", supported_platforms=["windows", "linux"]
+            ) == "linux",
+            "linux support keeps the native Linux default",
+        )
+    finally:
+        compat_tool.is_proton_forced = _saved_proton
+
     print()
     if _failures:
         print(f"FAILED ({len(_failures)}):")

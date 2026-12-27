@@ -1,10 +1,10 @@
-from utils.i18n import tr
+import hashlib
 import logging
 import os
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional, Union
+from typing import Any, Dict, Iterable, Optional, Tuple, Union
 
 logger = logging.getLogger(__name__)
 
@@ -339,8 +339,16 @@ def safe_extract_zip(zip_path: str, dest_dir: str) -> int:
     dest = Path(dest_dir).resolve()
     dest.mkdir(parents=True, exist_ok=True)
 
+    # Zip-bomb guard: cap per-member and total decompressed size. Manifest
+    # bundles are small; anything above these bounds is hostile or corrupt.
+    _MAX_MEMBER = 200 * 1024 * 1024
+    _MAX_TOTAL = 2 * 1024 * 1024 * 1024
+
     with zipfile.ZipFile(zip_path, "r") as archive:
         members = archive.infolist()
+        total = sum(m.file_size for m in members)
+        if any(m.file_size > _MAX_MEMBER for m in members) or total > _MAX_TOTAL:
+            raise ValueError(f"Refusing oversized archive: {total} bytes total")
         for member in members:
             name = member.filename
             # Reject absolute paths and Windows drive/UNC forms outright.
@@ -363,3 +371,42 @@ def safe_extract_zip(zip_path: str, dest_dir: str) -> int:
                     raise
 
     return len(members)
+
+
+def save_manifest_with_sidecar(
+    depot_id: Union[str, int],
+    manifest_id: Union[str, int],
+    manifest_bytes: bytes,
+    output_dir: Union[str, Path],
+) -> Tuple[Path, Path]:
+    """Write {depot}_{gid}.manifest plus its 20-byte SHA-1 sidecar.
+
+    DepotDownloader and ASSella's delta patching both expect the *raw* digest
+    (not hex) next to the manifest, so the sidecar is always written here --
+    never by callers, which is why this lives in one place.
+    """
+    out_path = Path(output_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+
+    manifest_file = out_path / f"{depot_id}_{manifest_id}.manifest"
+    sha_file = out_path / f"{depot_id}_{manifest_id}.manifest.sha"
+
+    from utils.manifest_resolver import write_validated_manifest_bytes
+
+    ok, reason, written = write_validated_manifest_bytes(
+        manifest_file,
+        manifest_bytes,
+        expected_depot_id=depot_id,
+        expected_manifest_id=manifest_id,
+        allow_zip=True,
+        require_identity=False,
+        sanitize=False,
+        write_sha=True,
+    )
+    if not ok or written is None:
+        raise ValueError(
+            f"Refusing invalid manifest for depot {depot_id} ({manifest_id}): {reason}"
+        )
+
+    logger.info(f"Saved manifest to {manifest_file} (SHA sidecar: {sha_file.name})")
+    return manifest_file, sha_file

@@ -1,3 +1,4 @@
+import importlib.util
 import logging
 import os
 import sys
@@ -8,6 +9,8 @@ from typing import Tuple
 from PyQt6.QtCore import Qt, QTimer, pyqtSlot
 from PyQt6.QtWidgets import (
     QWidget,
+    QFrame,
+    QGridLayout,
     QVBoxLayout,
     QHBoxLayout,
     QLabel,
@@ -36,6 +39,9 @@ STYLE_FIX_CONFIG_BLINK_A = """
         background-color: #f59e0b;
         border-color: #fbbf24;
     }
+    QPushButton:focus {
+        border: 2px solid #ffffff;
+    }
     QPushButton:disabled {
         background-color: rgba(217, 119, 6, 0.25) !important;
         border: 1px solid rgba(245, 158, 11, 0.4) !important;
@@ -56,6 +62,9 @@ STYLE_FIX_CONFIG_BLINK_B = """
     QPushButton:hover {
         background-color: rgba(217, 119, 6, 0.45);
         border-color: rgba(245, 158, 11, 0.85);
+    }
+    QPushButton:focus {
+        border: 2px solid #fde68a;
     }
     QPushButton:disabled {
         background-color: rgba(217, 119, 6, 0.15) !important;
@@ -101,73 +110,157 @@ def _start_assfixer_blink(dialog) -> None:
 
 
 class HealthStatusTile(QPushButton):
-    """Clean interactive status tile button used in the Health tab dashboard."""
+    """One flat SLSsteam status row: title/detail on the left, status pill right."""
     def __init__(self, title: str, parent=None):
         super().__init__(parent)
+        self._tile_state = "neutral"
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setMinimumHeight(64)
+        self.setMinimumHeight(52)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        self.setAccessibleName(title)
 
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
-        layout.setSpacing(2)
-        layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        tokens = self._surface_tokens()
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 10, 0, 10)
+        layout.setSpacing(12)
+
+        col = QVBoxLayout()
+        col.setSpacing(2)
+        col.setAlignment(Qt.AlignmentFlag.AlignVCenter)
 
         self.title_lbl = QLabel(title)
-        self.title_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.title_lbl.setWordWrap(True)
-        self.title_lbl.setStyleSheet("font-size: 8.5pt; font-weight: 600; color: rgba(255, 255, 255, 0.65); border: none; background: transparent;")
+        self.title_lbl.setStyleSheet(f"font-size: 9.5pt; font-weight: 600; color: {tokens['ink']}; border: none; background: transparent;")
         self.title_lbl.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        layout.addWidget(self.title_lbl)
+        col.addWidget(self.title_lbl)
+
+        self.detail_lbl = QLabel("")
+        self.detail_lbl.setWordWrap(True)
+        self.detail_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.detail_lbl.setStyleSheet(f"font-size: 8.5pt; color: {tokens['ink_muted']}; border: none; background: transparent;")
+        self.detail_lbl.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        col.addWidget(self.detail_lbl)
+        layout.addLayout(col, 1)
 
         self.status_lbl = QLabel(tr('Checking...'))
         self.status_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.status_lbl.setWordWrap(True)
-        self.status_lbl.setStyleSheet("font-size: 10pt; font-weight: bold; color: #FFFFFF; border: none; background: transparent;")
         self.status_lbl.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        layout.addWidget(self.status_lbl)
+        layout.addWidget(self.status_lbl, 0, Qt.AlignmentFlag.AlignVCenter)
 
         self.set_state("neutral", tr("Checking..."))
 
-    def set_state(self, state: str, text: str):
-        self.status_lbl.setText(text)
-        if state == "ok":
-            bg = "rgba(76, 175, 80, 0.12)"
-            border = "rgba(76, 175, 80, 0.45)"
-            color = "#81C784"
-            hover_bg = "rgba(76, 175, 80, 0.22)"
-        elif state == "warn":
-            bg = "rgba(255, 152, 0, 0.12)"
-            border = "rgba(255, 152, 0, 0.45)"
-            color = "#FFB74D"
-            hover_bg = "rgba(255, 152, 0, 0.22)"
-        elif state == "error":
-            bg = "rgba(244, 67, 54, 0.12)"
-            border = "rgba(244, 67, 54, 0.45)"
-            color = "#E57373"
-            hover_bg = "rgba(244, 67, 54, 0.22)"
-        else:
-            bg = "rgba(255, 255, 255, 0.04)"
-            border = "rgba(255, 255, 255, 0.15)"
-            color = "rgba(255, 255, 255, 0.7)"
-            hover_bg = "rgba(255, 255, 255, 0.08)"
+    def _surface_tokens(self):
+        """Ink/tint tokens for the surface this tile sits on (settings bg)."""
+        from utils.color_utils import get_raised_surface_tokens
+        from utils.settings import get_settings
 
-        self.status_lbl.setStyleSheet(f"font-size: 10.5pt; font-weight: bold; color: {color}; border: none; background: transparent;")
+        settings = get_settings()
+        surface = settings.value("background_color", "#111318", type=str) if settings else "#111318"
+        return get_raised_surface_tokens(surface)
+
+    def set_state(self, state: str, text: str):
+        self._tile_state = state
+        self.status_lbl.setText(text)
+        if state == "neutral":
+            # A stale detail (e.g. an old version tag) must not survive a
+            # re-check or a not-installed/unknown answer.
+            self.detail_lbl.setText("")
+
+        tokens = self._surface_tokens()
+        from utils.color_utils import is_light_color
+        from utils.settings import get_settings
+
+        settings = get_settings()
+        surface = settings.value("background_color", "#111318", type=str) if settings else "#111318"
+        light = is_light_color(surface)
+
+        if state == "ok":
+            pill_bg = "rgba(76, 175, 80, 0.16)"
+            pill_border = "rgba(76, 175, 80, 0.45)"
+            color = "#1e7b34" if light else "#7ee2a8"
+        elif state == "warn":
+            pill_bg = "rgba(255, 152, 0, 0.16)"
+            pill_border = "rgba(255, 152, 0, 0.45)"
+            color = "#b45309" if light else "#FFB74D"
+        elif state == "error":
+            pill_bg = "rgba(244, 67, 54, 0.14)"
+            pill_border = "rgba(244, 67, 54, 0.45)"
+            color = "#c62828" if light else "#E57373"
+        else:
+            pill_bg = tokens["tint"]
+            pill_border = tokens["border_hover"]
+            color = tokens["ink_faint"]
+
+        self.status_lbl.setStyleSheet(
+            f"font-size: 8.5pt; font-weight: bold; color: {color}; "
+            f"background-color: {pill_bg}; border: 1px solid {pill_border}; "
+            "border-radius: 10px; padding: 4px 10px;"
+        )
         self.setStyleSheet(f"""
             QPushButton {{
-                background-color: {bg};
-                border: 1px solid {border};
-                border-radius: 8px;
+                background-color: transparent;
+                border: none;
+                border-bottom: 1px solid {tokens["border_hover"]};
+                border-radius: 0px;
             }}
             QPushButton:hover {{
-                background-color: {hover_bg};
-                border-color: {color};
+                background-color: {tokens["tint_hover"]};
+            }}
+            QPushButton:pressed {{
+                background-color: {tokens["tint_hover"]};
+            }}
+            QPushButton:focus {{
+                background-color: {tokens["tint_hover"]};
+                border: 1px solid {color};
+                border-bottom: 1px solid {color};
+            }}
+            QPushButton:disabled {{
+                background-color: transparent;
             }}
         """)
 
 
+class _HealthColumns(QWidget):
+    """Left sections + Recommended aside: side by side wide, stacked narrow."""
+    _BREAKPOINT = 600
+
+    def __init__(self, left: QWidget, right: QWidget, parent=None):
+        super().__init__(parent)
+        self._left = left
+        self._right = right
+        self._wide = None
+        self._grid = QGridLayout(self)
+        self._grid.setContentsMargins(0, 0, 0, 0)
+        self._grid.setHorizontalSpacing(20)
+        self._grid.setVerticalSpacing(16)
+        self._place(False)
+
+    def _place(self, wide: bool) -> None:
+        if wide == self._wide:
+            return
+        self._wide = wide
+        self._grid.removeWidget(self._left)
+        self._grid.removeWidget(self._right)
+        top = Qt.AlignmentFlag.AlignTop
+        if wide:
+            self._grid.addWidget(self._left, 0, 0, top)
+            self._grid.addWidget(self._right, 0, 1, top)
+            self._grid.setColumnStretch(0, 3)
+            self._grid.setColumnStretch(1, 2)
+        else:
+            self._grid.addWidget(self._left, 0, 0, top)
+            self._grid.addWidget(self._right, 1, 0, top)
+            self._grid.setColumnStretch(0, 1)
+            self._grid.setColumnStretch(1, 0)
+
+    def resizeEvent(self, event):  # noqa: N802 - Qt naming
+        super().resizeEvent(event)
+        self._place(self.width() >= self._BREAKPOINT)
+
+
 def create_rec_setting_row(title: str, desc: str, checkbox: QCheckBox) -> QWidget:
-    """One recommended setting: a title and description beside its checkbox.
+    """One recommended setting inside the aside: checkbox, then title/description.
 
     The colours come from the surface the row is drawn on, so the row stays
     legible on a light background too. The checkbox is deliberately left
@@ -183,38 +276,79 @@ def create_rec_setting_row(title: str, desc: str, checkbox: QCheckBox) -> QWidge
 
     row = QWidget()
     row.setObjectName("rec_setting_row")
-    row.setMinimumHeight(48)
-    row.setStyleSheet(f"""
-        QWidget#rec_setting_row {{
-            background-color: {tokens["tint"]};
-            border: 1px solid {tokens["border"]};
-            border-radius: 8px;
-        }}
-        QWidget#rec_setting_row:hover {{
-            background-color: {tokens["tint_hover"]};
-            border-color: {tokens["border_hover"]};
-        }}
-    """)
+    row.setStyleSheet("background: transparent; border: none;")
     h = QHBoxLayout(row)
-    h.setContentsMargins(14, 8, 14, 8)
-    h.setSpacing(12)
+    h.setContentsMargins(0, 6, 0, 6)
+    h.setSpacing(10)
+
+    checkbox.setCursor(Qt.CursorShape.PointingHandCursor)
+    h.addWidget(checkbox, 0, Qt.AlignmentFlag.AlignVCenter)
 
     col = QVBoxLayout()
     col.setSpacing(2)
 
     t_lbl = QLabel(title)
+    t_lbl.setWordWrap(True)
     t_lbl.setStyleSheet(f"font-size: 9.5pt; font-weight: 600; color: {tokens['ink']}; border: none; background: transparent;")
     d_lbl = QLabel(desc)
-    d_lbl.setStyleSheet(f"font-size: 8.2pt; color: {tokens['ink_muted']}; border: none; background: transparent;")
+    d_lbl.setStyleSheet(f"font-size: 8.5pt; color: {tokens['ink_muted']}; border: none; background: transparent;")
     d_lbl.setWordWrap(True)
 
     col.addWidget(t_lbl)
     col.addWidget(d_lbl)
     h.addLayout(col, 1)
-
-    checkbox.setCursor(Qt.CursorShape.PointingHandCursor)
-    h.addWidget(checkbox, 0, Qt.AlignmentFlag.AlignVCenter)
     return row
+
+
+def _sync_health_summary(dialog) -> None:
+    """Update the top summary banner from the tiles' last set_state() answers."""
+    title_lbl = getattr(dialog, "health_summary_title_lbl", None)
+    detail_lbl = getattr(dialog, "health_summary_detail_lbl", None)
+    if title_lbl is None or detail_lbl is None:
+        return
+
+    def _tile(btn):
+        if btn is None:
+            return "neutral", "", False
+        text = btn.status_lbl.text() if getattr(btn, "status_lbl", None) else ""
+        return getattr(btn, "_tile_state", "neutral"), text, True
+
+    pysocks_lbl = getattr(dialog, "health_pysocks_warning_lbl", None)
+    cfg_lbl = getattr(dialog, "assfixer_status_lbl", None)
+    from ui.dialogs.settings_tabs.health_summary import evaluate_health_summary
+
+    kind, title, detail = evaluate_health_summary(
+        binary=_tile(getattr(dialog, "health_sls_bin_btn", None)),
+        version=_tile(getattr(dialog, "health_sls_ver_btn", None)),
+        process=_tile(getattr(dialog, "health_sls_proc_btn", None)),
+        pysocks_text=pysocks_lbl.text() if pysocks_lbl is not None else "",
+        config_text=cfg_lbl.text() if cfg_lbl is not None else "",
+    )
+
+    title_lbl.setText(title)
+    detail_lbl.setText(detail)
+
+    from utils.color_utils import get_raised_surface_tokens, is_light_color
+
+    settings = getattr(dialog, "settings", None)
+    surface = str(settings.value("background_color", "#111318")) if settings else "#111318"
+    tokens = get_raised_surface_tokens(surface)
+    light = is_light_color(surface)
+    palette = {
+        "ok": ("rgba(76, 175, 80, 0.14)", "rgba(76, 175, 80, 0.40)", "#1e7b34" if light else "#7ee2a8"),
+        "warn": ("rgba(255, 152, 0, 0.14)", "rgba(255, 152, 0, 0.45)", "#b45309" if light else "#FFB74D"),
+        "error": ("rgba(244, 67, 54, 0.12)", "rgba(244, 67, 54, 0.45)", "#c62828" if light else "#E57373"),
+        "neutral": (tokens["tint_hover"], tokens["border_hover"], tokens["ink"]),
+    }
+    bg, border, ink = palette[kind]
+    title_lbl.setStyleSheet(f"font-size: 15pt; font-weight: 800; color: {ink}; border: none; background: transparent;")
+    detail_lbl.setStyleSheet(f"font-size: 9pt; color: {tokens['ink_muted']}; border: none; background: transparent;")
+    frame = getattr(dialog, "health_summary_frame", None)
+    if frame is not None:
+        frame.setStyleSheet(
+            f"QFrame#health_summary_frame {{ background-color: {bg}; "
+            f"border: 1px solid {border}; border-radius: 16px; }}"
+        )
 
 
 def create_health_tab(dialog) -> QWidget:
@@ -235,241 +369,223 @@ def create_health_tab(dialog) -> QWidget:
     container = QWidget()
     container.setStyleSheet("background: transparent;")
     layout = QVBoxLayout(container)
-    layout.setContentsMargins(12, 10, 12, 10)
-    layout.setSpacing(8)
+    layout.setContentsMargins(18, 16, 18, 18)
+    layout.setSpacing(4)
 
-    # ── 1. SLSsteam Status (3-Button Status Row) ────────────────────────
-    sls_card, sls_layout = dialog._create_card_frame(tr('System & SLSsteam Status'))
+    # Surface polarity for the labels/buttons below (dialog stylesheet
+    # already covers plain buttons; labels need the ink explicitly).
+    from utils.color_utils import get_best_foreground_color, is_light_color, surface_overlay_rgb
 
-    tiles_row = QHBoxLayout()
-    tiles_row.setContentsMargins(0, 4, 0, 4)
-    tiles_row.setSpacing(12)
+    _bg = str(dialog.settings.value("background_color", "#111318"))
+    _ov = surface_overlay_rgb(_bg)
+    _ink = get_best_foreground_color(_bg, dark_color="#121214", light_color="#FFFFFF")
+    _light = is_light_color(_bg)
+    _danger_ink = "#c62828" if _light else "#fca5a5"
 
-    dialog.health_sls_bin_btn = HealthStatusTile(tr("SLSsteam Binary"))
+    def _pill_style(danger: bool = False) -> str:
+        if danger:
+            return f"""
+                QPushButton {{
+                    background-color: transparent;
+                    border: 1px solid rgba(239, 68, 68, 0.45);
+                    border-radius: 16px;
+                    color: {_danger_ink};
+                    padding: 6px 16px;
+                    font-size: 9pt;
+                    font-weight: 600;
+                }}
+                QPushButton:hover {{
+                    background-color: rgba(239, 68, 68, 0.18);
+                    border-color: rgba(239, 68, 68, 0.65);
+                    color: {_ink};
+                }}
+                QPushButton:focus {{
+                    border: 2px solid rgba(239, 68, 68, 0.8);
+                }}
+                QPushButton:disabled {{
+                    background-color: rgba({_ov}, 0.05);
+                    color: rgba({_ov}, 0.35);
+                    border: 1px solid rgba({_ov}, 0.1);
+                }}
+            """
+        return f"""
+            QPushButton {{
+                background-color: transparent;
+                border: 1px solid rgba({_ov}, 0.30);
+                border-radius: 16px;
+                color: {_ink};
+                padding: 6px 16px;
+                font-size: 9pt;
+                font-weight: 600;
+            }}
+            QPushButton:hover {{
+                background-color: rgba({_ov}, 0.12);
+                border-color: {dialog.accent_color};
+            }}
+            QPushButton:pressed {{
+                background-color: rgba({_ov}, 0.20);
+                border-color: {dialog.accent_color};
+            }}
+            QPushButton:focus {{
+                border: 2px solid {dialog.accent_color};
+            }}
+            QPushButton:disabled {{
+                background-color: rgba({_ov}, 0.05) !important;
+                border: 1px solid rgba({_ov}, 0.1) !important;
+                color: rgba({_ov}, 0.35) !important;
+            }}
+        """
+
+    def _pill_button(text: str, danger: bool = False) -> QPushButton:
+        btn = QPushButton(text)
+        btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn.setMinimumHeight(32)
+        btn.setStyleSheet(_pill_style(danger))
+        return btn
+
+    def _section_title(text: str) -> QLabel:
+        lbl = QLabel(text)
+        lbl.setStyleSheet(
+            f"font-size: 11.5pt; font-weight: bold; color: {_ink}; "
+            "border: none; background: transparent; margin-top: 16px; margin-bottom: 2px;"
+        )
+        return lbl
+
+    def _flat_row(title: str, desc: str = ""):
+        """Flat web-style row: title/description left, controls right, hairline below."""
+        row = QWidget()
+        row.setObjectName("health_flat_row")
+        row.setStyleSheet(
+            f"QWidget#health_flat_row {{ background: transparent; "
+            f"border-bottom: 1px solid rgba({_ov}, 0.12); }}"
+        )
+        h = QHBoxLayout(row)
+        h.setContentsMargins(0, 10, 0, 10)
+        h.setSpacing(12)
+        col = QVBoxLayout()
+        col.setSpacing(2)
+        t_lbl = QLabel(title)
+        t_lbl.setWordWrap(True)
+        t_lbl.setStyleSheet(f"font-size: 9.5pt; font-weight: 600; color: {_ink}; border: none; background: transparent;")
+        d_lbl = QLabel(desc)
+        d_lbl.setWordWrap(True)
+        d_lbl.setStyleSheet(f"font-size: 8.5pt; color: rgba({_ov}, 0.6); border: none; background: transparent;")
+        col.addWidget(t_lbl)
+        col.addWidget(d_lbl)
+        h.addLayout(col, 1)
+        right = QHBoxLayout()
+        right.setSpacing(8)
+        h.addLayout(right, 0)
+        return row, right, d_lbl
+
+    # PySocks backs Stealth-routed updates; warn up front when the interpreter
+    # running ASSella lacks it (e.g. launched with /usr/bin/python3).
+    if importlib.util.find_spec("socks") is None:
+        pysocks_warning = QLabel(
+            "PySocks missing — Stealth-routed updates will fail. "
+            "Install PySocks in the Python environment running ASSella."
+        )
+        pysocks_warning.setWordWrap(True)
+        pysocks_warning.setAccessibleName("PySocks missing warning")
+        pysocks_warning.setAccessibleDescription(pysocks_warning.text())
+        pysocks_warning.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        pysocks_warning.setStyleSheet(
+            f"color: {_ink}; background-color: rgba({_ov}, 0.08); "
+            f"border: 1px solid rgba({_ov}, 0.35); border-radius: 12px; "
+            "padding: 8px 12px; font-size: 9pt; font-weight: 600;"
+        )
+        dialog.health_pysocks_warning_lbl = pysocks_warning
+        layout.addWidget(pysocks_warning)
+
+    # ── Summary banner (synced from the tiles by _sync_health_summary) ────
+    summary_frame = QFrame()
+    summary_frame.setObjectName("health_summary_frame")
+    dialog.health_summary_frame = summary_frame
+    summary_layout = QHBoxLayout(summary_frame)
+    summary_layout.setContentsMargins(18, 14, 18, 14)
+    summary_layout.setSpacing(12)
+    summary_col = QVBoxLayout()
+    summary_col.setSpacing(2)
+    dialog.health_summary_title_lbl = QLabel("Checking SLSsteam…")
+    dialog.health_summary_title_lbl.setWordWrap(True)
+    dialog.health_summary_title_lbl.setStyleSheet(f"font-size: 15pt; font-weight: 800; color: {_ink}; border: none; background: transparent;")
+    summary_col.addWidget(dialog.health_summary_title_lbl)
+    dialog.health_summary_detail_lbl = QLabel("Checking binary, version and process…")
+    dialog.health_summary_detail_lbl.setWordWrap(True)
+    dialog.health_summary_detail_lbl.setStyleSheet(f"font-size: 9pt; color: rgba({_ov}, 0.6); border: none; background: transparent;")
+    summary_col.addWidget(dialog.health_summary_detail_lbl)
+    summary_layout.addLayout(summary_col, 1)
+
+    dialog.health_refresh_btn = _pill_button("Refresh")
+    dialog.health_refresh_btn.setToolTip("Re-check SLSsteam binary, version and process.")
+    dialog.health_refresh_btn.clicked.connect(lambda: refresh_health_tab_status(dialog))
+    summary_layout.addWidget(dialog.health_refresh_btn, 0, Qt.AlignmentFlag.AlignTop)
+    layout.addWidget(summary_frame)
+
+    # ── Main column (SLSsteam / Config / Maintenance) + Recommended aside ─
+    left_widget = QWidget()
+    left_widget.setStyleSheet("background: transparent;")
+    left_widget.setMinimumWidth(0)
+    left_widget.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+    left_layout = QVBoxLayout(left_widget)
+    left_layout.setContentsMargins(0, 0, 0, 0)
+    left_layout.setSpacing(2)
+
+    # ── 1. SLSsteam status rows ───────────────────────────────────────────
+    left_layout.addWidget(_section_title("SLSsteam"))
+
+    dialog.health_sls_bin_btn = HealthStatusTile("Binary")
     dialog.health_sls_bin_btn.clicked.connect(lambda: on_sls_bin_tile_clicked(dialog))
-    tiles_row.addWidget(dialog.health_sls_bin_btn, 1)
+    left_layout.addWidget(dialog.health_sls_bin_btn)
+    # The binary row's description is the detected path (set on refresh).
+    dialog.health_sls_path_lbl = dialog.health_sls_bin_btn.detail_lbl
+    dialog.health_sls_path_lbl.setText("Checking...")
+    dialog.health_sls_path_lbl.setStyleSheet(f"color: rgba({_ov}, 0.5); font-size: 8.5pt; font-family: monospace; border: none; background: transparent;")
 
     dialog.health_sls_ver_btn = HealthStatusTile(tr('Version'))
     dialog.health_sls_ver_btn.clicked.connect(lambda: on_sls_version_tile_clicked(dialog))
-    tiles_row.addWidget(dialog.health_sls_ver_btn, 1)
+    left_layout.addWidget(dialog.health_sls_ver_btn)
 
-    dialog.health_sls_proc_btn = HealthStatusTile(tr("SLS Process"))
+    dialog.health_sls_proc_btn = HealthStatusTile("Process")
     dialog.health_sls_proc_btn.clicked.connect(lambda: refresh_health_tab_status(dialog))
-    tiles_row.addWidget(dialog.health_sls_proc_btn, 1)
+    left_layout.addWidget(dialog.health_sls_proc_btn)
 
-    sls_layout.addLayout(tiles_row)
-
-    # Binary Path & Refresh Row below all 3 buttons
-    path_row = QHBoxLayout()
-    path_row.setContentsMargins(2, 6, 2, 2)
-    path_row.setSpacing(10)
-
-    dialog.health_sls_path_lbl = QLabel(tr('Checking...'))
-    dialog.health_sls_path_lbl.setWordWrap(True)
-    dialog.health_sls_path_lbl.setStyleSheet("color: rgba(255, 255, 255, 0.5); font-size: 8.5pt; font-family: monospace; border: none; background: transparent;")
-    dialog.health_sls_path_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-    path_row.addWidget(dialog.health_sls_path_lbl, 1)
-
-    dialog.health_refresh_btn = QPushButton(tr("Refresh Status"))
-    dialog.health_refresh_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-    dialog.health_refresh_btn.setStyleSheet(f"""
-        QPushButton {{
-            background-color: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 6px;
-            color: #FFFFFF;
-            padding: 5px 14px;
-            font-size: 8.5pt;
-            font-weight: 500;
-        }}
-        QPushButton:hover {{
-            background-color: rgba(255, 255, 255, 0.16);
-            border-color: {dialog.accent_color};
-        }}
-    """)
-    dialog.health_refresh_btn.clicked.connect(lambda: refresh_health_tab_status(dialog))
-    path_row.addWidget(dialog.health_refresh_btn, 0)
-
-    sls_layout.addLayout(path_row)
-
-    # Crab Actions Row: h3adcrab, r3set-crab, smallcrab
-    crab_row = QHBoxLayout()
-    crab_row.setContentsMargins(2, 6, 2, 2)
-    crab_row.setSpacing(8)
-
-    crab_btn_style = f"""
-        QPushButton {{
-            background-color: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 6px;
-            color: #FFFFFF;
-            padding: 6px 14px;
-            font-size: 8.5pt;
-            font-weight: 500;
-        }}
-        QPushButton:hover {{
-            background-color: rgba(255, 255, 255, 0.16);
-            border-color: {dialog.accent_color};
-        }}
-    """
-    crab_danger_btn_style = """
-        QPushButton {
-            background-color: rgba(239, 68, 68, 0.10);
-            border: 1px solid rgba(239, 68, 68, 0.30);
-            border-radius: 6px;
-            color: #fca5a5;
-            padding: 6px 14px;
-            font-size: 8.5pt;
-            font-weight: 500;
-        }
-        QPushButton:hover {
-            background-color: rgba(239, 68, 68, 0.22);
-            border-color: rgba(239, 68, 68, 0.55);
-            color: #FFFFFF;
-        }
-    """
-    disabled_crab_style = """
-        QPushButton {
-            background-color: rgba(255, 255, 255, 0.05);
-            color: rgba(255, 255, 255, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 6px;
-            padding: 6px 12px;
-            font-size: 9pt;
-            font-weight: 500;
-        }
-    """
-
-    from utils.helpers import is_arm64, is_nixos
-    _crab_unsupported_reason = ""
-    if is_nixos():
-        _crab_unsupported_reason = tr("Headcrab is not supported on NixOS")
-    elif is_arm64():
-        _crab_unsupported_reason = tr("Headcrab is not supported on ARM64")
-
-    dialog.health_h3adcrab_btn = QPushButton(tr("h3adcrab"))
-    if _crab_unsupported_reason:
-        dialog.health_h3adcrab_btn.setEnabled(False)
-        dialog.health_h3adcrab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
-        dialog.health_h3adcrab_btn.setStyleSheet(disabled_crab_style)
-        dialog.health_h3adcrab_btn.setToolTip(_crab_unsupported_reason)
-    else:
-        dialog.health_h3adcrab_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        dialog.health_h3adcrab_btn.setStyleSheet(crab_btn_style)
-        dialog.health_h3adcrab_btn.setToolTip(tr("Install or update SLSsteam via Headcrab installer"))
-        dialog.health_h3adcrab_btn.clicked.connect(lambda: on_h3adcrab_clicked(dialog))
-    crab_row.addWidget(dialog.health_h3adcrab_btn, 1)
-
-    dialog.health_r3set_crab_btn = QPushButton(tr('r3set-crab'))
-    if _crab_unsupported_reason:
-        dialog.health_r3set_crab_btn.setEnabled(False)
-        dialog.health_r3set_crab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
-        dialog.health_r3set_crab_btn.setStyleSheet(disabled_crab_style)
-        dialog.health_r3set_crab_btn.setToolTip(_crab_unsupported_reason)
-    else:
-        dialog.health_r3set_crab_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        dialog.health_r3set_crab_btn.setStyleSheet(crab_danger_btn_style)
-        dialog.health_r3set_crab_btn.setToolTip(tr("Uninstall SLSsteam/Headcrab and reset Steam to vanilla"))
-        dialog.health_r3set_crab_btn.clicked.connect(lambda: on_r3set_crab_clicked(dialog))
-    crab_row.addWidget(dialog.health_r3set_crab_btn, 1)
-
-    dialog.health_smallcrab_btn = QPushButton(tr("smallcrab"))
-    dialog.health_smallcrab_btn.setEnabled(False)
-    dialog.health_smallcrab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
-    dialog.health_smallcrab_btn.setStyleSheet(disabled_crab_style)
-    dialog.health_smallcrab_btn.setToolTip(tr("smallcrab installer is temporarily disabled"))
-    crab_row.addWidget(dialog.health_smallcrab_btn, 1)
-
-    sls_layout.addLayout(crab_row)
-
-    # Steam Updates Row: the steam.cfg block, and the button that flips it.
-    steam_updates_row = QHBoxLayout()
-    steam_updates_row.setContentsMargins(2, 2, 2, 2)
-    steam_updates_row.setSpacing(8)
-
-    dialog.health_steam_updates_lbl = QLabel("")
-    dialog.health_steam_updates_lbl.setStyleSheet("color: rgba(255, 255, 255, 0.6); font-size: 8.5pt; font-weight: 400; border: none; background: transparent;")
-    dialog.health_steam_updates_lbl.setWordWrap(True)
-    dialog.health_steam_updates_lbl.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-    steam_updates_row.addWidget(dialog.health_steam_updates_lbl, 1)
-
-    dialog.health_steam_updates_btn = QPushButton(tr("Disable Steam Updates"))
-    dialog.health_steam_updates_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-    dialog.health_steam_updates_btn.setStyleSheet(crab_btn_style)
-    dialog.health_steam_updates_btn.setToolTip(tr("Steam reads steam.cfg when it starts, so this applies on the next Steam start."))
-    dialog.health_steam_updates_btn.clicked.connect(lambda: on_steam_updates_clicked(dialog))
-    steam_updates_row.addWidget(dialog.health_steam_updates_btn, 0)
-
-    sls_layout.addLayout(steam_updates_row)
-    refresh_steam_updates_control(dialog)
-    layout.addWidget(sls_card)
-
-    # ── 2. SLS Config (Linux/Steam Deck) ──────────────────────────────
+    # ── 2. SLS Config (Linux/Steam Deck) ──────────────────────────────────
     if sys.platform == "linux":
-        sls_cfg_card, sls_cfg_layout = dialog._create_card_frame(tr('SLS Config'))
+        left_layout.addWidget(_section_title("Config"))
 
-        sls_cfg_desc = QLabel(tr("Validate and synchronize ~/.config/SLSsteam/config.yaml against upstream template."))
-        sls_cfg_desc.setStyleSheet("color: rgba(255, 255, 255, 0.6); font-size: 8.5pt; font-weight: 400; border: none; background: transparent;")
-        sls_cfg_desc.setWordWrap(True)
-        sls_cfg_layout.addWidget(sls_cfg_desc)
+        cfg_row, cfg_btns, _cfg_desc = _flat_row(
+            "config.yaml",
+            "Compare ~/.config/SLSsteam/config.yaml with the upstream template.",
+        )
 
-        btn_row = QHBoxLayout()
-        btn_row.setContentsMargins(0, 4, 0, 4)
-        btn_row.setSpacing(10)
-
-        btn_style = """
-            QPushButton {
-                background-color: rgba(255, 255, 255, 0.08);
-                border: 1px solid rgba(255, 255, 255, 0.18);
-                border-radius: 8px;
-                color: #FFFFFF;
-                padding: 7px 16px;
-                font-size: 9.5pt;
-                font-weight: 500;
-            }
-            QPushButton:hover {
-                background-color: rgba(255, 255, 255, 0.16);
-                border-color: rgba(255, 255, 255, 0.32);
-            }
-            QPushButton:disabled {
-                background-color: rgba(255, 255, 255, 0.03) !important;
-                border: 1px solid rgba(255, 255, 255, 0.08) !important;
-                color: rgba(255, 255, 255, 0.3) !important;
-            }
-        """
-
-        dialog.assfixer_check_btn = QPushButton(tr("Check"))
-        dialog.assfixer_check_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        dialog.assfixer_check_btn.setStyleSheet(btn_style)
-        dialog.assfixer_check_btn.clicked.connect(lambda: run_assfixer_check(dialog))
-        btn_row.addWidget(dialog.assfixer_check_btn)
-
-        dialog.assfixer_repair_btn = QPushButton(tr("Fix Config"))
-        dialog.assfixer_repair_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        dialog.assfixer_repair_btn.setStyleSheet(STYLE_FIX_CONFIG_BLINK_A)
-        dialog.assfixer_repair_btn.setEnabled(False)
-        dialog.assfixer_repair_btn.clicked.connect(lambda: run_assfixer_repair(dialog))
-        btn_row.addWidget(dialog.assfixer_repair_btn)
-
-        dialog.assfixer_restore_btn = QPushButton(tr("Restore Backup"))
-        dialog.assfixer_restore_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        dialog.assfixer_restore_btn.setStyleSheet(btn_style)
+        dialog.assfixer_restore_btn = _pill_button("Restore Backup")
         try:
             from utils.assfixer import has_config_backup
             dialog.assfixer_restore_btn.setEnabled(has_config_backup())
         except Exception:
             dialog.assfixer_restore_btn.setEnabled(False)
         dialog.assfixer_restore_btn.clicked.connect(lambda: run_assfixer_restore(dialog))
-        btn_row.addWidget(dialog.assfixer_restore_btn)
+        cfg_btns.addWidget(dialog.assfixer_restore_btn)
 
-        btn_row.addStretch()
-        sls_cfg_layout.addLayout(btn_row)
+        dialog.assfixer_check_btn = _pill_button("Check")
+        dialog.assfixer_check_btn.clicked.connect(lambda: run_assfixer_check(dialog))
+        cfg_btns.addWidget(dialog.assfixer_check_btn)
+
+        dialog.assfixer_repair_btn = QPushButton("Fix Config")
+        dialog.assfixer_repair_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        dialog.assfixer_repair_btn.setStyleSheet(STYLE_FIX_CONFIG_BLINK_A)
+        dialog.assfixer_repair_btn.setEnabled(False)
+        dialog.assfixer_repair_btn.clicked.connect(lambda: run_assfixer_repair(dialog))
+        cfg_btns.addWidget(dialog.assfixer_repair_btn)
+
+        left_layout.addWidget(cfg_row)
 
         dialog.assfixer_status_lbl = QLabel("")
-        dialog.assfixer_status_lbl.setStyleSheet("color: #a9b1d6; font-size: 8.5pt; margin-top: 2px; border: none; background: transparent;")
+        dialog.assfixer_status_lbl.setStyleSheet(f"color: rgba({_ov}, 0.65); font-size: 8.5pt; margin-top: 2px; border: none; background: transparent;")
         dialog.assfixer_status_lbl.setWordWrap(True)
         dialog.assfixer_status_lbl.hide()
-        sls_cfg_layout.addWidget(dialog.assfixer_status_lbl)
+        left_layout.addWidget(dialog.assfixer_status_lbl)
 
         # Only show Fix Config and start blinking if scan / boot check detected issues
         try:
@@ -491,102 +607,181 @@ def create_health_tab(dialog) -> QWidget:
             logger.debug(tr('Failed to check boot_status for health tab: {0}').format(e))
             dialog.assfixer_repair_btn.hide()
 
-        layout.addWidget(sls_cfg_card)
+    # ── 3. Maintenance tools ──────────────────────────────────────────────
+    left_layout.addWidget(_section_title("Maintenance tools"))
 
-    # ── 3. Recommended Settings ──────────────────────────────
-    rec_card, rec_layout = dialog._create_card_frame("")
+    from utils.helpers import is_arm64, is_nixos
+    _crab_unsupported_reason = ""
+    if is_nixos():
+        _crab_unsupported_reason = "Headcrab is not supported on NixOS"
+    elif is_arm64():
+        _crab_unsupported_reason = "Headcrab is not supported on ARM64"
+
+    h3_row, h3_btns, _h3_desc = _flat_row(
+        "h3adcrab",
+        _crab_unsupported_reason or "Install or update SLSsteam via the Headcrab installer.",
+    )
+    dialog.health_h3adcrab_btn = _pill_button("Run")
+    if _crab_unsupported_reason:
+        dialog.health_h3adcrab_btn.setEnabled(False)
+        dialog.health_h3adcrab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
+        dialog.health_h3adcrab_btn.setToolTip(_crab_unsupported_reason)
+    else:
+        dialog.health_h3adcrab_btn.setToolTip("Install or update SLSsteam via Headcrab installer")
+        dialog.health_h3adcrab_btn.clicked.connect(lambda: on_h3adcrab_clicked(dialog))
+    h3_btns.addWidget(dialog.health_h3adcrab_btn)
+    left_layout.addWidget(h3_row)
+
+    small_row, small_btns, _small_desc = _flat_row("smallcrab", "Unavailable")
+    dialog.health_smallcrab_btn = _pill_button("Run")
+    dialog.health_smallcrab_btn.setEnabled(False)
+    dialog.health_smallcrab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
+    dialog.health_smallcrab_btn.setToolTip("smallcrab installer is temporarily disabled")
+    small_btns.addWidget(dialog.health_smallcrab_btn)
+    left_layout.addWidget(small_row)
+
+    r3_row, r3_btns, _r3_desc = _flat_row(
+        "r3set-crab",
+        _crab_unsupported_reason or "Uninstall SLSsteam/Headcrab and reset Steam to vanilla.",
+    )
+    dialog.health_r3set_crab_btn = _pill_button("Reset…")
+    if _crab_unsupported_reason:
+        dialog.health_r3set_crab_btn.setEnabled(False)
+        dialog.health_r3set_crab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
+        dialog.health_r3set_crab_btn.setToolTip(_crab_unsupported_reason)
+    else:
+        dialog.health_r3set_crab_btn.setStyleSheet(_pill_style(danger=True))
+        dialog.health_r3set_crab_btn.setToolTip("Uninstall SLSsteam/Headcrab and reset Steam to vanilla")
+        dialog.health_r3set_crab_btn.clicked.connect(lambda: on_r3set_crab_clicked(dialog))
+    r3_btns.addWidget(dialog.health_r3set_crab_btn)
+    left_layout.addWidget(r3_row)
+
+    steam_row, steam_btns, steam_desc = _flat_row("Steam updates", "")
+    dialog.health_steam_updates_lbl = steam_desc
+    dialog.health_steam_updates_btn = _pill_button("Disable Steam Updates")
+    dialog.health_steam_updates_btn.setToolTip("Steam reads steam.cfg when it starts, so this applies on the next Steam start.")
+    dialog.health_steam_updates_btn.clicked.connect(lambda: on_steam_updates_clicked(dialog))
+    steam_btns.addWidget(dialog.health_steam_updates_btn)
+    left_layout.addWidget(steam_row)
+    refresh_steam_updates_control(dialog)
+
+    # ── 4. Recommended settings (rounded aside) ───────────────────────────
+    rec_aside = QFrame()
+    rec_aside.setObjectName("health_rec_aside")
+    rec_aside.setStyleSheet(
+        f"QFrame#health_rec_aside {{ background-color: rgba({_ov}, 0.06); "
+        f"border: 1px solid rgba({_ov}, 0.12); border-radius: 16px; }}"
+    )
+    rec_aside.setMinimumWidth(0)
+    rec_aside.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+    rec_layout = QVBoxLayout(rec_aside)
+    rec_layout.setContentsMargins(16, 14, 16, 14)
+    rec_layout.setSpacing(6)
+
     rec_header_row = QHBoxLayout()
-    rec_header_row.setContentsMargins(0, 0, 0, 2)
-    rec_title_lbl = QLabel(tr("Recommended Settings"))
-    rec_title_lbl.setStyleSheet(f"font-size: 10pt; font-weight: bold; color: {dialog.accent_color}; border: none; background: transparent;")
-    rec_header_row.addWidget(rec_title_lbl)
-    rec_header_row.addStretch()
+    rec_header_row.setSpacing(8)
+    rec_title_lbl = QLabel("Recommended settings")
+    rec_title_lbl.setWordWrap(True)
+    rec_title_lbl.setStyleSheet(f"font-size: 11pt; font-weight: bold; color: {_ink}; border: none; background: transparent;")
+    rec_header_row.addWidget(rec_title_lbl, 1)
 
-    dialog.rec_score_badge = QLabel(tr('{0} Checking...').format(status_dot(),))
-    dialog.rec_score_badge.setStyleSheet("font-size: 8.5pt; font-weight: bold; color: #81C784; background: rgba(76, 175, 80, 0.12); border: 1px solid rgba(76, 175, 80, 0.35); border-radius: 6px; padding: 2px 10px;")
-    rec_header_row.addWidget(dialog.rec_score_badge)
+    dialog.rec_score_badge = QLabel(f"{status_dot()} Checking...")
+    dialog.rec_score_badge.setStyleSheet(
+        f"font-size: 8.5pt; font-weight: bold; color: rgba({_ov}, 0.65); "
+        f"background: rgba({_ov}, 0.08); border: 1px solid rgba({_ov}, 0.15); "
+        "border-radius: 10px; padding: 3px 8px;"
+    )
+    rec_header_row.addWidget(dialog.rec_score_badge, 0, Qt.AlignmentFlag.AlignTop)
     rec_layout.addLayout(rec_header_row)
 
-    rec_desc = QLabel(tr("Essential settings recommended for the optimal ASSella workflow."))
-    rec_desc.setStyleSheet("color: rgba(255, 255, 255, 0.6); font-size: 8.5pt; font-weight: 400; border: none; background: transparent; margin-bottom: 4px;")
+    rec_desc = QLabel("For the best ASSella workflow.")
+    rec_desc.setStyleSheet(f"color: rgba({_ov}, 0.6); font-size: 8.5pt; font-weight: 400; border: none; background: transparent;")
     rec_desc.setWordWrap(True)
     rec_layout.addWidget(rec_desc)
 
     # Checkboxes
     dialog.twp_chk_smart = None
-    dialog.twp_chk_gateway = QCheckBox()
-    dialog.twp_chk_gateway.setChecked(dialog.settings.value("isp_bypass_mode", "auto", type=str) == "auto")
-    dialog.twp_chk_gateway.toggled.connect(lambda: on_rec_setting_toggled(dialog))
-    rec_layout.addWidget(create_rec_setting_row(
-        tr("Hubcap Gateway (Auto)"),
-        tr("Smart fallback routing to bypass ISP throttling and rate limits"),
-        dialog.twp_chk_gateway,
-    ))
+    dialog.twp_chk_gateway = None
 
     dialog.twp_chk_sls_api = QCheckBox()
     dialog.twp_chk_sls_api.setChecked(dialog.settings.value("experimental_acf_independent", False, type=bool))
-    dialog.twp_chk_sls_api.toggled.connect(lambda: on_rec_setting_toggled(dialog))
+    dialog.twp_chk_sls_api.toggled.connect(lambda checked: _on_rec_toggle(dialog, "sls_api", checked))
     rec_layout.addWidget(create_rec_setting_row(
-        tr("SLSsteam Native API"),
-        tr("Native ACF generation and automated Steam game registration"),
+        "SLSsteam Native API",
+        "Registers games with Steam automatically.",
         dialog.twp_chk_sls_api,
     ))
 
     dialog.twp_chk_achievements = QCheckBox()
     dialog.twp_chk_achievements.setChecked(not dialog.settings.value("generate_achievements", True, type=bool))
-    dialog.twp_chk_achievements.toggled.connect(lambda: on_rec_setting_toggled(dialog))
+    dialog.twp_chk_achievements.toggled.connect(lambda checked: _on_rec_toggle(dialog, "achievements", checked))
     rec_layout.addWidget(create_rec_setting_row(
-        tr("Skip achievement generation"),
-        tr("Skip legacy achievement schema generation to accelerate downloads"),
+        "Skip achievement generation",
+        "Faster downloads.",
         dialog.twp_chk_achievements,
     ))
 
     dialog.twp_chk_macos = QCheckBox()
     dialog.twp_chk_macos.setChecked(dialog.settings.value("hide_macos_depots", False, type=bool))
-    dialog.twp_chk_macos.toggled.connect(lambda: on_rec_setting_toggled(dialog))
+    dialog.twp_chk_macos.toggled.connect(lambda checked: _on_rec_toggle(dialog, "platform", checked))
     rec_layout.addWidget(create_rec_setting_row(
-        tr("Hide Platform Clutter"),
-        tr("Filter out unnecessary macOS & Android depots from download queues"),
+        "Hide platform clutter",
+        "Hides macOS and Android depots.",
         dialog.twp_chk_macos,
     ))
 
-    dialog.health_apply_rec_btn = QPushButton(tr("Apply Recommended Settings"))
+    dialog.health_apply_rec_btn = QPushButton("Apply settings")
     dialog.health_apply_rec_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     dialog.health_apply_rec_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+    dialog.health_apply_rec_btn.setMinimumHeight(34)
+    _on_accent = get_best_foreground_color(
+        str(dialog.accent_color), dark_color="#121214", light_color="#FFFFFF"
+    )
     dialog.health_apply_rec_btn.setStyleSheet(f"""
         QPushButton {{
             background-color: {dialog.accent_color};
-            color: #000000;
-            border: none;
-            border-radius: 8px;
-            padding: 10px 20px;
+            color: {_on_accent};
+            border: 1px solid {dialog.accent_color};
+            border-radius: 16px;
+            padding: 6px 16px;
             font-size: 9.5pt;
             font-weight: bold;
-            margin-top: 6px;
         }}
         QPushButton:hover {{
-            background-color: #FFFFFF;
+            background-color: rgba({_ov}, 0.18);
+            color: {_ink};
+            border-color: {dialog.accent_color};
+        }}
+        QPushButton:pressed {{
+            background-color: rgba({_ov}, 0.24);
+            color: {_ink};
+            border-color: {dialog.accent_color};
+        }}
+        QPushButton:focus {{
+            border: 2px solid {dialog.accent_color};
         }}
         QPushButton:disabled {{
-            background-color: rgba(255, 255, 255, 0.05) !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
-            color: rgba(255, 255, 255, 0.28) !important;
+            background-color: rgba({_ov}, 0.05) !important;
+            border: 1px solid rgba({_ov}, 0.1) !important;
+            color: rgba({_ov}, 0.28) !important;
         }}
     """)
     dialog.health_apply_rec_btn.clicked.connect(lambda: apply_health_recommended_settings(dialog))
+    rec_layout.addSpacing(6)
     rec_layout.addWidget(dialog.health_apply_rec_btn)
 
-    layout.addWidget(rec_card)
+    layout.addWidget(_HealthColumns(left_widget, rec_aside))
     layout.addStretch()
     scroll.setWidget(container)
     outer_layout.addWidget(scroll)
 
-    dialog.tab_widget.addTab(tab, tr("Health"))
-    QTimer.singleShot(50, lambda: refresh_health_tab_status(dialog))
+    _sync_health_summary(dialog)
+    dialog.tab_widget.addTab(tab, "Health")
+    QTimer.singleShot(50, lambda: refresh_health_tab_status(dialog, automatic=True))
     return tab
 
 
-def refresh_health_tab_status(dialog) -> None:
+def refresh_health_tab_status(dialog, automatic: bool = False) -> None:
     """Refresh binary, process, and version freshness in the Health tab."""
     if not hasattr(dialog, "health_sls_bin_btn") or not dialog.health_sls_bin_btn:
         return
@@ -618,24 +813,38 @@ def refresh_health_tab_status(dialog) -> None:
     else:
         dialog.health_sls_proc_btn.set_state("warn" if installed else "neutral", tr("Inactive"))
 
-    # 3. Version Check (Async)
+    # 3. Version Check
     if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-        dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
-    dialog.health_sls_ver_btn.set_state("neutral", tr("Checking..."))
+        dialog.health_sls_ver_btn.title_lbl.setText("Version")
+    if automatic:
+        # Automatic opens (build/revisit) must not duplicate the boot
+        # network check: apply the cached answer synchronously. A still
+        # empty cache keeps the tile on "Checking..." until the boot
+        # check lands and the page is next opened/refreshed.
+        from utils.slssteam_integration import check_slssteam_binary_is_latest
 
-    def _ver_worker():
-        try:
-            from utils.slssteam_integration import check_slssteam_binary_is_latest
-            res = check_slssteam_binary_is_latest()
-        except Exception as e:
-            res = {"status": "error", "error": str(e)}
-        dialog.sls_version_check_signal.emit(res)
+        res = check_slssteam_binary_is_latest(cached_only=True)
+        if not installed:
+            dialog.health_sls_ver_btn.set_state("neutral", "Not Installed")
+        elif res.get("status") != "checking":
+            handle_sls_version_check_done(dialog, res)
+    else:
+        dialog.health_sls_ver_btn.set_state("neutral", "Checking...")
 
-    threading.Thread(target=_ver_worker, daemon=True).start()
+        def _ver_worker():
+            try:
+                from utils.slssteam_integration import check_slssteam_binary_is_latest
+                res = check_slssteam_binary_is_latest()
+            except Exception as e:
+                res = {"status": "error", "error": str(e)}
+            dialog.sls_version_check_signal.emit(res)
+
+        threading.Thread(target=_ver_worker, daemon=True).start()
 
     update_rec_score_badge(dialog)
 
     refresh_steam_updates_control(dialog)
+    _sync_health_summary(dialog)
 
 
 def handle_sls_version_check_done(dialog, result: dict) -> None:
@@ -646,12 +855,16 @@ def handle_sls_version_check_done(dialog, result: dict) -> None:
     tag = result.get("release_tag") or ""
     if status == "up_to_date":
         if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-            dialog.health_sls_ver_btn.title_lbl.setText(tag if tag else tr("SLSsteam Version"))
-        dialog.health_sls_ver_btn.set_state("ok", tr("Up to date!"))
+            dialog.health_sls_ver_btn.title_lbl.setText("Version")
+        if hasattr(dialog.health_sls_ver_btn, "detail_lbl"):
+            dialog.health_sls_ver_btn.detail_lbl.setText(tag)
+        dialog.health_sls_ver_btn.set_state("ok", "Up to date!")
     elif status == "outdated":
         if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-            dialog.health_sls_ver_btn.title_lbl.setText(tag if tag else tr("SLSsteam Version"))
-        dialog.health_sls_ver_btn.set_state("warn", tr("Update!"))
+            dialog.health_sls_ver_btn.title_lbl.setText("Version")
+        if hasattr(dialog.health_sls_ver_btn, "detail_lbl"):
+            dialog.health_sls_ver_btn.detail_lbl.setText(tag)
+        dialog.health_sls_ver_btn.set_state("warn", "Update!")
     elif status == "no_local":
         if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
             dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
@@ -662,16 +875,21 @@ def handle_sls_version_check_done(dialog, result: dict) -> None:
         if paths.get("detected"):
             if is_headcrab_installed():
                 if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-                    dialog.health_sls_ver_btn.title_lbl.setText(tr("SLSsteam Version"))
-                dialog.health_sls_ver_btn.set_state("ok", "Headcrab")
+                    dialog.health_sls_ver_btn.title_lbl.setText("Version")
+                dialog.health_sls_ver_btn.set_state("neutral", "Headcrab")
             else:
                 if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-                    dialog.health_sls_ver_btn.title_lbl.setText(tr("SLSsteam Version"))
-                dialog.health_sls_ver_btn.set_state("ok", tr("Detected"))
+                    dialog.health_sls_ver_btn.title_lbl.setText("Version")
+                dialog.health_sls_ver_btn.set_state("neutral", "Unverified")
         else:
             if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
                 dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
             dialog.health_sls_ver_btn.set_state("neutral", tr("Unknown"))
+
+    # The worker refreshed the shared version cache; let the Home strip
+    # apply the same answer instead of waiting for its next refresh.
+    _refresh_main_window_status(dialog)
+    _sync_health_summary(dialog)
 
 
 def on_sls_bin_tile_clicked(dialog) -> None:
@@ -705,8 +923,9 @@ def on_sls_version_tile_clicked(dialog) -> None:
             return
 
     if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-        dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
-    dialog.health_sls_ver_btn.set_state("neutral", tr("Checking..."))
+        dialog.health_sls_ver_btn.title_lbl.setText("Version")
+    dialog.health_sls_ver_btn.set_state("neutral", "Checking...")
+    _sync_health_summary(dialog)
 
     def _ver_worker():
         try:
@@ -723,6 +942,59 @@ def on_rec_setting_toggled(dialog) -> None:
     update_rec_score_badge(dialog)
 
 
+def _on_rec_toggle(dialog, which: str, checked: bool) -> None:
+    """Persist a Recommended Settings checkbox immediately and sync the SLS tab."""
+    try:
+        if which == "gateway":
+            mode = "auto" if checked else "disabled"
+            dialog.settings.setValue("isp_bypass_mode", mode)
+            dialog.settings.setValue("isp_bypass_hubcap", checked)
+            combo = getattr(dialog, "isp_gateway_combo", None)
+            if combo is not None:
+                idx = combo.findData(mode)
+                if idx >= 0:
+                    combo.blockSignals(True)
+                    combo.setCurrentIndex(idx)
+                    combo.blockSignals(False)
+        elif which == "sls_api":
+            cb = getattr(dialog, "experimental_acf_independent_checkbox", None)
+            is_enabled = cb.isEnabled() if (cb is not None and hasattr(cb, "isEnabled")) else True
+            if checked and (getattr(dialog, "_acf_gate_blocked", False) or not is_enabled):
+                chk = getattr(dialog, "twp_chk_sls_api", None)
+                if chk is not None:
+                    chk.blockSignals(True)
+                    chk.setChecked(False)
+                    chk.blockSignals(False)
+                update_rec_score_badge(dialog)
+                return
+            dialog.settings.setValue("experimental_acf_independent", checked)
+            dialog.settings.setValue("sls_config_management", checked)
+            if cb is not None and cb.isChecked() != checked:
+                cb.setChecked(checked)
+            if checked:
+                try:
+                    from utils.yaml_config_manager import ensure_slssteam_prerequisites
+                    ensure_slssteam_prerequisites()
+                except Exception as exc:
+                    logger.warning("Failed to ensure SLS prerequisites from Health tab: %s", exc)
+        elif which == "achievements":
+            dialog.settings.setValue("generate_achievements", not checked)
+            cb = getattr(dialog, "achievements_checkbox", None)
+            if cb is not None and cb.isChecked() != (not checked):
+                cb.setChecked(not checked)
+        elif which == "platform":
+            dialog.settings.setValue("hide_macos_depots", checked)
+            dialog.settings.setValue("hide_android_depots", checked)
+            for attr in ("hide_macos_depots_checkbox", "hide_android_depots_checkbox"):
+                cb = getattr(dialog, attr, None)
+                if cb is not None and cb.isChecked() != checked:
+                    cb.setChecked(checked)
+        dialog.settings.sync()
+    except Exception as exc:
+        logger.debug("Could not persist recommended setting %s: %s", which, exc)
+    update_rec_score_badge(dialog)
+
+
 def update_rec_score_badge(dialog) -> None:
     if not hasattr(dialog, "rec_score_badge") or not dialog.rec_score_badge:
         return
@@ -733,14 +1005,19 @@ def update_rec_score_badge(dialog) -> None:
         getattr(dialog, "twp_chk_macos", None),
     ]
     active_count = sum(1 for chk in chk_list if chk and chk.isChecked())
-    total = len(chk_list)
+    total = sum(chk is not None for chk in chk_list)
+    from utils.color_utils import is_light_color
+
+    _settings = getattr(dialog, "settings", None)
+    _surface = str(_settings.value("background_color", "#111318")) if _settings else "#111318"
+    _light = is_light_color(_surface)
     if active_count == total:
         dialog.rec_score_badge.setText(tr('{0} {1}/{2} Optimal').format(status_dot(), active_count, total))
         dialog.rec_score_badge.setStyleSheet(
-            "font-size: 8.5pt; font-weight: bold; color: #81C784; "
+            f"font-size: 8.5pt; font-weight: bold; color: {'#1e7b34' if _light else '#81C784'}; "
             "background: rgba(76, 175, 80, 0.12); "
             "border: 1px solid rgba(76, 175, 80, 0.35); "
-            "border-radius: 6px; padding: 2px 10px;"
+            "border-radius: 10px; padding: 3px 8px;"
         )
         if hasattr(dialog, "health_apply_rec_btn") and dialog.health_apply_rec_btn:
             dialog.health_apply_rec_btn.setEnabled(False)
@@ -748,10 +1025,10 @@ def update_rec_score_badge(dialog) -> None:
     else:
         dialog.rec_score_badge.setText(tr('{0} {1}/{2} Recommended').format(status_dot(), active_count, total))
         dialog.rec_score_badge.setStyleSheet(
-            "font-size: 8.5pt; font-weight: bold; color: #FFB74D; "
+            f"font-size: 8.5pt; font-weight: bold; color: {'#b45309' if _light else '#FFB74D'}; "
             "background: rgba(255, 152, 0, 0.12); "
             "border: 1px solid rgba(255, 152, 0, 0.35); "
-            "border-radius: 6px; padding: 2px 10px;"
+            "border-radius: 10px; padding: 3px 8px;"
         )
         if hasattr(dialog, "health_apply_rec_btn") and dialog.health_apply_rec_btn:
             dialog.health_apply_rec_btn.setEnabled(True)
@@ -759,18 +1036,14 @@ def update_rec_score_badge(dialog) -> None:
 
 
 def apply_health_recommended_settings(dialog) -> None:
-    if hasattr(dialog, "twp_chk_gateway") and dialog.twp_chk_gateway:
-        dialog.twp_chk_gateway.setChecked(True)
-    if hasattr(dialog, "twp_chk_sls_api") and dialog.twp_chk_sls_api:
-        dialog.twp_chk_sls_api.setChecked(True)
-    if hasattr(dialog, "twp_chk_achievements") and dialog.twp_chk_achievements:
-        dialog.twp_chk_achievements.setChecked(True)
-    if hasattr(dialog, "twp_chk_macos") and dialog.twp_chk_macos:
-        dialog.twp_chk_macos.setChecked(True)
+    for attr in ("twp_chk_gateway", "twp_chk_sls_api", "twp_chk_achievements", "twp_chk_macos"):
+        chk = getattr(dialog, attr, None)
+        if chk is not None:
+            chk.blockSignals(True)
+            chk.setChecked(True)
+            chk.blockSignals(False)
 
     dialog.settings.setValue("smart_depot_selection", True)
-    dialog.settings.setValue("isp_bypass_mode", "auto")
-    dialog.settings.setValue("isp_bypass_hubcap", True)
 
     try:
         from ui.dialogs.settings_sls import get_sls_paths
@@ -856,6 +1129,8 @@ def handle_assfixer_check_done(dialog, result) -> None:
         except Exception as _silent_err:
             logger.debug(tr("[health_tab] handle_assfixer_check_done: ignored %s"), _silent_err, exc_info=False)
 
+    _refresh_main_window_status(dialog)
+
 
 def run_assfixer_repair(dialog) -> None:
     from ui.dialogs.assfixer_confirm import AssfixerConfirmDialog
@@ -898,14 +1173,9 @@ def handle_assfixer_repair_done(dialog, result) -> None:
             assfixer.boot_status = "optimal"
             assfixer.boot_issues = []
         except Exception as _silent_err:
-            logger.debug(tr("[health_tab] handle_assfixer_repair_done: ignored %s"), _silent_err, exc_info=False)
-        if hasattr(dialog, "main_window") and dialog.main_window:
-            try:
-                if hasattr(dialog.main_window, "update_visor_status"):
-                    dialog.main_window.update_visor_status()
-            except Exception as _silent_err:
-                logger.debug(tr("[health_tab] handle_assfixer_repair_done: ignored %s"), _silent_err, exc_info=False)
-        ThemedMessageBox.information(dialog, tr("ASSfixer"), msg)
+            logger.debug("[health_tab] handle_assfixer_repair_done: ignored %s", _silent_err, exc_info=False)
+        _refresh_main_window_status(dialog)
+        ThemedMessageBox.information(dialog, "ASSfixer", msg)
     else:
         dialog.assfixer_repair_btn.setEnabled(True)
         dialog.assfixer_repair_btn.show()

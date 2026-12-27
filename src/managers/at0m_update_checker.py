@@ -31,6 +31,10 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from PyQt6.QtCore import QObject, pyqtSignal
 
+from core.native_steam.steam_manifest_pinning import (
+    get_manifest_ids,
+    is_atom_game_pinned_in_config,
+)
 from managers.db_manager import DatabaseManager
 from managers.depot_key_manager import DepotKeyManager
 from utils.helpers import get_base_path
@@ -53,7 +57,7 @@ from utils.yaml_config_manager import (
 )
 
 try:
-    from ui.assets import DEPOT_BLACKLIST
+    from core.depot_blacklist import DEPOT_BLACKLIST, all_shared_redists
 except ImportError:
     DEPOT_BLACKLIST = set()
 
@@ -82,13 +86,18 @@ def index_appids_in_key_comments(config_text: str) -> Dict[str, Set[str]]:
 
 logger = logging.getLogger(__name__)
 
-ALL_SHARED_REDISTS: Set[str] = SHARED_REDISTS | {str(d) for d in DEPOT_BLACKLIST}
+ALL_SHARED_REDISTS: Set[str] = all_shared_redists(SHARED_REDISTS)
 
 # Cache TTL for "up_to_date" entries (24 hours)
 UP_TO_DATE_TTL_SECONDS = 24 * 3600
 NO_DEPOTS_RETRY_SECONDS = 6 * 3600
 # Cooldown for "key_pending" entries before re-checking Hubcap (6 hours)
 KEY_PENDING_COOLDOWN_SECONDS = 6 * 3600
+# A full scan walks every AT0-M game and asks Steam about each one. A second
+# cycle launched moments after the first (a manual refresh right behind the
+# scheduled check) would repeat that whole pass for the same answers, so a
+# recently finished scan is reused instead.
+MIN_RESCAN_INTERVAL_SECONDS = 120
 
 
 class At0mUpdateChecker(QObject):
@@ -115,6 +124,7 @@ class At0mUpdateChecker(QObject):
         self.db = DatabaseManager()
         self._is_checking = False
         self._cancel_requested = False
+        self._last_scan_finished = 0.0
 
     @property
     def is_checking(self) -> bool:
@@ -632,12 +642,18 @@ class At0mUpdateChecker(QObject):
             last_miss = int(settings.value(miss_key, 0) or 0)
         except (TypeError, ValueError):
             last_miss = 0
+        api_paused = False
         if not force_refresh and last_miss and now - last_miss < NO_DEPOTS_RETRY_SECONDS:
             logger.debug(tr('[At0mChecker] {0}: Steam had no depots recently, not asking again yet').format(appid_str))
             steam_info = self.db.get_app_info(appid_str)
         else:
-            from core.steam_api import fetch_steamcmd_info
+            from core.steam_api import fetch_steamcmd_info, steamcmd_requests_paused
+
+            api_paused = steamcmd_requests_paused()
             steam_info = fetch_steamcmd_info(appid_str, include_header=False)
+            # The breaker can trip inside this very call; either way the empty
+            # answer means "could not ask", not "no depots".
+            api_paused = api_paused or steamcmd_requests_paused()
         if not steam_info or not steam_info.get("depots"):
             # Fallback to DB app info if remote fetch failed
             steam_info = self.db.get_app_info(appid_str)
@@ -652,7 +668,14 @@ class At0mUpdateChecker(QObject):
         if not steam_info or not steam_info.get("depots"):
             # Nobody could be asked. Reporting "up_to_date" would tell the
             # user there is nothing to do, which is not what we know.
-            if not last_miss or now - last_miss >= NO_DEPOTS_RETRY_SECONDS:
+            if api_paused:
+                # Never remember a miss caused by the API being unreachable:
+                # the game may well have depots once the connection is back.
+                logger.debug(
+                    f"[At0mChecker] Not remembering the depot miss for {appid_str}: "
+                    "the SteamCMD API is unavailable."
+                )
+            elif not last_miss or now - last_miss >= NO_DEPOTS_RETRY_SECONDS:
                 settings.setValue(miss_key, now)
             logger.info(tr('[At0mChecker] Could not fetch Steam depots for {0}').format(appid_str))
             return "cannot_determine", {
@@ -706,12 +729,22 @@ class At0mUpdateChecker(QObject):
             )
             return "up_to_date", {"appid": appid_str, "status": "up_to_date"}
 
-        # Step 6: ask Hubcap what it can do with the missing depots
+        # Step 6: ask Hubcap what it can do with the missing depots (or pass through for external providers)
         logger.info(
             tr('[At0mChecker] App {0} ({1}) is missing the key for {2} depot(s): {3}').format(appid_str, app_name, len(missing_depots), sorted(missing_depots))
         )
         sorted_missing = sorted(missing_depots)
-        ready_depots, awaiting_depots, index_error = self._classify_depots(sorted_missing)
+        from core.manifest_provider import active_provider_supports
+        from core.providers import Capability
+
+        # The depot-key index is a Hubcap capability. Ask the registry instead of
+        # enumerating provider ids here, so a new provider inherits the right
+        # behaviour rather than silently bootstrapping against Hubcap.
+        has_key_index = active_provider_supports(Capability.DEPOT_KEY_INDEX)
+        if has_key_index:
+            ready_depots, awaiting_depots, index_error = self._classify_depots(sorted_missing)
+        else:
+            ready_depots, awaiting_depots, index_error = sorted_missing, [], None
 
         if index_error:
             # The Hubcap index is unavailable, so we cannot tell whether the
@@ -729,7 +762,7 @@ class At0mUpdateChecker(QObject):
             logger.info(tr('[At0mChecker] {0} cannot be determined ({1}).').format(appid_str, index_error))
             return status, details
 
-        if ready_depots:
+        if ready_depots and has_key_index:
             # Verify against Hubcap /contents: if Hubcap has a manifest bundle for this app,
             # ensure the ready depots are actually included in the bundle contents.
             try:
@@ -792,30 +825,49 @@ class At0mUpdateChecker(QObject):
     # ── Background Scan Runner ───────────────────────────────────────────────
 
     def check_all_games_async(self, force_refresh: bool = False,
-                              live_games: Optional[List[Dict[str, Any]]] = None) -> None:
-        """Runs the update check asynchronously on a background thread."""
+                              live_games: Optional[List[Dict[str, Any]]] = None) -> bool:
+        """Runs the update check asynchronously on a background thread.
+
+        Returns True when this call started a scan, False when it did not (one
+        is already running, or a finished one is still fresh enough to reuse).
+        Callers use that to know whether a completion signal will follow.
+        """
         if self._is_checking:
-            logger.info(tr("[At0mChecker] Scan already running."))
-            return
+            logger.info("[At0mChecker] Scan already running.")
+            return False
+
+        age = time.time() - self._last_scan_finished
+        if self._last_scan_finished and age < MIN_RESCAN_INTERVAL_SECONDS:
+            logger.info(
+                f"[At0mChecker] Reusing the scan that finished {int(age)}s ago; "
+                f"the next full pass waits {MIN_RESCAN_INTERVAL_SECONDS - int(age)}s."
+            )
+            return False
 
         self._is_checking = True
         self._cancel_requested = False
 
         def _worker():
             try:
-                # The Hubcap depot-key index is a few megabytes and takes
-                # seconds to parse, so it is fetched here - on this background
-                # thread - and never on the GUI thread.
-                from core.hubcap_key_index import get_index
-                index = get_index(allow_network=True)
-                if not index.loaded:
-                    logger.warning(
-                        tr('[At0mChecker] The Hubcap depot-key index is unavailable ({0}); key states cannot be determined.').format(index.error)
-                    )
-                else:
-                    logger.info(
-                        tr('[At0mChecker] Hubcap index ready: {0} depot(s) with a key, {1} awaiting one.').format(len(index.existing), len(index.pending))
-                    )
+                from core.manifest_provider import active_provider_supports
+                from core.providers import Capability
+
+                if active_provider_supports(Capability.DEPOT_KEY_INDEX):
+                    # The Hubcap depot-key index is a few megabytes and takes
+                    # seconds to parse, so it is fetched here - on this background
+                    # thread - and never on the GUI thread.
+                    from core.hubcap_key_index import get_index
+                    index = get_index(allow_network=True)
+                    if not index.loaded:
+                        logger.warning(
+                            f"[At0mChecker] The Hubcap depot-key index is unavailable ({index.error}); "
+                            f"key states cannot be determined."
+                        )
+                    else:
+                        logger.info(
+                            f"[At0mChecker] Hubcap index ready: {len(index.existing)} depot(s) with a key, "
+                            f"{len(index.pending)} awaiting one."
+                        )
 
                 all_games = self.get_all_at0m_games(live_games=live_games)
                 total = len(all_games)
@@ -831,15 +883,34 @@ class At0mUpdateChecker(QObject):
                 except Exception as e:
                     logger.debug(tr('[At0mChecker] ManifestIds pin detection unavailable: {0}').format(e))
                 settings = get_settings()
+                # Read ManifestIds once: it is the pin source of record (a build
+                # pinned from Voice overrides or the Build selector lives in the
+                # config, not in QSettings), and re-reading it per game would
+                # mean one file read per installed game.
+                try:
+                    from utils.yaml_config_manager import get_user_config_path
+
+                    cfg_manifest_ids = get_manifest_ids(get_user_config_path())
+                except Exception as e:
+                    logger.debug(f"[At0mChecker] ManifestIds pin detection unavailable: {e}")
+                    cfg_manifest_ids = {}
                 for idx, (aid, ginfo) in enumerate(all_games.items()):
                     if self._cancel_requested:
                         logger.info(tr("[At0mChecker] Scan cancelled."))
                         break
 
-                    if is_atom_game_pinned_in_config is not None and is_atom_game_pinned_in_config(
-                        aid, game_data=ginfo, manifest_ids=cfg_manifest_ids
-                    ):
-                        logger.debug(tr('[At0mChecker] Skipping pinned build game {0} (ManifestIds in config.yaml)').format(aid))
+                    try:
+                        cfg_pinned = is_atom_game_pinned_in_config(
+                            aid, game_data=ginfo, manifest_ids=cfg_manifest_ids
+                        )
+                    except Exception as e:
+                        logger.debug(f"[At0mChecker] Pin detection failed for {aid}: {e}")
+                        cfg_pinned = False
+                    if cfg_pinned or settings.value(f"pin_build/{aid}", False, type=bool):
+                        logger.debug(
+                            f"[At0mChecker] Skipping pinned build game {aid}"
+                            + (" (ManifestIds in config.yaml)" if cfg_pinned else "")
+                        )
                         continue
                     if not force_refresh and settings.value(f"exclude_from_update_all/{aid}", False, type=bool):
                         logger.debug(tr('[At0mChecker] Skipping excluded game {0}').format(aid))
@@ -857,11 +928,17 @@ class At0mUpdateChecker(QObject):
                 # The completion signal is emitted from the finally block so it
                 # fires exactly once, also when the scan aborted early. Callers
                 # use it to release whatever was queued behind this check.
+                cancelled = self._cancel_requested
                 self._is_checking = False
                 self._cancel_requested = False
+                # Only a completed scan is worth reusing; a cancelled one left
+                # most games unexamined, so the next cycle must run.
+                if not cancelled:
+                    self._last_scan_finished = time.time()
                 self.all_checked.emit()
 
         threading.Thread(target=_worker, daemon=True, name="At0mUpdateCheckerThread").start()
+        return True
 
     # ── Apply / Sync Action ──────────────────────────────────────────────────
 

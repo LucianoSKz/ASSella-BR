@@ -146,50 +146,36 @@ class TestBatchAtomMigration(unittest.TestCase):
         self.assertIn("config.yaml not found", failed_map["200"])
         self.assertTrue(len(progress_calls) > 0)
 
-    @patch("utils.dlc_helpers.is_dlc_only_mode")
-    @patch("utils.settings.get_settings")
-    def test_strict_exclusion_rules(self, mock_settings, mock_is_dlc):
-        """Verify strict exclusion rules for DLC-only mode."""
-        mock_is_dlc.side_effect = lambda aid: str(aid) == "300"
+    def test_strict_exclusion_rules(self):
+        """The batch plan, not a test-local copy, owns the strict guards."""
+        from utils.atom_migration_plan import (
+            MigrationSource,
+            SkipReason,
+            build_migration_plan,
+        )
 
-        from ui.dialogs.library.filter_sort import game_is_dlc_only
+        class _Settings:
+            def value(self, key, default=None, type=None):  # noqa: A002
+                return str(key) == "pin_build/200"
 
         candidates = [
             {"appid": "100", "game_name": "Valid ASSella Game", "is_accela_install": True, "install_path": "/tmp"},
             {"appid": "200", "game_name": "Game With Pin", "is_accela_install": True, "install_path": "/tmp"},
-            {"appid": "300", "game_name": "DLC-Only Game", "is_accela_install": True, "install_path": "/tmp"},
+            {"appid": "300", "game_name": "DLC-Only Game", "is_accela_install": True, "install_path": "/tmp", "is_dlc_only": True},
             {"appid": "400", "game_name": "Already AT0-M Game", "is_accela_install": True, "is_atom": True, "install_path": "/tmp"},
             {"appid": "500", "game_name": "Steam Pure Game", "is_accela_install": False, "install_path": "/tmp"},
         ]
 
-        eligible = []
-        skipped = []
+        plan = build_migration_plan(
+            candidates, source=MigrationSource.BATCH, settings=_Settings()
+        )
 
-        for g in candidates:
-            aid = str(g.get("appid", ""))
-            # 1. Already in AT0-M
-            if g.get("is_atom") or g.get("is_vapor") or g.get("is_plugin_game"):
-                skipped.append((g, "Already in AT0-M"))
-                continue
-            # 2. Not ASSella install
-            if not g.get("is_accela_install"):
-                skipped.append((g, "Not ASSella Install"))
-                continue
-            # 3. DLC-Only
-            if mock_is_dlc(aid) or game_is_dlc_only(g):
-                skipped.append((g, "DLC-Only Mode"))
-                continue
-            eligible.append(g)
-
-        self.assertEqual(len(eligible), 2)
-        eligible_aids = [g["appid"] for g in eligible]
-        self.assertIn("100", eligible_aids)
-        self.assertIn("200", eligible_aids)
-        self.assertEqual(len(skipped), 3)
-        skipped_map = {item[0]["appid"]: item[1] for item in skipped}
-        self.assertEqual(skipped_map["300"], "DLC-Only Mode")
-        self.assertEqual(skipped_map["400"], "Already in AT0-M")
-        self.assertEqual(skipped_map["500"], "Not ASSella Install")
+        self.assertEqual([g["appid"] for g in plan.eligible_games], ["100"])
+        skipped_map = {item[0]["appid"]: item[1] for item in plan.skipped_games}
+        self.assertEqual(skipped_map["200"], SkipReason.PINNED)
+        self.assertEqual(skipped_map["300"], SkipReason.DLC_ONLY)
+        self.assertEqual(skipped_map["400"], SkipReason.ALREADY_ATOM)
+        self.assertEqual(skipped_map["500"], SkipReason.NOT_ACCELLA)
 
 
 class TestOwnerTags(unittest.TestCase):
@@ -548,7 +534,7 @@ class TestMigrationOrdering(unittest.TestCase):
             )), patch("utils.plugin_games.batch_config_edit", return_value=_FailingEditor()), patch(
                 "utils.steam_acf.steam_is_running", return_value=False
             ), patch("utils.sls_bridge.SLSBridge.notify_reload"), patch(
-                "utils.settings.get_settings", return_value=MagicMock()
+                "utils.settings.get_settings", return_value=settings
             ):
                 results = batch_convert_games_to_atom([self._game(install)])
 
@@ -693,6 +679,104 @@ class TestMigrationOrdering(unittest.TestCase):
                 self.assertFalse(revert_goldberg_if_applied(str(install)))
             self.assertEqual(original.read_bytes(), b"emulator")
             self.assertEqual(backup.read_bytes(), b"original")
+
+class TestZipInjectionReloadOrdering(unittest.TestCase):
+    """Pinned manifests must be on disk before SLSsteam is told to reload.
+
+    The smart injection used to notify the reload from inside the depot/key
+    branch, then write the pinned GIDs afterwards, so SLSsteam reloaded a
+    config that did not contain the pins. A rollback that injected nothing
+    never reloaded at all.
+    """
+
+    def _dialog(self, intent="Rollback", pin=False):
+        dlg = MagicMock()
+        dlg.result_data = {
+            "appid": "5039370",
+            "game_name": "Ordered Game",
+            "intent": intent,
+        }
+        dlg.pin_checkbox.isChecked.return_value = pin
+        return dlg
+
+    def _run(self, dlg, game_data, cfg, observed, manifest_write=None):
+        from ui.dialogs.zip_confirm_dialog import ZipImportConfirmationDialog
+
+        def _reload():
+            observed["cfg_at_reload"] = cfg.read_text(encoding="utf-8")
+            observed.setdefault("order", []).append("reload")
+
+        patches = [
+            patch("utils.yaml_config_manager.get_user_config_path", return_value=cfg),
+            patch(
+                "core.native_steam.steam_manifest_pinning.resolve_pinned_manifests",
+                return_value={"5039371": "987654321"},
+            ),
+            patch("utils.plugin_games.SLSBridge.notify_reload", side_effect=_reload),
+        ]
+        with patches[0], patches[1], patches[2]:
+            if manifest_write is None:
+                ZipImportConfirmationDialog._smart_inject_atom_missing_info(dlg, game_data)
+            else:
+                real_set = __import__(
+                    "core.native_steam.steam_manifest_pinning", fromlist=["set_manifest_ids"]
+                ).set_manifest_ids
+
+                def _set(path, manifests, comment=""):
+                    observed.setdefault("order", []).append("write_pins")
+                    if manifest_write:
+                        return real_set(path, manifests, comment=comment)
+                    return False
+
+                with patch(
+                    "core.native_steam.steam_manifest_pinning.set_manifest_ids",
+                    side_effect=_set,
+                ):
+                    ZipImportConfirmationDialog._smart_inject_atom_missing_info(dlg, game_data)
+
+    def test_pins_are_written_before_the_reload(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "config.yaml"
+            cfg.write_text(
+                "AdditionalApps:\nAdditionalDepots:\nDecryptionKeys:\n", encoding="utf-8"
+            )
+            observed = {}
+            self._run(self._dialog(intent="Rollback"), {}, cfg, observed)
+
+            self.assertIn("cfg_at_reload", observed, "a rollback that pinned must still reload")
+            self.assertIn("ManifestIds", observed["cfg_at_reload"])
+            self.assertIn("5039371", observed["cfg_at_reload"])
+
+    def test_failed_pin_write_does_not_reload(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "config.yaml"
+            cfg.write_text("AdditionalApps:\n", encoding="utf-8")
+            observed = {}
+            self._run(
+                self._dialog(intent="Rollback"), {}, cfg, observed, manifest_write=False
+            )
+
+            self.assertEqual(observed.get("order", []), ["write_pins"])
+            self.assertNotIn("cfg_at_reload", observed)
+
+    def test_plain_injection_still_reloads_once(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "config.yaml"
+            cfg.write_text(
+                "AdditionalApps:\nAdditionalDepots:\nDecryptionKeys:\n", encoding="utf-8"
+            )
+            observed = {}
+            game_data = {"depot_keys": {"5039371": "a" * 64}, "depots": {"5039371": {"desc": "Content"}}}
+            self._run(self._dialog(intent="Update", pin=False), game_data, cfg, observed)
+
+            self.assertEqual(observed.get("order"), ["reload"])
+            self.assertIn("5039371", cfg.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

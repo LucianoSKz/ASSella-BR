@@ -8,14 +8,9 @@ from PyQt6.QtGui import QFont, QIcon
 from PyQt6.QtWidgets import QApplication
 from utils.paths import Paths
 from PyQt6.QtCore import QTimer, Qt
-from utils.i18n import init_i18n
-
-# Antes dos módulos de UI: literais em nível de módulo já nascem traduzidos.
-init_i18n()
-
-from ui.main_window import MainWindow
-from ui.theme import update_appearance
-from managers.cli_manager import run_cli_mode, open_cli_terminal
+# NOTE: ui.main_window / ui.theme / managers.cli_manager are imported
+# lazily inside main() so --cli/--headless invocations don't pay the full
+# GUI import cost. Do not add them back at module scope.
 from utils.logger import setup_logging
 from utils.main_thread import post_to_main_thread
 from utils.settings import get_settings
@@ -276,7 +271,10 @@ def main():
     except OSError as e:
         logger.warning(tr('Failed to check GreenLuma status: {0}').format(e))
 
-    # 4. Apply Appearance
+    # 4. Apply Appearance (lazy GUI imports — see header note)
+    from ui.main_window import MainWindow
+    from ui.theme import update_appearance
+
     font_ok, font_info = update_appearance(
         app, accent_color, bg_color, font=font_to_use, font_file=font_file
     )
@@ -314,6 +312,9 @@ def main():
         # ---------------------------------------------------------------------
         def add_manifest_to_queue(path):
             """Run on the Qt main thread; queues a downloaded manifest ZIP."""
+            if getattr(main_win, "_shell_shutting_down", False):
+                logger.warning("[IPC] Ignoring queued manifest during shutdown")
+                return
             logger.info(f"Adding to queue: {os.path.basename(path)}")
             main_win.job_queue.add_job(path)
 
@@ -338,6 +339,12 @@ def main():
             from utils.single_instance import SingleInstanceIPC
 
             def _handle_ipc_command(payload: dict):
+                # Teardown already ran (logging cleaned up, embedded
+                # pages paused): accepting here would resurrect a
+                # half-torn-down window with show()/raise_() below.
+                if getattr(main_win, "_shell_shutting_down", False):
+                    logger.warning("[IPC] Ignoring command during shutdown")
+                    return
                 p_appid = payload.get("appid")
                 p_zips = payload.get("zips", [])
                 if p_appid:

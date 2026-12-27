@@ -34,6 +34,10 @@ from ui.dialogs.themed_message_box import ThemedMessageBox
 
 
 from core import morrenus_api
+from utils.depot_selection_store import (
+    load_depot_selection,
+    save_depot_selection,
+)
 from utils.image_fetcher import ImageFetcher
 from utils.main_thread import post_to_main_thread
 from utils.task_runner import TaskRunner
@@ -82,6 +86,7 @@ from utils.search_ranking import (
     relevance_sort_key,
     dedupe_results_by_name,
     filter_and_rank_results,
+    build_search_item_meta,
     _BLACKLIST_NAME_RE,
     _BLACKLIST_META_TOKENS,
     _RESULT_NAME_KEYS,
@@ -100,6 +105,26 @@ _API_STATS_CACHE_DURATION = 300  # seconds (5 minutes)
 
 # Global Cache State
 _api_stats_cache = {"data": None, "timestamp": 0.0}
+
+
+def _supported_platforms_from_meta(value):
+    """Canonical platform names from search-item meta (Steam dict/list/str), or None."""
+    if not value:
+        return None
+    from utils.depot_platforms import normalize_platform
+
+    if isinstance(value, dict):
+        tokens = [k for k, v in value.items() if v]
+    elif isinstance(value, (list, tuple, set)):
+        tokens = list(value)
+    else:
+        tokens = re.split(r"[^A-Za-z0-9_+-]+", str(value))
+    out = []
+    for tok in tokens:
+        plat = normalize_platform(tok)
+        if plat and plat not in out:
+            out.append(plat)
+    return out or None
 
 
 
@@ -125,15 +150,20 @@ class FetchManifestDialog(QDialog):
     def __init__(self, parent=None, select_tab: int = 0, initial_query: str = ""):
         super().__init__(parent)
         self.parent_window = parent
-        self.setWindowTitle(tr("Fetch Manifest from Hubcap API"))
-        self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Dialog)
-        self.setMinimumWidth(600)
-        self.setMinimumHeight(500)
 
         self.settings = getattr(parent, "settings", None)
         if not self.settings:
             from utils.settings import get_settings
             self.settings = get_settings()
+
+        from core.manifest_provider import get_active_provider_label
+        self._provider_full = get_active_provider_label(full=True)
+        self._provider_short = get_active_provider_label(full=False)
+
+        self.setWindowTitle(f"Fetch Manifest from {self._provider_full}")
+        self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Dialog)
+        self.setMinimumWidth(600)
+        self.setMinimumHeight(500)
 
         self.accent_color = "#a1c9fd"
         self.background_color = "#111318"
@@ -141,6 +171,7 @@ class FetchManifestDialog(QDialog):
             self.accent_color = self.settings.value("accent_color", "#a1c9fd")
             self.background_color = self.settings.value("background_color", "#111318")
 
+        self._closing = False
         self.task_runner = TaskRunner()
         self.search_task_runner = TaskRunner()
         self.status_task_runner = TaskRunner()
@@ -235,7 +266,8 @@ class FetchManifestDialog(QDialog):
         window_layout.setSpacing(0)
 
         from ui.dialog_titlebar import DialogTitleBar
-        self.title_bar = DialogTitleBar(self, title=tr("Fetch Manifest from Hubcap API"), can_minimize=True, can_maximize=True)
+        prov_title = getattr(self, "_provider_full", "Manifest Provider")
+        self.title_bar = DialogTitleBar(self, title=f"Fetch Manifest from {prov_title}", can_minimize=True, can_maximize=True)
         window_layout.addWidget(self.title_bar)
 
         content_widget = QWidget()
@@ -426,12 +458,13 @@ class FetchManifestDialog(QDialog):
         search_inner_layout.addWidget(self.view_mode_btn)
         games_layout.addWidget(self.search_input)
 
-        # 3. Clean Sub-Status Row (online on left, status_label in center, user and quota on right)
+        # 3. Clean Sub-Status Row (online on left, status_label in center or right if no stats, user and quota on right)
         status_sub_widget = QWidget()
         status_sub_widget.setStyleSheet("background: transparent; border: none;")
         status_sub_layout = QHBoxLayout(status_sub_widget)
         status_sub_layout.setContentsMargins(14, 2, 14, 6)
         status_sub_layout.setSpacing(6)
+        self._status_sub_layout = status_sub_layout
 
         self.api_status_dot = QLabel()
         self.api_status_dot.setVisible(False)
@@ -447,7 +480,7 @@ class FetchManifestDialog(QDialog):
 
         status_sub_layout.addStretch(1)
 
-        # Center: Live status indicator (e.g. "Search for a game to begin", "Found X games...")
+        # Center (or right when active provider has no account stats): Live status indicator
         self.footer_spinner = MaterialSpinner(parent=status_sub_widget, size=12, color=self.accent_color, thickness=2)
         self.footer_spinner.setVisible(False)
         status_sub_layout.addWidget(self.footer_spinner)
@@ -457,18 +490,28 @@ class FetchManifestDialog(QDialog):
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         status_sub_layout.addWidget(self.status_label)
 
+        self._status_right_stretch_idx = status_sub_layout.count()
         status_sub_layout.addStretch(1)
+
+        self._stats_container = QWidget(status_sub_widget)
+        stats_layout = QHBoxLayout(self._stats_container)
+        stats_layout.setContentsMargins(0, 0, 0, 0)
+        stats_layout.setSpacing(4)
 
         self.username_label = QLabel("--:")
         self.username_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.username_label.setStyleSheet("color: #8ab4f8; font-size: 11px;")
-        status_sub_layout.addWidget(self.username_label)
-
-        status_sub_layout.addSpacing(4)
+        stats_layout.addWidget(self.username_label)
 
         self.usage_label = QLabel("--/--")
         self.usage_label.setStyleSheet("color: #8ab4f8; font-size: 11px;")
-        status_sub_layout.addWidget(self.usage_label)
+        stats_layout.addWidget(self.usage_label)
+
+        status_sub_layout.addWidget(self._stats_container)
+
+        from core.manifest_provider import Capability, active_provider_supports
+
+        self._sync_status_bar_layout(active_provider_supports(Capability.ACCOUNT_STATS))
 
         games_layout.addWidget(status_sub_widget)
 
@@ -641,6 +684,19 @@ class FetchManifestDialog(QDialog):
         except Exception as e:
             logger.debug(tr('[FetchManifest] Could not show loading overlay: {0}').format(e))
 
+    def _on_zip_progress_ui(self, done: int, total: int) -> None:
+        """Main-thread handler for ProcessZipTask manifest-fetch progress."""
+        if getattr(self, "_closing", False) or not self.isVisible():
+            return
+        overlay = getattr(self, "_loading_overlay", None)
+        if overlay is None or not overlay.isVisible():
+            # The parse overlay is raised before the thread starts; if it is
+            # gone the dialog is being torn down, so do not resurrect it.
+            return
+        label = f"Fetching manifests ({done}/{total})..."
+        overlay.set_label(label)
+        QApplication.processEvents()
+
     def _update_loading_overlay(self, label: str) -> None:
         """Update status text of existing loading overlay, or create if missing."""
         overlay = getattr(self, "_loading_overlay", None)
@@ -672,6 +728,21 @@ class FetchManifestDialog(QDialog):
             overlay._center_on_parent()
 
     def _request_api_status_update(self):
+        from core.manifest_provider import (
+            Capability,
+            active_provider_id,
+            active_provider_supports,
+            get_cached_health,
+        )
+
+        cached_health = get_cached_health(active_provider_id())
+        has_stats = active_provider_supports(Capability.ACCOUNT_STATS)
+        cached_stats = _get_cached_stats() if has_stats else {}
+
+        if cached_health is not None and (not has_stats or (cached_stats and not cached_stats.get("error"))):
+            self._apply_api_status({"health": cached_health, "stats": cached_stats})
+            return
+
         self.top_spinner.setVisible(True)
         self.api_status_dot.setVisible(False)
         worker = self.status_task_runner.run(self._fetch_api_status)
@@ -681,7 +752,12 @@ class FetchManifestDialog(QDialog):
     @staticmethod
     def _fetch_api_status():
         """Worker: Fetch health and user stats."""
+        from core.manifest_provider import Capability, active_provider_supports
+
         health = morrenus_api.check_health()
+
+        if not active_provider_supports(Capability.ACCOUNT_STATS):
+            return {"health": health, "stats": {}}
 
         stats = _get_cached_stats()
         if not stats or stats.get("error"):
@@ -691,12 +767,37 @@ class FetchManifestDialog(QDialog):
 
         return {"health": health, "stats": stats}
 
+    def _sync_status_bar_layout(self, has_stats: bool) -> None:
+        """Show account stats on the right when supported; otherwise align status_label right."""
+        self._stats_container.setVisible(has_stats)
+        self.username_label.setVisible(has_stats)
+        self.usage_label.setVisible(has_stats)
+        self._status_sub_layout.setStretch(self._status_right_stretch_idx, 1 if has_stats else 0)
+        self.status_label.setAlignment(
+            Qt.AlignmentFlag.AlignCenter if has_stats else (Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        )
+
     def _apply_api_status(self, result):
         """UI: Update status bar."""
         self.top_spinner.setVisible(False)
         self.api_status_dot.setVisible(False)
         health = result.get("health", {})
         is_healthy = health.get("status") == "healthy"
+
+        from core.manifest_provider import get_active_provider_label, active_provider_supports, Capability
+
+        prov_short = get_active_provider_label(full=False)
+        has_stats = active_provider_supports(Capability.ACCOUNT_STATS)
+        self._sync_status_bar_layout(has_stats)
+
+        if not has_stats:
+            if is_healthy:
+                self.api_status_text.setText(f"{prov_short}: online")
+                self.api_status_text.setStyleSheet("font-weight: 600; color: #81C784; font-size: 11px;")
+            else:
+                self.api_status_text.setText(f"{prov_short}: offline")
+                self.api_status_text.setStyleSheet("font-weight: 600; color: #FF8A80; font-size: 11px;")
+            return
 
         # Update Connection Status (text-only, green for online, red for offline)
         if is_healthy:
@@ -722,7 +823,15 @@ class FetchManifestDialog(QDialog):
         """Handle errors during status check silently."""
         self.top_spinner.setVisible(False)
         self.api_status_dot.setVisible(False)
-        self.api_status_text.setText(tr("offline"))
+
+        from core.manifest_provider import get_active_provider_label, active_provider_supports, Capability
+        prov_short = get_active_provider_label(full=False)
+        has_stats = active_provider_supports(Capability.ACCOUNT_STATS)
+        self._sync_status_bar_layout(has_stats)
+        if not has_stats:
+            self.api_status_text.setText(f"{prov_short}: offline")
+        else:
+            self.api_status_text.setText("offline")
         self.api_status_text.setStyleSheet("font-weight: 600; color: #FF8A80; font-size: 11px;")
         logger.error(tr('Status check failed: {0}').format(error_info))
 
@@ -810,6 +919,7 @@ class FetchManifestDialog(QDialog):
                 from ui.dialogs.gamelibrary import GameLibraryDialog
                 dialog = GameLibraryDialog(self.parent_window, show_details_for_appid=query)
                 dialog.exec()
+                dialog.deleteLater()
                 return
 
             logger.info(tr("Numeric AppID query '{0}' — handling game selection...").format(query))
@@ -1085,16 +1195,17 @@ class FetchManifestDialog(QDialog):
 
         mode = getattr(self, "_view_mode", "detailed")
         item = QListWidgetItem()
+        meta = build_search_item_meta(game)
 
         if mode == "tiles":
             item.setSizeHint(QSize(236, 175))
-            widget = SearchTileWidget(name, app_id, in_library, is_cached=is_cached, parent=self)
+            widget = SearchTileWidget(name, app_id, in_library, is_cached=is_cached, parent=self, meta=meta)
         elif mode == "text":
             item.setSizeHint(QSize(0, 36))
-            widget = SearchCompactWidget(name, app_id, in_library, is_cached=is_cached, parent=self)
+            widget = SearchCompactWidget(name, app_id, in_library, is_cached=is_cached, parent=self, meta=meta)
         else:
             item.setSizeHint(QSize(0, 98))
-            widget = SearchItemWidget(name, app_id, in_library, is_cached=is_cached, parent=self)
+            widget = SearchItemWidget(name, app_id, in_library, is_cached=is_cached, parent=self, meta=meta)
 
         item.setData(Qt.ItemDataRole.UserRole, app_id)
         self.results_list.addItem(item)
@@ -1129,17 +1240,21 @@ class FetchManifestDialog(QDialog):
     # Image Fetching
     # --------------------------
 
-    def _fetch_item_image(self, widget, app_id: str, gen: int = 0):
-        url = ImageFetcher.get_header_image_url(app_id)
-        fetcher = ImageFetcher(url, ephemeral=True, parent=self)
+    def _fetch_item_image(self, widget, app_id: str, gen: int = 0, image_url=None):
+        # Prefer the result's own artwork URL; only derive the canonical
+        # header URL when the result carries none.
+        if not image_url:
+            meta = getattr(widget, "meta", None) or {}
+            image_url = meta.get("header_image") or meta.get("tiny_image") or ImageFetcher.get_header_image_url(app_id)
+        fetcher = ImageFetcher(image_url, ephemeral=True, parent=self)
 
         self._active_image_fetchers[app_id] = fetcher
 
         # Connect signals directly with widget, generation check, and fetcher reference
-        fetcher.finished.connect(lambda data, w=widget, a=app_id, g=gen, f=fetcher: self._on_image_ready(data, w, a, g, f))
+        fetcher.finished.connect(lambda data, w=widget, a=app_id, g=gen, f=fetcher, u=image_url: self._on_image_ready(data, w, a, g, f, image_url=u))
         fetcher.start()
 
-    def _on_image_ready(self, image_data, widget, app_id: str, gen: int = 0, fetcher: Optional[ImageFetcher] = None):
+    def _on_image_ready(self, image_data, widget, app_id: str, gen: int = 0, fetcher: Optional[ImageFetcher] = None, image_url=None):
         # Cleanup fetcher reference safely
         self._active_image_fetchers.pop(app_id, None)
         if fetcher:
@@ -1158,11 +1273,13 @@ class FetchManifestDialog(QDialog):
         except Exception:
             pass
 
+        applied = False
         if image_data:
             try:
                 pixmap = QPixmap()
                 pixmap.loadFromData(image_data)
                 if not pixmap.isNull():
+                    applied = True
                     if getattr(self, "_view_mode", "detailed") == "tiles":
                         scaled_tile = pixmap.scaled(
                             QSize(236, 110),
@@ -1199,6 +1316,12 @@ class FetchManifestDialog(QDialog):
                         widget.set_image(cropped_faded)
             except Exception as e:
                 logger.debug(tr('Failed to process image for AppID {0}: {1}').format(app_id, e))
+
+        if not applied and image_url:
+            # Result artwork failed/absent: retry once with canonical URL.
+            fallback_url = ImageFetcher.get_header_image_url(app_id)
+            if image_url != fallback_url:
+                self._fetch_item_image(widget, app_id, gen, image_url=fallback_url)
 
     # --------------------------
     # Download Logic
@@ -1243,14 +1366,16 @@ class FetchManifestDialog(QDialog):
             )
             if ok and branch_choice:
                 selected_branch = branch_choice
-                self._show_loading_overlay(tr("Downloading manifests from Hubcap..."))
+                prov_short = getattr(self, "_provider_short", "provider")
+                self._show_loading_overlay(f"Processing {selected_branch} ({prov_short})...")
             else:
                 self._dismiss_loading_overlay()
                 self.status_label.setText(tr("Fetch cancelled."))
                 self._end_selection()
                 return
         else:
-            self._update_loading_overlay(tr("Downloading manifests from Hubcap..."))
+            prov_short = getattr(self, "_provider_short", "provider")
+            self._update_loading_overlay(f"Processing bundle ({prov_short})...")
 
         self._discovered_branches = branches or {"public": {}}
         self._current_selected_branch = selected_branch
@@ -1335,6 +1460,7 @@ class FetchManifestDialog(QDialog):
             from ui.dialogs.gamelibrary import GameLibraryDialog
             dialog = GameLibraryDialog(self.parent_window, show_details_for_appid=app_id)
             dialog.exec()
+            dialog.deleteLater()
             return
 
         widget = self.results_list.itemWidget(item)
@@ -1370,7 +1496,108 @@ class FetchManifestDialog(QDialog):
                 from ui.dialogs.gamelibrary import GameLibraryDialog
                 dialog = GameLibraryDialog(self.parent_window, show_details_for_appid=aid_str)
                 dialog.exec()
+                dialog.deleteLater()
                 return
+
+        # For non-Hubcap providers (e.g. Ryu, LuaTools), there is no guaranteed pre-search
+        # catalog, so probe/fetch the bundle FIRST before prompting for download backend or branch.
+        from core.manifest_provider import active_provider_id, get_manifest_zip_path, get_active_provider_label
+        prov_id = active_provider_id()
+        if (
+            prov_id != "hubcap"
+            and getattr(self, "_preflight_done_appid", None) != aid_str
+            and not get_manifest_zip_path(aid_str).is_file()
+        ):
+            prov_short = get_active_provider_label(full=False)
+            prov_full = get_active_provider_label(full=True)
+            self._async_pending = True
+            self._toggle_inputs(False)
+            self._set_loading_active(True)
+            self._show_loading_overlay(f"Fetching from {prov_short}...")
+
+            def _preflight_worker():
+                from utils.main_thread import post_to_main_thread
+                if prov_id == "luatools":
+                    post_to_main_thread(
+                        lambda: self._update_loading_overlay(f"Probing {prov_short}...")
+                    )
+                post_to_main_thread(
+                    lambda: self._update_loading_overlay(f"Extracting from {prov_short}...")
+                )
+                res_tuple, _, _ = verify_or_download_manifest(aid_str, branch="public")
+                return res_tuple
+
+            def _finish_preflight_ok():
+                if hasattr(self, "_cached_app_ids"):
+                    self._cached_app_ids.add(aid_str)
+                self._dismiss_loading_overlay()
+                self._preflight_done_appid = aid_str
+                try:
+                    self._route_game_selection(aid_str, name)
+                finally:
+                    self._preflight_done_appid = None
+                if not getattr(self, "_async_pending", False) and self.isVisible() and self.result() == 0:
+                    self._end_selection()
+
+            def _on_hubcap_fallback_done(fb_res):
+                self._toggle_inputs(True)
+                self._set_loading_active(False)
+                fb_path, fb_err = fb_res if isinstance(fb_res, tuple) and len(fb_res) == 2 else (None, "Unexpected response")
+                if fb_err or not fb_path:
+                    self._dismiss_loading_overlay()
+                    self._handle_error(fb_err or f"{name} is not available on Hubcap.")
+                    self._end_selection()
+                    return
+                _finish_preflight_ok()
+
+            def _on_preflight_done(res):
+                self._toggle_inputs(True)
+                self._set_loading_active(False)
+                fpath, err = res if isinstance(res, tuple) and len(res) == 2 else (None, "Unexpected response")
+                if err or not fpath:
+                    self._dismiss_loading_overlay()
+                    has_hubcap_key = bool(
+                        str(self.settings.value("morrenus_api_key", "", type=str) or "").strip()
+                        if self.settings
+                        else ""
+                    )
+                    if has_hubcap_key:
+                        from ui.dialogs.themed_message_box import ThemedMessageBox
+                        reply = ThemedMessageBox.question(
+                            self,
+                            f"{prov_short} Unavailable",
+                            f"'{name}' could not be fetched from {prov_full}:\n{err or 'Not found'}\n\n"
+                            "A Hubcap API key is configured. Try fetching from Hubcap instead?",
+                            ThemedMessageBox.StandardButton.Yes | ThemedMessageBox.StandardButton.No,
+                            ThemedMessageBox.StandardButton.Yes,
+                        )
+                        if reply == ThemedMessageBox.StandardButton.Yes:
+                            self._async_pending = True
+                            self._toggle_inputs(False)
+                            self._set_loading_active(True)
+                            self._show_loading_overlay("Fetching from Hubcap...")
+
+                            def _hubcap_fallback_worker():
+                                from core.manifest_provider import download_manifest
+
+                                return download_manifest(
+                                    aid_str, branch="public", force_update=True, provider_id="hubcap"
+                                )
+
+                            fb_worker = self.task_runner.run(_hubcap_fallback_worker)
+                            fb_worker.finished.connect(_on_hubcap_fallback_done)
+                            fb_worker.error.connect(self.on_task_error)
+                            return
+
+                    self._handle_error(err or f"{name} is not available on {prov_full}.")
+                    self._end_selection()
+                    return
+                _finish_preflight_ok()
+
+            worker = self.task_runner.run(_preflight_worker)
+            worker.finished.connect(_on_preflight_done)
+            worker.error.connect(self.on_task_error)
+            return
 
         enable_at0m = (
             sys.platform == "linux"
@@ -1431,7 +1658,7 @@ class FetchManifestDialog(QDialog):
                 from core.native_steam.compat_tool import check_native_steam_platform_mismatch
                 return check_native_steam_platform_mismatch(appid=aid_str, game_name=name)
             except Exception as e:
-                logger.debug(tr('[FetchManifest] Error during platform mismatch check: {0}').format(e))
+                logger.debug(f"[FetchManifest] Error during platform mismatch check: {e}")
                 return False, {}
 
         def _on_probe_done(res):
@@ -1445,7 +1672,7 @@ class FetchManifestDialog(QDialog):
             from PyQt6 import sip
             if sip.isdeleted(self):
                 return
-            logger.debug(tr('[FetchManifest] Platform mismatch worker failed: {0}').format(err))
+            logger.debug(f"[FetchManifest] Platform mismatch worker failed: {err}")
             self._continue_native_steam_flow(aid_str, name, False, {})
 
         self._native_probe_runner = TaskRunner(self)
@@ -1482,7 +1709,7 @@ class FetchManifestDialog(QDialog):
                 m_act = m_dlg.get_action()
                 if m_act == ACTION_PROCEED:
                     platform_mismatch_acknowledged = True
-                    self._show_loading_overlay(tr('Preparing Steam handoff for {0}...').format(name))
+                    self._show_loading_overlay(f"Preparing Steam handoff for {name}...")
                 elif m_act == ACTION_ASSELLA_DOWNLOAD:
                     self._start_assella_flow(aid_str)
                     return
@@ -1491,17 +1718,19 @@ class FetchManifestDialog(QDialog):
                     self.status_label.setText(tr("Download cancelled."))
                     return
             except Exception as e:
-                logger.debug(tr('[FetchManifest] Error showing platform mismatch dialog: {0}').format(e))
+                logger.debug(f"[FetchManifest] Error showing platform mismatch dialog: {e}")
 
-        # Check voices.json for recommended / curated build in AT0-M mode
-        pin_build = False
+        # Check voices.json for recommended / curated build in AT0-M mode.
+        # Tri-state: True pins the chosen build, False is an explicit "latest"
+        # choice (the job unpins the game), None means the prompt never asked.
+        pin_build: Optional[bool] = None
         pinned_bid = ""
         manifest_overrides = {}
         try:
             from core.native_steam.steam_manifest_pinning import normalize_manifest_overrides
-        except Exception:
+        except Exception as _nmo_err:
+            logger.debug(f"[FetchManifest] Override normalization unavailable: {_nmo_err}")
             normalize_manifest_overrides = None
-        rec = None
         try:
             from managers.voices_manager import VoicesManager
             rec = VoicesManager.get_instance().get_recommendation(aid_str, name)
@@ -1588,22 +1817,99 @@ class FetchManifestDialog(QDialog):
                         current_build_id="",
                         accent_color=self.accent_color,
                     )
-                    if b_dlg.exec():
-                        chosen_bid = b_dlg.get_selected_build_id()
-                        chosen_overrides = b_dlg.get_patch_depots() or {}
-                        resolved_browse = (
-                            normalize_manifest_overrides(chosen_overrides)
+                    prompt.exec()
+                    action = prompt.get_action()
+                    if action == ACTION_RECOMMENDED:
+                        rec_overrides = rec.get("manifest_overrides", {})
+                        if not rec_overrides:
+                            try:
+                                from core.steamdb_scraper import SteamDBBuildsCache, SteamDBScraper
+                                cache = SteamDBBuildsCache()
+                                c_depots = cache.get_build_depots(rec_bid, appid=aid_str)
+                                if c_depots:
+                                    rec_overrides = {
+                                        str(d): str(info.get("manifest_id") or info.get("gid", "")) if isinstance(info, dict) else str(info)
+                                        for d, info in c_depots.items()
+                                    }
+                                else:
+                                    s_depots = SteamDBScraper().get_patch_depots(rec_bid) or {}
+                                    rec_overrides = {
+                                        str(d): str(info.get("manifest_id") or info.get("gid", "")) if isinstance(info, dict) else str(info)
+                                        for d, info in s_depots.items()
+                                    }
+                            except Exception as _e:
+                                logger.warning(f"Failed to resolve SteamDB depots for {rec_bid}: {_e}")
+                        manifest_overrides = (
+                            normalize_manifest_overrides(rec_overrides)
                             if normalize_manifest_overrides
-                            else dict(chosen_overrides or {})
+                            else {str(d): str(m) for d, m in rec_overrides.items() if m}
                         )
-                        if chosen_bid and resolved_browse:
+                        if not manifest_overrides:
+                            # A "pinned" AT0-M install with no ManifestIds silently
+                            # downloads the latest build, so refuse instead.
+                            reply = ThemedMessageBox.question(
+                                self,
+                                "Manifest IDs Unavailable",
+                                f"Could not resolve depot manifest IDs for recommended build {rec_bid}.\n\n"
+                                "In AT0-M mode, Steam requires ManifestIds in SLSsteam config to install a specific build - "
+                                "otherwise it will download the latest build.\n\n"
+                                "Would you like to open the Build Selector to choose a build manually?",
+                                ThemedMessageBox.StandardButton.Yes | ThemedMessageBox.StandardButton.No,
+                                ThemedMessageBox.StandardButton.Yes,
+                            )
+                            if reply == ThemedMessageBox.StandardButton.Yes:
+                                action = ACTION_BROWSE
+                            else:
+                                self._dismiss_loading_overlay()
+                                self.status_label.setText("Download cancelled.")
+                                return
+                        else:
                             pin_build = True
-                            pinned_bid = str(chosen_bid).strip()
-                            manifest_overrides = resolved_browse
+                            pinned_bid = rec_bid
                             self.settings.setValue(f"pin_build/{aid_str}", True)
-                            self.settings.setValue(f"pinned_build_id/{aid_str}", pinned_bid)
-                            logger.info(tr('[FetchManifest] AT0-M user pinned browse build {0} with {1} overrides').format(pinned_bid, len(manifest_overrides)))
-                            self._show_loading_overlay(tr('Preparing Steam handoff for {0}...').format(name))
+                            self.settings.setValue(f"pinned_build_id/{aid_str}", rec_bid)
+                            logger.info(f"[FetchManifest] AT0-M pinned recommended build {rec_bid} with {len(manifest_overrides)} overrides")
+                            self._show_loading_overlay(f"Preparing Steam handoff for {name}...")
+
+                    if action == ACTION_BROWSE:
+                        from ui.dialogs.build_selection_dialog import BuildSelectionDialog
+                        b_dlg = BuildSelectionDialog(
+                            parent=self,
+                            app_id=aid_str,
+                            game_name=name,
+                            current_build_id="",
+                            accent_color=self.accent_color,
+                        )
+                        if b_dlg.exec():
+                            chosen_bid = b_dlg.get_selected_build_id()
+                            chosen_overrides = b_dlg.get_patch_depots() or {}
+                            resolved_browse = (
+                                normalize_manifest_overrides(chosen_overrides)
+                                if normalize_manifest_overrides
+                                else {
+                                    str(d): str(info.get("manifest_id") or info.get("gid", ""))
+                                    for d, info in chosen_overrides.items()
+                                    if info
+                                }
+                            )
+                            if chosen_bid and resolved_browse:
+                                pin_build = True
+                                pinned_bid = str(chosen_bid).strip()
+                                manifest_overrides = resolved_browse
+                                self.settings.setValue(f"pin_build/{aid_str}", True)
+                                self.settings.setValue(f"pinned_build_id/{aid_str}", pinned_bid)
+                                logger.info(f"[FetchManifest] AT0-M user pinned browse build {pinned_bid} with {len(manifest_overrides)} overrides")
+                                self._show_loading_overlay(f"Preparing Steam handoff for {name}...")
+                            else:
+                                self._dismiss_loading_overlay()
+                                ThemedMessageBox.warning(
+                                    self,
+                                    "Manifest IDs Unavailable",
+                                    f"No depot manifest IDs could be resolved for build {chosen_bid or 'selected'}.\n\n"
+                                    "Cannot pin this build in AT0-M mode without ManifestIds.",
+                                )
+                                self.status_label.setText("Download cancelled.")
+                                return
                         else:
                             self._dismiss_loading_overlay()
                             ThemedMessageBox.warning(
@@ -1613,7 +1919,20 @@ class FetchManifestDialog(QDialog):
                             )
                             self.status_label.setText(tr("Download cancelled."))
                             return
-                    else:
+                    elif action == ACTION_LATEST:
+                        # Explicit latest: install whatever Steam serves and make
+                        # sure no stored pin survives to override that.
+                        pin_build = False
+                        pinned_bid = ""
+                        manifest_overrides = {}
+                        self.settings.setValue(f"pin_build/{aid_str}", False)
+                        self.settings.setValue(f"pinned_build_id/{aid_str}", "")
+                        logger.info(
+                            f"[FetchManifest] AT0-M user chose latest build for {aid_str}; "
+                            "existing pins will be cleared."
+                        )
+                        self._show_loading_overlay(f"Preparing Steam handoff for {name}...")
+                    elif action != ACTION_RECOMMENDED:
                         self._dismiss_loading_overlay()
                         self.status_label.setText(tr("Download cancelled."))
                         return
@@ -1645,7 +1964,8 @@ class FetchManifestDialog(QDialog):
             # otherwise Steam on Linux tries to install the unkeyed native Linux depot.
             auto_install = False
             logger.info(
-                tr('[FetchManifest] Platform mismatch acknowledged for {0}; adding to Steam without auto-install so user can set Proton first.').format(aid_str)
+                f"[FetchManifest] Platform mismatch acknowledged for {aid_str}; "
+                "adding to Steam without auto-install so user can set Proton first."
             )
         elif start_mode == "immediate":
             auto_install = True
@@ -1743,7 +2063,7 @@ class FetchManifestDialog(QDialog):
         self._async_pending = True
         self._toggle_inputs(False)
         self._set_loading_active(True)
-        self._show_loading_overlay(f"Checking branches for {name}...")
+        self._show_loading_overlay("Checking branches...")
         worker = self.task_runner.run(self._fetch_branches_and_prompt, aid_str)
         worker.finished.connect(self._on_branches_fetched)
         worker.error.connect(self.on_task_error)
@@ -1772,8 +2092,17 @@ class FetchManifestDialog(QDialog):
         def _parse_task():
             try:
                 from core.tasks.process_zip_task import ProcessZipTask
+                from utils.main_thread import post_to_main_thread
+
+                def _on_zip_progress(done: int, total: int):
+                    if getattr(self, "_closing", False):
+                        return
+                    post_to_main_thread(
+                        lambda d=done, t=total: self._on_zip_progress_ui(d, t)
+                    )
+
                 zip_task = ProcessZipTask()
-                return zip_task.run(filepath, metadata=metadata)
+                return zip_task.run(filepath, metadata=metadata, progress=_on_zip_progress)
             except Exception as e:
                 logger.warning(tr('Failed to pre-parse zip for depot selection: {0}').format(e), exc_info=True)
                 return None
@@ -1807,8 +2136,10 @@ class FetchManifestDialog(QDialog):
         if not parsed_data or not parsed_data.get("depots"):
             app_id = str(self._current_fetching_appid or (parsed_data and parsed_data.get("appid")) or "")
             if not getattr(self, "_is_manifest_retry", False) and app_id:
+                prov_label = getattr(self, "_provider_full", "provider")
                 logger.warning(
-                    tr('[FetchManifest] Manifest data for App {0} was empty or unparseable ({1}). Deleting bad cache and retrying fresh full download from Hubcap...').format(app_id, filepath)
+                    f"[FetchManifest] Manifest data for App {app_id} was empty or unparseable ({filepath}). "
+                    f"Deleting bad cache and retrying fresh full download from {prov_label}..."
                 )
                 self._is_manifest_retry = True
                 try:
@@ -1849,6 +2180,7 @@ class FetchManifestDialog(QDialog):
 
         if parsed_data.get("depots"):
             self._dismiss_loading_overlay()
+            from ui.dialogs.depot_selection.operations import DepotOperation
             from ui.dialogs.depotselection import DepotSelectionDialog
             from utils.settings import get_settings
             from utils.paths import is_valid_download_directory
@@ -1888,16 +2220,27 @@ class FetchManifestDialog(QDialog):
                 open_dialog = True
 
             if open_dialog:
-                saved_selection = None
-                if appid:
-                    raw = settings.value(f"depot_selection/{appid}", "", type=str)
-                    if raw:
-                        try:
-                            import json
-                            saved_data = json.loads(raw)
-                            saved_selection = saved_data.get("selected", [])
-                        except Exception:
-                            pass
+                saved_selection = (
+                    (list(load_depot_selection(appid, settings).selected) or None)
+                    if appid
+                    else None
+                )
+
+                supported_platforms = _supported_platforms_from_meta(
+                    parsed_data.get("supported_platforms")
+                    or parsed_data.get("platforms")
+                    or metadata.get("supported_platforms")
+                    or metadata.get("platforms")
+                )
+                if not supported_platforms:
+                    for _idx in range(self.results_list.count()):
+                        _item = self.results_list.item(_idx)
+                        if _item is not None and str(_item.data(Qt.ItemDataRole.UserRole)) == str(appid):
+                            _meta = getattr(self.results_list.itemWidget(_item), "meta", None) or {}
+                            supported_platforms = _supported_platforms_from_meta(
+                                _meta.get("platforms") or _meta.get("supported_platforms")
+                            )
+                            break
 
                 combined_missing_info = dict(parsed_data.get("missing_depots_info") or {})
                 if hasattr(self, "_last_missing_depots_info_patch") and self._last_missing_depots_info_patch:
@@ -1928,8 +2271,14 @@ class FetchManifestDialog(QDialog):
                     branches=branches_dict,
                     current_build_id=current_bid,
                     editions=parsed_data.get("editions"),
+                    supported_platforms=supported_platforms,
                     is_bundle_stale=is_bundle_stale,
                     stale_depots=parsed_data.get("stale_depots", []),
+                    operation=(
+                        DepotOperation.INSTALL_SELECTED_BUILD
+                        if is_bundle_stale
+                        else DepotOperation.INSTALL_GAME
+                    ),
                 )
                 depot_dialog.raise_()
                 depot_dialog.activateWindow()
@@ -2040,6 +2389,10 @@ class FetchManifestDialog(QDialog):
                     metadata["_dlc_only"] = True
                     if appid:
                         self.settings.setValue(f"dlc_only_mode/{appid}", True)
+                        self.settings.setValue(
+                            f"dlc_mode_source/{appid}",
+                            "native" if getattr(depot_dialog, "_is_atom_mode", False) else "assella",
+                        )
 
                 if parsed_data.get("is_bundle_stale") or getattr(depot_dialog, "is_bundle_stale", False):
                     metadata["is_bundle_stale"] = True
@@ -2051,19 +2404,8 @@ class FetchManifestDialog(QDialog):
                 if appid:
                     metadata["appid"] = str(appid)
                     metadata["app_id"] = str(appid)
-                    try:
-                        import json
-                        settings.setValue(
-                            f"depot_selection/{appid}",
-                            json.dumps({
-                                "selected": selected_depots,
-                                "all_available": list(depots.keys()),
-                                "descriptions": {d: depots.get(d, {}).get("desc", "") for d in selected_depots}
-                            })
-                        )
-                        logger.info(tr('Persisted depot selection for AppID {0} in fetchmanifest: {1}').format(appid, selected_depots))
-                    except Exception as e:
-                        logger.warning(tr('Failed to cache depot selection in fetchmanifest: {0}').format(e))
+                    if save_depot_selection(appid, selected_depots, depots, settings):
+                        logger.info(f"Persisted depot selection for AppID {appid} in fetchmanifest: {selected_depots}")
             elif getattr(depot_dialog, "get_config_written", lambda: False)():
                 logger.info(tr('DLC configuration written for AppID {0}; no depot downloads queued.').format(appid))
                 self.status_label.setText(tr("DLC entitlements configured."))
@@ -2307,6 +2649,10 @@ class FetchManifestDialog(QDialog):
     def closeEvent(self, event):
         from core.ratings import unsubscribe_ratings
         unsubscribe_ratings(self._on_rating_updated)
+        # The parse thread is stopped cooperatively, so it can still emit
+        # progress ticks after the dialog is gone. Mark it closed so those
+        # callbacks never rebuild the overlay we just dismissed.
+        self._closing = True
         self._dismiss_loading_overlay()
         if hasattr(self, "_origins_movie") and self._origins_movie:
             self._origins_movie.stop()

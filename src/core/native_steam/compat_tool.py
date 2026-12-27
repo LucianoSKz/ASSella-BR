@@ -5,8 +5,8 @@ Utilities to manage Steam client compatibility tools (Proton) and detect
 platform mismatches between Steam on Linux and Windows-only depots in packages.
 
 Prevents 0-byte ghost downloads by:
-  1. Detecting when Steam on Linux defaults to native Linux depots while Hubcap
-     only provides Windows depots/keys.
+  1. Detecting when Steam on Linux defaults to native Linux depots while the
+     provider only offers Windows depots/keys.
   2. Forcing Proton for the specified AppID in Steam's config.vdf.
 """
 
@@ -253,7 +253,7 @@ def check_native_steam_platform_mismatch(
     try:
         from utils.plugin_games import SHARED_REDISTS
     except Exception as imp_err:
-        logger.debug(tr('[CompatTool] SHARED_REDISTS import fallback: {0}').format(imp_err))
+        logger.debug(f"[CompatTool] SHARED_REDISTS import fallback: {imp_err}")
         SHARED_REDISTS = set()
 
     for d_id_raw, d_meta in depots_dict.items():
@@ -274,11 +274,12 @@ def check_native_steam_platform_mismatch(
 
     # 4. Resolve available depots if not provided (without instantiating QObject tasks).
     # Merge cached Lua + DepotKeyManager; if no Linux depot is found yet, still check the
-    # live Hubcap bundle so partial local key caches do not trigger a false mismatch.
+    # live depot metadata so partial local key caches do not trigger a false mismatch.
     avail_set: Set[str] = set()
     if available_depots is not None:
         avail_set = {str(d) for d in available_depots if str(d) != aid_str}
     else:
+        # Check cached Lua or fetch depot metadata from the active provider
         from utils.helpers import get_base_path
         cached_lua = Path(get_base_path()) / "cached_luas" / f"{aid_str}.lua"
         lua_cache_fresh = False
@@ -289,7 +290,7 @@ def check_native_steam_platform_mismatch(
                 lua_cache_fresh = age <= 24 * 60 * 60
                 txt = cached_lua.read_text(encoding="utf-8", errors="ignore")
                 parsed: Dict[str, Any] = {}
-                ProcessZipTask._parse_lua(txt, parsed)
+                ProcessZipTask._parse_lua(txt, parsed, expected_appid=aid_str)
                 if parsed.get("depots"):
                     avail_set.update(str(d) for d in parsed["depots"].keys() if str(d) != aid_str)
             except Exception as e:
@@ -300,37 +301,18 @@ def check_native_steam_platform_mismatch(
             dkm_keys = DepotKeyManager.get_instance().get_keys_for_app(aid_str) or {}
             avail_set.update(str(d) for d in dkm_keys.keys() if str(d) != aid_str)
         except Exception as e:
-            logger.debug(tr('[CompatTool] Error reading DepotKeyManager keys: {0}').format(e))
+            logger.debug(f"[CompatTool] Error reading DepotKeyManager keys: {e}")
 
-        needs_hubcap_check = not avail_set or (
+        needs_depot_check = not avail_set or (
             not lua_cache_fresh and not any(d in avail_set for d in linux_depots)
         )
-        if needs_hubcap_check:
+        if needs_depot_check:
             try:
-                import zipfile
-                from core import morrenus_api
-                from core.tasks.process_zip_task import ProcessZipTask
-                from utils.steam_manifest import tolerant_read_zip_member
-                branch = morrenus_api.get_selected_branch(aid_str)
-                zip_path, _err = morrenus_api.download_manifest(aid_str, branch=branch)
-                if zip_path and os.path.exists(zip_path):
-                    with zipfile.ZipFile(zip_path, "r") as zf:
-                        lua_files = [f for f in zf.namelist() if f.endswith(".lua")]
-                        if lua_files:
-                            lua_txt = tolerant_read_zip_member(zf, lua_files[0], zip_path=zip_path).decode(
-                                "utf-8", errors="ignore"
-                            )
-                            try:
-                                cached_lua.parent.mkdir(parents=True, exist_ok=True)
-                                cached_lua.write_text(lua_txt, encoding="utf-8")
-                            except Exception as cache_err:
-                                logger.debug(tr('[CompatTool] Could not cache Lua: {0}').format(cache_err))
-                            parsed = {}
-                            ProcessZipTask._parse_lua(lua_txt, parsed)
-                            if parsed.get("depots"):
-                                avail_set.update(str(d) for d in parsed["depots"].keys() if str(d) != aid_str)
+                from core.native_steam.depot_metadata import fetch_depot_metadata
+                keys, _ = fetch_depot_metadata({}, aid_str)
+                avail_set.update(str(d) for d in keys.keys() if str(d) != aid_str)
             except Exception as e:
-                logger.debug(tr('[CompatTool] Error fetching Hubcap bundle for depot check: {0}').format(e))
+                logger.debug(f"[CompatTool] Error fetching depot metadata: {e}")
 
     if not avail_set:
         # No depot keys could be resolved -> Let downstream error handling manage this

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression checks for the AppImage updater's worker-to-Qt progress bridge."""
 
-import faulthandler
+import gc
 import hashlib
 import io
 import platform
@@ -118,6 +118,35 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
         cls._real_machine = platform.machine
         platform.machine = lambda: "x86_64"
         cls.app = QApplication.instance() or QApplication([])
+        cls._orig_force_arm64 = os.environ.pop("ASSELLA_FORCE_ARM64", None)
+        cls._machine_patcher = patch("platform.machine", return_value="x86_64")
+        cls._machine_patcher.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._machine_patcher.stop()
+        if cls._orig_force_arm64 is not None:
+            os.environ["ASSELLA_FORCE_ARM64"] = cls._orig_force_arm64
+        else:
+            os.environ.pop("ASSELLA_FORCE_ARM64", None)
+
+    def setUp(self):
+        self._threads_before = set(threading.enumerate())
+
+    def tearDown(self):
+        for thread in list(threading.enumerate()):
+            if thread not in self._threads_before and thread.is_alive():
+                thread.join(timeout=2.0)
+        for widget in list(self.app.topLevelWidgets()):
+            try:
+                widget.close()
+                widget.deleteLater()
+            except RuntimeError:
+                pass
+        self.app.processEvents()
+        self.app.processEvents()
+        gc.collect()
+        self.app.processEvents()
 
     @classmethod
     def tearDownClass(cls):
@@ -255,7 +284,7 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
                     return self.returncode
 
             with (
-                patch.dict(os.environ, {"APPIMAGE": str(appimage)}),
+                patch.dict(os.environ, {"APPIMAGE": str(appimage), "ASSELLA_ALLOW_UNVERIFIED": "1"}),
                 patch(
                     "managers.app_update_manager.ThemedMessageBox.question",
                     return_value=ThemedMessageBox.StandardButton.Yes,
@@ -307,7 +336,7 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
             mgr = AppUpdateManager(parent)
 
             with (
-                patch.dict(os.environ, {"APPIMAGE": str(appimage)}),
+                patch.dict(os.environ, {"APPIMAGE": str(appimage), "ASSELLA_ALLOW_UNVERIFIED": "1"}),
                 patch(
                     "managers.app_update_manager.ThemedMessageBox.question",
                     return_value=ThemedMessageBox.StandardButton.Yes,
@@ -425,7 +454,7 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
 
             mgr = AppUpdateManager(parent)
             with (
-                patch.dict(os.environ, {"APPIMAGE": str(appimage)}),
+                patch.dict(os.environ, {"APPIMAGE": str(appimage), "ASSELLA_ALLOW_UNVERIFIED": "1"}),
                 patch("managers.app_update_manager.ThemedMessageBox.question", side_effect=fake_question),
                 patch("managers.app_update_manager.urllib.request.urlopen", side_effect=_release_urlopen("v3.1.0")),
                 patch("managers.app_update_manager.shutil.which", return_value=str(fake_updater)),
@@ -466,7 +495,7 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
                     return self.returncode
 
             with (
-                patch.dict(os.environ, {"APPIMAGE": str(symlink_appimage)}),
+                patch.dict(os.environ, {"APPIMAGE": str(symlink_appimage), "ASSELLA_ALLOW_UNVERIFIED": "1"}),
                 patch(
                     "managers.app_update_manager.ThemedMessageBox.question",
                     return_value=ThemedMessageBox.StandardButton.Yes,
@@ -539,7 +568,7 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
                 return None
 
             with (
-                patch.dict(os.environ, {"APPIMAGE": str(appimage)}),
+                patch.dict(os.environ, {"APPIMAGE": str(appimage), "ASSELLA_ALLOW_UNVERIFIED": "1"}),
                 patch(
                     "managers.app_update_manager.ThemedMessageBox.question",
                     return_value=ThemedMessageBox.StandardButton.Yes,
@@ -1530,20 +1559,21 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
         # os.path.exists, so a fake APPIMAGE shows the "could not locate"
         # information dialog and returns before the prompt.
         captured_prompts = []
-        with tempfile.TemporaryDirectory() as temp_dir:
-            appimage = Path(temp_dir) / "ASSella.AppImage"
-            appimage.write_bytes(b"intact binary")
-            parent_dg = _make_parent("2.9.9beta", update_server="github", update_channel="beta")
-            with (
-                patch.dict(os.environ, {"APPIMAGE": str(appimage)}),
-                patch("managers.app_update_manager.app_version", "3.1.1"),
-                patch(
-                    "managers.app_update_manager.ThemedMessageBox.question",
-                    side_effect=lambda _p, title, body, *_a: captured_prompts.append((title, body))
-                    or ThemedMessageBox.StandardButton.No,
-                ),
-            ):
-                AppUpdateManager(parent_dg).run_self_update()
+        parent_dg = _make_parent("2.9.9beta", update_server="github", update_channel="beta")
+        with (
+            tempfile.TemporaryDirectory() as downgrade_dir,
+            patch.dict(os.environ, {"APPIMAGE": str(Path(downgrade_dir) / "ASSella.AppImage")}),
+            patch("managers.app_update_manager.app_version", "3.1.1"),
+            patch(
+                "managers.app_update_manager.ThemedMessageBox.question",
+                side_effect=lambda _p, title, body, *_a: captured_prompts.append((title, body))
+                or ThemedMessageBox.StandardButton.No,
+            ),
+        ):
+            # Exercise the real path checks; mocking pathlib does not cover
+            # os.path.exists and can leave CI waiting on an offscreen dialog.
+            (Path(downgrade_dir) / "ASSella.AppImage").write_bytes(b"installed binary")
+            AppUpdateManager(parent_dg).run_self_update()
 
         self.assertNotIn("information", self.modal_calls)
         self.assertEqual(len(captured_prompts), 1)
@@ -1657,11 +1687,89 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
             self.assertIn("older than", (parent_old.error or "").lower())
             self.assertEqual(appimage.read_bytes(), b"intact newer beta")
 
+    def test_arm64_selects_arm64_appimage_and_zsync_assets(self):
+        """On aarch64 hosts, updater resolves ASSella-arm64.AppImage and its zsync/sha256 sidecars."""
+        parent = _make_parent("3.1.1", update_server="github", update_channel="stable")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            appimage = Path(temp_dir) / "ASSella-arm64.AppImage"
+            appimage.write_bytes(b"old arm64 bytes")
+            fake_zsync = Path(temp_dir) / "fake_zsync2"
+            fake_zsync.write_text("#!/bin/sh\nexit 0\n")
+            fake_zsync.chmod(0o755)
+            invoked_cmds = []
+            expected_bytes = b"new arm64 bytes"
+            expected_sha = hashlib.sha256(expected_bytes).hexdigest()
+
+            class FakePopen:
+                def __init__(self, cmd, *args, **kwargs):
+                    invoked_cmds.append(cmd)
+                    out_idx = cmd.index("-o") + 1
+                    Path(cmd[out_idx]).write_bytes(expected_bytes)
+                    self.stdout = io.BytesIO(b"100.0% 10.0 kBps\n")
+                    self.returncode = 0
+                    self.pid = 999993
+
+                def poll(self):
+                    return self.returncode
+
+                def wait(self, timeout=None):
+                    return self.returncode
+
+            def fake_urlopen(request, timeout=None):
+                url = getattr(request, "full_url", "") or ""
+                if "/releases/tags/v3.1.1" in url:
+                    return _FakeResponse(json.dumps({
+                        "tag_name": "v3.1.1",
+                        "prerelease": False,
+                        "target_commitish": "main",
+                        "assets": [
+                            {
+                                "name": "ASSella.AppImage",
+                                "browser_download_url": "https://github.com/v3.1.1/ASSella.AppImage",
+                            },
+                            {
+                                "name": "ASSella-arm64.AppImage",
+                                "browser_download_url": "https://github.com/v3.1.1/ASSella-arm64.AppImage",
+                            },
+                            {
+                                "name": "ASSella-arm64.AppImage.zsync",
+                                "browser_download_url": "https://github.com/v3.1.1/ASSella-arm64.AppImage.zsync",
+                            },
+                        ],
+                    }).encode())
+                if url == "https://github.com/v3.1.1/ASSella-arm64.AppImage.sha256":
+                    return _FakeResponse(f"{expected_sha}  ASSella-arm64.AppImage\n".encode())
+                raise AssertionError(f"Unexpected HTTP call: {url}")
+
+            with (
+                patch("platform.machine", return_value="aarch64"),
+                patch.dict(os.environ, {"APPIMAGE": str(appimage)}),
+                patch(
+                    "managers.app_update_manager.ThemedMessageBox.question",
+                    return_value=ThemedMessageBox.StandardButton.Yes,
+                ),
+                patch("managers.app_update_manager.urllib.request.urlopen", side_effect=fake_urlopen),
+                patch(
+                    "managers.app_update_manager._find_bundled_or_system_tool",
+                    side_effect=lambda name: str(fake_zsync) if name == "zsync2" else "",
+                ),
+                patch("managers.app_update_manager.subprocess.Popen", side_effect=FakePopen),
+            ):
+                AppUpdateManager(parent).run_self_update()
+                _pump_until(self.app, parent.finished.is_set)
+
+            self.assertTrue(parent.succeeded, f"unexpected error: {parent.error}")
+            self.assertEqual(appimage.read_bytes(), expected_bytes)
+            self.assertEqual(len(invoked_cmds), 1)
+            self.assertIn("https://github.com/v3.1.1/ASSella-arm64.AppImage", invoked_cmds[0])
+            self.assertIn("https://github.com/v3.1.1/ASSella-arm64.AppImage.zsync", invoked_cmds[0])
+
 
 if __name__ == "__main__":
-    # Watchdog: if the runner hangs (e.g. inside a nested modal exec()
-    # loop), dump every thread's Python stack after 90s and exit nonzero
-    # so the CI step fails with a diagnosable trace instead of burning
-    # the full job timeout. The suite normally finishes in ~2s.
-    faulthandler.dump_traceback_later(90, exit=True)
-    unittest.main(verbosity=2)
+    runner = unittest.main(exit=False)
+    app = QApplication.instance()
+    if app is not None:
+        app.processEvents()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0 if runner.result.wasSuccessful() else 1)

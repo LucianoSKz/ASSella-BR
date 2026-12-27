@@ -11,6 +11,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 from pathlib import Path
 
+from utils.depot_selection_store import load_depot_selection
 from utils.paths import Paths
 from managers.db_manager import DatabaseManager
 from utils.settings import get_settings
@@ -38,6 +39,55 @@ def get_local_ip() -> str:
     finally:
         s.close()
     return ip
+
+
+def _validated_local_zip(local_path) -> str | None:
+    """Return the resolved ZIP path if it stays inside the manifest cache.
+
+    ``local_path`` comes from the HTTP client, so it must never be able to
+    point ``ProcessZipTask`` at an arbitrary on-disk file.
+    """
+    if not local_path:
+        return None
+    try:
+        resolved = Path(str(local_path)).resolve()
+    except (ValueError, OSError) as e:
+        logger.debug(f"Web UI: invalid local_path {local_path!r}: {e}")
+        return None
+    if resolved.suffix.lower() != ".zip" or not resolved.is_file():
+        return None
+    try:
+        from utils.helpers import get_base_path
+
+        manifests_dir = (Path(get_base_path()) / "hubcap_manifests").resolve()
+    except (ImportError, OSError, RuntimeError) as e:
+        logger.debug(f"Web UI: could not resolve manifest dir: {e}")
+        return None
+    try:
+        resolved.relative_to(manifests_dir)
+    except ValueError:
+        logger.debug(f"Web UI: local_path outside manifest cache: {local_path!r}")
+        return None
+    return str(resolved)
+
+
+def _validated_selected_depots(selected_depots) -> list[str] | None:
+    """Return digit-only depot IDs, or None when not provided.
+
+    Raises ValueError when the client supplied something malformed
+    (a non-list, or a non-digit entry).
+    """
+    if selected_depots is None:
+        return None
+    if not isinstance(selected_depots, (list, tuple)):
+        raise ValueError("depots must be a list of digit IDs")
+    cleaned: list[str] = []
+    for item in selected_depots:
+        text = str(item).strip()
+        if not text.isdigit():
+            raise ValueError(f"depot ID is not a digit string: {item!r}")
+        cleaned.append(text)
+    return cleaned
 
 
 def read_progress_snapshot(main_win) -> tuple:
@@ -81,10 +131,9 @@ class WebRequestHandler(BaseHTTPRequestHandler):
         expected = getattr(self.server, "auth_token", "")
         if not expected:
             return False
+        # Header-only: tokens in query strings leak into logs, history and
+        # Referer. The bundled UI attaches the header (res/web_ui.html).
         provided = self.headers.get("X-ASSella-Token", "")
-        if not provided:
-            # Allow ?token= for navigation (e.g. the LAN link opened in a browser).
-            provided = parse_qs(urlparse(self.path).query).get("token", [""])[0]
         return hmac.compare_digest(str(provided), str(expected))
 
     def _require_auth(self) -> bool:
@@ -140,8 +189,13 @@ class WebRequestHandler(BaseHTTPRequestHandler):
         query = parse_qs(parsed_url.query)
 
         if path == "/":
-            # The UI shell is public; the token is injected into the served HTML
-            # so the page itself can authenticate its API calls.
+            # Threat model (accepted): the bind is the defense. The UI shell
+            # is public and the session token is injected into the served
+            # HTML so the page can authenticate API calls — i.e. anyone who
+            # can reach / on a LAN-enabled server can also read the token.
+            # LAN access is opt-in (loopback by default); do not enable it
+            # on untrusted networks. Header-only API auth is still enforced
+            # for direct API calls; it only stops non-browser clients.
             self._serve_web_ui()
             return
 
@@ -341,8 +395,7 @@ class WebRequestHandler(BaseHTTPRequestHandler):
             self._set_headers()
             self.wfile.write(json.dumps(res).encode("utf-8"))
         except Exception as e:
-            logger.error(tr('Web UI: failed to retrieve status: {0}').format(e), exc_info=True)
-            self.send_error(500, str(e))
+            self._send_error_safe(500, "Failed to retrieve status", e)
 
     def _handle_get_search(self, query):
         q_list = query.get("q")
@@ -423,12 +476,41 @@ class WebRequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({"error": "Missing or invalid appid parameter"}).encode("utf-8"))
             return
 
+        if local_path is not None:
+            validated = _validated_local_zip(local_path)
+            if validated is None:
+                self._set_headers(status=400)
+                self.wfile.write(json.dumps({"error": "Invalid local_path"}).encode("utf-8"))
+                return
+            local_path = validated
+
+        try:
+            depots_check = _validated_selected_depots(selected_depots)
+        except ValueError:
+            self._set_headers(status=400)
+            self.wfile.write(json.dumps({"error": "Invalid depots parameter"}).encode("utf-8"))
+            return
+        if depots_check is not None:
+            selected_depots = depots_check
+
+        # Dedup per AppID: a second concurrent request for the same game
+        # is answered as already_queued instead of spawning another sweep.
+        with self.server._update_lock:
+            if appid in self.server._inflight_appids:
+                self._set_headers()
+                self.wfile.write(json.dumps({"status": "already_queued", "appid": appid}).encode("utf-8"))
+                return
+            self.server._inflight_appids.add(appid)
+
+        def _run_update():
+            try:
+                self.server.download_and_queue_update_sync(appid, selected_depots, local_path)
+            finally:
+                with self.server._update_lock:
+                    self.server._inflight_appids.discard(appid)
+
         # Start async manifest fetch + queueing in a separate thread so as not to block HTTP requests
-        threading.Thread(
-            target=self.server.download_and_queue_update_sync,
-            args=(appid, selected_depots, local_path),
-            daemon=True,
-        ).start()
+        threading.Thread(target=_run_update, daemon=True).start()
 
         self._set_headers()
         self.wfile.write(json.dumps({"status": "queued_update_job", "appid": appid}).encode("utf-8"))
@@ -501,16 +583,9 @@ class WebRequestHandler(BaseHTTPRequestHandler):
             smart_active = settings.value("smart_depot_selection", True, type=bool)
             auto_skip = settings.value("auto_skip_single_choice", True, type=bool)
             
-            cached_val = settings.value(f"depot_selection/{appid}", "", type=str)
-            cached_selected = []
-            cached_all = []
-            if cached_val:
-                try:
-                    data = json.loads(cached_val)
-                    cached_selected = data.get("selected", [])
-                    cached_all = data.get("all_available", [])
-                except Exception:
-                    pass
+            selection = load_depot_selection(appid, settings)
+            cached_selected = list(selection.selected)
+            cached_all = list(selection.all_available)
 
             res = {
                 "appid": appid,
@@ -529,10 +604,21 @@ class WebRequestHandler(BaseHTTPRequestHandler):
             self._send_error_safe(500, "Prepare download failed", e)
 
     def _handle_post_update_all(self):
-        threading.Thread(
-            target=self.server.update_all_flow_sync,
-            daemon=True,
-        ).start()
+        with self.server._update_lock:
+            if self.server._update_all_running:
+                self._set_headers()
+                self.wfile.write(json.dumps({"status": "already_running"}).encode("utf-8"))
+                return
+            self.server._update_all_running = True
+
+        def _run_all():
+            try:
+                self.server.update_all_flow_sync()
+            finally:
+                with self.server._update_lock:
+                    self.server._update_all_running = False
+
+        threading.Thread(target=_run_all, daemon=True).start()
         self._set_headers()
         self.wfile.write(json.dumps({"status": "queued_update_all_job"}).encode("utf-8"))
 
@@ -552,6 +638,10 @@ class WebServer(ThreadingHTTPServer):
         self.port = port
         # Per-session shared secret. Regenerated on every start.
         self.auth_token = auth_token or secrets.token_urlsafe(32)
+        # Dedup: one in-flight update per AppID, one update-all at a time.
+        self._update_lock = threading.Lock()
+        self._inflight_appids: set = set()
+        self._update_all_running = False
         super().__init__((host, port), WebRequestHandler)
 
 
@@ -579,9 +669,10 @@ class WebServerManager:
             
             self.server_thread = threading.Thread(target=self.server.serve_forever, daemon=True)
             self.server_thread.start()
-            lan_url = f"http://{get_local_ip()}:{port}/?token={self.auth_token}"
-            logger.info(tr('Web server started on http://{0}:{1} (LAN: {2})').format(host, port, lan_url))
-            logger.info(tr("Web UI requires a per-session token; API calls without it are rejected."))
+            # Never log the token: LAN link is shown in the UI (web_bridge)
+            # but the token must not land in log files / support bundles.
+            logger.info(f"Web server started on http://{host}:{port} (LAN: http://{get_local_ip()}:{port}/)")
+            logger.info("Web UI requires a per-session token; API calls without it are rejected.")
             return True
         except OSError as e:
             import errno
@@ -624,6 +715,11 @@ class WebServerManager:
 
             # Use the bundle for the branch the user selected for this game
             branch = _api.get_selected_branch(appid)
+            if local_path is not None:
+                local_path = _validated_local_zip(local_path)
+                if local_path is None:
+                    logger.warning(f"Web UI: rejected invalid local_path for {appid}")
+                    return
             if not local_path:
                 save_path = _api.get_manifest_zip_path(appid, branch)
                 if save_path.exists():
@@ -650,13 +746,9 @@ class WebServerManager:
 
             if not selected_depots:
                 settings = get_settings()
-                val = settings.value(f"depot_selection/{appid}", "", type=str)
-                if val:
-                    try:
-                        data = json.loads(val)
-                        selected_depots = data.get("selected", [])
-                    except Exception:
-                        pass
+                selected_depots = list(
+                    load_depot_selection(appid, settings).selected
+                )
 
             if not selected_depots:
                 # Fallback to all depots

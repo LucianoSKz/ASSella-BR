@@ -48,8 +48,12 @@ class _EditionResolveThread(QThread):
                 include_store=True,
                 allow_network=True,
             )
-        except Exception as exc:
-            logger.debug(tr('[DepotSelection] store editions could not be resolved: {0}').format(exc))
+        except (KeyboardInterrupt, SystemExit):
+            raise
+        except BaseException as exc:
+            # PICS timeouts are gevent BaseExceptions: emit {} instead of
+            # dying here, where the unhandled error would surface on the UI thread.
+            logger.debug(f"[DepotSelection] store editions could not be resolved: {exc!r}")
             editions = {}
         self.resolved.emit(editions or {})
 
@@ -57,6 +61,27 @@ class _EditionResolveThread(QThread):
 
 class SelectionMixin:
     """Everything that ticks or unticks rows, including the presets and DLC-only mode."""
+
+    def get_selected_depots(self):
+        if getattr(self, "_injection_only", False):
+            return []
+        selected = []
+        for i in range(self.table_widget.rowCount()):
+            id_item = self.table_widget.item(i, 0)
+            if id_item is None:
+                continue
+            role = id_item.data(Qt.ItemDataRole.UserRole + 2)
+            if role in ("missing", "expander", "unreleased", "dlc_base_locked"):
+                continue
+            # Exclude depotless DlcData items from download queue
+            is_depotless = bool(id_item.data(Qt.ItemDataRole.UserRole + 21))
+            if is_depotless:
+                continue
+            if id_item.checkState() == Qt.CheckState.Checked:
+                depot_id = str(id_item.data(Qt.ItemDataRole.UserRole) or "").strip()
+                if depot_id and depot_id not in selected:
+                    selected.append(depot_id)
+        return selected
 
     def _apply_dlc_auto_selection(self):
         """
@@ -112,8 +137,14 @@ class SelectionMixin:
         selection = selection_policy.dlc_auto_selection(facts, self.app_id)
         self._apply_depot_checks(selection.ids)
 
-    def _apply_depot_checks(self, wanted) -> None:
-        """Tick exactly these depot ids, and untick every other selectable row."""
+    def _apply_depot_checks(self, wanted, *, preserve_hidden_checked: bool = False) -> None:
+        """Tick exactly these depot ids, and untick every other selectable row.
+
+        With ``preserve_hidden_checked`` a ticked hidden-depot row keeps its
+        tick: the modern view's platform presets use it so an OS-filtered
+        depot the user cannot see in the content page is never silently
+        unticked by a preset click (it stays visible, ticked, in Advanced).
+        """
         wanted = {str(d) for d in wanted}
         self.table_widget.blockSignals(True)
         for i in range(self.table_widget.rowCount()):
@@ -125,6 +156,12 @@ class SelectionMixin:
                 continue
             if id_item.data(Qt.ItemDataRole.UserRole + 25):
                 # Suspected Steam-owned: untouched by auto-presets; user toggles explicitly
+                continue
+            if (
+                preserve_hidden_checked
+                and role == "hidden_depot"
+                and id_item.checkState() == Qt.CheckState.Checked
+            ):
                 continue
             depot_id = str(id_item.data(Qt.ItemDataRole.UserRole))
             is_wanted = (depot_id in wanted)
@@ -332,12 +369,42 @@ class SelectionMixin:
         self._has_saved_selection = True
         self._apply_depot_checks(selection_policy.recommended_depots(self.app_id, self.depots, platform="linux"))
 
-    def _select_platform(self, platform: str):
-        """Smart select depots matching a platform (linux/windows), including shared depots and filtering out bonus media/32-bit."""
+    def _select_platform(self, platform: str, *, preserve_hidden_checked: bool = False):
+        """Smart select depots matching a platform, including shared depots and filtering out bonus media/32-bit."""
         self._user_interacted = True
         self._has_saved_selection = True
+        plat = "macos" if str(platform or "").lower() == "macosx" else str(platform or "").lower()
+        if plat in ("macos", "android"):
+            # The Windows/Linux recommender maps every other target onto
+            # Windows, so a macOS/Android choice is matched directly here:
+            # real rows whose platforms include it (shared included), never
+            # bonus/media depots, never Steam-owned rows (those stay put).
+            from ui.dialogs.depot_selection.rules import is_bonus_or_media_depot
+            from utils.depot_platforms import depot_matches_platform
+
+            wanted = set()
+            for i in range(self.table_widget.rowCount()):
+                id_item = self.table_widget.item(i, 0)
+                if id_item is None:
+                    continue
+                role = id_item.data(Qt.ItemDataRole.UserRole + 2)
+                if role not in ("normal", "hidden_depot"):
+                    continue
+                if not (id_item.flags() & Qt.ItemFlag.ItemIsEnabled):
+                    continue
+                if id_item.data(Qt.ItemDataRole.UserRole + 25):
+                    continue
+                depot_id = str(id_item.data(Qt.ItemDataRole.UserRole))
+                data = selection_policy.depot_data(self.depots, depot_id)
+                if is_bonus_or_media_depot(data):
+                    continue
+                if depot_matches_platform(data, plat):
+                    wanted.add(depot_id)
+            self._apply_depot_checks(wanted, preserve_hidden_checked=preserve_hidden_checked)
+            return
         self._apply_depot_checks(
-            selection_policy.recommended_depots(self.app_id, self.depots, platform=platform, use_steam=False)
+            selection_policy.recommended_depots(self.app_id, self.depots, platform=plat, use_steam=False),
+            preserve_hidden_checked=preserve_hidden_checked,
         )
 
     def _show_edition_menu(self):
@@ -386,6 +453,15 @@ class SelectionMixin:
 
     def _start_edition_prefetch(self) -> None:
         """Ask the store for its edition tiers once, off the UI thread."""
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if is_category_masked(
+            Category.THIRD_PARTY, settings=getattr(self, "_settings", None)
+        ):
+            # Optional store tiers stay local-only under a masked
+            # third-party category: the offline editions resolved at
+            # build time are the menu.
+            return
         if getattr(self, "_edition_prefetch_started", False):
             return
         if getattr(self, "_editions_store_ready", False):
@@ -517,6 +593,11 @@ class SelectionMixin:
         self._refresh_dlc_only_style()
         if self._settings:
             self._settings.setValue(f"dlc_only_mode/{self.app_id}", self._dlc_only_mode)
+            if new_state:
+                self._settings.setValue(
+                    f"dlc_mode_source/{self.app_id}",
+                    "native" if getattr(self, "_is_atom_mode", False) else "assella",
+                )
 
         if self._dlc_only_mode:
             self._start_enrichment_async(force=True)

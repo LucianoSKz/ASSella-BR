@@ -6,6 +6,13 @@ Both migration entry points -- the single-game "Move to AT0-M" action in the gam
 details dialog and the library batch migration -- go through here so the rules
 cannot drift apart.
 
+It also owns the read-only question of which folder Steam tracks for an AppID:
+the one named by the ACF's ``installdir``. A scan of ``steamapps/common`` can
+find a second folder claiming the same AppID (a renamed install next to an
+ACCELA copy, or a leftover from a failed move); without the ACF to decide,
+whichever folder the filesystem returned first wins and the library title flips
+between spellings on every boot.
+
 Three things are deliberately NOT done here:
 
 * Manifest GIDs are never read, resolved, or written. ``setManifestid`` in a
@@ -43,6 +50,18 @@ ACF_WRITTEN = "written"
 ACF_DEFERRED = "deferred"  # Steam is running: writing now would be clobbered
 ACF_SKIPPED = "skipped"  # nothing to do (no ACF on disk / nothing to add)
 ACF_FAILED = "failed"
+
+# How a scan records which folder Steam tracks for an AppID:
+#   TRACKED_INSTALL_KEY: True  (the folder the ACF's installdir names)
+#                        False (a duplicate or orphaned copy)
+#                        None  (no ACF, so there is nothing to compare against)
+#   ACF_INSTALL_DIR_KEY: the ACF installdir, when there is one.
+TRACKED_INSTALL_KEY = "is_acf_tracked"
+ACF_INSTALL_DIR_KEY = "acf_install_dir"
+
+# Anchored to a line start so a quoted key ending in "installdir" elsewhere in
+# the file cannot answer for the ACF.
+_INSTALLDIR_RE = re.compile(r'^[ \t]*"installdir"[ \t]+"([^"]*)"', re.MULTILINE)
 
 
 def steam_is_running() -> bool:
@@ -82,6 +101,13 @@ def atomic_write_acf(acf_path: str, content: str) -> bool:
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, path)
+        # Rotation: keep only the 3 newest backups per ACF.
+        try:
+            backups = sorted(path.parent.glob(f"{path.name}.assella-bak-*"))
+            for old in backups[:-3]:
+                old.unlink(missing_ok=True)
+        except Exception as _rot_err:
+            logger.debug(f"[SteamACF] Backup rotation skipped: {_rot_err}")
         return True
     except Exception as e:
         logger.warning(tr('[SteamACF] Atomic ACF write failed for {0}: {1}').format(acf_path, e))
@@ -347,9 +373,35 @@ def _insert_installed_depots_block(
     return content[: m.end()] + "\n" + new_block + content[m.end():], list(wanted)
 
 
+_NON_GAME_STEAM_DIR_NAMES = frozenset(
+    ("steamapps", "compatdata", "common", "shadercache", "workshop", "depotcache")
+)
+
+
+def _is_non_game_steam_root(path: str) -> bool:
+    """True when *path* looks like a Steam library root or SteamApps system folder."""
+    try:
+        p = Path(os.path.normpath(path))
+        if p.name.lower() in _NON_GAME_STEAM_DIR_NAMES:
+            return True
+        if (p / "steamapps").is_dir():
+            return True
+    except OSError:
+        return False
+    return False
+
+
 def _measure_install_size(game_data: Dict[str, Any]) -> int:
     """Total size of the already-downloaded install, in bytes (0 when unknown)."""
+    import stat
+
     install_path = game_data.get("install_path")
+    if install_path and _is_non_game_steam_root(str(install_path)):
+        logger.debug(
+            f"[SteamACF] Ignoring non-game directory for install size measurement: {install_path}"
+        )
+        install_path = None
+
     if not install_path and game_data.get("library_path"):
         folder_name = game_data.get("installdir") or game_data.get("game_name")
         if folder_name:
@@ -361,15 +413,25 @@ def _measure_install_size(game_data: Dict[str, Any]) -> int:
         return 0
 
     actual_size = 0
+    skipped = 0
+    last_err: Optional[OSError] = None
     try:
-        for root, _, files in os.walk(install_path):
+        for root, _, files in os.walk(install_path, followlinks=False):
             for file in files:
+                fpath = os.path.join(root, file)
                 try:
-                    actual_size += os.path.getsize(os.path.join(root, file))
+                    st = os.lstat(fpath)
+                    if stat.S_ISREG(st.st_mode):
+                        actual_size += st.st_size
                 except OSError as e:
-                    logger.debug(tr('[SteamACF] Could not stat a file while measuring the install size: {0}').format(e))
+                    skipped += 1
+                    last_err = e
     except OSError as e:
-        logger.warning(tr('[SteamACF] Error calculating size: {0}').format(e))
+        logger.warning(f"[SteamACF] Error calculating size: {e}")
+    if skipped:
+        logger.debug(
+            f"[SteamACF] Skipped {skipped} unreadable entry(ies) while measuring {install_path}: {last_err}"
+        )
     return actual_size
 
 
@@ -401,6 +463,121 @@ def find_appmanifest_path(game_data: Dict[str, Any], appid: str) -> Optional[str
         logger.debug(tr('[SteamACF] Steam library scan failed for {0}: {1}').format(appid, e))
 
     return None
+
+
+def read_acf_installdir(acf_path: Union[str, Path]) -> Optional[str]:
+    """Return the ``installdir`` an ACF names, or None when it cannot be read.
+
+    A missing value is not an error: Steam writes keyvalues with the value on
+    the same line as the key, and this only ever needs that one field.
+    """
+    try:
+        with open(acf_path, "r", encoding="utf-8", errors="replace") as f:
+            content = f.read()
+    except OSError as e:
+        logger.debug(f"[SteamInstall] Could not read {acf_path}: {e}")
+        return None
+
+    match = _INSTALLDIR_RE.search(content)
+    if not match:
+        return None
+    return match.group(1).strip()
+
+
+def find_library_installdir(
+    library_path: Optional[Union[str, Path]], appid: str
+) -> Optional[str]:
+    """Return the install folder an AppID's ACF points at inside *library_path*.
+
+    The ACF is looked up by file name, so a renamed folder is reported
+    correctly; matching the folder name against ACF contents cannot do that.
+    """
+    appid_str = str(appid or "").strip()
+    if not appid_str or not library_path:
+        return None
+    acf_path = os.path.join(
+        str(library_path), "steamapps", f"appmanifest_{appid_str}.acf"
+    )
+    if not os.path.isfile(acf_path):
+        return None
+    return read_acf_installdir(acf_path)
+
+
+def _same_dir_name(actual: str, expected: str) -> bool:
+    """Compare folder names the way the platform's filesystem does.
+
+    Windows folder names are case-insensitive; Linux ones are not, and Steam
+    writes the real case into the ACF, so a case-only difference there is a
+    genuinely different folder.
+    """
+    if actual == expected:
+        return True
+    if os.name == "nt":
+        return actual.casefold() == expected.casefold()
+    return False
+
+
+def is_install_tracked_by_steam(
+    install_path: Optional[str],
+    appid: str,
+    library_path: Optional[Union[str, Path]] = None,
+    installdir: Optional[str] = None,
+) -> Optional[bool]:
+    """Is *install_path* the folder Steam's ACF points at?
+
+    Returns True/False when an ACF answers the question, and None when there is
+    no ACF (or no usable installdir) to compare against. Callers must not treat
+    None as either answer: a Steam-managed folder with no ACF is an orphan, but
+    the absence of an ACF is not by itself evidence. ``installdir`` lets a
+    caller that already parsed the ACF pass the value in instead of re-reading.
+    """
+    if not install_path:
+        return None
+    expected = installdir or find_library_installdir(library_path, appid)
+    if not expected:
+        return None
+    actual = os.path.basename(os.path.normpath(str(install_path)))
+    return _same_dir_name(actual, expected)
+
+
+def describe_untracked_install(
+    install_path: str,
+    tracked_installdir: Optional[str] = None,
+    tracked_path: Optional[str] = None,
+) -> str:
+    """One explanation a user can act on, naming their folder and Steam's.
+
+    Shown in a tooltip and in the details dialog, so it has to read as a whole
+    sentence rather than a fragment of logging text.
+    """
+    folder = (
+        os.path.basename(os.path.normpath(str(install_path)))
+        if install_path
+        else "this folder"
+    )
+    tracked = tracked_path or tracked_installdir
+    if tracked:
+        return (
+            f'Steam tracks this game in "{tracked}", not in "{folder}". '
+            "This folder is a duplicate or orphaned copy: Steam will not "
+            "launch, update or verify it, and the copy it runs is the one in "
+            "the tracked folder."
+        )
+    return (
+        f'"{folder}" is a copy of this game that Steam does not track. '
+        "Steam launches and updates the folder named by the game's "
+        "appmanifest, so changes made here are not seen by Steam."
+    )
+
+
+def untracked_install_badge_tooltip(
+    install_path: str,
+    tracked_installdir: Optional[str] = None,
+    tracked_path: Optional[str] = None,
+) -> str:
+    """Short tooltip for the library badge (the dialog shows the long form)."""
+    detail = describe_untracked_install(install_path, tracked_installdir, tracked_path)
+    return f"Duplicate install - open Game Details for the full explanation. {detail}"
 
 
 def parse_acf_file(acf_path: Union[str, Path]) -> Dict[str, Any]:

@@ -11,6 +11,25 @@ class MigrationMixin:
 
     def _handle_move_to_atom_clicked(self):
         """Registers checked depots / DLC entitlements into SLSsteam AT0-M plugin mode."""
+        from utils.kuroko.categories import Category, is_category_masked
+
+        if getattr(self, "_require_proxy", False) or is_category_masked(
+            Category.CDN, settings=getattr(self, "_settings", None)
+        ):
+            # Migration refetches depot keys over the network inside
+            # plugin_games, bypassing the queue's routed preparation.
+            # Refuse before any plan/migration/config call.
+            from ui.dialogs.themed_message_box import ThemedMessageBox
+
+            ThemedMessageBox.warning(
+                self,
+                "AT0-M Migration Unavailable",
+                "Moving to AT0-M mode refetches depot keys over the "
+                "network, which cannot honor this job's required Stealth "
+                "route. Nothing was changed. Run the move from a job "
+                "dispatched without the required route.",
+            )
+            return
         selected_depots = self.get_selected_depots()
         checked_dlcs = self.get_selected_dlc_data()
 
@@ -27,6 +46,7 @@ class MigrationMixin:
         is_dlc_only = bool(getattr(self, "_dlc_only_mode", False))
 
         from ui.dialogs.themed_message_box import ThemedMessageBox
+        from utils.atom_migration_plan import MigrationSource, build_migration_plan
         from utils.plugin_games import can_use_atom_mode, migrate_game_to_atom
 
         can_atom, atom_err = can_use_atom_mode()
@@ -37,6 +57,24 @@ class MigrationMixin:
                 tr('Cannot transition to AT0-M mode:\n\n{0}\n\nPlease check your AT0-M and SLSsteam configuration in Settings.').format(atom_err,),
             )
             return
+
+        game_data = {
+            "appid": str(self.app_id),
+            "game_name": self.game_name,
+            "selected_depots": selected_depots,
+            "depots": self.depots or {},
+            "is_dlc_only": is_dlc_only,
+        }
+        plan = build_migration_plan([game_data], source=MigrationSource.DEPOT_SELECTION)
+        if not plan.eligible_games:
+            reason = plan.skipped_games[0][1] if plan.skipped_games else "Unknown reason"
+            ThemedMessageBox.warning(
+                self,
+                "Cannot Move to AT0-M",
+                f"'{self.game_name}' cannot be moved to AT0-M mode:\n\n{reason}",
+            )
+            return
+        game_data = plan.eligible_games[0]
 
         reply = ThemedMessageBox.question(
             self,
@@ -53,14 +91,6 @@ class MigrationMixin:
             from utils.yaml_config_manager import get_user_config_path
 
             config_path = get_user_config_path()
-
-            game_data = {
-                "appid": str(self.app_id),
-                "game_name": self.game_name,
-                "selected_depots": selected_depots,
-                "depots": self.depots or {},
-                "is_dlc_only": is_dlc_only,
-            }
 
             res = migrate_game_to_atom(
                 game_data,
@@ -84,6 +114,7 @@ class MigrationMixin:
                 from utils.settings import get_settings
 
                 get_settings().setValue(f"dlc_only_mode/{self.app_id}", True)
+                get_settings().setValue(f"dlc_mode_source/{self.app_id}", "native")
 
             self._atom_registered = True
             self._config_written = True

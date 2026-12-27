@@ -38,46 +38,10 @@
 curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install.sh | bash
 ```
 
-**Arch Linux (pacman)** — assistente igual ao do AppImage, com passo do Headcrab (SLSsteam) e escolha entre Estável e Beta; adiciona o repositório `[assella]` ao `/etc/pacman.conf` e instala o pacote:
+> For step-by-step installation instructions, Steam Deck setup guides, and troubleshooting, visit the official documentation at **[assella.pages.dev](https://assella.pages.dev/)**.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/main/install_arch.sh | bash
-```
+### Navigation background
 
-Para pular o assistente use `| bash -s -- --yes`, ou fixe o canal com `--stable` / `--beta`.
+The top navigation bar is backed by `src/res/night-sky.jpg`: a centre crop (`6000x600` → `2000x200`) with a subtle midnight-blue tint, from the ESO Milky Way panorama eso0932a by S. Brunier — [ESO/S. Brunier](https://www.eso.org/public/images/eso0932a/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (crop/colour edits by ASSella).
 
-Também dá para baixar o AppImage ou o `.pkg.tar.zst` direto na [página de releases](https://github.com/LucianoSKz/ASSella-BR/releases). Para adicionar o repositório pacman manualmente, inclua no `/etc/pacman.conf` (troque `arch-repo` por `arch-repo-beta` para o canal beta):
-
-```ini
-[assella]
-SigLevel = Optional TrustAll
-Server = https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo
-```
-
-Depois rode `sudo pacman -Sy assella` (ou `sudo pacman -U assella-<versão>-1-x86_64.pkg.tar.zst` para o pacote avulso).
-
-Passo a passo completo (Steam Deck etc.): [documentação do ASSella-BR](https://lucianoskz.github.io/ASSella-BR/install).
-
-### Capturas de tela (pt-BR)
-
-<p align="center">
-  <img src="screenshots/configuracoes-ptbr.png" width="900" alt="Configurações do ASSella em português, com seletor de idioma" />
-</p>
-
-<p align="center">
-  <img src="screenshots/biblioteca-ptbr.png" width="900" alt="Biblioteca de jogos em português" />
-</p>
-
-### Idiomas
-
-A interface é localizável por catálogos JSON em [`src/res/i18n/`](src/res/i18n/): o inglês é o texto-fonte e cada idioma é um arquivo (ex.: `pt_BR.json`), com fallback automático para o inglês. O idioma é detectado das configurações, da variável `ASSELLA_LANG` ou do locale do sistema, e pode ser trocado em **Configurações → ASSella → Idioma** (vale após reiniciar).
-
-O português brasileiro está completo: interface gráfica, CLI/TUI, Web UI, logs e o template do SLSsteam. Para adicionar um idioma, veja [`src/res/i18n/README.md`](src/res/i18n/README.md).
-
-### Sobre este fork
-
-ASSella-BR é um fork de [niwia/ASSella](https://github.com/niwia/ASSella) mantido por [LucianoSKz](https://github.com/LucianoSKz), com tradução pt-BR completa e pequenos ajustes (ex.: botão do GitHub apontando para este repositório). Bugs de tradução: abra uma issue aqui; bugs do ASSella em si: considere reportar também no repo original.
-
-A tradução para português foi produzida com auxílio de inteligência artificial, pela Muse Ember 1.1, com verificação automatizada de placeholders/cobertura e revisão visual das telas. Encontrou um erro de tradução? Abra uma issue.
-
-Licença: GPL-3.0 (ver [`LICENSE`](LICENSE)).
+To use your own starry sky instead, place a JPEG or PNG image at `~/.local/share/ACCELA/data/navigation-background.jpg` (with `$XDG_DATA_HOME` set: `$XDG_DATA_HOME/ACCELA/data/navigation-background.jpg`, the target `get_data_file_path('navigation-background.jpg')` resolves to — a file already at `~/.local/share/ACCELA/navigation-background.jpg` is picked up first; the file name stays `.jpg` but its contents may be PNG or JPEG) and restart ASSella. Missing or unreadable files fall back to the bundled sky.

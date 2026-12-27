@@ -47,7 +47,9 @@ class GoldbergMixin:
         prompt_component_missing(self._resolve_goldberg_parent(), key)
 
     def _finalize_goldberg(self, auto_apply: bool):
-        # 5. Goldberg
+        # Goldberg replaces the Steam API libraries while Steamless patches
+        # the game executable: different files, complementary steps. Never
+        # suppress Goldberg just because Steamless is enabled for the install.
         if not (auto_apply and not self.is_cancelling and self.current_dest_path):
             return
 

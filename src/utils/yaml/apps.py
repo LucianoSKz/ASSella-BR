@@ -24,6 +24,7 @@ from utils.yaml.core import (
     _get_section_bounds,
     _read_config_content,
     batch_config_edit,
+    config_write_lock,
     get_user_config_path,
 )
 from utils.yaml.dlc import get_dlc_data
@@ -41,9 +42,10 @@ def _init_config_with_app(config_path: Path, app_id: str, comment: str) -> bool:
     else:
         new_entry = f"Plugins: yes\nAdditionalApps:\n  - {app_id}\n"
 
-    if _atomic_write(config_path, new_entry):
-        logger.info(tr("Created config file with Plugins: yes and AppID '{0}' in {1}").format(app_id, config_path))
-        return True
+    with config_write_lock(config_path):
+        if _atomic_write(config_path, new_entry):
+            logger.info(f"Created config file with Plugins: yes and AppID '{app_id}' in {config_path}")
+            return True
     return False
 
 def _append_to_additional_apps(
@@ -278,7 +280,7 @@ def has_game_config_entries(
         return False
 
     try:
-        from ui.assets import DEPOT_BLACKLIST
+        from core.depot_blacklist import DEPOT_BLACKLIST
         all_shared = {str(d) for d in DEPOT_BLACKLIST} | SHARED_REDISTS
     except Exception:
         all_shared = SHARED_REDISTS

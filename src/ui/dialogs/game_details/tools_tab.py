@@ -4,7 +4,6 @@ Handles DRM & Emulation (Steamless, Goldberg), Depot Management, Utility & Store
 and Experimental DlcData configuration.
 """
 
-import json
 import logging
 import os
 import platform
@@ -30,6 +29,7 @@ from ui.dialogs.settings_tabs.components_card import (
     require_component,
 )
 from utils.component_manager import is_component_available
+from utils.depot_selection_store import load_depot_selection
 from utils.dlc_helpers import is_dlc_only_mode, get_all_dlcs_for_app
 from utils.game_paths import find_compatdata_path
 from utils.main_thread import post_to_main_thread
@@ -508,15 +508,15 @@ def init_tools_tab(dialog) -> None:
     cr_layout.setContentsMargins(0, 0, 0, 0)
     cr_layout.setSpacing(0)
 
-    dialog.choose_depots_btn = _btn(tr('Choose...'), variant="pill-accent", height=34)
+    dialog.choose_depots_btn = _btn("Manage Content…", variant="pill-accent", height=34)
     dialog.choose_depots_btn.clicked.connect(dialog._configure_depots_wrapper)
 
     cr_divider = QFrame()
     cr_divider.setFixedWidth(1)
     cr_divider.setStyleSheet("background: rgba(255, 255, 255, 0.12);")
 
-    reset_btn = _btn(tr('Reset'), variant="pill-danger", height=34)
-    reset_btn.setFixedWidth(96)
+    reset_btn = _btn("Reset Selection", variant="pill-danger", height=34)
+    reset_btn.setFixedWidth(118)
     reset_btn.clicked.connect(dialog._reset_depots_wrapper)
 
     cr_layout.addWidget(dialog.choose_depots_btn, 1)
@@ -660,18 +660,80 @@ def init_tools_tab(dialog) -> None:
 
 def refresh_drm_emulation_state(dialog, is_applied=None) -> None:
     """Updates Steamless & Goldberg buttons state based on DLC-only mode and installation."""
-    is_dlc = is_dlc_only_mode(dialog.appid)
+    # Same predicate the tier and the library badge use: the record flag wins,
+    # the persisted setting is only a fallback. Record-flagged DLC-only games
+    # used to slip through here because settings alone did not know about them.
+    game_data = getattr(dialog, "game_data", {}) or {}
+    is_dlc = is_dlc_only_mode(dialog.appid) or bool(
+        isinstance(game_data, dict)
+        and (
+            game_data.get("is_dlc_only")
+            or game_data.get("dlc_only")
+            or game_data.get("_dlc_only")
+        )
+    )
 
     if is_applied is not None:
         dialog._last_goldberg_applied = is_applied
     applied = getattr(dialog, "_last_goldberg_applied", False)
 
-    from utils.game_modes import is_standalone_game
+    from utils.game_modes import (
+        TIER_CATALOG,
+        is_standalone_game,
+        resolve_game_tier,
+    )
+
+    tier = getattr(dialog, "_game_tier", None) or resolve_game_tier(
+        getattr(dialog, "game_data", {}) or {}
+    )
+    dialog._game_tier = tier
+
+    if tier == TIER_CATALOG:
+        # Steam owns the installation: no DRM/tool action may modify it.
+        if hasattr(dialog, "sl_row_widget") and dialog.sl_row_widget:
+            dialog.sl_row_widget.setVisible(False)
+        for name in ("b_steamless_aio", "b_steamless_cli", "gb_apply_btn", "gb_remove_btn", "fix_btn"):
+            btn = getattr(dialog, name, None)
+            if btn:
+                btn.setEnabled(False)
+                btn.setToolTip("Not available: Steam manages this installation.")
+        for name, active_sub, inactive_sub in (
+            ("sls_tile", "Active", "Enable SLSonline"),
+            ("netsock_tile", "Active", "Inactive"),
+            ("eos_tile", "Remove Proxy", "Enable Proxy"),
+        ):
+            tile = getattr(dialog, name, None)
+            if not tile:
+                continue
+            tile.blockSignals(True)
+            tile.setChecked(False)
+            tile.update_state(False, dialog.accent_color, active_sub=active_sub, inactive_sub=inactive_sub)
+            tile.setEnabled(False)
+            tile.setToolTip("Not available: Steam manages this installation.")
+            tile.blockSignals(False)
+        return
+
     is_standalone = is_standalone_game(dialog.game_data)
 
     if is_dlc:
         if hasattr(dialog, "sl_row_widget") and dialog.sl_row_widget:
             dialog.sl_row_widget.setVisible(False)
+        # SLSonline, Netsock and the EOS proxy all take ownership of the base
+        # game's files; a DLC-only install must leave those to Steam.
+        for name, active_sub, inactive_sub in (
+            ("sls_tile", "Active", "Enable SLSonline"),
+            ("netsock_tile", "Active", "Inactive"),
+            ("eos_tile", "Remove Proxy", "Enable Proxy"),
+        ):
+            tile = getattr(dialog, name, None)
+            if not tile:
+                continue
+            tile.blockSignals(True)
+            tile.setChecked(False)
+            tile.update_state(False, dialog.accent_color, active_sub=active_sub, inactive_sub=inactive_sub)
+            tile.setEnabled(False)
+            tile.setToolTip("Not available in DLC-Only mode")
+            tile.blockSignals(False)
         if hasattr(dialog, "b_steamless_aio") and dialog.b_steamless_aio:
             dialog.b_steamless_aio.setEnabled(False)
             dialog.b_steamless_aio.setToolTip(tr("Not available in DLC-Only mode"))
@@ -733,24 +795,19 @@ def update_depot_label(dialog) -> None:
 
     btn_text = tr('Depots: Select')
     if dialog.settings:
-        val = dialog.settings.value(f"depot_selection/{dialog.appid}", "", type=str)
-        if val:
-            try:
-                data = json.loads(val)
-                sel = data.get("selected", [])
-                tot = len(data.get("all_available", []))
-                if sel and tot and len(sel) < tot:
-                    btn_text = f"Depots: {len(sel)} of {tot}"
-                elif sel and tot and len(sel) == tot:
-                    btn_text = "Depots: All"
-                elif sel:
-                    btn_text = f"Depots: {len(sel)} Selected"
-                else:
-                    btn_text = tr('Depots: Select')
-            except Exception as exc:
-                logger.debug(tr("Failed to parse depot_selection for AppID %s: %s"), getattr(dialog, "appid", "?"), exc)
+        selection = load_depot_selection(dialog.appid, dialog.settings)
+        sel = selection.selected
+        tot = len(selection.all_available)
+        if sel and tot and len(sel) < tot:
+            btn_text = f"Depots: {len(sel)} of {tot}"
+        elif sel and tot and len(sel) == tot:
+            btn_text = "Depots: All"
+        elif sel:
+            btn_text = f"Depots: {len(sel)} Selected"
     if hasattr(dialog, "choose_depots_btn") and dialog.choose_depots_btn:
-        dialog.choose_depots_btn.setText(btn_text)
+        # Fixed label; the selection count lives in the tooltip.
+        dialog.choose_depots_btn.setText("Manage Content…")
+        dialog.choose_depots_btn.setToolTip(btn_text)
 
 
 def refresh_dlcdata_btn_text(dialog) -> None:

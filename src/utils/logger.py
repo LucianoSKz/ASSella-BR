@@ -32,10 +32,39 @@ class SensitiveDataFilter(logging.Filter):
         (re.compile(r"smm_[a-zA-Z0-9_-]{16,}", re.IGNORECASE), "[REDACTED_API_KEY]"),
         # Bearer tokens in headers
         (re.compile(r"Bearer\s+[a-zA-Z0-9._~+/-]+", re.IGNORECASE), "Bearer [REDACTED_TOKEN]"),
+        # Quoted dict/JSON depot decryption keys, e.g. the nested Python repr
+        # {'4575721': {'key': '<64 hex>'}} or a direct {'4575721': '<64 hex>'} map.
+        # The 64-hex value requirement keeps ordinary depot/GID metadata intact.
+        (
+            re.compile(
+                r"(['\"](?:key|depot_key|depotkey|decryption_key|encryption_key|app_key|\d+)['\"]\s*:\s*['\"])[0-9a-fA-F]{64}(['\"])",
+                re.IGNORECASE,
+            ),
+            r"\1[REDACTED_KEY]\2",
+        ),
+        # Quoted dict/JSON token/password fields. The generic patterns below
+        # miss these because a quote sits between the field name and ':'.
+        (
+            re.compile(
+                r"(['\"](?:api_key|apikey|morrenus_api_key|ryuu_auth_key|auth_key|access_token|secret_key|private_key|token)['\"]\s*:\s*['\"])[^\s'\"]+(['\"])",
+                re.IGNORECASE,
+            ),
+            r"\1[REDACTED_KEY]\2",
+        ),
+        (
+            re.compile(
+                r"(['\"](?:password|steam_password|passwd)['\"]\s*:\s*['\"])[^\s'\"]+(['\"])",
+                re.IGNORECASE,
+            ),
+            r"\1[REDACTED_PASSWORD]\2",
+        ),
+        # Personal SteamID64 (17 digits, 7656119...). The word boundaries keep
+        # longer manifest GIDs intact; depot/app IDs are far shorter.
+        (re.compile(r"\b7656119\d{10}\b"), "[REDACTED_STEAM_ID]"),
         # URL or JSON auth parameters
         (
             re.compile(
-                r"(api_key|apikey|morrenus_api_key|access_token|secret_key|private_key|token)[=:\s]+([\"']?)([^\s,\"\'&]+)([\"']?)",
+                r"(api_key|apikey|morrenus_api_key|ryuu_auth_key|auth_key|access_token|secret_key|private_key|token)[=:\s]+([\"']?)([^\s,\"\'&]+)([\"']?)",
                 re.IGNORECASE,
             ),
             r"\1=\2[REDACTED_KEY]\4",
@@ -69,6 +98,9 @@ class SensitiveDataFilter(logging.Filter):
                 api_key = settings.value("morrenus_api_key", "", type=str)
                 if api_key and len(api_key) > 5 and api_key in text:
                     text = text.replace(api_key, "[REDACTED_API_KEY]")
+                ryuu_key = settings.value("ryuu_auth_key", "", type=str)
+                if ryuu_key and len(ryuu_key) > 5 and ryuu_key in text:
+                    text = text.replace(ryuu_key, "[REDACTED_API_KEY]")
                 steam_pass = settings.value("steam_password", "", type=str)
                 if steam_pass and len(steam_pass) > 3 and steam_pass in text:
                     text = text.replace(steam_pass, "[REDACTED_PASSWORD]")
@@ -205,12 +237,12 @@ class LineRotatingFileHandler(logging.FileHandler):
                 if os.path.getsize(self.baseFilename) < self.max_lines * 450:
                     return
             except OSError as stat_err:
-                logger.debug(tr('Log size stat skipped: {0}').format(stat_err))
+                logger.debug(f"Log size stat skipped: {stat_err}")
                 return
             try:
                 self.rotate_by_lines()
             except Exception as rot_err:
-                logger.debug(tr('Log rotation skipped: {0}').format(rot_err))
+                logger.debug(f"Log rotation skipped: {rot_err}")
 
     def rotate_by_lines(self) -> None:
         """Trim to the newest ``max_lines``, atomically, and re-point the stream."""
