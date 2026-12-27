@@ -104,11 +104,11 @@ class PlatformMismatchDialog(QDialog):
         # Description
         desc_lbl = QLabel(
             tr("This package only contains the Windows files of the game. Steam on Linux "
-            "cannot play them until you select a compatibility tool (Proton) for it.\n\n"
-            "When you proceed, ASSella adds the game to Steam without auto-starting the download "
-            "so Steam does not fail on the missing Linux depot. Open the game's Properties in Steam, "
-            "go to Compatibility, enable forcing a specific Steam Play compatibility tool, and then "
-            "install. ASSella does not change this for you."
+               "cannot play them until you select a compatibility tool (Proton) for it.\n\n"
+               "When you proceed, ASSella adds the game to Steam without auto-starting the download "
+               "so Steam does not fail on the missing Linux depot. Open the game's Properties in Steam, "
+               "go to Compatibility, enable forcing a specific Steam Play compatibility tool, and then "
+               "install. ASSella does not change this for you")
         )
         desc_lbl.setWordWrap(True)
         desc_lbl.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
