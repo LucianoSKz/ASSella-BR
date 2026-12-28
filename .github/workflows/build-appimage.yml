@@ -849,7 +849,7 @@ jobs:
 
   publish:
     name: Publish Release & Mirror to R2
-    needs: [meta, build, package_source]
+    needs: [meta, build, package_source, build-arch]
     runs-on: ubuntu-24.04
     if: needs.meta.outputs.publish == 'true'
     steps:
@@ -885,6 +885,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: source-archive-artifacts
+          path: ./
+
+      - name: Download Arch Package Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts-arch
           path: ./
 
       - name: Verify Staged Release Artifacts
