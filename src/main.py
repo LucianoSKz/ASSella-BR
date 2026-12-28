@@ -1,4 +1,4 @@
-from utils.i18n import tr
+from utils.i18n import tr, init_i18n
 import multiprocessing
 import os
 import sys
@@ -23,6 +23,9 @@ from utils.version import app_version
 from core.steam_helpers import fix_greenluma_offline_mode
 from core.morrenus_api import download_manifest, get_selected_branch
 from utils.helpers import create_font_from_settings
+
+# Antes dos módulos de UI: literais em nível de módulo já nascem traduzidos.
+init_i18n()
 
 
 # -----------------------------------------------------------------------------
