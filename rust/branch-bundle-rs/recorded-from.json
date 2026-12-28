@@ -1,9 +1,9 @@
 {
   "unit": "src/core/branch_bundle.py",
   "files": 1,
-  "fingerprint": "974dce9ef5ee3d1c",
+  "fingerprint": "d8ac8b71f13efed1",
   "file_sha256": {
-    "src/core/branch_bundle.py": "bb022f9a5069bed99242802426ccc59dd83329981c0921015f066248925e9396"
+    "src/core/branch_bundle.py": "d8b7ea3384a230a1cd930c4b9ae64c69d93a1efdd46ff4493d1e1a3c3a2f4bda"
   },
   "closure": 2,
   "producer": {
@@ -27,27 +27,27 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 321,
-  "cases_hash": "1de6241585497028",
+  "cases": 548,
+  "cases_hash": "401cdf55e83e41e6",
   "coverage": {
-    "lines": 131,
-    "reached": 33,
+    "lines": 154,
+    "reached": 40,
     "files": [
       {
         "file": "src/core/branch_bundle.py",
-        "lines": 131,
-        "reached": 33,
-        "missed": "77-79, 81-84, 86-87, 90-98, 100-101, 103-105, 108-113, 115-116, 118, 121-130, 133-136, 140-146, 148-150, 152-163, 165-166, 169-174, 178-179, 182-191, 193-197, 199-201, 203-204"
+        "lines": 154,
+        "reached": 40,
+        "missed": "77-79, 81-84, 86-87, 90-98, 100-101, 103-105, 108-113, 115-116, 118, 121-130, 133-136, 140-146, 148-150, 152-163, 165-166, 169-176, 179-181, 184-193, 195-199, 201-203, 205-206, 214-224, 226-227"
       }
     ]
   },
-  "generated": 321,
+  "generated": 548,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 69,
+    "outcomes": 65,
     "reached": 10,
     "unreached": [
       {
@@ -66,7 +66,7 @@
       },
       {
         "file": "src/core/branch_bundle.py",
-        "line": 196,
+        "line": 198,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
@@ -236,41 +236,27 @@
       },
       {
         "file": "src/core/branch_bundle.py",
-        "line": 173,
-        "column": 24,
-        "condition": "err",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/core/branch_bundle.py",
-        "line": 173,
-        "column": 12,
-        "condition": "raw",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/core/branch_bundle.py",
-        "line": 187,
+        "line": 189,
         "column": 16,
         "condition": "depot_id in dropped",
         "never": "evaluated"
       },
       {
         "file": "src/core/branch_bundle.py",
-        "line": 187,
+        "line": 189,
         "column": 39,
         "condition": "depot_id in new_gids",
         "never": "evaluated"
       },
       {
         "file": "src/core/branch_bundle.py",
-        "line": 199,
+        "line": 201,
         "column": 8,
         "condition": "failed",
         "never": "evaluated"
       }
     ],
-    "tried": 957,
+    "tried": 871,
     "kept": 0
   },
   "runtime": {
@@ -282,7 +268,7 @@
       "record",
       "rust/branch-bundle-rs",
       "--inputs",
-      "/tmp/opencode/branch-bundle-inputs.jsonl"
+      "/tmp/opencode/old-inputs-branch-bundle-rs.jsonl"
     ],
     "cwd": "../.."
   }

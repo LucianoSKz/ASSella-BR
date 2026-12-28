@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/desktop_shortcuts.py",
   "files": 1,
-  "fingerprint": "84be0ddffa3198b3",
+  "fingerprint": "568838e4f62eb78c",
   "file_sha256": {
-    "src/utils/desktop_shortcuts.py": "7a17757e36e01d37c45c3df8bfb35e8788a652bbeb562aa7f4e78a612ca160f6"
+    "src/utils/desktop_shortcuts.py": "e6263202ea096a71cd4182bc67bf2aea1b9ccd2aac0c3ae278e9e79deb408403"
   },
   "closure": 2,
   "producer": {
@@ -27,21 +27,21 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 1,
-  "cases_hash": "d529ef2a2814f01c",
+  "cases": 2,
+  "cases_hash": "ccbd126f8f3212d1",
   "coverage": {
-    "lines": 131,
-    "reached": 26,
+    "lines": 151,
+    "reached": 33,
     "files": [
       {
         "file": "src/utils/desktop_shortcuts.py",
-        "lines": 131,
-        "reached": 26,
-        "missed": "33, 37, 41, 45, 50-59, 61-63, 67, 71-72, 74-80, 85, 87-93, 98-99, 101-115, 119-120, 124, 129-134, 136-139, 141-142, 144-146, 148-151, 153-156, 159, 161-169, 174-177, 179-181, 186-187, 189-196"
+        "lines": 151,
+        "reached": 33,
+        "missed": "33, 37, 41, 45, 50-59, 61-63, 67, 71-72, 74-80, 85, 87-93, 98-99, 101-115, 119-120, 124, 129-134, 136-139, 141-142, 144-146, 148-151, 153-156, 159, 161-169, 174-177, 179-181, 186-187, 189-196, 204-214, 216-217"
       }
     ]
   },
-  "generated": 1,
+  "generated": 2,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
@@ -273,7 +273,9 @@
   "invocation": {
     "args": [
       "record",
-      "rust/desktop-shortcuts-rs"
+      "rust/desktop-shortcuts-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-desktop-shortcuts-rs.jsonl"
     ],
     "cwd": "../.."
   }

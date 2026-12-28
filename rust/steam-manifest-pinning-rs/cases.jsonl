@@ -14,128 +14,134 @@
 {"fn": "normalize_manifest_overrides", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": {}, "post": true}
 {"fn": "normalize_manifest_overrides", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": {}, "post": true}
 {"fn": "normalize_manifest_overrides", "args": [[3, 1, 2]], "ok": {}, "post": true}
-{"fn": "normalize_manifest_overrides", "args": [null], "ok": {}, "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [true], "ok": {}, "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [false], "ok": {}, "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [0], "ok": {}, "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [1], "ok": {}, "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": ["1"], "ok": {}, "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [[]], "ok": {}, "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [[1, 2]], "ok": {}, "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{}], "ok": {}, "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "1"}], "ok": {"1": "1"}, "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "0"}], "ok": {}, "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "00"}], "ok": {}, "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "01"}], "ok": {"1": "01"}, "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": 0}], "ok": {}, "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "abc"}], "ok": {}, "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"x": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{" 1 ": " 22 "}], "ok": {"1": "22"}, "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"2": {"manifest_id": "33"}}], "ok": {"2": "33"}, "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"3": {"gid": 44}}], "ok": {"3": "44"}, "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"4": "abc"}], "ok": {}, "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"x": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "", "gid": "3"}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0, "gid": 3}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": null}}], "ok": {}, "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "x"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": null}}], "ok": {}, "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": null}], "ok": {}, "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": true}], "ok": {}, "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": false}], "ok": {}, "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": 12}], "ok": {"1": "12"}, "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": 1.5}], "ok": {}, "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": 1.0}], "ok": {}, "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "1.5"}], "ok": {}, "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "-1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "+1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": " 1\n"}], "ok": {"1": "1"}, "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"a": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "1", "2": "2"}], "ok": {"1": "1", "2": "2"}, "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "²"}], "error": "ValueError: invalid literal for int() with base 10: '²'", "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"²": "1"}], "ok": {"²": "1"}, "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"²": "²"}], "error": "ValueError: invalid literal for int() with base 10: '²'", "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "١"}], "ok": {"1": "١"}, "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"١": "1"}], "ok": {"١": "1"}, "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "0٠"}], "ok": {}, "post": true,"from":{"source":"inputs","line":44,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "²5"}], "error": "ValueError: invalid literal for int() with base 10: '²5'", "post": true,"from":{"source":"inputs","line":45,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "①"}], "error": "ValueError: invalid literal for int() with base 10: '①'", "post": true,"from":{"source":"inputs","line":46,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"①": "1"}], "ok": {"①": "1"}, "post": true,"from":{"source":"inputs","line":47,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "٣"}], "ok": {"1": "٣"}, "post": true,"from":{"source":"inputs","line":48,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"٣": "٣"}], "ok": {"٣": "٣"}, "post": true,"from":{"source":"inputs","line":49,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "0٣"}], "ok": {"1": "0٣"}, "post": true,"from":{"source":"inputs","line":50,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "３"}], "ok": {"1": "３"}, "post": true,"from":{"source":"inputs","line":51,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"３": "3"}], "ok": {"３": "3"}, "post": true,"from":{"source":"inputs","line":52,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": "0"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":53,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": 0}}], "ok": {}, "post": true,"from":{"source":"inputs","line":54,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": " 4 "}}], "ok": {"1": "4"}, "post": true,"from":{"source":"inputs","line":55,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": " 0 ", "gid": "5"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":56,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0, "gid": null}}], "ok": {}, "post": true,"from":{"source":"inputs","line":57,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": false, "gid": "6"}}], "ok": {"1": "6"}, "post": true,"from":{"source":"inputs","line":58,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "7", "gid": "8"}}], "ok": {"1": "7"}, "post": true,"from":{"source":"inputs","line":59,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": []}}], "ok": {}, "post": true,"from":{"source":"inputs","line":60,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": [1]}}], "ok": {}, "post": true,"from":{"source":"inputs","line":61,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": {"a": 1}}}], "ok": {}, "post": true,"from":{"source":"inputs","line":62,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": []}], "ok": {}, "post": true,"from":{"source":"inputs","line":63,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": [1]}], "ok": {}, "post": true,"from":{"source":"inputs","line":64,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {}}], "ok": {}, "post": true,"from":{"source":"inputs","line":65,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"  ": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":66,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1 2": "3"}], "ok": {}, "post": true,"from":{"source":"inputs","line":67,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "2 3"}], "ok": {}, "post": true,"from":{"source":"inputs","line":68,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"\t1\n": "\t2\n"}], "ok": {"1": "2"}, "post": true,"from":{"source":"inputs","line":69,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "2", "1 ": "3"}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":70,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"0": "1"}], "ok": {"0": "1"}, "post": true,"from":{"source":"inputs","line":71,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"00": "1"}], "ok": {"00": "1"}, "post": true,"from":{"source":"inputs","line":72,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "000"}], "ok": {}, "post": true,"from":{"source":"inputs","line":73,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "0001"}], "ok": {"1": "0001"}, "post": true,"from":{"source":"inputs","line":74,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"999999999999999999999999": "1"}], "ok": {"999999999999999999999999": "1"}, "post": true,"from":{"source":"inputs","line":75,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "999999999999999999999999"}], "ok": {"1": "999999999999999999999999"}, "post": true,"from":{"source":"inputs","line":76,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": "9"}, "2": {"manifest_id": "10"}, "3": {"gid": 0, "manifest_id": 0}}], "ok": {"1": "9", "2": "10"}, "post": true,"from":{"source":"inputs","line":77,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{" 1 ": {"manifest_id": " 2 "}}], "ok": {"1": "2"}, "post": true,"from":{"source":"inputs","line":78,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "0", "gid": "0"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":79,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": ""}}], "ok": {}, "post": true,"from":{"source":"inputs","line":80,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0}}], "ok": {}, "post": true,"from":{"source":"inputs","line":81,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": false}}], "ok": {}, "post": true,"from":{"source":"inputs","line":82,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "0"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":83,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": 1.0}], "ok": {}, "post": true,"from":{"source":"inputs","line":84,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": true}], "ok": {}, "post": true,"from":{"source":"inputs","line":85,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": false}], "ok": {}, "post": true,"from":{"source":"inputs","line":86,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "True"}], "ok": {}, "post": true,"from":{"source":"inputs","line":87,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "None"}], "ok": {}, "post": true,"from":{"source":"inputs","line":88,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": null}], "ok": {}, "post": true,"from":{"source":"inputs","line":89,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0.0, "gid": "1"}}], "ok": {"1": "1"}, "post": true,"from":{"source":"inputs","line":90,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0.0, "gid": "2"}}], "ok": {"1": "2"}, "post": true,"from":{"source":"inputs","line":91,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0, "gid": "3"}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":92,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "1", "2": "2", "3": "3"}], "ok": {"1": "1", "2": "2", "3": "3"}, "post": true,"from":{"source":"inputs","line":93,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"١": "٢"}], "ok": {"١": "٢"}, "post": true,"from":{"source":"inputs","line":94,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"²": "٢"}], "ok": {"²": "٢"}, "post": true,"from":{"source":"inputs","line":95,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "0²"}], "error": "ValueError: invalid literal for int() with base 10: '0²'", "post": true,"from":{"source":"inputs","line":96,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": 0.0}], "ok": {}, "post": true,"from":{"source":"inputs","line":97,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": -0.0}], "ok": {}, "post": true,"from":{"source":"inputs","line":98,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": 4.5}], "ok": {}, "post": true,"from":{"source":"inputs","line":99,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "4.5"}], "ok": {}, "post": true,"from":{"source":"inputs","line":100,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": " 5 "}], "ok": {"1": "5"}, "post": true,"from":{"source":"inputs","line":101,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": "\t5\n"}], "ok": {"1": "5"}, "post": true,"from":{"source":"inputs","line":102,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": " 2 ", "gid": "3"}}], "ok": {"1": "2"}, "post": true,"from":{"source":"inputs","line":103,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": [], "gid": "3"}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":104,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": {}, "gid": "3"}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":105,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": {"a": 1}, "gid": "3"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":106,"file":"/tmp/opencode/smp-inputs.jsonl"}}
-{"fn": "normalize_manifest_overrides", "args": [0.0], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [1.0], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [-1.0], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [""], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": ["a"], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [2.0], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": ["aa"], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [3.0], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": ["aaa"], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [5e-324], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [-5e-324], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [1.0000000000000002], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [0.9999999999999999], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": ["é"], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [2.0000000000000004], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": [1.9999999999999998], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": ["éé"], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": ["xx"], "ok": {}, "post": true,"from":{"source":"boundary"}}
-{"fn": "normalize_manifest_overrides", "args": ["xxx"], "ok": {}, "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_manifest_overrides", "args": [{"a": {"b": "c"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"a": "b"}], "ok": {}, "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["x"], "ok": {}, "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [null], "ok": {}, "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [0], "ok": {}, "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [true], "ok": {}, "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [["a", 1]], "ok": {}, "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [[]], "ok": {}, "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{}], "ok": {}, "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": {"10": "3", "2": "4"}, "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": {}, "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"extra": {"keep": "v1"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": {}, "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": {}, "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": {}, "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [[3, 1, 2]], "ok": {}, "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [false], "ok": {}, "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [1], "ok": {}, "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["1"], "ok": {}, "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [[1, 2]], "ok": {}, "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "1"}], "ok": {"1": "1"}, "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "0"}], "ok": {}, "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "00"}], "ok": {}, "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "01"}], "ok": {"1": "01"}, "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": 0}], "ok": {}, "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "abc"}], "ok": {}, "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"x": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{" 1 ": " 22 "}], "ok": {"1": "22"}, "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"2": {"manifest_id": "33"}}], "ok": {"2": "33"}, "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"3": {"gid": 44}}], "ok": {"3": "44"}, "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"4": "abc"}], "ok": {}, "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "", "gid": "3"}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0, "gid": 3}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": null}}], "ok": {}, "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "x"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": null}}], "ok": {}, "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": null}], "ok": {}, "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": true}], "ok": {}, "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": false}], "ok": {}, "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": 12}], "ok": {"1": "12"}, "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": 1.5}], "ok": {}, "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": 1.0}], "ok": {}, "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "1.5"}], "ok": {}, "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "-1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":44,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "+1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":45,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": " 1\n"}], "ok": {"1": "1"}, "post": true,"from":{"source":"inputs","line":46,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"a": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":47,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "1", "2": "2"}], "ok": {"1": "1", "2": "2"}, "post": true,"from":{"source":"inputs","line":48,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "²"}], "error": "ValueError: invalid literal for int() with base 10: '²'", "post": true,"from":{"source":"inputs","line":49,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"²": "1"}], "error": "ValueError: invalid literal for int() with base 10: '²'", "post": true,"from":{"source":"inputs","line":50,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"²": "²"}], "error": "ValueError: invalid literal for int() with base 10: '²'", "post": true,"from":{"source":"inputs","line":51,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "١"}], "ok": {"1": "١"}, "post": true,"from":{"source":"inputs","line":52,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"١": "1"}], "ok": {"١": "1"}, "post": true,"from":{"source":"inputs","line":53,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "0٠"}], "ok": {}, "post": true,"from":{"source":"inputs","line":54,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "²5"}], "error": "ValueError: invalid literal for int() with base 10: '²5'", "post": true,"from":{"source":"inputs","line":55,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "①"}], "error": "ValueError: invalid literal for int() with base 10: '①'", "post": true,"from":{"source":"inputs","line":56,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"①": "1"}], "error": "ValueError: invalid literal for int() with base 10: '①'", "post": true,"from":{"source":"inputs","line":57,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "٣"}], "ok": {"1": "٣"}, "post": true,"from":{"source":"inputs","line":58,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"٣": "٣"}], "ok": {"٣": "٣"}, "post": true,"from":{"source":"inputs","line":59,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "0٣"}], "ok": {"1": "0٣"}, "post": true,"from":{"source":"inputs","line":60,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "３"}], "ok": {"1": "３"}, "post": true,"from":{"source":"inputs","line":61,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"３": "3"}], "ok": {"３": "3"}, "post": true,"from":{"source":"inputs","line":62,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": "0"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":63,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": 0}}], "ok": {}, "post": true,"from":{"source":"inputs","line":64,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": " 4 "}}], "ok": {"1": "4"}, "post": true,"from":{"source":"inputs","line":65,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": " 0 ", "gid": "5"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":66,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0, "gid": null}}], "ok": {}, "post": true,"from":{"source":"inputs","line":67,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": false, "gid": "6"}}], "ok": {"1": "6"}, "post": true,"from":{"source":"inputs","line":68,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "7", "gid": "8"}}], "ok": {"1": "7"}, "post": true,"from":{"source":"inputs","line":69,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": []}}], "ok": {}, "post": true,"from":{"source":"inputs","line":70,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": [1]}}], "ok": {}, "post": true,"from":{"source":"inputs","line":71,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": {"a": 1}}}], "ok": {}, "post": true,"from":{"source":"inputs","line":72,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": []}], "ok": {}, "post": true,"from":{"source":"inputs","line":73,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": [1]}], "ok": {}, "post": true,"from":{"source":"inputs","line":74,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {}}], "ok": {}, "post": true,"from":{"source":"inputs","line":75,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"  ": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":76,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1 2": "3"}], "ok": {}, "post": true,"from":{"source":"inputs","line":77,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "2 3"}], "ok": {}, "post": true,"from":{"source":"inputs","line":78,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"\t1\n": "\t2\n"}], "ok": {"1": "2"}, "post": true,"from":{"source":"inputs","line":79,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "2", "1 ": "3"}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":80,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"0": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":81,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"00": "1"}], "ok": {}, "post": true,"from":{"source":"inputs","line":82,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "000"}], "ok": {}, "post": true,"from":{"source":"inputs","line":83,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "0001"}], "ok": {"1": "0001"}, "post": true,"from":{"source":"inputs","line":84,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"999999999999999999999999": "1"}], "ok": {"999999999999999999999999": "1"}, "post": true,"from":{"source":"inputs","line":85,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "999999999999999999999999"}], "ok": {"1": "999999999999999999999999"}, "post": true,"from":{"source":"inputs","line":86,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"gid": "9"}, "2": {"manifest_id": "10"}, "3": {"gid": 0, "manifest_id": 0}}], "ok": {"1": "9", "2": "10"}, "post": true,"from":{"source":"inputs","line":87,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{" 1 ": {"manifest_id": " 2 "}}], "ok": {"1": "2"}, "post": true,"from":{"source":"inputs","line":88,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "0", "gid": "0"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":89,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": ""}}], "ok": {}, "post": true,"from":{"source":"inputs","line":90,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0}}], "ok": {}, "post": true,"from":{"source":"inputs","line":91,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": false}}], "ok": {}, "post": true,"from":{"source":"inputs","line":92,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": "0"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":93,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "True"}], "ok": {}, "post": true,"from":{"source":"inputs","line":94,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "None"}], "ok": {}, "post": true,"from":{"source":"inputs","line":95,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0.0, "gid": "1"}}], "ok": {"1": "1"}, "post": true,"from":{"source":"inputs","line":96,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0.0, "gid": "2"}}], "ok": {"1": "2"}, "post": true,"from":{"source":"inputs","line":97,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": 0, "gid": "3"}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":98,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "1", "2": "2", "3": "3"}], "ok": {"1": "1", "2": "2", "3": "3"}, "post": true,"from":{"source":"inputs","line":99,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"١": "٢"}], "ok": {"١": "٢"}, "post": true,"from":{"source":"inputs","line":100,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"²": "٢"}], "error": "ValueError: invalid literal for int() with base 10: '²'", "post": true,"from":{"source":"inputs","line":101,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "0²"}], "error": "ValueError: invalid literal for int() with base 10: '0²'", "post": true,"from":{"source":"inputs","line":102,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": 0.0}], "ok": {}, "post": true,"from":{"source":"inputs","line":103,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": -0.0}], "ok": {}, "post": true,"from":{"source":"inputs","line":104,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": 4.5}], "ok": {}, "post": true,"from":{"source":"inputs","line":105,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "4.5"}], "ok": {}, "post": true,"from":{"source":"inputs","line":106,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": " 5 "}], "ok": {"1": "5"}, "post": true,"from":{"source":"inputs","line":107,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": "\t5\n"}], "ok": {"1": "5"}, "post": true,"from":{"source":"inputs","line":108,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": " 2 ", "gid": "3"}}], "ok": {"1": "2"}, "post": true,"from":{"source":"inputs","line":109,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": [], "gid": "3"}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":110,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": {}, "gid": "3"}}], "ok": {"1": "3"}, "post": true,"from":{"source":"inputs","line":111,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [{"1": {"manifest_id": {"a": 1}, "gid": "3"}}], "ok": {}, "post": true,"from":{"source":"inputs","line":112,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [0.0], "ok": {}, "post": true,"from":{"source":"inputs","line":113,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [1.0], "ok": {}, "post": true,"from":{"source":"inputs","line":114,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [-1.0], "ok": {}, "post": true,"from":{"source":"inputs","line":115,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [""], "ok": {}, "post": true,"from":{"source":"inputs","line":116,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["a"], "ok": {}, "post": true,"from":{"source":"inputs","line":117,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [2.0], "ok": {}, "post": true,"from":{"source":"inputs","line":118,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["aa"], "ok": {}, "post": true,"from":{"source":"inputs","line":119,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [3.0], "ok": {}, "post": true,"from":{"source":"inputs","line":120,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["aaa"], "ok": {}, "post": true,"from":{"source":"inputs","line":121,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [5e-324], "ok": {}, "post": true,"from":{"source":"inputs","line":122,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [-5e-324], "ok": {}, "post": true,"from":{"source":"inputs","line":123,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [1.0000000000000002], "ok": {}, "post": true,"from":{"source":"inputs","line":124,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [0.9999999999999999], "ok": {}, "post": true,"from":{"source":"inputs","line":125,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["é"], "ok": {}, "post": true,"from":{"source":"inputs","line":126,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [2.0000000000000004], "ok": {}, "post": true,"from":{"source":"inputs","line":127,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": [1.9999999999999998], "ok": {}, "post": true,"from":{"source":"inputs","line":128,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["éé"], "ok": {}, "post": true,"from":{"source":"inputs","line":129,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["xx"], "ok": {}, "post": true,"from":{"source":"inputs","line":130,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}
+{"fn": "normalize_manifest_overrides", "args": ["xxx"], "ok": {}, "post": true,"from":{"source":"inputs","line":131,"file":"/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"}}

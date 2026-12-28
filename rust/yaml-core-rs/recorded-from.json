@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/yaml/core.py",
   "files": 1,
-  "fingerprint": "b0fc620017de03fa",
+  "fingerprint": "cb1c9640c67bfe52",
   "file_sha256": {
-    "src/utils/yaml/core.py": "f28dce4e555ecb1f5e9cfad809d37e4fe6486c16b446b67da6f13b642c3a9685"
+    "src/utils/yaml/core.py": "366cc62c7d1aed3b8ea055acec408cd3a3fa242b5ce6d0c3ce2ae7c6c1913602"
   },
   "closure": 2,
   "producer": {
@@ -27,200 +27,228 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 1685,
-  "cases_hash": "ab7019c1817c496f",
+  "cases": 2884,
+  "cases_hash": "9e9d1189bcd60ba5",
   "coverage": {
-    "lines": 1021,
-    "reached": 201,
+    "lines": 1098,
+    "reached": 214,
     "files": [
       {
         "file": "src/utils/yaml/core.py",
-        "lines": 1021,
-        "reached": 201,
-        "missed": "55, 77-80, 98-100, 102-106, 108-109, 111, 115, 170-171, 173-175, 177, 179-182, 184-185, 187, 189-192, 194, 199-200, 202-207, 209-214, 217-220, 222-223, 225, 227-228, 232-235, 237-239, 242-244, 255-257, 259-262, 264-270, 272-279, 283-289, 291-292, 302-304, 306-313, 315-323, 329-340, 351-357, 359-360, 362-365, 367-368, 370-371, 394, 456-464, 469-472, 474, 482-492, 494-497, 501, 503-505, 507, 509-510, 512, 522-525, 527-529, 531-532, 534-538, 544-548, 550-556, 558-567, 569-572, 574-575, 581-585, 587-590, 593-595, 597-600, 602-604, 606-611, 613-616, 618-619, 625-626, 628-630, 632-641, 643-645, 647-649, 651, 653-662, 664-668, 670-674, 676, 678-685, 687-688, 690-692, 726-728, 731-735, 737-739, 741, 744-753, 755-759, 761-763, 766-782, 784-788, 791-794, 796-802, 804-807, 810-816, 818-823, 825, 834-837, 840-851, 854-858, 860-873, 875, 884-886, 888-893, 896-903, 905-911, 914-919, 921-922, 924-928, 936-939, 942-944, 947-954, 957-963, 965-972, 974-985, 987-990, 992-994, 996, 998-1004, 1006-1007, 1009, 1011-1012, 1014, 1016-1017, 1019-1025, 1033-1037, 1039-1040, 1042-1045, 1047-1048, 1050-1054, 1064-1075, 1081-1092, 1098-1107, 1109, 1113-1124, 1130-1141, 1154-1161, 1163-1164, 1166, 1168-1169, 1171-1177, 1185-1189, 1191-1192, 1194-1197, 1199-1200, 1202-1206, 1214-1218, 1225-1229, 1231-1235, 1240-1250, 1252-1254, 1256-1261, 1263-1267, 1269, 1271, 1273-1275, 1277-1279, 1281-1283, 1285-1288, 1290-1294, 1296-1298, 1306-1312, 1314-1318, 1321-1326, 1328-1329, 1331-1335, 1343-1349, 1351-1355, 1360-1365, 1367-1368, 1370-1374, 1377-1382, 1384-1385, 1387-1391, 1394-1399, 1401-1405, 1412-1423, 1425-1429, 1431-1432, 1434-1438, 1443-1445"
+        "lines": 1098,
+        "reached": 214,
+        "missed": "55, 82-85, 106-108, 110-114, 116-123, 125-142, 147-148, 150-151, 153-156, 158-162, 166, 221-222, 224-226, 228, 230-233, 235-236, 238, 240-243, 245, 250-251, 253-258, 260-265, 268-271, 273-274, 276, 278-279, 283-286, 288-290, 293-295, 306-308, 310-313, 315-321, 323-330, 334-340, 342-343, 353-355, 357-364, 366-374, 380-391, 402-408, 410-411, 413-416, 418-419, 421-422, 445, 507-515, 520-523, 525, 533-543, 545-548, 552, 554-556, 558, 560-561, 563, 573-577, 579-581, 583-584, 586-590, 596-600, 602-608, 610-619, 621-624, 626-627, 633-637, 639-642, 645-647, 649-652, 654-656, 658-663, 665-668, 670-671, 677-678, 680-682, 684-693, 695-697, 699-701, 703, 705-714, 716-720, 722-726, 728, 730-737, 739-740, 742-744, 778-780, 783-787, 789-791, 793, 796-805, 807-811, 813-815, 818-834, 836-840, 843-846, 848-854, 856-859, 862-868, 870-875, 877, 886-889, 892-903, 906-910, 912-925, 927, 936-938, 940-945, 948-955, 957-963, 966-971, 973-974, 976-980, 988-991, 994-996, 999-1006, 1009-1015, 1017-1024, 1026-1037, 1039-1042, 1044-1046, 1048, 1050-1056, 1058-1059, 1061, 1063-1064, 1066, 1068-1069, 1071-1077, 1085-1089, 1091-1092, 1094-1097, 1099-1100, 1102-1106, 1116-1127, 1133-1144, 1150-1159, 1161, 1165-1176, 1182-1193, 1206-1213, 1215-1216, 1218, 1220-1221, 1223-1229, 1237-1241, 1243-1244, 1246-1249, 1251-1252, 1254-1258, 1266-1270, 1277-1281, 1283-1287, 1292-1302, 1304-1306, 1308-1313, 1315-1319, 1321, 1323, 1325-1327, 1329-1331, 1333-1335, 1337-1340, 1342-1346, 1348-1350, 1358-1364, 1366-1370, 1373-1378, 1380-1381, 1383-1387, 1395-1401, 1403-1407, 1422-1430, 1432-1436, 1439-1444, 1446-1447, 1449-1453, 1456-1461, 1463-1464, 1466-1470, 1473-1478, 1480-1484, 1491-1502, 1504-1508, 1510-1511, 1513-1517, 1522-1524, 1532-1542, 1544-1545"
       }
     ]
   },
-  "generated": 1685,
+  "generated": 2884,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 519,
+    "outcomes": 543,
     "reached": 44,
     "unreached": [
       {
         "file": "src/utils/yaml/core.py",
-        "line": 79,
+        "line": 84,
         "column": 5,
         "condition": "except OSError",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 181,
+        "line": 133,
+        "column": 21,
+        "condition": "except BlockingIOError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 140,
+        "column": 13,
+        "condition": "except TimeoutError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 142,
+        "column": 13,
+        "condition": "except (ImportError, OSError) as _flock_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 159,
+        "column": 13,
+        "condition": "except OSError as _unlock_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 232,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 204,
+        "line": 255,
         "column": 9,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 219,
+        "line": 270,
         "column": 9,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 266,
+        "line": 317,
         "column": 9,
         "condition": "except OSError",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 277,
+        "line": 328,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 289,
+        "line": 340,
         "column": 5,
         "condition": "except (OSError, AttributeError) as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 321,
+        "line": 372,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 338,
+        "line": 389,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 360,
+        "line": 411,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 393,
+        "line": 444,
         "column": 41,
         "condition": "content[content_start] == \"\\r\"",
         "never": "true"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 395,
+        "line": 446,
         "column": 41,
         "condition": "content[content_start] == \"\\n\"",
         "never": "false"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 446,
+        "line": 497,
         "column": 64,
         "condition": "line.startswith(\" \")",
         "never": "true"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 446,
+        "line": 497,
         "column": 93,
         "condition": "line.startswith(\"\\t\")",
         "never": "true"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 536,
+        "line": 588,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 734,
+        "line": 786,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 762,
+        "line": 814,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 785,
+        "line": 837,
         "column": 17,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 787,
+        "line": 839,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 822,
+        "line": 874,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 844,
+        "line": 896,
         "column": 9,
         "condition": "except BaseException",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 863,
+        "line": 915,
         "column": 17,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 953,
+        "line": 1005,
         "column": 9,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 971,
+        "line": 1023,
         "column": 17,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 984,
+        "line": 1036,
         "column": 21,
         "condition": "except Exception",
         "never": "run"
@@ -236,1575 +264,1645 @@
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 103,
+        "line": 111,
         "column": 12,
         "condition": "acquired",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 115,
+        "line": 121,
+        "column": 12,
+        "condition": "depth == 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 134,
+        "column": 28,
+        "condition": "time.monotonic() >= deadline",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 150,
+        "column": 12,
+        "condition": "_FLOCK_DEPTH.get(_flock_key, 0) <= 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 154,
+        "column": 12,
+        "condition": "_flock_fd is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 166,
         "column": 12,
         "condition": "is_slssteam_mode_enabled()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 170,
+        "line": 221,
         "column": 12,
         "condition": "content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 170,
+        "line": 221,
         "column": 23,
         "condition": "\"[\" not in content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 170,
+        "line": 221,
         "column": 46,
         "condition": "\"{\" not in content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 173,
+        "line": 224,
         "column": 12,
         "condition": "any( match.group(\"key\") in _EDITABLE_SECTION_NAMES for match...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 174,
+        "line": 225,
         "column": 9,
         "condition": "match.group(\"key\") in _EDITABLE_SECTION_NAMES",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 191,
+        "line": 242,
         "column": 20,
         "condition": "match.group(\"comment\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 192,
+        "line": 243,
         "column": 48,
         "condition": "comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 194,
+        "line": 245,
         "column": 12,
         "condition": "value in (\"[]\", \"{}\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 206,
+        "line": 257,
         "column": 54,
         "condition": "data",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 206,
+        "line": 257,
         "column": 16,
         "condition": "isinstance(data, (list, dict))",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 228,
+        "line": 279,
         "column": 26,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 232,
+        "line": 283,
         "column": 12,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 233,
+        "line": 284,
         "column": 12,
         "condition": "log_missing",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 242,
+        "line": 293,
         "column": 12,
         "condition": "_config_management_enabled()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 256,
+        "line": 307,
         "column": 16,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 260,
+        "line": 311,
         "column": 12,
         "condition": "new_size == 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 268,
+        "line": 319,
         "column": 12,
         "condition": "session_key in _BACKED_UP_THIS_SESSION",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 285,
+        "line": 336,
         "column": 12,
         "condition": "mode & 0o077",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 302,
+        "line": 353,
         "column": 12,
         "condition": "_validate_yaml_content(content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 307,
+        "line": 358,
         "column": 12,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 329,
+        "line": 380,
         "column": 12,
         "condition": "file_path.is_file()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 355,
+        "line": 406,
         "column": 16,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 357,
+        "line": 408,
         "column": 181,
         "condition": "env.is_flatpak",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 365,
+        "line": 416,
         "column": 55,
         "condition": "xdg_config_home_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 367,
+        "line": 418,
         "column": 36,
         "condition": "Path(xdg_config_home_str).is_absolute()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 367,
+        "line": 418,
         "column": 12,
         "condition": "xdg_config_home_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 456,
+        "line": 507,
         "column": 13,
         "condition": "pattern.search(content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 457,
+        "line": 508,
         "column": 12,
         "condition": "match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 460,
+        "line": 511,
         "column": 8,
         "condition": "section_start < len(content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 460,
+        "line": 511,
         "column": 41,
         "condition": "content[section_start] == \"\\r\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 462,
+        "line": 513,
         "column": 8,
         "condition": "section_start < len(content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 462,
+        "line": 513,
         "column": 41,
         "condition": "content[section_start] == \"\\n\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 470,
+        "line": 521,
         "column": 18,
         "condition": "next_key_pattern.search(after_section)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 471,
+        "line": 522,
         "column": 8,
         "condition": "next_match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 471,
+        "line": 522,
         "column": 23,
         "condition": "next_match.start() > 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 486,
+        "line": 537,
         "column": 16,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 490,
+        "line": 541,
         "column": 17,
         "condition": "pattern.search(section_content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 491,
+        "line": 542,
         "column": 16,
         "condition": "match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 496,
+        "line": 547,
         "column": 27,
         "condition": "line_start == -1",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 497,
+        "line": 548,
         "column": 12,
         "condition": "line_start >= section_end",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 504,
+        "line": 555,
         "column": 12,
         "condition": "line_end == -1",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 524,
-        "column": 12,
+        "line": 576,
+        "column": 16,
         "condition": "content is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 528,
-        "column": 16,
+        "line": 580,
+        "column": 20,
         "condition": "removed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 531,
-        "column": 16,
+        "line": 583,
+        "column": 20,
         "condition": "_atomic_write(config_path, new_content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 547,
+        "line": 599,
         "column": 41,
         "condition": "comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 550,
+        "line": 602,
         "column": 8,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 558,
+        "line": 610,
         "column": 13,
         "condition": "item_pattern.search(sec_content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 559,
+        "line": 611,
         "column": 12,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 560,
+        "line": 612,
         "column": 16,
         "condition": "comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 563,
+        "line": 615,
         "column": 30,
         "condition": "content.startswith(\"\\r\", abs_end - 1)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 565,
+        "line": 617,
         "column": 20,
         "condition": "content[abs_start:abs_end] != new_line + cr",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 570,
+        "line": 622,
         "column": 12,
         "condition": "insert_pos > 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 570,
+        "line": 622,
         "column": 31,
         "condition": "content[insert_pos - 1] != \"\\n\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 584,
+        "line": 636,
         "column": 41,
         "condition": "comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 587,
+        "line": 639,
         "column": 8,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 597,
+        "line": 649,
         "column": 13,
         "condition": "map_pattern.search(sec_content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 598,
+        "line": 650,
         "column": 12,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 600,
+        "line": 652,
         "column": 33,
         "condition": "m.group(2)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 602,
+        "line": 654,
         "column": 40,
         "condition": "comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 603,
+        "line": 655,
         "column": 53,
         "condition": "final_comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 608,
+        "line": 660,
         "column": 26,
         "condition": "content.startswith(\"\\r\", abs_end - 1)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 609,
+        "line": 661,
         "column": 16,
         "condition": "content[abs_start:abs_end] != new_line + cr",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 614,
+        "line": 666,
         "column": 12,
         "condition": "insert_pos > 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 614,
+        "line": 666,
         "column": 31,
         "condition": "content[insert_pos - 1] != \"\\n\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 625,
+        "line": 677,
         "column": 12,
         "condition": "dlc_dict",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 632,
+        "line": 684,
         "column": 12,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 636,
+        "line": 688,
         "column": 23,
         "condition": "_sanitize_id(did)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 637,
+        "line": 689,
         "column": 39,
         "condition": "dname",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 651,
+        "line": 703,
         "column": 20,
         "condition": "parent_pattern.search(dlc_section)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 653,
+        "line": 705,
         "column": 12,
         "condition": "parent_match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 656,
+        "line": 708,
         "column": 23,
         "condition": "_sanitize_id(did)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 657,
+        "line": 709,
         "column": 39,
         "condition": "dname",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 665,
+        "line": 717,
         "column": 8,
         "condition": "p_start < len(content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 665,
+        "line": 717,
         "column": 35,
         "condition": "content[p_start] == \"\\r\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 667,
+        "line": 719,
         "column": 8,
         "condition": "p_start < len(content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 667,
+        "line": 719,
         "column": 35,
         "condition": "content[p_start] == \"\\n\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 671,
+        "line": 723,
         "column": 19,
         "condition": "re.search( r\"[hidden]\", p_after, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 676,
+        "line": 728,
         "column": 53,
         "condition": "next_parent",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 681,
+        "line": 733,
         "column": 19,
         "condition": "_sanitize_id(did)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 683,
+        "line": 735,
         "column": 16,
         "condition": "check_pat.search(parent_block)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 684,
+        "line": 736,
         "column": 39,
         "condition": "dname",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 687,
+        "line": 739,
         "column": 12,
         "condition": "new_dlc_lines",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 727,
+        "line": 779,
         "column": 12,
         "condition": "depot_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 737,
+        "line": 789,
         "column": 8,
         "condition": "depot_id_str in shared_known",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 741,
+        "line": 793,
         "column": 50,
         "condition": "excluding_appid is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 748,
+        "line": 800,
         "column": 16,
         "condition": "ex_aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 748,
+        "line": 800,
         "column": 31,
         "condition": "str(aid) == ex_aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 751,
+        "line": 803,
         "column": 20,
         "condition": "str(did) == depot_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 757,
+        "line": 809,
         "column": 20,
         "condition": "str(kid) == depot_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 772,
+        "line": 824,
         "column": 20,
         "condition": "sdir_path.is_dir()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 775,
+        "line": 827,
         "column": 20,
         "condition": "ex_aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 775,
+        "line": 827,
         "column": 35,
         "condition": "acf.name == f\"[hidden]\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 779,
+        "line": 831,
         "column": 25,
         "condition": "re.search(r'[hidden]', txt, re.DOTALL)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 780,
+        "line": 832,
         "column": 24,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 780,
+        "line": 832,
         "column": 30,
         "condition": "f'[hidden]' in m.group(1)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 793,
+        "line": 845,
         "column": 25,
         "condition": "cfg_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 793,
+        "line": 845,
         "column": 12,
         "condition": "cfg_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 797,
+        "line": 849,
         "column": 16,
         "condition": "depot_bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 799,
+        "line": 851,
         "column": 21,
         "condition": "re.search( rf\"[hidden]\", sec_depots, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 804,
+        "line": 856,
         "column": 20,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 805,
+        "line": 857,
         "column": 32,
         "condition": "m.group(1)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 806,
+        "line": 858,
         "column": 24,
         "condition": "\"steamworks shared\" in comment.lower()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 811,
+        "line": 863,
         "column": 16,
         "condition": "key_bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 813,
+        "line": 865,
         "column": 21,
         "condition": "re.search( rf\"[hidden]\", sec_keys, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 818,
+        "line": 870,
         "column": 20,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 819,
+        "line": 871,
         "column": 32,
         "condition": "m.group(1)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 820,
+        "line": 872,
         "column": 24,
         "condition": "\"steamworks shared\" in comment.lower()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 847,
+        "line": 899,
         "column": 12,
         "condition": "self.content is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 855,
+        "line": 907,
         "column": 16,
         "condition": "exc_type is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 860,
+        "line": 912,
         "column": 16,
         "condition": "self.has_changes",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 860,
+        "line": 912,
         "column": 37,
         "condition": "self.content is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 867,
+        "line": 919,
         "column": 24,
         "condition": "_atomic_write(self.config_path, self.content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 884,
+        "line": 936,
         "column": 12,
         "condition": "self.content is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 889,
+        "line": 941,
         "column": 12,
         "condition": "new_content is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 897,
+        "line": 949,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 905,
+        "line": 957,
         "column": 12,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 909,
+        "line": 961,
         "column": 12,
         "condition": "self.contains_app(app_id_str)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 915,
+        "line": 967,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 924,
+        "line": 976,
         "column": 12,
         "condition": "removed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 937,
+        "line": 989,
         "column": 16,
         "condition": "depot_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 942,
+        "line": 994,
         "column": 12,
         "condition": "app_id",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 942,
+        "line": 994,
         "column": 23,
         "condition": "depot_id_str == str(app_id).strip()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 950,
+        "line": 1002,
         "column": 45,
         "condition": "plib[depot_id_str].get(\"dlc_only\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 950,
+        "line": 1002,
         "column": 16,
         "condition": "depot_id_str in plib",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 958,
+        "line": 1010,
         "column": 12,
         "condition": "bounds_apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 960,
+        "line": 1012,
         "column": 21,
         "condition": "re.search( rf\"[hidden]\", apps_text, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 965,
+        "line": 1017,
         "column": 16,
         "condition": "m_app",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 969,
+        "line": 1021,
         "column": 24,
         "condition": "depot_id_str in build_dlc_reverse_map()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 974,
+        "line": 1026,
         "column": 41,
         "condition": "app_id",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 974,
+        "line": 1026,
         "column": 24,
         "condition": "is_known_dlc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 979,
+        "line": 1031,
         "column": 32,
         "condition": "str(dlc_aid) != str(app_id)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 979,
+        "line": 1031,
         "column": 65,
         "condition": "depot_id_str == str(dlc_aid)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 979,
+        "line": 1031,
         "column": 97,
         "condition": "depot_id_str in dset",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 982,
+        "line": 1034,
         "column": 49,
         "condition": "is_dlc_depot(depot_id_str, base_appid=app_id)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 982,
+        "line": 1034,
         "column": 32,
         "condition": "is_known_dlc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 987,
+        "line": 1039,
         "column": 24,
         "condition": "is_known_dlc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 988,
+        "line": 1040,
         "column": 27,
         "condition": "m_app.group(1)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 989,
+        "line": 1041,
         "column": 24,
         "condition": "\"dlc\" in cm",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 992,
+        "line": 1044,
         "column": 24,
         "condition": "is_known_dlc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 999,
+        "line": 1051,
         "column": 12,
         "condition": "bounds_main",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1001,
+        "line": 1053,
         "column": 16,
         "condition": "re.search( rf\"[hidden]\", main_text, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1011,
+        "line": 1063,
         "column": 12,
         "condition": "depot_id_str in SHARED_REDISTS",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1019,
+        "line": 1071,
         "column": 12,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1023,
+        "line": 1075,
         "column": 12,
         "condition": "self.contains_depot(depot_id_str)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1034,
+        "line": 1086,
         "column": 16,
         "condition": "depot_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1036,
+        "line": 1088,
         "column": 29,
         "condition": "is_depot_shared_with_other_games( depot_id_str, excluding_ap...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1036,
+        "line": 1088,
         "column": 12,
         "condition": "check_shared",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1050,
+        "line": 1102,
         "column": 12,
         "condition": "removed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1065,
+        "line": 1117,
         "column": 36,
         "condition": "self.content",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1065,
-        "column": 16,
-        "condition": "depot_id_str",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1068,
-        "column": 16,
-        "condition": "bounds",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1072,
-        "column": 13,
-        "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1082,
-        "column": 34,
-        "condition": "self.content",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1082,
-        "column": 16,
-        "condition": "app_id_str",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1085,
-        "column": 16,
-        "condition": "bounds",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1089,
-        "column": 13,
-        "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1098,
-        "column": 16,
-        "condition": "self.content",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1101,
-        "column": 16,
-        "condition": "bounds",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1104,
-        "column": 17,
-        "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1109,
-        "column": 21,
-        "condition": "match",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1109,
-        "column": 31,
-        "condition": "match.group(1).lower() == key_str.lower()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1114,
-        "column": 36,
-        "condition": "self.content",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/core.py",
-        "line": 1114,
-        "column": 16,
-        "condition": "depot_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
         "line": 1117,
         "column": 16,
+        "condition": "depot_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1120,
+        "column": 16,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1121,
+        "line": 1124,
         "column": 13,
         "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1131,
+        "line": 1134,
         "column": 34,
         "condition": "self.content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1131,
+        "line": 1134,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1134,
+        "line": 1137,
         "column": 16,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1138,
+        "line": 1141,
         "column": 13,
         "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1155,
+        "line": 1150,
+        "column": 16,
+        "condition": "self.content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1153,
+        "column": 16,
+        "condition": "bounds",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1156,
+        "column": 17,
+        "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1161,
+        "column": 21,
+        "condition": "match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1161,
+        "column": 31,
+        "condition": "match.group(1).lower() == key_str.lower()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1166,
+        "column": 36,
+        "condition": "self.content",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1166,
         "column": 16,
         "condition": "depot_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1159,
+        "line": 1169,
         "column": 16,
-        "condition": "_is_valid_hex64(key_str)",
+        "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1163,
-        "column": 12,
-        "condition": "depot_id_str in SHARED_REDISTS",
+        "line": 1173,
+        "column": 13,
+        "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1171,
-        "column": 12,
-        "condition": "changed",
+        "line": 1183,
+        "column": 34,
+        "condition": "self.content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1175,
-        "column": 12,
-        "condition": "self._key_matches(depot_id_str, key_str)",
+        "line": 1183,
+        "column": 16,
+        "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
         "line": 1186,
         "column": 16,
+        "condition": "bounds",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1190,
+        "column": 13,
+        "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1207,
+        "column": 16,
         "condition": "depot_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1188,
+        "line": 1211,
+        "column": 16,
+        "condition": "_is_valid_hex64(key_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1215,
+        "column": 12,
+        "condition": "depot_id_str in SHARED_REDISTS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1223,
+        "column": 12,
+        "condition": "changed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1227,
+        "column": 12,
+        "condition": "self._key_matches(depot_id_str, key_str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1238,
+        "column": 16,
+        "condition": "depot_id_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1240,
         "column": 29,
         "condition": "is_depot_shared_with_other_games( depot_id_str, excluding_ap...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1188,
+        "line": 1240,
         "column": 12,
         "condition": "check_shared",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1202,
+        "line": 1254,
         "column": 12,
         "condition": "removed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1216,
+        "line": 1268,
         "column": 34,
         "condition": "dlc_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1216,
+        "line": 1268,
         "column": 16,
         "condition": "parent_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1226,
+        "line": 1278,
         "column": 34,
         "condition": "dlc_dict",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1226,
+        "line": 1278,
         "column": 16,
         "condition": "parent_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1231,
+        "line": 1283,
         "column": 12,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1241,
+        "line": 1293,
         "column": 16,
         "condition": "parent_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1244,
+        "line": 1296,
         "column": 16,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1252,
+        "line": 1304,
         "column": 24,
         "condition": "parent_pattern.search(dlc_section)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1253,
+        "line": 1305,
         "column": 16,
         "condition": "parent_match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1258,
+        "line": 1310,
         "column": 12,
         "condition": "p_start < len(self.content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1258,
+        "line": 1310,
         "column": 44,
         "condition": "self.content[p_start] == \"\\r\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1260,
+        "line": 1312,
         "column": 12,
         "condition": "p_start < len(self.content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1260,
+        "line": 1312,
         "column": 44,
         "condition": "self.content[p_start] == \"\\n\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1264,
+        "line": 1316,
         "column": 23,
         "condition": "re.search( r\"[hidden]\", p_after, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1269,
+        "line": 1321,
         "column": 58,
         "condition": "next_parent",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1271,
+        "line": 1323,
         "column": 12,
         "condition": "dlc_id is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1278,
+        "line": 1330,
         "column": 16,
         "condition": "dlc_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1286,
+        "line": 1338,
         "column": 17,
         "condition": "dlc_item_pattern.search(parent_block)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1287,
+        "line": 1339,
         "column": 16,
         "condition": "match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1292,
+        "line": 1344,
         "column": 27,
         "condition": "line_start == -1",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1294,
+        "line": 1346,
         "column": 41,
         "condition": "line_end == -1",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1308,
+        "line": 1360,
         "column": 34,
         "condition": "target_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1308,
+        "line": 1360,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1314,
+        "line": 1366,
         "column": 12,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1322,
+        "line": 1374,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1331,
+        "line": 1383,
         "column": 12,
         "condition": "removed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1345,
+        "line": 1397,
         "column": 34,
         "condition": "token_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1345,
+        "line": 1397,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1351,
+        "line": 1403,
         "column": 12,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1361,
+        "line": 1424,
+        "column": 16,
+        "condition": "depot_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1424,
+        "column": 33,
+        "condition": "depot_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1424,
+        "column": 60,
+        "condition": "manifest_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1426,
+        "column": 12,
+        "condition": "int(depot_str) <= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1426,
+        "column": 35,
+        "condition": "int(manifest_str) <= 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1432,
+        "column": 12,
+        "condition": "changed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/core.py",
+        "line": 1440,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1370,
+        "line": 1449,
         "column": 12,
         "condition": "removed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1378,
+        "line": 1457,
         "column": 16,
         "condition": "item_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1387,
+        "line": 1466,
         "column": 12,
         "condition": "removed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1395,
+        "line": 1474,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1401,
+        "line": 1480,
         "column": 12,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1413,
+        "line": 1492,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1415,
+        "line": 1494,
         "column": 12,
         "condition": "markers",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1417,
+        "line": 1496,
         "column": 20,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1420,
+        "line": 1499,
         "column": 21,
         "condition": "re.search( rf\"[hidden]\", section, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1425,
+        "line": 1504,
         "column": 33,
         "condition": "any(marker in match.group(1) for marker in markers)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1425,
+        "line": 1504,
         "column": 20,
         "condition": "match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1425,
+        "line": 1504,
         "column": 37,
         "condition": "marker in match.group(1)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1434,
+        "line": 1513,
         "column": 12,
         "condition": "removed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/core.py",
-        "line": 1443,
+        "line": 1522,
         "column": 8,
         "condition": "config_path is None",
         "never": "evaluated"
       }
     ],
-    "tried": 3052,
-    "kept": 4
+    "tried": 2792,
+    "kept": 0
   },
   "runtime": {
     "program": "python3",
@@ -1815,7 +1913,7 @@
       "record",
       "rust/yaml-core-rs",
       "--inputs",
-      "/tmp/opencode/yaml-core-inputs.jsonl"
+      "/tmp/opencode/old-inputs-yaml-core-rs.jsonl"
     ],
     "cwd": "../.."
   }

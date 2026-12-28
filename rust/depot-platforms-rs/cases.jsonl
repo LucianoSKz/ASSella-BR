@@ -1,0 +1,1254 @@
+{"fn": "normalize_platform", "args": [null], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [["a", 1]], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": ["x"], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{"a": {"b": "c"}}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [true], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{"a": "b"}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [0], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [[]], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{"extra": {"keep": "v1"}}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": "", "post": true}
+{"fn": "normalize_platform", "args": [[3, 1, 2]], "ok": "", "post": true}
+{"fn": "is_steamdeck_depot", "args": [{}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [{"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [["a", 1]], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": ["x"], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [true], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [[]], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [0], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [null], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [{"a": "b"}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [{"extra": {"keep": "v1"}}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": false, "post": true}
+{"fn": "is_steamdeck_depot", "args": [[3, 1, 2]], "ok": false, "post": true}
+{"fn": "platforms_for_depot", "args": [{"a": {"b": "c"}}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [null], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [{}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [[]], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [["a", 1]], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [0], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [true], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": ["x"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [{"a": "b"}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [{"extra": {"keep": "v1"}}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "platforms_for_depot", "args": [[3, 1, 2]], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "key_name-1"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["c", "abc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "hello world"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "😀"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "😀"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "hello"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "helloabc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "trailing."], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "İstanbul"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "aline1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "HELLO"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "😀"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "line1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "😀:"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "HELLO"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "x"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "a:b:c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "a.b.c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "abc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "  padded  "], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "abcemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, ""], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "helloa"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "a.b.cemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, ":"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "key_name-1.leading"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "İstanbul"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "hello"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "a:b:c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "a..b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "a:b:c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "a.b.c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "line1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "a:b:ctrailing."], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "emoji 👍🏽 mixabc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "{name} has {count} items😀"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, ":"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "İstanbul"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], ""], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "a..b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "a..b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "key_name-1"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "straße"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "a.b.c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, ".leading"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, ""], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "é"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "ΣΊΣΥΦΟΣ﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "tab\tseparatedHello World"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "ab"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "a:b:c﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "  padded  "], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "hello worlda:b:c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "straße"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, ":hello"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "ns:key.path"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "ab"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "  padded  a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "a..b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "a:b:c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "a😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "éline1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "ns:key.pathhello"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "line1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "😀"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "Hello World"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "abc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "tab\tseparated"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "hello world"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, ".leading"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "HELLO"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "a..b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "ns:key.path"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, ":"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, ".leadingemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "éünïcödé"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "ab"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "  padded  "], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "hello worlda😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "ünïcödé"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "trailing."], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "line1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "é{name} has {count} items"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "é"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "a:b:c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "emoji 👍🏽 mixa"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "HELLOHELLO"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "a.b.c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "straßeabc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, ".leading"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "tab\tseparated{name} has {count} items"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "straße"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "HELLO"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "a.b.cΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", ":"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "a:b:c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "é﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "emoji 👍🏽 mixa😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "hello worldab"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "ünïcödé"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "a..b:"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "a.b.cabc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "a.b.c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "aünïcödé"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "ns:key.path"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "line1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "tab\tseparatedsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "abc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "trailing."], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "hello"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "line1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "Hello World"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "abc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, ".leadingİstanbul"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "a"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], ":"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], ".leading"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "trailing."], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "ünïcödé"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "a:b:cline1\nline2"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "a:b:c😀"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "key_name-1"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "ab"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "a..bİstanbul"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "a..ba😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "a:b:c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "key_name-1"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "straße"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "  padded  "], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "hello"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "İstanbul"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "a..b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], ""], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "hello"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "ékey_name-1"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "ab"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "a😀b😀ctrailing."], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": "b"}, "日本語のテキストab"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "ns:key.pathhello world"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "straßea😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [null, "hello world"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["x", "Hello World"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [["a", 1], "a😀b😀c"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[], "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"a": {"b": "c"}}, "a..b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "😀"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "ünïcödéns:key.path"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "abcabc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "straße"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [true, "hello world"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": ["llo Worldab", "Hello Worldab"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{}, "trailing."], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "ünïcödé"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"extra": {"keep": "v1"}}, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"extra": {"keep": "v1"}, "value": null}, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"extra": {"keep": "v1"}, "value": false}, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [{"extra": {"keep": "v1"}, "value": 0}, "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [[3, 1, 2], "﻿bom"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "héllo wörld"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "日本語"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, ""], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "İstanbul"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "straße"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "ılık ırmak"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "a b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "a😀b"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "a²b x½ y①"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "कि ٣٤"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "Iı İi"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "K K k"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "ſ s S"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "x‍y 👨‍👩‍👧"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "a b c　d"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "١٢٣ ٤٥"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "𝟘𝟙 ²³"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "snake_case foo-bar o'neil"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "ǅungla Ǆ"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "one\r\ntwo threefour"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "café café"], "ok": false, "post": true}
+{"fn": "depot_matches_platform", "args": [0, "ΣΑΣ σας ς"], "ok": false, "post": true}
+{"fn": "is_shared_depot", "args": [[]], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{"a": {"b": "c"}}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [["a", 1]], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [null], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [true], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": ["x"], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{"a": "b"}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [0], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{"extra": {"keep": "v1"}}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{"extra": {"keep": "v1"}, "value": null}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{"extra": {"keep": "v1"}, "value": false}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [{"extra": {"keep": "v1"}, "value": 0}], "ok": true, "post": true}
+{"fn": "is_shared_depot", "args": [[3, 1, 2]], "ok": true, "post": true}
+{"fn": "normalize_platform", "args": ["1"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["1a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["true"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["trux"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["truea"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["yes"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["yex"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["yesa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [1.0], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [2.0], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [0.0], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [""], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam deck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam decx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam decka"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [".exe"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [".exx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [".exea"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["windows"], "ok": "windows", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["windowx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["windowsa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["+"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["+a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["config"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["confix"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["configa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["oslist"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["oslisx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["oslista"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["os"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["ox"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["osa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [","], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [",a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["ALL_PLATFORMS"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["ALL_PLATFORMx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["ALL_PLATFORMSa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["PLATFORMS"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["PLATFORMx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["PLATFORMSa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["normalize_platform"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["normalize_platforx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["normalize_platforma"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["platforms_for_depot"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["platforms_for_depox"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["platforms_for_depota"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["depot_matches_platform"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["depot_matches_platforx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["depot_matches_platforma"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["is_shared_depot"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["is_shared_depox"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["is_shared_depota"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["is_steamdeck_depot"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["is_steamdeck_depox"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["is_steamdeck_depota"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linux"], "ok": "linux", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linuy"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linuxa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["macos"], "ok": "macos", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["macox"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["macosa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["android"], "ok": "android", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["androix"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["androida"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["win"], "ok": "windows", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["wix"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["wina"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["win32"], "ok": "windows", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["win3x"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["win32a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["win64"], "ok": "windows", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["win6x"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["win64a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linux32"], "ok": "linux", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linux3x"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linux32a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linux64"], "ok": "linux", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linux6x"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["linux64a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["macosx"], "ok": "macos", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["macosy"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["macosxa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["mac"], "ok": "macos", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["max"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["maca"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["osx"], "ok": "macos", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["osy"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["osxa"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["apple"], "ok": "macos", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["applx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["applea"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["darwin"], "ok": "macos", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["darwix"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["darwina"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["all"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["alx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["alla"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["multi"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["multx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["multia"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["shared"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["sharex"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["shareda"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["common"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["commox"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["commona"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["crossplatform"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["crossplatforx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["crossplatforma"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["cross-platform"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["cross-platforx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["cross-platforma"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["deck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["decx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["decka"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steamdeck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steamdecx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steamdecka"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam_deck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam_decx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam_decka"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam-deck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam-decx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["steam-decka"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["[a-z0-9_+-]+"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["[a-z0-9_+-]x"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["[a-z0-9_+-]+a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [" "], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [" a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["desc"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["desx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["desca"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["name"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["namx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["namea"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["-"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["-a"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["a1"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["atrue"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["ayes"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [1.0000000000000002], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [0.9999999999999999], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["é"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["asteam deck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["a.exe"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["awindows"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["a+"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aconfig"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aoslist"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aos"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["a,"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aALL_PLATFORMS"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aPLATFORMS"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["anormalize_platform"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aplatforms_for_depot"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["adepot_matches_platform"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["ais_shared_depot"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["ais_steamdeck_depot"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["alinux"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["amacos"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aandroid"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["awin"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["awin32"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["awin64"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["alinux32"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["alinux64"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["amacosx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["amac"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aosx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aapple"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["adarwin"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aall"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["amulti"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["ashared"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["acommon"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["acrossplatform"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["across-platform"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["adeck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["asteamdeck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["asteam_deck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["asteam-deck"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["a[a-z0-9_+-]+"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["a "], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["adesc"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["aname"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["a-"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": [["a"]], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "normalize_platform", "args": ["xx"], "ok": "", "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["1a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["true"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["trux"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["truea"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["yes"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["yex"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["yesa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [1.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [2.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [0.0], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [""], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam deck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam decx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam decka"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [".exe"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [".exx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [".exea"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linux"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linuy"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linuxa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steamdeck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steamdecx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steamdecka"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["oslist"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["oslisx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["oslista"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [" "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [" a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["desc"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["desx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["desca"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["name"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["namx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["namea"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["-"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["-a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["ALL_PLATFORMS"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["ALL_PLATFORMx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["ALL_PLATFORMSa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["PLATFORMS"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["PLATFORMx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["PLATFORMSa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["normalize_platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["normalize_platforx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["normalize_platforma"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["platforms_for_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["platforms_for_depox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["platforms_for_depota"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["depot_matches_platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["depot_matches_platforx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["depot_matches_platforma"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["is_shared_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["is_shared_depox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["is_shared_depota"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["is_steamdeck_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["is_steamdeck_depox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["is_steamdeck_depota"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["windows"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["windowx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["windowsa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["macos"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["macox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["macosa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["android"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["androix"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["androida"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["win"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["wix"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["wina"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["win32"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["win3x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["win32a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["win64"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["win6x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["win64a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linux32"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linux3x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linux32a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linux64"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linux6x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["linux64a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["macosx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["macosy"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["macosxa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["mac"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["max"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["maca"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["osx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["osy"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["osxa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["apple"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["applx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["applea"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["darwin"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["darwix"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["darwina"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["all"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["alx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["alla"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["multi"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["multx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["multia"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["shared"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["sharex"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["shareda"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["common"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["commox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["commona"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["crossplatform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["crossplatforx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["crossplatforma"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["cross-platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["cross-platforx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["cross-platforma"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["deck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["decx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["decka"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam_deck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam_decx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam_decka"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam-deck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam-decx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["steam-decka"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["[a-z0-9_+-]+"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["[a-z0-9_+-]x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["[a-z0-9_+-]+a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["+"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["+a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["config"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["confix"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["configa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["os"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["ox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["osa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [","], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [",a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["a1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["atrue"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["ayes"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [1.0000000000000002], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [0.9999999999999999], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["é"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["asteam deck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["a.exe"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["alinux"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["asteamdeck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aoslist"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["a "], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["adesc"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aname"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["a-"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aALL_PLATFORMS"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aPLATFORMS"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["anormalize_platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aplatforms_for_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["adepot_matches_platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["ais_shared_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["ais_steamdeck_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["awindows"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["amacos"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aandroid"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["awin"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["awin32"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["awin64"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["alinux32"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["alinux64"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["amacosx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["amac"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aosx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aapple"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["adarwin"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aall"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["amulti"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["ashared"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["acommon"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["acrossplatform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["across-platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["adeck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["asteam_deck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["asteam-deck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["a[a-z0-9_+-]+"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["a+"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aconfig"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["aos"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": ["a,"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_steamdeck_depot", "args": [["a"]], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["1"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["1a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["true"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["trux"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["truea"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["yes"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["yex"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["yesa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [1.0], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [2.0], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [0.0], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [""], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam deck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam decx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam decka"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [".exe"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [".exx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [".exea"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linux"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linuy"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linuxa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["ALL_PLATFORMS"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["ALL_PLATFORMx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["ALL_PLATFORMSa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["PLATFORMS"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["PLATFORMx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["PLATFORMSa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["normalize_platform"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["normalize_platforx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["normalize_platforma"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["platforms_for_depot"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["platforms_for_depox"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["platforms_for_depota"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["depot_matches_platform"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["depot_matches_platforx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["depot_matches_platforma"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["is_shared_depot"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["is_shared_depox"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["is_shared_depota"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["is_steamdeck_depot"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["is_steamdeck_depox"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["is_steamdeck_depota"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["windows"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["windowx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["windowsa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["macos"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["macox"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["macosa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["android"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["androix"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["androida"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["win"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["wix"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["wina"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["win32"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["win3x"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["win32a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["win64"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["win6x"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["win64a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linux32"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linux3x"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linux32a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linux64"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linux6x"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["linux64a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["macosx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["macosy"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["macosxa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["mac"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["max"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["maca"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["osx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["osy"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["osxa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["apple"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["applx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["applea"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["darwin"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["darwix"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["darwina"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["all"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["alx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["alla"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["multi"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["multx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["multia"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["shared"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["sharex"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["shareda"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["common"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["commox"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["commona"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["crossplatform"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["crossplatforx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["crossplatforma"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["cross-platform"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["cross-platforx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["cross-platforma"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["deck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["decx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["decka"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steamdeck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steamdecx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steamdecka"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam_deck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam_decx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam_decka"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam-deck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam-decx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["steam-decka"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["[a-z0-9_+-]+"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["[a-z0-9_+-]x"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["[a-z0-9_+-]+a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["+"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["+a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["config"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["confix"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["configa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["oslist"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["oslisx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["oslista"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["os"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["ox"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["osa"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [","], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [",a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [" "], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [" a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["desc"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["desx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["desca"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["name"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["namx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["namea"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["-"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["-a"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["a1"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["atrue"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["ayes"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [1.0000000000000002], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": [0.9999999999999999], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["é"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["asteam deck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["a.exe"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["alinux"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aALL_PLATFORMS"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aPLATFORMS"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["anormalize_platform"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aplatforms_for_depot"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["adepot_matches_platform"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["ais_shared_depot"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["ais_steamdeck_depot"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["awindows"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["amacos"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aandroid"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["awin"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["awin32"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["awin64"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["alinux32"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["alinux64"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["amacosx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["amac"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aosx"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aapple"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["adarwin"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aall"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["amulti"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["ashared"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["acommon"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["acrossplatform"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["across-platform"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["adeck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["asteamdeck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["asteam_deck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["asteam-deck"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["a[a-z0-9_+-]+"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["a+"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aconfig"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aoslist"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aos"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["a,"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["a "], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["adesc"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["aname"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "platforms_for_depot", "args": ["a-"], "ok": {"$tuple": ["windows", "linux", "macos", "android"]}, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["1", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["x", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["1a", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "1"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "1a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["true", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["trux", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["truea", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "true"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "trux"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "truea"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["yes", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["yex", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["yesa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "yes"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "yex"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "yesa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [1.0, "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [2.0, "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0.0, "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["a", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["aa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "aa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["steam deck", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["steam decx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["steam decka", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "steam deck"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "steam decx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "steam decka"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [".exe", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [".exx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [".exea", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, ".exe"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, ".exx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, ".exea"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["ALL_PLATFORMS", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["ALL_PLATFORMx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["ALL_PLATFORMSa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "ALL_PLATFORMS"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "ALL_PLATFORMx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "ALL_PLATFORMSa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["PLATFORMS", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["PLATFORMx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["PLATFORMSa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "PLATFORMS"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "PLATFORMx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "PLATFORMSa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["normalize_platform", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["normalize_platforx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["normalize_platforma", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "normalize_platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "normalize_platforx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "normalize_platforma"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["platforms_for_depot", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["platforms_for_depox", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["platforms_for_depota", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "platforms_for_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "platforms_for_depox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "platforms_for_depota"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["depot_matches_platform", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["depot_matches_platforx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["depot_matches_platforma", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "depot_matches_platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "depot_matches_platforx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "depot_matches_platforma"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["is_shared_depot", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["is_shared_depox", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["is_shared_depota", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "is_shared_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "is_shared_depox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "is_shared_depota"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["is_steamdeck_depot", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["is_steamdeck_depox", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["is_steamdeck_depota", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "is_steamdeck_depot"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "is_steamdeck_depox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "is_steamdeck_depota"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["windows", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["windowx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["windowsa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "windows"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "windowx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "windowsa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linux", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linuy", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linuxa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linux"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linuy"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linuxa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["macos", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["macox", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["macosa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "macos"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "macox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "macosa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["android", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["androix", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["androida", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "android"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "androix"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "androida"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["win", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["wix", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["wina", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "win"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "wix"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "wina"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["win32", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["win3x", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["win32a", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "win32"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "win3x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "win32a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["win64", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["win6x", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["win64a", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "win64"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "win6x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "win64a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linux32", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linux3x", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linux32a", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linux32"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linux3x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linux32a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linux64", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linux6x", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["linux64a", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linux64"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linux6x"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "linux64a"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["macosx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["macosy", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["macosxa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "macosx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "macosy"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "macosxa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["mac", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["max", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["maca", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "mac"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "max"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "maca"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["osx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["osy", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["osxa", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "osx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "osy"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "osxa"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["apple", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["applx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["applea", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "apple"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "applx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "applea"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["darwin", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["darwix", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["darwina", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "darwin"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "darwix"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "darwina"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["all", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["alx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["alla", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "all"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "alx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "alla"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["multi", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["multx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["multia", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "multi"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "multx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "multia"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["shared", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["sharex", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["shareda", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "shared"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "sharex"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "shareda"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["common", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["commox", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["commona", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "common"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "commox"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "commona"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["crossplatform", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["crossplatforx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["crossplatforma", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "crossplatform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "crossplatforx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "crossplatforma"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["cross-platform", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["cross-platforx", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": ["cross-platforma", "﻿bom"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "cross-platform"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "depot_matches_platform", "args": [0, "cross-platforx"], "ok": false, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["1"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["1a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["true"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["trux"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["truea"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["yes"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["yex"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["yesa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [1.0], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [2.0], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [0.0], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [""], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [[1]], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [[1, 1]], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam deck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam decx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam decka"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [".exe"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [".exx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [".exea"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["ALL_PLATFORMS"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["ALL_PLATFORMx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["ALL_PLATFORMSa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["PLATFORMS"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["PLATFORMx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["PLATFORMSa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["normalize_platform"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["normalize_platforx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["normalize_platforma"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["platforms_for_depot"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["platforms_for_depox"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["platforms_for_depota"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["depot_matches_platform"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["depot_matches_platforx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["depot_matches_platforma"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["is_shared_depot"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["is_shared_depox"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["is_shared_depota"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["is_steamdeck_depot"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["is_steamdeck_depox"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["is_steamdeck_depota"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["windows"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["windowx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["windowsa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linux"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linuy"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linuxa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["macos"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["macox"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["macosa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["android"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["androix"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["androida"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["win"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["wix"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["wina"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["win32"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["win3x"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["win32a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["win64"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["win6x"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["win64a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linux32"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linux3x"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linux32a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linux64"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linux6x"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["linux64a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["macosx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["macosy"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["macosxa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["mac"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["max"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["maca"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["osx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["osy"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["osxa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["apple"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["applx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["applea"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["darwin"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["darwix"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["darwina"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["all"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["alx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["alla"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["multi"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["multx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["multia"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["shared"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["sharex"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["shareda"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["common"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["commox"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["commona"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["crossplatform"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["crossplatforx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["crossplatforma"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["cross-platform"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["cross-platforx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["cross-platforma"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["deck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["decx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["decka"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steamdeck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steamdecx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steamdecka"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam_deck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam_decx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam_decka"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam-deck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam-decx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["steam-decka"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["[a-z0-9_+-]+"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["[a-z0-9_+-]x"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["[a-z0-9_+-]+a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["+"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["+a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["config"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["confix"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["configa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["oslist"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["oslisx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["oslista"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["os"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["ox"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["osa"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [","], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [",a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [" "], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [" a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["desc"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["desx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["desca"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["name"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["namx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["namea"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["-"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["-a"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["a1"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["atrue"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["ayes"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [1.0000000000000002], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": [0.9999999999999999], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["é"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["asteam deck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["a.exe"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aALL_PLATFORMS"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aPLATFORMS"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["anormalize_platform"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aplatforms_for_depot"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["adepot_matches_platform"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["ais_shared_depot"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["ais_steamdeck_depot"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["awindows"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["alinux"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["amacos"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aandroid"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["awin"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["awin32"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["awin64"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["alinux32"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["alinux64"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["amacosx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["amac"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aosx"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aapple"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["adarwin"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aall"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["amulti"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["ashared"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["acommon"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["acrossplatform"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["across-platform"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["adeck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["asteamdeck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["asteam_deck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["asteam-deck"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["a[a-z0-9_+-]+"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["a+"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aconfig"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aoslist"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aos"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["a,"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["a "], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["adesc"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["aname"], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "is_shared_depot", "args": ["a-"], "ok": true, "post": true,"from":{"source":"boundary"}}

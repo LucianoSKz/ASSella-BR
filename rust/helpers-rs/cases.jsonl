@@ -18,14 +18,36 @@
 {"fn": "format_bytes", "args": [{"$int": "9223372036854775808"}], "ok": "8388608.00 TB", "post": true}
 {"fn": "format_bytes", "args": [{"$int": "-9223372036854775809"}], "ok": "-9223372036854775808 B", "post": true}
 {"fn": "format_bytes", "args": [{"$int": "18446744073709551616"}], "ok": "16777216.00 TB", "post": true}
-{"fn": "format_bytes", "args": [1024], "ok": "1.0 KB", "post": true,"from":{"source":"boundary"}}
-{"fn": "format_bytes", "args": [1025], "ok": "1.0 KB", "post": true,"from":{"source":"boundary"}}
-{"fn": "format_bytes", "args": [1023], "ok": "1023 B", "post": true,"from":{"source":"boundary"}}
-{"fn": "format_bytes", "args": [4], "ok": "4 B", "post": true,"from":{"source":"boundary"}}
-{"fn": "format_bytes", "args": [5], "ok": "5 B", "post": true,"from":{"source":"boundary"}}
-{"fn": "format_bytes", "args": [3], "ok": "3 B", "post": true,"from":{"source":"boundary"}}
-{"fn": "format_bytes", "args": [1048576], "ok": "1.0 MB", "post": true,"from":{"source":"search"}}
-{"fn": "format_bytes", "args": [1048577], "ok": "1.0 MB", "post": true,"from":{"source":"search"}}
-{"fn": "format_bytes", "args": [1048575], "ok": "1024.0 KB", "post": true,"from":{"source":"search"}}
-{"fn": "format_bytes", "args": [2147483646], "ok": "2.00 GB", "post": true,"from":{"source":"search"}}
-{"fn": "format_bytes", "args": [1073741823], "ok": "1024.0 MB", "post": true,"from":{"source":"search"}}
+{"fn": "format_bytes", "args": [100], "ok": "100 B", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [-2147483648], "ok": "-2147483648 B", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [1], "ok": "1 B", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [9223372036854775807], "ok": "8388608.00 TB", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [-1], "ok": "-1 B", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [42], "ok": "42 B", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [-100], "ok": "-100 B", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [0], "ok": "0 B", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [255], "ok": "255 B", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [2147483647], "ok": "2.00 GB", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [7], "ok": "7 B", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [2], "ok": "2 B", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [-7], "ok": "-7 B", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [2147483648], "ok": "2.00 GB", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [-2147483649], "ok": "-2147483649 B", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [9007199254740993], "ok": "8192.00 TB", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [-9223372036854775808], "ok": "-9223372036854775808 B", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [{"$int": "9223372036854775808"}], "ok": "8388608.00 TB", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [{"$int": "-9223372036854775809"}], "ok": "-9223372036854775808 B", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [{"$int": "18446744073709551616"}], "ok": "16777216.00 TB", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [1024], "ok": "1.0 KB", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [1025], "ok": "1.0 KB", "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [1023], "ok": "1023 B", "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [4], "ok": "4 B", "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [5], "ok": "5 B", "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [3], "ok": "3 B", "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [1048576], "ok": "1.0 MB", "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [1048577], "ok": "1.0 MB", "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [1048575], "ok": "1024.0 KB", "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [2147483646], "ok": "2.00 GB", "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [1073741823], "ok": "1024.0 MB", "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/old-inputs-helpers-rs.jsonl"}}
+{"fn": "format_bytes", "args": [200], "ok": "200 B", "post": true,"from":{"source":"search"}}
+{"fn": "format_bytes", "args": [400], "ok": "400 B", "post": true,"from":{"source":"search"}}

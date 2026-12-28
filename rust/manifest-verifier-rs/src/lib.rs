@@ -96,8 +96,10 @@ fn encoded_error(message: &str) -> Option<PyErr> {
         use pyo3::types::{PyList, PyString, PyType};
 
         const IMPORTED_MODULES: &[&str] = &[
-            "datetime",
+            "importlib",
             "logging",
+            "os",
+            "sys",
             "typing",
             "utils.helpers",
             "utils.i18n",
@@ -253,8 +255,10 @@ fn error(message: String) -> PyErr {
     }
     use pyo3::exceptions as e;
     const IMPORTED_MODULES: &[&str] = &[
-        "datetime",
+        "importlib",
         "logging",
+        "os",
+        "sys",
         "typing",
         "utils.helpers",
         "utils.i18n",
@@ -474,74 +478,86 @@ mod py_str {
     }
 }
 
-fn parse_utc_timestamp_inner(val: Bound<'_, PyAny>) -> Result<Option<serde_json::Value>, String> {
-    let val: serde_json::Value = crate::pyconv::FromPy::from_py(&val)?;
-    let out = port::parse_utc_timestamp(val)?;
-    Ok(out)
-}
-
-/// `parse_utc_timestamp`.
-#[pyfunction]
-#[pyo3(name = "parse_utc_timestamp", signature = (val))]
-fn parse_utc_timestamp_py(py: Python<'_>, val: Bound<'_, PyAny>) -> PyResult<Py<PyAny>> {
-    parse_utc_timestamp_inner(val)
-        .map_err(crate::error)
-        .and_then(|v| crate::pyconv::ToPy::into_py(v, py))
-}
-
-fn verify_hubcap_freshness_inner(
-    app_id: String,
-    hubcap_status_data: Option<Bound<'_, PyAny>>,
-    steam_timeupdated: Option<Bound<'_, PyAny>>,
-) -> Result<serde_json::Value, String> {
-    let hubcap_status_data: Option<serde_json::Value> = match &hubcap_status_data {
-        None => None,
-        Some(v) => Some(crate::pyconv::FromPy::from_py(v)?),
-    };
-    let steam_timeupdated: Option<serde_json::Value> = match &steam_timeupdated {
-        None => None,
-        Some(v) => Some(crate::pyconv::FromPy::from_py(v)?),
-    };
-    let out = port::verify_hubcap_freshness(app_id, hubcap_status_data, steam_timeupdated)?;
-    Ok(out)
-}
-
-/// `verify_hubcap_freshness`.
-#[pyfunction]
-#[pyo3(name = "verify_hubcap_freshness", signature = (app_id, hubcap_status_data, steam_timeupdated=None))]
-fn verify_hubcap_freshness_py(
-    py: Python<'_>,
-    #[pyo3(from_py_with = crate::py_str::one_app_id)] app_id: String,
-    hubcap_status_data: Option<Bound<'_, PyAny>>,
-    steam_timeupdated: Option<Bound<'_, PyAny>>,
-) -> PyResult<Py<PyAny>> {
-    verify_hubcap_freshness_inner(app_id, hubcap_status_data, steam_timeupdated)
-        .map_err(crate::error)
-        .and_then(|v| crate::pyconv::ToPy::into_py(v, py))
+fn latest_steam_manifest_id(py: Python<'_>, app_id: &str) -> PyResult<String> {
+    let module = py.import("utils.manifest_verifier")?;
+    let settings = module.call_method0("get_settings")?;
+    if settings.is_none() {
+        return Ok(String::new());
+    }
+    let kwargs = pyo3::types::PyDict::new(py);
+    kwargs.set_item("type", py.get_type::<pyo3::types::PyString>())?;
+    let value = settings.call_method(
+        "value",
+        (format!("latest_steam_manifest_id/{app_id}"), ""),
+        Some(&kwargs),
+    )?;
+    if value.is_none() {
+        return Ok(String::new());
+    }
+    value.extract::<String>()
 }
 
 fn verify_extracted_zip_manifest_inner(
+    py: Python<'_>,
     app_id: String,
     parsed_zip_data: Bound<'_, PyAny>,
     is_update: bool,
-) -> Result<serde_json::Value, String> {
-    let parsed_zip_data: serde_json::Value = crate::pyconv::FromPy::from_py(&parsed_zip_data)?;
-    let out = port::verify_extracted_zip_manifest(app_id, parsed_zip_data, is_update)?;
-    Ok(out)
+    expected_gids: Option<Bound<'_, PyAny>>,
+    require_expected: bool,
+) -> Result<serde_json::Value, PyErr> {
+    let parsed_zip_data: serde_json::Value =
+        crate::pyconv::FromPy::from_py(&parsed_zip_data).map_err(crate::error)?;
+    let expected_gids: Option<serde_json::Value> = match &expected_gids {
+        None => None,
+        Some(v) => Some(crate::pyconv::FromPy::from_py(v).map_err(crate::error)?),
+    };
+    let latest_steam_id = if parsed_zip_data_truthy(&parsed_zip_data) {
+        latest_steam_manifest_id(py, &app_id)?
+    } else {
+        String::new()
+    };
+    port::verify_extracted_zip_manifest_cached(
+        app_id,
+        parsed_zip_data,
+        is_update,
+        expected_gids,
+        require_expected,
+        latest_steam_id,
+    )
+    .map_err(crate::error)
+}
+
+fn parsed_zip_data_truthy(value: &serde_json::Value) -> bool {
+    match value {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(items) => !items.is_empty(),
+        serde_json::Value::Object(map) => !map.is_empty(),
+    }
 }
 
 /// `verify_extracted_zip_manifest`.
 #[pyfunction]
-#[pyo3(name = "verify_extracted_zip_manifest", signature = (app_id, parsed_zip_data, is_update=false))]
+#[pyo3(name = "verify_extracted_zip_manifest", signature = (app_id, parsed_zip_data, is_update=false, expected_gids=None, require_expected=false))]
 fn verify_extracted_zip_manifest_py(
     py: Python<'_>,
     #[pyo3(from_py_with = crate::py_str::one_app_id)] app_id: String,
     parsed_zip_data: Bound<'_, PyAny>,
     is_update: bool,
+    expected_gids: Option<Bound<'_, PyAny>>,
+    require_expected: bool,
 ) -> PyResult<Py<PyAny>> {
-    verify_extracted_zip_manifest_inner(app_id, parsed_zip_data, is_update)
-        .map_err(crate::error)
-        .and_then(|v| crate::pyconv::ToPy::into_py(v, py))
+    verify_extracted_zip_manifest_inner(
+        py,
+        app_id,
+        parsed_zip_data,
+        is_update,
+        expected_gids,
+        require_expected,
+    )
+    .and_then(|v| crate::pyconv::ToPy::into_py(v, py))
 }
 
 #[cfg(feature = "python-module")]
@@ -551,8 +567,6 @@ fn native_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     let _ = crate::NATIVE.set(m.py(), m.clone().unbind());
     m.add_function(wrap_pyfunction!(crate::unpickled_error, m)?)?;
     m.add_function(wrap_pyfunction!(crate::replay_error, m)?)?;
-    m.add_function(wrap_pyfunction!(crate::parse_utc_timestamp_py, m)?)?;
-    m.add_function(wrap_pyfunction!(crate::verify_hubcap_freshness_py, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::verify_extracted_zip_manifest_py,
         m

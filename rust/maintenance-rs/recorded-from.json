@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/yaml/maintenance.py",
   "files": 1,
-  "fingerprint": "810ba4f8f0671f0b",
+  "fingerprint": "23c06a987fbba387",
   "file_sha256": {
-    "src/utils/yaml/maintenance.py": "9eea5507145b1b039864f4982db8c1bdf88d2063f5acabe64096677a01473e40"
+    "src/utils/yaml/maintenance.py": "2e9fce052c83f9e65a12d52d90a44b6ce2a8becfa97c2075bd3616d71d02fce9"
   },
   "closure": 2,
   "producer": {
@@ -27,21 +27,21 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 716,
-  "cases_hash": "09d84f56ab6dd9fc",
+  "cases": 1361,
+  "cases_hash": "7e89e077cb252644",
   "coverage": {
-    "lines": 292,
-    "reached": 56,
+    "lines": 313,
+    "reached": 63,
     "files": [
       {
         "file": "src/utils/yaml/maintenance.py",
-        "lines": 292,
-        "reached": 56,
-        "missed": "41, 50-63, 65-71, 79-84, 86-88, 90-91, 93-94, 96-99, 101-105, 107-109, 111-114, 118, 125-130, 132-134, 136-147, 151-156, 160-161, 164-170, 173-177, 180-182, 184-187, 195-198, 206-207, 210-219, 222-228, 230-233, 235-238, 241-256, 260-273, 275-279, 281-283, 288-290, 292-294, 296-297, 299-301, 303-306, 310-315, 317-323, 325-326, 328-330, 332-335, 337-340, 354-360, 362-367, 410, 412, 425-429, 432, 444-445, 450-451, 456"
+        "lines": 313,
+        "reached": 63,
+        "missed": "42, 51-64, 66-72, 80-85, 87-89, 91-92, 94-95, 97-100, 102-106, 108-110, 112-115, 119, 126-132, 134-136, 138-149, 153-158, 162-163, 166-172, 175-179, 182-184, 186-189, 197-200, 208-209, 212-221, 224-230, 232-235, 237-240, 243-258, 262-275, 277-281, 283-285, 290-292, 294-296, 298-299, 301-303, 305-308, 312-317, 319-325, 327-328, 330-332, 334-337, 339-342, 356-362, 364-369, 412, 414, 427-431, 434, 446-447, 452-453, 458, 467-477, 479-480"
       }
     ]
   },
-  "generated": 716,
+  "generated": 1361,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
@@ -52,119 +52,119 @@
     "unreached": [
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 66,
+        "line": 67,
         "column": 9,
         "condition": "except OSError",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 69,
+        "line": 70,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 112,
+        "line": 113,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 145,
+        "line": 147,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 155,
+        "line": 157,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 169,
+        "line": 171,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 217,
+        "line": 219,
         "column": 13,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 247,
+        "line": 249,
         "column": 17,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 251,
+        "line": 253,
         "column": 5,
         "condition": "except Exception as exc",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 338,
+        "line": 340,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 409,
+        "line": 411,
         "column": 24,
         "condition": "v[0] == v[-1] == '\"'",
         "never": "true"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 411,
+        "line": 413,
         "column": 24,
         "condition": "v[0] == v[-1] == \"'\"",
         "never": "true"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 424,
+        "line": 426,
         "column": 8,
         "condition": "BYPASS_MARK in plain",
         "never": "true"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 430,
+        "line": 432,
         "column": 9,
         "condition": "re.search(r'[hidden]', launch_option_str)",
         "never": "true"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 431,
+        "line": 433,
         "column": 8,
         "condition": "m",
         "never": "true"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 438,
+        "line": 440,
         "column": 40,
         "condition": "BYPASS_MARK not in _yaml_unquote(launch_option_str)",
         "never": "false"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 439,
+        "line": 441,
         "column": 13,
         "condition": "extract_bypass_exe(launch_option_str) is not None",
         "never": "true"
@@ -173,448 +173,448 @@
     "never_evaluated": [
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 51,
+        "line": 52,
         "column": 16,
         "condition": "config_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 52,
+        "line": 53,
         "column": 16,
         "condition": "path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 55,
+        "line": 56,
         "column": 16,
         "condition": "path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 60,
+        "line": 61,
         "column": 20,
         "condition": "sibling.is_file()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 61,
+        "line": 62,
         "column": 21,
         "condition": "sibling.name.startswith(path.name + \".\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 62,
+        "line": 63,
         "column": 24,
         "condition": "sibling.name.startswith(\"config.bak\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 63,
+        "line": 64,
         "column": 24,
         "condition": "sibling.name.startswith(\"config.yaml.bak\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 79,
+        "line": 80,
         "column": 12,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 83,
+        "line": 84,
         "column": 16,
         "condition": "content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 87,
+        "line": 88,
         "column": 16,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 98,
+        "line": 99,
         "column": 20,
         "condition": "line_strip",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 98,
+        "line": 99,
         "column": 34,
         "condition": "line_strip.startswith(\"#\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 101,
+        "line": 102,
         "column": 30,
         "condition": "re.match(r\"[hidden]\", line)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 102,
+        "line": 103,
         "column": 16,
         "condition": "steam_id_match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 107,
+        "line": 108,
         "column": 27,
         "condition": "re.match(r\"[hidden]\", line)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 108,
+        "line": 109,
         "column": 16,
         "condition": "appid_match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 108,
+        "line": 109,
         "column": 32,
         "condition": "current_steam_id is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 125,
+        "line": 126,
         "column": 12,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 129,
-        "column": 16,
+        "line": 131,
+        "column": 20,
         "condition": "content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 133,
-        "column": 16,
+        "line": 135,
+        "column": 20,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 138,
-        "column": 12,
+        "line": 140,
+        "column": 16,
         "condition": "section_content.strip()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 141,
-        "column": 16,
+        "line": 143,
+        "column": 20,
         "condition": "_atomic_write(config_path, new_content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 174,
+        "line": 176,
         "column": 20,
         "condition": "Path(xdg_cfg).is_absolute()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 174,
+        "line": 176,
         "column": 8,
         "condition": "xdg_cfg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 185,
+        "line": 187,
         "column": 12,
         "condition": "cand.is_file()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 185,
+        "line": 187,
         "column": 31,
         "condition": "cand.stat().st_size > 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 196,
+        "line": 198,
         "column": 20,
         "condition": "Path(xdg_cfg).is_absolute()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 196,
+        "line": 198,
         "column": 8,
         "condition": "xdg_cfg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 211,
+        "line": 213,
         "column": 21,
         "condition": "existing.is_file()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 211,
+        "line": 213,
         "column": 8,
         "condition": "existing",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 211,
+        "line": 213,
         "column": 44,
         "condition": "existing.stat().st_size > 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 212,
+        "line": 214,
         "column": 12,
         "condition": "existing != target_so",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 226,
+        "line": 228,
         "column": 12,
         "condition": "log_cb",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 235,
+        "line": 237,
         "column": 12,
         "condition": "data",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 242,
+        "line": 244,
         "column": 47,
         "condition": "native_so.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 242,
+        "line": 244,
         "column": 16,
         "condition": "native_so != target_so",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 253,
+        "line": 255,
         "column": 12,
         "condition": "log_cb",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 264,
+        "line": 266,
         "column": 11,
         "condition": "i < len(text)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 266,
+        "line": 268,
         "column": 12,
         "condition": "quote",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 268,
+        "line": 270,
         "column": 16,
         "condition": "ch == \"\\\\\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 268,
+        "line": 270,
         "column": 31,
         "condition": "quote == '\"'",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 270,
+        "line": 272,
         "column": 20,
         "condition": "i < len(text)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 272,
+        "line": 274,
         "column": 18,
         "condition": "ch == quote",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 275,
+        "line": 277,
         "column": 16,
         "condition": "ch in \"\\\"'\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 278,
+        "line": 280,
         "column": 18,
         "condition": "ch == \"#\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 278,
+        "line": 280,
         "column": 33,
         "condition": "i == 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 278,
+        "line": 280,
         "column": 43,
         "condition": "text[i - 1] in \" \\t\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 289,
+        "line": 291,
         "column": 12,
         "condition": "content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 293,
+        "line": 295,
         "column": 12,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 303,
+        "line": 305,
         "column": 9,
         "condition": "entry_pattern.search(section_content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 304,
+        "line": 306,
         "column": 8,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 311,
+        "line": 313,
         "column": 16,
         "condition": "_core.is_slssteam_config_management_enabled()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 314,
+        "line": 316,
         "column": 16,
         "condition": "app_id_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 320,
+        "line": 322,
         "column": 20,
         "condition": "content.strip()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 328,
+        "line": 330,
         "column": 20,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 332,
+        "line": 334,
         "column": 16,
         "condition": "editor.committed_successfully",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 334,
+        "line": 336,
         "column": 12,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 354,
+        "line": 356,
         "column": 8,
         "condition": "markers",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 356,
+        "line": 358,
         "column": 31,
         "condition": "any(marker in current for marker in markers)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 356,
+        "line": 358,
         "column": 16,
         "condition": "current",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 356,
+        "line": 358,
         "column": 35,
         "condition": "marker in current",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 426,
+        "line": 428,
         "column": 13,
         "condition": "re.search(r'[hidden]', script)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 427,
+        "line": 429,
         "column": 12,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/maintenance.py",
-        "line": 428,
+        "line": 430,
         "column": 20,
         "condition": "re.sub(r'[hidden]', r'\\1', m.group(1)).strip()",
         "never": "evaluated"
@@ -630,7 +630,9 @@
   "invocation": {
     "args": [
       "record",
-      "rust/maintenance-rs"
+      "rust/maintenance-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-maintenance-rs.jsonl"
     ],
     "cwd": "../.."
   }

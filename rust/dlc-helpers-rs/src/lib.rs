@@ -97,11 +97,14 @@ fn encoded_error(message: &str) -> Option<PyErr> {
 
         const IMPORTED_MODULES: &[&str] = &[
             "bs4",
+            "core.deintegration",
             "core.native_steam.native_steam_handoff",
             "core.native_steam.steam_manifest_pinning",
             "core.steam_api",
             "core.steamdb_scraper",
             "dataclasses",
+            "hashlib",
+            "importlib",
             "json",
             "logging",
             "managers.db_manager",
@@ -113,13 +116,18 @@ fn encoded_error(message: &str) -> Option<PyErr> {
             "shutil",
             "sqlite3",
             "struct",
+            "sys",
             "typing",
             "urllib.request",
+            "utils.depot_selection_store",
             "utils.eos_detector",
             "utils.helpers",
             "utils.i18n",
+            "utils.network_status",
             "utils.plugin_games",
             "utils.settings",
+            "utils.wrapper_metadata",
+            "utils.yaml.core",
             "utils.yaml_config_manager",
         ];
         const ORIGINAL_PACKAGES: &[&str] = &["utils"];
@@ -273,11 +281,14 @@ fn error(message: String) -> PyErr {
     use pyo3::exceptions as e;
     const IMPORTED_MODULES: &[&str] = &[
         "bs4",
+        "core.deintegration",
         "core.native_steam.native_steam_handoff",
         "core.native_steam.steam_manifest_pinning",
         "core.steam_api",
         "core.steamdb_scraper",
         "dataclasses",
+        "hashlib",
+        "importlib",
         "json",
         "logging",
         "managers.db_manager",
@@ -289,13 +300,18 @@ fn error(message: String) -> PyErr {
         "shutil",
         "sqlite3",
         "struct",
+        "sys",
         "typing",
         "urllib.request",
+        "utils.depot_selection_store",
         "utils.eos_detector",
         "utils.helpers",
         "utils.i18n",
+        "utils.network_status",
         "utils.plugin_games",
         "utils.settings",
+        "utils.wrapper_metadata",
+        "utils.yaml.core",
         "utils.yaml_config_manager",
     ];
     const ORIGINAL_PACKAGES: &[&str] = &["utils"];
@@ -588,6 +604,7 @@ fn filter_dlc_depots_only_inner(
     base_appid: Bound<'_, PyAny>,
     depots_meta: Option<Bound<'_, PyAny>>,
     dlc_appids: Option<Bound<'_, PyAny>>,
+    keep_unknown_explicit: bool,
 ) -> Result<Vec<String>, String> {
     let depot_ids: serde_json::Value = crate::pyconv::FromPy::from_py(&depot_ids)?;
     let base_appid: serde_json::Value = crate::pyconv::FromPy::from_py(&base_appid)?;
@@ -599,21 +616,34 @@ fn filter_dlc_depots_only_inner(
         None => None,
         Some(v) => Some(crate::pyconv::FromPy::from_py(v)?),
     };
-    let out = port::filter_dlc_depots_only(depot_ids, base_appid, depots_meta, dlc_appids)?;
+    let out = port::filter_dlc_depots_only(
+        depot_ids,
+        base_appid,
+        depots_meta,
+        dlc_appids,
+        keep_unknown_explicit,
+    )?;
     Ok(out)
 }
 
 /// `filter_dlc_depots_only`.
 #[pyfunction]
-#[pyo3(name = "filter_dlc_depots_only", signature = (depot_ids, base_appid, depots_meta=None, dlc_appids=None))]
+#[pyo3(name = "filter_dlc_depots_only", signature = (depot_ids, base_appid, depots_meta=None, dlc_appids=None, *, keep_unknown_explicit=false))]
 fn filter_dlc_depots_only_py(
     depot_ids: Bound<'_, PyAny>,
     base_appid: Bound<'_, PyAny>,
     depots_meta: Option<Bound<'_, PyAny>>,
     dlc_appids: Option<Bound<'_, PyAny>>,
+    keep_unknown_explicit: bool,
 ) -> PyResult<Vec<String>> {
-    filter_dlc_depots_only_inner(depot_ids, base_appid, depots_meta, dlc_appids)
-        .map_err(crate::error)
+    filter_dlc_depots_only_inner(
+        depot_ids,
+        base_appid,
+        depots_meta,
+        dlc_appids,
+        keep_unknown_explicit,
+    )
+    .map_err(crate::error)
 }
 
 #[cfg(feature = "python-module")]

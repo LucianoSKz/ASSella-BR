@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/executable_scanner.py",
   "files": 1,
-  "fingerprint": "6ba9a802b1fa91e2",
+  "fingerprint": "70f8182b8e2baafd",
   "file_sha256": {
-    "src/utils/executable_scanner.py": "ddb376f13416b073bbb78b188e4276bb2014dc912db23dbda02374d22a41a31e"
+    "src/utils/executable_scanner.py": "c5387cbc28bb75380dc15b014deebb6477660e56e5e633291e183971e1cfde0c"
   },
   "closure": 2,
   "producer": {
@@ -27,28 +27,28 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 254,
-  "cases_hash": "352552db9502ab54",
+  "cases": 485,
+  "cases_hash": "d0aa0ec8d329ba72",
   "coverage": {
-    "lines": 80,
-    "reached": 20,
+    "lines": 98,
+    "reached": 25,
     "files": [
       {
         "file": "src/utils/executable_scanner.py",
-        "lines": 80,
-        "reached": 20,
-        "missed": "68, 81-82, 84-86, 88-89, 92-105, 107-108, 111-134, 136-137, 139-145, 147-149"
+        "lines": 98,
+        "reached": 25,
+        "missed": "68, 81-82, 84-86, 88-89, 92-105, 107-108, 111-134, 136-137, 139-145, 147-149, 158-168, 170-171"
       }
     ]
   },
-  "generated": 254,
+  "generated": 485,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 41,
-    "reached": 7,
+    "outcomes": 35,
+    "reached": 1,
     "unreached": [
       {
         "file": "src/utils/executable_scanner.py",
@@ -193,17 +193,19 @@
         "never": "evaluated"
       }
     ],
-    "tried": 48,
-    "kept": 4
+    "tried": 4,
+    "kept": 0
   },
   "runtime": {
     "program": "python3",
-    "version": "Python 3.14.10"
+    "version": "Python 3.13.18"
   },
   "invocation": {
     "args": [
       "record",
-      "rust/executable-scanner-rs"
+      "rust/executable-scanner-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-executable-scanner-rs.jsonl"
     ],
     "cwd": "../.."
   }

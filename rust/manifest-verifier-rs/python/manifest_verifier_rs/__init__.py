@@ -154,8 +154,6 @@ def _method(name, positions, names, json_result):
     call.__name__ = name
     return call
 
-parse_utc_timestamp = _native.parse_utc_timestamp
-verify_hubcap_freshness = _native.verify_hubcap_freshness
 verify_extracted_zip_manifest = _native.verify_extracted_zip_manifest
 
-__all__ = ['parse_utc_timestamp', 'verify_hubcap_freshness', 'verify_extracted_zip_manifest']
+__all__ = ['verify_extracted_zip_manifest']

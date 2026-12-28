@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/manifest_verifier.py",
   "files": 1,
-  "fingerprint": "8138e14b00ed9eec",
+  "fingerprint": "5ba83656b9fdde6a",
   "file_sha256": {
-    "src/utils/manifest_verifier.py": "19f27b542aeb6fec9c15435bdb6700959eb7f1ea434f9554dc5aac41df21a6dd"
+    "src/utils/manifest_verifier.py": "332d79924970bdb147c03b2a97b953605f967ccca3b81e5ed846a12fe589c0b2"
   },
   "closure": 2,
   "producer": {
@@ -27,88 +27,60 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 773,
-  "cases_hash": "3a9838de7441281a",
+  "cases": 262,
+  "cases_hash": "9dd7911a599e1ed9",
   "coverage": {
-    "lines": 114,
-    "reached": 70,
+    "lines": 79,
+    "reached": 49,
     "files": [
       {
         "file": "src/utils/manifest_verifier.py",
-        "lines": 114,
-        "reached": 70,
-        "missed": "35, 39, 42-43, 45-46, 114-120, 125, 127-132, 135-138, 140-142, 171-181, 189-191, 196-198"
+        "lines": 79,
+        "reached": 49,
+        "missed": "55-65, 94-96, 101-103, 114-124, 126-127"
       }
     ]
   },
-  "generated": 773,
+  "generated": 262,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 54,
-    "reached": 29,
+    "outcomes": 39,
+    "reached": 24,
     "unreached": [
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 34,
-        "column": 12,
-        "condition": "val_str.isdigit()",
-        "never": "true"
-      },
-      {
-        "file": "src/utils/manifest_verifier.py",
-        "line": 38,
-        "column": 12,
-        "condition": "val_str.endswith(\"Z\")",
-        "never": "true"
-      },
-      {
-        "file": "src/utils/manifest_verifier.py",
-        "line": 76,
-        "column": 38,
-        "condition": "settings",
-        "never": "false"
-      },
-      {
-        "file": "src/utils/manifest_verifier.py",
-        "line": 106,
-        "column": 12,
-        "condition": "file_modified_raw",
-        "never": "true"
-      },
-      {
-        "file": "src/utils/manifest_verifier.py",
-        "line": 164,
+        "line": 48,
         "column": 96,
         "condition": "settings",
         "never": "false"
       },
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 170,
+        "line": 54,
         "column": 8,
         "condition": "depot_file.exists()",
         "never": "true"
       },
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 180,
+        "line": 64,
         "column": 9,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 188,
-        "column": 8,
+        "line": 93,
+        "column": 30,
         "condition": "latest_steam_id",
         "never": "true"
       },
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 195,
+        "line": 100,
         "column": 22,
         "condition": "old_manifest_ids",
         "never": "true"
@@ -117,63 +89,42 @@
     "never_evaluated": [
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 42,
-        "column": 12,
-        "condition": "dt.tzinfo is None",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/manifest_verifier.py",
-        "line": 115,
-        "column": 12,
-        "condition": "hubcap_dt",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/manifest_verifier.py",
-        "line": 135,
-        "column": 8,
-        "condition": "diff_seconds > BUFFER_SECONDS",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/manifest_verifier.py",
-        "line": 175,
+        "line": 59,
         "column": 28,
         "condition": "line",
         "never": "evaluated"
       },
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 175,
+        "line": 59,
         "column": 36,
         "condition": "\":\" not in line",
         "never": "evaluated"
       },
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 178,
+        "line": 62,
         "column": 24,
         "condition": "len(parts) >= 2",
         "never": "evaluated"
       },
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 188,
-        "column": 28,
+        "line": 93,
+        "column": 50,
         "condition": "latest_steam_id not in new_manifest_ids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/manifest_verifier.py",
-        "line": 195,
+        "line": 100,
         "column": 43,
         "condition": "new_manifest_ids.issubset(old_manifest_ids)",
         "never": "evaluated"
       }
     ],
-    "tried": 1303,
-    "kept": 0
+    "tried": 1347,
+    "kept": 1
   },
   "runtime": {
     "program": "python3",
@@ -182,7 +133,9 @@
   "invocation": {
     "args": [
       "record",
-      "rust/manifest-verifier-rs"
+      "rust/manifest-verifier-rs",
+      "--inputs",
+      "/tmp/opencode/mv-inputs.jsonl"
     ],
     "cwd": "../.."
   }

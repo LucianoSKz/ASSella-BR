@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/cef_store_injector.py",
   "files": 1,
-  "fingerprint": "9f344a6ea7e01789",
+  "fingerprint": "35944f39ae397e21",
   "file_sha256": {
-    "src/utils/cef_store_injector.py": "608aebf4d8a9616379cef1f484256cf198b707b4527995dafa7d5e928ef6d3a1"
+    "src/utils/cef_store_injector.py": "b270de2efff5de4e4fac81895871a0f77e24330e1bdfd98a255aa8de903d5511"
   },
   "closure": 2,
   "producer": {
@@ -27,384 +27,1007 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 267,
-  "cases_hash": "1935ccf8445b37ab",
+  "cases": 513,
+  "cases_hash": "0f64ae281e90bf1a",
   "coverage": {
-    "lines": 183,
-    "reached": 34,
+    "lines": 503,
+    "reached": 91,
     "files": [
       {
         "file": "src/utils/cef_store_injector.py",
-        "lines": 183,
-        "reached": 34,
-        "missed": "201-206, 209-213, 216-221, 224-227, 230-231, 233-239, 242-243, 245-248, 251-257, 260-269, 271, 273-275, 277-278, 280-283, 285, 288-289, 292-293, 298, 302-304, 306-316, 319-324, 326-328, 330, 333-334, 336-340, 342-346, 348-357, 359-376, 378-388, 390, 392, 400-402"
+        "lines": 503,
+        "reached": 91,
+        "missed": "246-251, 255, 259-260, 262-270, 272-274, 276-279, 281-302, 305, 307-318, 321, 323-326, 329-333, 335-341, 344, 346-354, 356-360, 380-389, 392-394, 405-411, 414-418, 422-426, 428-429, 432-450, 453-456, 459-460, 462-464, 467-468, 470-473, 482-491, 493, 495-497, 499-500, 502-505, 507, 510-513, 516-518, 527, 530-534, 538-540, 542-552, 560-567, 569-570, 573-578, 580-585, 588-591, 595-601, 603-619, 621-622, 624-630, 632-633, 635-649, 651-652, 654-666, 668-669, 671-683, 685-688, 690-693, 695-696, 698-705, 708-715, 717, 719-723, 725-733, 735-740, 743, 745-751, 753-755, 757-762, 764-772, 774-778, 782-786, 788, 796-798, 806-816, 818-819"
       }
     ]
   },
-  "generated": 267,
+  "generated": 513,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 102,
-    "reached": 6,
+    "outcomes": 274,
+    "reached": 10,
     "unreached": [
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 220,
+        "line": 296,
+        "column": 9,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 300,
+        "column": 13,
+        "condition": "except OSError as close_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 353,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 359,
         "column": 13,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 226,
+        "line": 428,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 438,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 447,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 455,
         "column": 9,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 246,
+        "line": 471,
         "column": 9,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 314,
+        "line": 550,
         "column": 9,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 366,
-        "column": 29,
+        "line": 569,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 597,
+        "column": 9,
         "condition": "except ValueError as e",
         "never": "run"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 387,
-        "column": 13,
+        "line": 730,
+        "column": 9,
+        "condition": "except asyncio.CancelledError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 732,
+        "column": 9,
         "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 739,
+        "column": 17,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 771,
+        "column": 17,
+        "condition": "except asyncio.CancelledError as cancel_err",
         "never": "run"
       }
     ],
     "never_evaluated": [
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 209,
+        "line": 255,
+        "column": 16,
+        "condition": "self._closed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 263,
+        "column": 41,
+        "condition": "parsed.hostname",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 263,
+        "column": 12,
+        "condition": "parsed.scheme != \"ws\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 266,
+        "column": 16,
+        "condition": "parsed.port",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 267,
+        "column": 18,
+        "condition": "parsed.path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 268,
+        "column": 12,
+        "condition": "parsed.query",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 270,
+        "column": 43,
+        "condition": "parsed.port",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 283,
+        "column": 24,
+        "condition": "chunk",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 288,
+        "column": 24,
+        "condition": "isinstance(event, AcceptConnection)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 290,
+        "column": 26,
+        "condition": "isinstance(event, RejectConnection)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 292,
+        "column": 26,
+        "condition": "ws is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 294,
+        "column": 20,
+        "condition": "ws is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 307,
+        "column": 12,
+        "condition": "isinstance(event, TextMessage)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 309,
+        "column": 16,
+        "condition": "event.message_finished",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 313,
+        "column": 14,
+        "condition": "isinstance(event, Ping)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 314,
+        "column": 20,
+        "condition": "self.closed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 317,
+        "column": 14,
+        "condition": "isinstance(event, CloseConnection)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 323,
+        "column": 12,
+        "condition": "self.closed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 330,
+        "column": 16,
+        "condition": "self._pending_messages",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 332,
+        "column": 16,
+        "condition": "self.closed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 336,
+        "column": 20,
+        "condition": "chunk",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 346,
+        "column": 12,
+        "condition": "self._closed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 350,
+        "column": 20,
+        "condition": "self._writer.is_closing()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 380,
+        "column": 31,
+        "condition": "self.ws.closed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 380,
+        "column": 12,
+        "condition": "self.ws is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 386,
+        "column": 16,
+        "condition": "params",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 411,
+        "column": 30,
+        "condition": "ws_connector",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 414,
         "column": 29,
         "condition": "self._thread.is_alive()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 209,
+        "line": 414,
         "column": 12,
         "condition": "self._thread",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 217,
+        "line": 423,
+        "column": 31,
+        "condition": "self._loop.is_closed()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 423,
         "column": 12,
         "condition": "self._loop",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 217,
-        "column": 27,
-        "condition": "self._ws is not None",
+        "line": 434,
+        "column": 12,
+        "condition": "remove_buttons",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 233,
+        "line": 449,
+        "column": 12,
+        "condition": "tasks",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 462,
         "column": 16,
         "condition": "get_settings().value(\"[hidden]\", False, type=bool)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 235,
+        "line": 464,
         "column": 16,
-        "condition": "store_patch.is_enabled()",
+        "condition": "store_patch.resolve_store_button_state()[\"owner\"] == \"assell...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 237,
-        "column": 12,
-        "condition": "store_patch.is_uran_managing_store()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/cef_store_injector.py",
-        "line": 245,
+        "line": 470,
         "column": 20,
         "condition": "str(appid) in load_plugin_library()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 251,
-        "column": 32,
-        "condition": "self._ws.closed",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/cef_store_injector.py",
-        "line": 251,
-        "column": 12,
-        "condition": "self._ws is None",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/cef_store_injector.py",
-        "line": 255,
-        "column": 12,
-        "condition": "params",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/cef_store_injector.py",
-        "line": 260,
+        "line": 482,
         "column": 16,
         "condition": "appid",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 263,
+        "line": 482,
+        "column": 25,
+        "condition": "session.current_appid != appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 485,
         "column": 19,
         "condition": "appid in self._pending",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 264,
+        "line": 486,
         "column": 12,
         "condition": "label_override is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 266,
+        "line": 488,
         "column": 14,
         "condition": "pending",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 268,
+        "line": 490,
         "column": 14,
         "condition": "added",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 273,
+        "line": 495,
         "column": 37,
         "condition": "locked_override is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 273,
+        "line": 495,
         "column": 71,
         "condition": "pending",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 274,
+        "line": 496,
         "column": 46,
         "condition": "added",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 275,
+        "line": 497,
         "column": 49,
         "condition": "added",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 307,
+        "line": 512,
+        "column": 12,
+        "condition": "session.current_appid == appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 531,
+        "column": 16,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 543,
         "column": 20,
         "condition": "zip_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 311,
+        "line": 547,
         "column": 20,
         "condition": "ok",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 319,
+        "line": 561,
+        "column": 55,
+        "condition": "session.ws.closed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 561,
+        "column": 16,
+        "condition": "session.current_appid == appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 573,
         "column": 12,
         "condition": "appid in self._pending",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 327,
+        "line": 581,
         "column": 12,
         "condition": "ok",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 337,
-        "column": 19,
-        "condition": "self._stop_event.is_set()",
+        "line": 600,
+        "column": 16,
+        "condition": "isinstance(data, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 338,
+        "line": 604,
+        "column": 12,
+        "condition": "msg_id is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 605,
+        "column": 16,
+        "condition": "session.frame_tree_probe_id is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 605,
+        "column": 60,
+        "condition": "msg_id == session.frame_tree_probe_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 607,
+        "column": 25,
+        "condition": "((data.get(\"result\") or {}).get(\"[hidden]\") or {}).get(\"fram...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 607,
+        "column": 26,
+        "condition": "(data.get(\"result\") or {}).get(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 607,
+        "column": 27,
+        "condition": "data.get(\"result\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 608,
+        "column": 44,
+        "condition": "session.top_frame_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 608,
         "column": 20,
-        "condition": "self._should_run()",
+        "condition": "frame.get(\"id\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 343,
-        "column": 22,
-        "condition": "status.get(\"websocket_url\")",
+        "line": 610,
+        "column": 33,
+        "condition": "frame.get(\"url\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 344,
-        "column": 51,
-        "condition": "ws_url",
+        "line": 611,
+        "column": 38,
+        "condition": "session.navigated",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 344,
+        "line": 611,
         "column": 20,
-        "condition": "status.get(\"store_tab\")",
+        "condition": "frame_url",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 355,
-        "column": 28,
-        "condition": "appid",
+        "line": 614,
+        "column": 24,
+        "condition": "new_appid != session.current_appid",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 360,
-        "column": 65,
-        "condition": "self._should_run()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/cef_store_injector.py",
-        "line": 360,
+        "line": 618,
         "column": 32,
-        "condition": "self._stop_event.is_set()",
+        "condition": "new_appid",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 362,
-        "column": 32,
-        "condition": "msg.type != aiohttp.WSMsgType.TEXT",
+        "line": 624,
+        "column": 16,
+        "condition": "session.ready_probe_id is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 370,
-        "column": 32,
-        "condition": "method == \"[hidden]\"",
+        "line": 624,
+        "column": 55,
+        "condition": "msg_id == session.ready_probe_id",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 371,
-        "column": 41,
-        "condition": "(data.get(\"params\") or {}).get(\"frame\")",
+        "line": 626,
+        "column": 30,
+        "condition": "(data.get(\"result\") or {}).get(\"result\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 371,
-        "column": 42,
+        "line": 626,
+        "column": 31,
+        "condition": "data.get(\"result\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 627,
+        "column": 20,
+        "condition": "ready_val in (\"interactive\", \"complete\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 633,
+        "column": 18,
         "condition": "data.get(\"params\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 372,
-        "column": 40,
+        "line": 635,
+        "column": 12,
+        "condition": "method == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 636,
+        "column": 21,
+        "condition": "params.get(\"frame\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 637,
+        "column": 16,
         "condition": "frame.get(\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 375,
-        "column": 40,
-        "condition": "nav_app",
+        "line": 640,
+        "column": 16,
+        "condition": "frame.get(\"id\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 379,
-        "column": 34,
+        "line": 642,
+        "column": 27,
+        "condition": "frame.get(\"url\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 648,
+        "column": 20,
+        "condition": "new_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 654,
+        "column": 12,
         "condition": "method == \"[hidden]\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 380,
-        "column": 40,
-        "condition": "(data.get(\"params\") or {}).get(\"args\")",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/cef_store_injector.py",
-        "line": 380,
+        "line": 656,
         "column": 41,
-        "condition": "data.get(\"params\")",
+        "condition": "frame_id",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 382,
-        "column": 63,
+        "line": 656,
+        "column": 16,
+        "condition": "session.top_frame_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 656,
+        "column": 54,
+        "condition": "str(frame_id) != session.top_frame_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 659,
+        "column": 27,
+        "condition": "params.get(\"url\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 665,
+        "column": 20,
+        "condition": "new_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 671,
+        "column": 12,
+        "condition": "method == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 672,
+        "column": 19,
+        "condition": "params.get(\"context\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 673,
+        "column": 19,
+        "condition": "ctx.get(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 674,
+        "column": 16,
+        "condition": "aux.get(\"[hidden]\") is False",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 677,
+        "column": 41,
+        "condition": "ctx_frame_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 677,
+        "column": 16,
+        "condition": "session.top_frame_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 677,
+        "column": 58,
+        "condition": "str(ctx_frame_id) != session.top_frame_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 681,
+        "column": 16,
+        "condition": "session.current_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 685,
+        "column": 12,
+        "condition": "method == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 690,
+        "column": 12,
+        "condition": "method in (\"[hidden]\", \"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 691,
+        "column": 16,
+        "condition": "session.current_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 692,
+        "column": 20,
+        "condition": "session.injected_appid != session.current_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 698,
+        "column": 12,
+        "condition": "method == \"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 699,
+        "column": 20,
+        "condition": "params.get(\"args\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 701,
+        "column": 43,
+        "condition": "isinstance(arg, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 701,
+        "column": 69,
         "condition": "arg.get(\"type\") == \"string\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 383,
-        "column": 40,
+        "line": 702,
+        "column": 20,
+        "condition": "isinstance(val, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 702,
+        "column": 45,
         "condition": "val.startswith(_ASSELLA_ADD_TAG)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 385,
-        "column": 44,
+        "line": 704,
+        "column": 24,
         "condition": "clicked_id.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/cef_store_injector.py",
-        "line": 400,
+        "line": 722,
+        "column": 16,
+        "condition": "session.current_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 725,
+        "column": 53,
+        "condition": "self._should_run()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 725,
+        "column": 23,
+        "condition": "self._stop_event.is_set()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 727,
+        "column": 20,
+        "condition": "raw is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 736,
+        "column": 16,
+        "condition": "ws is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 746,
+        "column": 16,
+        "condition": "task.done()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 748,
+        "column": 24,
+        "condition": "task.cancelled()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 750,
+        "column": 24,
+        "condition": "exc is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 753,
+        "column": 16,
+        "condition": "self._should_run()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 760,
+        "column": 26,
+        "condition": "target.get(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 761,
+        "column": 16,
+        "condition": "ws_url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 762,
+        "column": 38,
+        "condition": "target.get(\"url\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 764,
+        "column": 60,
+        "condition": "url not in active",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 767,
+        "column": 41,
+        "condition": "task.done()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 767,
+        "column": 16,
+        "condition": "task is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 776,
+        "column": 36,
+        "condition": "existing.done()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 776,
+        "column": 16,
+        "condition": "existing is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 784,
+        "column": 23,
+        "condition": "self._stop_event.is_set()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/cef_store_injector.py",
+        "line": 796,
         "column": 8,
         "condition": "_injector_instance is None",
         "never": "evaluated"
@@ -422,7 +1045,7 @@
       "record",
       "rust/cef-store-injector-rs",
       "--inputs",
-      "/tmp/opencode/cef-inputs.jsonl"
+      "/tmp/opencode/old-inputs-cef-store-injector-rs.jsonl"
     ],
     "cwd": "../.."
   }

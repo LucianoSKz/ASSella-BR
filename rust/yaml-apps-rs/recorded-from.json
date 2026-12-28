@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/yaml/apps.py",
   "files": 1,
-  "fingerprint": "5ace7e518afb4b9e",
+  "fingerprint": "d939505db544b8d5",
   "file_sha256": {
-    "src/utils/yaml/apps.py": "1af7fa0a8861da491f1570bc014af7ff4b37397052f09f6349c7f9431dffd5c7"
+    "src/utils/yaml/apps.py": "6c086d3cdea91a8d803ae4bb5449d821068c232bf835de8955f97d5fb3b93892"
   },
   "closure": 2,
   "producer": {
@@ -27,21 +27,21 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 398,
-  "cases_hash": "75e7f95b734954c7",
+  "cases": 685,
+  "cases_hash": "acfb152745232d1c",
   "coverage": {
-    "lines": 293,
-    "reached": 61,
+    "lines": 314,
+    "reached": 68,
     "files": [
       {
         "file": "src/utils/yaml/apps.py",
-        "lines": 293,
-        "reached": 61,
-        "missed": "38-40, 42, 44-47, 79-87, 93-101, 105-113, 124-137, 141-144, 150-153, 155-158, 160-162, 164-168, 170-173, 176-180, 182-183, 185-188, 191-197, 199-201, 204-210, 212-214, 216-217, 219-222, 226-239, 243-256, 272-274, 276-278, 280-284, 287-293, 296, 299-302, 305-316, 319-322, 324-331, 333, 336-341, 344-351, 354-359, 362-378, 380, 389-392, 403-406"
+        "lines": 314,
+        "reached": 68,
+        "missed": "39-41, 43, 45-49, 81-89, 95-103, 107-115, 126-139, 143-146, 152-155, 157-160, 162-164, 166-170, 172-175, 178-182, 184-185, 187-190, 193-199, 201-203, 206-212, 214-216, 218-219, 221-224, 228-241, 245-258, 274-276, 278-280, 282-286, 289-295, 298, 301-304, 307-318, 321-324, 326-333, 335, 338-343, 346-353, 356-361, 364-380, 382, 391-394, 405-408, 416-426, 428-429"
       }
     ]
   },
-  "generated": 398,
+  "generated": 685,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
@@ -52,56 +52,56 @@
     "unreached": [
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 283,
+        "line": 285,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 292,
+        "line": 294,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 301,
+        "line": 303,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 315,
+        "line": 317,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 330,
+        "line": 332,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 340,
+        "line": 342,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 350,
+        "line": 352,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 377,
+        "line": 379,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
@@ -110,525 +110,525 @@
     "never_evaluated": [
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 39,
+        "line": 40,
         "column": 8,
         "condition": "comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 44,
-        "column": 8,
+        "line": 46,
+        "column": 12,
         "condition": "_atomic_write(config_path, new_entry)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 79,
+        "line": 81,
         "column": 12,
         "condition": "apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 85,
+        "line": 87,
         "column": 16,
         "condition": "editor.add_app(app_id, comment) is WriteOutcome.CHANGED",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 87,
+        "line": 89,
         "column": 12,
         "condition": "any_changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 93,
+        "line": 95,
         "column": 12,
         "condition": "depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 99,
+        "line": 101,
         "column": 16,
         "condition": "editor.add_depot(depot_id, comment) is WriteOutcome.CHANGED",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 101,
+        "line": 103,
         "column": 12,
         "condition": "any_changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 105,
+        "line": 107,
         "column": 12,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 107,
+        "line": 109,
         "column": 16,
         "condition": "app_id_clean",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 113,
+        "line": 115,
         "column": 12,
         "condition": "res is WriteOutcome.CHANGED",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 124,
+        "line": 126,
         "column": 12,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 126,
+        "line": 128,
         "column": 16,
         "condition": "app_id_clean",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 128,
+        "line": 130,
         "column": 12,
         "condition": "_init_config_with_app(config_path, app_id_clean, _sanitize_c...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 135,
+        "line": 137,
         "column": 12,
         "condition": "committed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 144,
+        "line": 146,
         "column": 12,
         "condition": "res is WriteOutcome.CHANGED",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 152,
+        "line": 154,
         "column": 31,
         "condition": "new_aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 152,
+        "line": 154,
         "column": 12,
         "condition": "old_aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 157,
+        "line": 159,
         "column": 16,
         "condition": "content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 161,
+        "line": 163,
         "column": 16,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 170,
+        "line": 172,
         "column": 17,
         "condition": "pattern.search(sec_content)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 171,
+        "line": 173,
         "column": 16,
         "condition": "match",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 176,
+        "line": 178,
         "column": 16,
         "condition": "new_comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 177,
+        "line": 179,
         "column": 22,
         "condition": "re.search( rf\"[hidden]\", sec_content, re.MULTILINE, )",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 182,
+        "line": 184,
         "column": 16,
         "condition": "m_comm",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 186,
+        "line": 188,
         "column": 68,
         "condition": "new_comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 192,
+        "line": 194,
         "column": 12,
         "condition": "dlc_bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 199,
+        "line": 201,
         "column": 16,
         "condition": "d_pat.search(d_sec)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 205,
+        "line": 207,
         "column": 12,
         "condition": "fake_bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 212,
+        "line": 214,
         "column": 16,
         "condition": "f_pat.search(f_sec)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 219,
+        "line": 221,
         "column": 12,
         "condition": "editor.committed_successfully",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 227,
+        "line": 229,
         "column": 12,
         "condition": "content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 230,
+        "line": 232,
         "column": 12,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 236,
+        "line": 238,
         "column": 13,
         "condition": "re.match(r\"[hidden]\", line)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 237,
+        "line": 239,
         "column": 12,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 244,
+        "line": 246,
         "column": 12,
         "condition": "content",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 247,
+        "line": 249,
         "column": 12,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 253,
+        "line": 255,
         "column": 13,
         "condition": "re.match(r\"[hidden]\", line)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 254,
+        "line": 256,
         "column": 12,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 273,
+        "line": 275,
         "column": 12,
         "condition": "appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 273,
+        "line": 275,
         "column": 29,
         "condition": "appid_str.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 277,
+        "line": 279,
         "column": 28,
         "condition": "cfg_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 277,
+        "line": 279,
         "column": 12,
         "condition": "cfg_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 290,
+        "line": 292,
         "column": 12,
         "condition": "appid_str in lib",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 299,
+        "line": 301,
         "column": 12,
         "condition": "get_dlc_data(cfg_path, appid_str)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 308,
+        "line": 310,
         "column": 12,
         "condition": "appid_str in live_apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 310,
+        "line": 312,
         "column": 14,
         "condition": "game_data",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 311,
+        "line": 313,
         "column": 19,
         "condition": "gd.get(\"dlcs\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 313,
+        "line": 315,
         "column": 16,
         "condition": "dlc_id in live_apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 320,
+        "line": 322,
         "column": 10,
         "condition": "game_data",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 321,
+        "line": 323,
         "column": 8,
         "condition": "gd.get(\"depots\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 328,
+        "line": 330,
         "column": 12,
         "condition": "local_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 338,
+        "line": 340,
         "column": 12,
         "condition": "any(d in live_depots for d in non_shared_game_depots)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 338,
+        "line": 340,
         "column": 16,
         "condition": "d in live_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 346,
+        "line": 348,
         "column": 12,
         "condition": "appid_str in live_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 348,
+        "line": 350,
         "column": 12,
         "condition": "any(d in live_keys for d in non_shared_game_depots)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 348,
+        "line": 350,
         "column": 16,
         "condition": "d in live_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 358,
+        "line": 360,
         "column": 16,
         "condition": "game_data",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 357,
+        "line": 359,
         "column": 44,
         "condition": "game_data.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 357,
+        "line": 359,
         "column": 14,
         "condition": "game_data.get(\"game_name\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 364,
+        "line": 366,
         "column": 20,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 368,
+        "line": 370,
         "column": 21,
         "condition": "re.match(r\"[hidden]\", line)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 369,
-        "column": 24,
-        "condition": "m",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/apps.py",
-        "line": 370,
-        "column": 25,
-        "condition": "re.match(r\"[hidden]\", line)",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/apps.py",
         "line": 371,
-        "column": 20,
+        "column": 24,
         "condition": "m",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
         "line": 372,
+        "column": 25,
+        "condition": "re.match(r\"[hidden]\", line)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/apps.py",
+        "line": 373,
+        "column": 20,
+        "condition": "m",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/apps.py",
+        "line": 374,
         "column": 53,
         "condition": "m.group(2)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 373,
+        "line": 375,
         "column": 24,
         "condition": "sec_name in (\"[hidden]\", \"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 373,
+        "line": 375,
         "column": 79,
         "condition": "item_id in all_shared",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 375,
+        "line": 377,
         "column": 24,
         "condition": "appid_str in comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 375,
+        "line": 377,
         "column": 49,
         "condition": "game_name",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 375,
+        "line": 377,
         "column": 63,
         "condition": "len(game_name) > 3",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 375,
+        "line": 377,
         "column": 86,
         "condition": "game_name in comment",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 392,
+        "line": 394,
         "column": 12,
         "condition": "res is WriteOutcome.CHANGED",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/apps.py",
-        "line": 406,
+        "line": 408,
         "column": 12,
         "condition": "res is WriteOutcome.CHANGED",
         "never": "evaluated"
       }
     ],
-    "tried": 2632,
-    "kept": 2
+    "tried": 2294,
+    "kept": 0
   },
   "runtime": {
     "program": "python3",
@@ -639,7 +639,7 @@
       "record",
       "rust/yaml-apps-rs",
       "--inputs",
-      "/tmp/opencode/yaml-apps-inputs.jsonl"
+      "/tmp/opencode/old-inputs-yaml-apps-rs.jsonl"
     ],
     "cwd": "../.."
   }

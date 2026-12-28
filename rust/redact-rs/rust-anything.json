@@ -1,0 +1,121 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/kuroko/redact.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "redact-rs",
+  "exports": [
+    {
+      "name": "redact_proxy_url",
+      "file": "src/utils/kuroko/redact.py",
+      "line": 198,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalize_proxy_route",
+      "file": "src/utils/kuroko/redact.py",
+      "line": 266,
+      "params": [
+        {
+          "name": "proxy_url",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        },
+        {
+          "name": "require_proxy",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False",
+          "positional_only": false
+        },
+        {
+          "name": "what",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"request\"",
+          "positional_only": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "redact_proxy_text",
+      "file": "src/utils/kuroko/redact.py",
+      "line": 353,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "proxy_url",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "redact_proxy_argv",
+      "file": "src/utils/kuroko/redact.py",
+      "line": 412,
+      "params": [
+        {
+          "name": "argv",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "proxy_url",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

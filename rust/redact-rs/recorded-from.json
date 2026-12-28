@@ -1,0 +1,233 @@
+{
+  "unit": "src/utils/kuroko/redact.py",
+  "files": 1,
+  "fingerprint": "cfe0eaddd1eb07f0",
+  "file_sha256": {
+    "src/utils/kuroko/redact.py": "a96fe1717519598cc5d61ece317df24f731f59a715dbbaa2da0105cf1c207966"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 1334,
+  "cases_hash": "1777c513488d83ba",
+  "coverage": {
+    "lines": 274,
+    "reached": 250,
+    "files": [
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "lines": 274,
+        "reached": 250,
+        "missed": "115, 120, 124, 134-135, 177, 179, 185, 188, 252, 366, 457-467, 469-470"
+      }
+    ]
+  },
+  "generated": 1334,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 163,
+    "reached": 137,
+    "unreached": [
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 113,
+        "column": 12,
+        "condition": "\"@\" in authority",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 119,
+        "column": 12,
+        "condition": "0 <= cut < slash",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 122,
+        "column": 8,
+        "condition": "\"@\" in head",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 122,
+        "column": 24,
+        "condition": "\":\" in head.split(\"@\", 1)[0]",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 134,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 150,
+        "column": 12,
+        "condition": "userinfo",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 154,
+        "column": 20,
+        "condition": "piece",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 156,
+        "column": 33,
+        "condition": "p",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 162,
+        "column": 12,
+        "condition": "\"@\" in authority",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 176,
+        "column": 33,
+        "condition": "secret in cleaned",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 178,
+        "column": 8,
+        "condition": "_credential_remnant(cleaned)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 184,
+        "column": 12,
+        "condition": "query",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 187,
+        "column": 12,
+        "condition": "pairs",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 220,
+        "column": 32,
+        "condition": "host.startswith(\"[\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 251,
+        "column": 8,
+        "condition": "_credential_remnant(text)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 253,
+        "column": 30,
+        "condition": "\"@\" not in text",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 257,
+        "column": 16,
+        "condition": "_pw",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 318,
+        "column": 28,
+        "condition": "ord(ch) < 32",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 365,
+        "column": 8,
+        "condition": "isinstance(text, BaseException)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 440,
+        "column": 13,
+        "condition": "\"://\" in tok[2:]",
+        "never": "false"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 162,
+        "column": 33,
+        "condition": "\":\" in authority.rsplit(\"@\", 1)[0]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 366,
+        "column": 20,
+        "condition": "str(text)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/kuroko/redact.py",
+        "line": 440,
+        "column": 33,
+        "condition": "\"@\" in tok[2:]",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 6000,
+    "kept": 12
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/redact-rs",
+      "--inputs",
+      "/tmp/opencode/redact-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

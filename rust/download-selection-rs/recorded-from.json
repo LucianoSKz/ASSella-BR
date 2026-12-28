@@ -1,0 +1,518 @@
+{
+  "unit": "src/utils/download_selection.py",
+  "files": 1,
+  "fingerprint": "d532c604b96ab590",
+  "file_sha256": {
+    "src/utils/download_selection.py": "9c81c7eb485a3c248ea1d10c99dcbc34423070ef485200c704149b6d8f97197e"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 774,
+  "cases_hash": "295f6572d624f386",
+  "coverage": {
+    "lines": 240,
+    "reached": 63,
+    "files": [
+      {
+        "file": "src/utils/download_selection.py",
+        "lines": 240,
+        "reached": 63,
+        "missed": "130-134, 139, 144-147, 160-164, 175-180, 194-203, 205-208, 210-215, 217-222, 224-226, 247, 249-250, 252-256, 258-260, 266-270, 276-280, 282-299, 302-304, 307-311, 313-318, 349, 357, 430-433, 435-440, 442, 444-447, 455-456, 458-466, 468-469, 471-480, 482-483, 485-486, 488-493, 495-497, 500-505, 507, 509, 517-527, 529-530"
+      }
+    ]
+  },
+  "generated": 774,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 152,
+    "reached": 31,
+    "unreached": [
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 128,
+        "column": 24,
+        "condition": "any(ch not in _DIGITS for ch in text)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 128,
+        "column": 28,
+        "condition": "ch not in _DIGITS",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 347,
+        "column": 12,
+        "condition": "depot is None",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 354,
+        "column": 25,
+        "condition": "clean_build is None",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 356,
+        "column": 26,
+        "condition": "clean_targets",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 421,
+        "column": 8,
+        "condition": "any(key not in selection for key in _SELECTION_KEYS)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 421,
+        "column": 12,
+        "condition": "key not in selection",
+        "never": "false"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 131,
+        "column": 16,
+        "condition": "normalized",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 131,
+        "column": 30,
+        "condition": "len(normalized) > 20",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 134,
+        "column": 31,
+        "condition": "number <= _MAX_UINT64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 139,
+        "column": 12,
+        "condition": "value is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 139,
+        "column": 30,
+        "condition": "isinstance(value, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 145,
+        "column": 36,
+        "condition": "branch.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 145,
+        "column": 8,
+        "condition": "isinstance(branch, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 160,
+        "column": 8,
+        "condition": "\"pin_build\" in carrier",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 160,
+        "column": 35,
+        "condition": "carrier[\"pin_build\"] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 162,
+        "column": 8,
+        "condition": "\"_pin_build\" in carrier",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 162,
+        "column": 36,
+        "condition": "carrier[\"_pin_build\"] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 176,
+        "column": 24,
+        "condition": "pin_value",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 176,
+        "column": 8,
+        "condition": "pin_present",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 176,
+        "column": 38,
+        "condition": "\"pinned_build_id\" in carrier",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 178,
+        "column": 8,
+        "condition": "\"buildid\" in carrier",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 197,
+        "column": 12,
+        "condition": "\"_accepted_selection\" in carrier",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 200,
+        "column": 12,
+        "condition": "found",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 202,
+        "column": 43,
+        "condition": "any( key not in record for key in _SELECTION_KEYS )",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 202,
+        "column": 12,
+        "condition": "isinstance(record, Mapping)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 203,
+        "column": 9,
+        "condition": "key not in record",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 206,
+        "column": 25,
+        "condition": "bool(record.get(\"require_proxy\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 207,
+        "column": 9,
+        "condition": "bool(c.get(\"require_proxy\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 224,
+        "column": 8,
+        "condition": "frozen[\"pinned\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 247,
+        "column": 45,
+        "condition": "isinstance(c, Mapping)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 250,
+        "column": 52,
+        "condition": "virtual is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 255,
+        "column": 12,
+        "condition": "carrier_branch is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 260,
+        "column": 12,
+        "condition": "_carrier_branch(c) is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 260,
+        "column": 42,
+        "condition": "_carrier_branch(c) == branch",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 269,
+        "column": 12,
+        "condition": "present",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 279,
+        "column": 16,
+        "condition": "present",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 279,
+        "column": 27,
+        "condition": "normalized == build_id",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 286,
+        "column": 20,
+        "condition": "isinstance(source, Mapping)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 290,
+        "column": 20,
+        "condition": "depot is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 291,
+        "column": 24,
+        "condition": "_is_blank(raw_depot)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 294,
+        "column": 20,
+        "condition": "_is_blank(raw_gid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 297,
+        "column": 20,
+        "condition": "gid is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 303,
+        "column": 9,
+        "condition": "bool(carrier.get(\"require_proxy\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 310,
+        "column": 12,
+        "condition": "pin_present",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 347,
+        "column": 29,
+        "condition": "gid is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 356,
+        "column": 44,
+        "condition": "clean_build is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 432,
+        "column": 12,
+        "condition": "bool(job_data.get(\"require_proxy\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 431,
+        "column": 9,
+        "condition": "bool(job_data.get(\"_require_proxy\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 455,
+        "column": 16,
+        "condition": "frozen[\"pinned\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 456,
+        "column": 9,
+        "condition": "frozen[\"require_proxy\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 461,
+        "column": 9,
+        "condition": "job_build_present",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 462,
+        "column": 13,
+        "condition": "job_build is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 463,
+        "column": 13,
+        "condition": "frozen[\"build_id\"] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 464,
+        "column": 13,
+        "condition": "job_branch is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 465,
+        "column": 13,
+        "condition": "job_branch == frozen[\"branch\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 466,
+        "column": 13,
+        "condition": "job_build == frozen[\"build_id\"]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 468,
+        "column": 25,
+        "condition": "identity_match",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 468,
+        "column": 8,
+        "condition": "file_job",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 473,
+        "column": 12,
+        "condition": "isinstance(existing, Mapping)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 476,
+        "column": 20,
+        "condition": "depot is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 476,
+        "column": 42,
+        "condition": "depot in accepted",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 482,
+        "column": 8,
+        "condition": "frozen[\"build_id\"] is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/download_selection.py",
+        "line": 488,
+        "column": 8,
+        "condition": "frozen[\"pinned\"]",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 742,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/download-selection-rs"
+    ],
+    "cwd": "../.."
+  }
+}

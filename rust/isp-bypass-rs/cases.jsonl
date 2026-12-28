@@ -1,1 +1,2 @@
 {"fn": "get_default_wirecutter_endpoint", "args": [], "ok": "https://rapid-thunder-fba1wirecutter.7ucking.workers.dev", "post": true}
+{"fn": "get_default_wirecutter_endpoint", "args": [], "ok": "https://rapid-thunder-fba1wirecutter.7ucking.workers.dev", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/old-inputs-isp-bypass-rs.jsonl"}}

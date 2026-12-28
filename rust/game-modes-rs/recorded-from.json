@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/game_modes.py",
   "files": 1,
-  "fingerprint": "66e39ee562bb93b9",
+  "fingerprint": "5056c8b32eb6e735",
   "file_sha256": {
-    "src/utils/game_modes.py": "51dbefda9f40fef365e53fb471a24bbff3e57d91ee1aa778e740c8ada2cdc28a"
+    "src/utils/game_modes.py": "360836da64c6cf98311891b57ca5748cce29801ef7dc833c76de5c16b7b92760"
   },
   "closure": 2,
   "producer": {
@@ -27,309 +27,1235 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 67,
-  "cases_hash": "0cd196a8a9203360",
+  "cases": 105,
+  "cases_hash": "b3b5e985b619925f",
   "coverage": {
-    "lines": 80,
-    "reached": 31,
+    "lines": 400,
+    "reached": 62,
     "files": [
       {
         "file": "src/utils/game_modes.py",
-        "lines": 80,
-        "reached": 31,
-        "missed": "34, 51-52, 54, 59-62, 66-67, 69-70, 75-81, 83, 100-105, 116-122, 124-125, 130-142, 156"
+        "lines": 400,
+        "reached": 62,
+        "missed": "38, 55-56, 58, 63-66, 70-71, 73-74, 79-85, 87, 104-109, 120-126, 128-130, 135-147, 161, 189-190, 192-194, 196-198, 200-208, 223-229, 234-238, 243-244, 246-249, 254-262, 267-273, 283-293, 304-309, 311-314, 316, 318-329, 340-341, 343-344, 346-358, 372-374, 376-386, 388-393, 395-402, 404-409, 412-413, 415-427, 429-433, 436-438, 440-443, 445-449, 451-471, 474-478, 480-482, 484-487, 489-493, 495-496, 498-501, 503-518, 520-521, 523-524, 526-531, 533-548, 551-552, 554-569, 571-572, 574, 582-592, 594-595"
       }
     ]
   },
-  "generated": 67,
+  "generated": 105,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 79,
+    "outcomes": 332,
     "reached": 18,
     "unreached": [
       {
         "file": "src/utils/game_modes.py",
-        "line": 27,
+        "line": 31,
         "column": 12,
         "condition": "game.get(\"accela_marker_path\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 32,
+        "line": 36,
         "column": 16,
         "condition": "game.get(\"is_plugin_game\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 31,
+        "line": 35,
         "column": 16,
         "condition": "game.get(\"is_vapor\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 30,
+        "line": 34,
         "column": 16,
         "condition": "game.get(\"is_atom\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 29,
+        "line": 33,
         "column": 13,
         "condition": "str(game.get(\"source\") or \"\") in (\"[hidden]\", \"[hidden]\", \"p...",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 29,
+        "line": 33,
         "column": 17,
         "condition": "game.get(\"source\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 38,
+        "line": 42,
         "column": 12,
         "condition": "game.get(\"is_accela_install\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 36,
+        "line": 40,
         "column": 9,
         "condition": "game.get(\"accela_marker_path\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 37,
+        "line": 41,
         "column": 12,
         "condition": "game.get(\"source\") in (\"ACCELA\", \"Standalone\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 124,
+        "line": 128,
         "column": 5,
-        "condition": "except OSError",
+        "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 155,
+        "line": 160,
         "column": 8,
         "condition": "is_accela_managed(game)",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 160,
+        "line": 165,
         "column": 12,
         "condition": "game.get(\"is_plugin_game\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 159,
+        "line": 164,
         "column": 12,
         "condition": "game.get(\"is_vapor\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 158,
+        "line": 163,
         "column": 9,
         "condition": "game.get(\"is_atom\")",
         "never": "true"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 161,
+        "line": 166,
         "column": 12,
         "condition": "game.get(\"source\") == \"[hidden]\"",
         "never": "true"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 201,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 236,
+        "column": 5,
+        "condition": "except (OSError, TypeError, ValueError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 247,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 256,
+        "column": 5,
+        "condition": "except (OSError, TypeError, ValueError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 286,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 347,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 432,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 441,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 469,
+        "column": 13,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 492,
+        "column": 9,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 571,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
       }
     ],
     "never_evaluated": [
       {
         "file": "src/utils/game_modes.py",
-        "line": 51,
+        "line": 55,
         "column": 12,
         "condition": "dest_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 54,
+        "line": 58,
         "column": 25,
         "condition": "isinstance(game_data, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 59,
+        "line": 63,
         "column": 8,
         "condition": "_is_steam_owned_game(game)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 61,
+        "line": 65,
         "column": 10,
         "condition": "game.get(\"is_standalone\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 61,
+        "line": 65,
         "column": 39,
         "condition": "game.get(\"source\") == \"Standalone\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 69,
+        "line": 73,
         "column": 8,
         "condition": "is_standalone",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 80,
+        "line": 84,
         "column": 8,
         "condition": "any(parts[i: i + 2] == common_parts for i in range(len(parts...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 80,
+        "line": 84,
         "column": 12,
         "condition": "parts[i: i + 2] == common_parts",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 104,
+        "line": 108,
         "column": 12,
         "condition": "game.get(\"appmanifest_path\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 103,
+        "line": 107,
         "column": 12,
         "condition": "game.get(\"is_plugin_game\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 102,
+        "line": 106,
         "column": 12,
         "condition": "game.get(\"is_vapor\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 101,
+        "line": 105,
         "column": 9,
         "condition": "game.get(\"is_atom\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 105,
+        "line": 109,
         "column": 12,
         "condition": "game.get(\"source\") in _STEAM_OWNED_SOURCES",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 116,
+        "line": 120,
         "column": 17,
         "condition": "game.get(\"appid\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 118,
+        "line": 122,
         "column": 25,
         "condition": "library_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 118,
+        "line": 122,
         "column": 12,
         "condition": "appid",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 130,
+        "line": 135,
         "column": 12,
         "condition": "isinstance(game, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 132,
+        "line": 137,
         "column": 8,
         "condition": "_is_steam_owned_game(game)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 134,
+        "line": 139,
         "column": 8,
         "condition": "_has_steam_appmanifest(game)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 136,
+        "line": 141,
         "column": 8,
         "condition": "game.get(\"is_standalone\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 136,
+        "line": 141,
         "column": 37,
         "condition": "game.get(\"source\") == \"Standalone\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 138,
+        "line": 143,
         "column": 20,
         "condition": "game.get(\"install_path\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/game_modes.py",
-        "line": 139,
+        "line": 144,
         "column": 8,
         "condition": "install_path",
         "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 189,
+        "column": 12,
+        "condition": "isinstance(game, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 192,
+        "column": 38,
+        "condition": "game.get(\"app_id\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 192,
+        "column": 17,
+        "condition": "game.get(\"appid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 194,
+        "column": 36,
+        "condition": "game.get(\"dlc_only\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 194,
+        "column": 9,
+        "condition": "game.get(\"is_dlc_only\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 196,
+        "column": 25,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 196,
+        "column": 12,
+        "condition": "dlc_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 196,
+        "column": 35,
+        "condition": "appid not in (\"0\", \"N/A\", \"unknown\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 204,
+        "column": 8,
+        "condition": "dlc_only",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 206,
+        "column": 35,
+        "condition": "is_atom_managed(game)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 206,
+        "column": 8,
+        "condition": "is_accela_managed(game)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 223,
+        "column": 12,
+        "condition": "game_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 227,
+        "column": 12,
+        "condition": "os.path.exists(candidate)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 246,
+        "column": 40,
+        "condition": "get_steam_libraries()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 246,
+        "column": 72,
+        "condition": "root",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 260,
+        "column": 12,
+        "condition": "parts[idx: idx + 2] == (\"steamapps\", \"common\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 261,
+        "column": 47,
+        "condition": "idx > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 268,
+        "column": 12,
+        "condition": "target",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 271,
+        "column": 12,
+        "condition": "target == _canonical_path(root)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 289,
+        "column": 19,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 290,
+        "column": 17,
+        "condition": "re.search(r'[hidden]', content)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 292,
+        "column": 33,
+        "condition": "match_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 293,
+        "column": 39,
+        "condition": "match_dir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 305,
+        "column": 12,
+        "condition": "target",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 308,
+        "column": 12,
+        "condition": "folder",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 313,
+        "column": 8,
+        "condition": "derived_root",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 313,
+        "column": 25,
+        "condition": "_canonical_path(derived_root) not in { _canonical_path(root)...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 321,
+        "column": 59,
+        "condition": "os.path.isfile(acf_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 321,
+        "column": 12,
+        "condition": "_canonical_path(expected_dir) != target",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 324,
+        "column": 12,
+        "condition": "acf_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 324,
+        "column": 26,
+        "condition": "acf_appid != str(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 326,
+        "column": 12,
+        "condition": "acf_installdir",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 326,
+        "column": 31,
+        "condition": "os.path.normcase(acf_installdir) != os.path.normcase(folder)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 340,
+        "column": 52,
+        "condition": "_is_steam_library_root(path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 340,
+        "column": 24,
+        "condition": "os.path.isdir(str(path))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 340,
+        "column": 12,
+        "condition": "path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 351,
+        "column": 8,
+        "condition": "isinstance(meta, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 352,
+        "column": 26,
+        "condition": "meta.get(\"appid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 353,
+        "column": 12,
+        "condition": "meta_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 354,
+        "column": 20,
+        "condition": "meta_appid == str(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 355,
+        "column": 8,
+        "condition": "marker",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 372,
+        "column": 21,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 373,
+        "column": 12,
+        "condition": "appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 373,
+        "column": 29,
+        "condition": "appid_str.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 376,
+        "column": 29,
+        "condition": "isinstance(game_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 378,
+        "column": 26,
+        "condition": "os.path.isdir(str(existing_path))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 378,
+        "column": 8,
+        "condition": "existing_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 381,
+        "column": 12,
+        "condition": "owned",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 384,
+        "column": 32,
+        "condition": "gd.get(\"install_dir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 388,
+        "column": 20,
+        "condition": "gd.get(\"library_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 391,
+        "column": 24,
+        "condition": "parts[idx: idx + 2] == (\"steamapps\", \"common\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 392,
+        "column": 74,
+        "condition": "idx > 0",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 396,
+        "column": 16,
+        "condition": "marker",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 399,
+        "column": 16,
+        "condition": "acf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 402,
+        "column": 60,
+        "condition": "gd.get(\"is_plugin_game\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 401,
+        "column": 16,
+        "condition": "marker",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 402,
+        "column": 38,
+        "condition": "gd.get(\"is_vapor\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 402,
+        "column": 17,
+        "condition": "gd.get(\"is_atom\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 405,
+        "column": 18,
+        "condition": "acf_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 407,
+        "column": 20,
+        "condition": "gd.get(\"source\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 407,
+        "column": 40,
+        "condition": "gd.get(\"source\") in (\"database\", \"history\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 408,
+        "column": 45,
+        "condition": "marker",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 416,
+        "column": 12,
+        "condition": "isinstance(s_info, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 417,
+        "column": 29,
+        "condition": "s_info.get(\"install_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 418,
+        "column": 30,
+        "condition": "os.path.isdir(inst_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 418,
+        "column": 16,
+        "condition": "inst_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 429,
+        "column": 20,
+        "condition": "s_info.get(\"buildid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 440,
+        "column": 21,
+        "condition": "get_steam_libraries()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 453,
+        "column": 12,
+        "condition": "os.path.isfile(candidate_acf)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 458,
+        "column": 55,
+        "condition": "isinstance(parsed, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 459,
+        "column": 24,
+        "condition": "isinstance(app_state, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 460,
+        "column": 43,
+        "condition": "isinstance(parsed, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 461,
+        "column": 33,
+        "condition": "app_state.get(\"appid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 462,
+        "column": 20,
+        "condition": "acf_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 462,
+        "column": 34,
+        "condition": "acf_appid != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 466,
+        "column": 38,
+        "condition": "app_state.get(\"installdir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 467,
+        "column": 35,
+        "condition": "app_state.get(\"buildid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 468,
+        "column": 32,
+        "condition": "app_state.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 480,
+        "column": 19,
+        "condition": "raw_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 481,
+        "column": 12,
+        "condition": "val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 481,
+        "column": 20,
+        "condition": "val not in candidate_dirs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 484,
+        "column": 66,
+        "condition": "acf_name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 484,
+        "column": 48,
+        "condition": "gd.get(\"name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 484,
+        "column": 25,
+        "condition": "gd.get(\"game_name\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 485,
+        "column": 8,
+        "condition": "game_name_val",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 485,
+        "column": 26,
+        "condition": "game_name_val != f\"[hidden]\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 490,
+        "column": 16,
+        "condition": "sanitized",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 490,
+        "column": 30,
+        "condition": "sanitized not in candidate_dirs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 495,
+        "column": 22,
+        "condition": "candidate_dirs",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 495,
+        "column": 8,
+        "condition": "libraries",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 500,
+        "column": 16,
+        "condition": "acf_library",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 499,
+        "column": 58,
+        "condition": "lib != acf_library",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 505,
+        "column": 20,
+        "condition": "os.path.isdir(common_dir)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 509,
+        "column": 24,
+        "condition": "os.path.isdir(target_dir)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 512,
+        "column": 60,
+        "condition": "marker",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 513,
+        "column": 70,
+        "condition": "isinstance(meta, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 513,
+        "column": 34,
+        "condition": "meta.get(\"appid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 514,
+        "column": 20,
+        "condition": "meta_appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 514,
+        "column": 35,
+        "condition": "meta_appid != appid_str",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 517,
+        "column": 21,
+        "condition": "acf_path_found",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 518,
+        "column": 25,
+        "condition": "_canonical_path(lib) == _canonical_path(acf_library)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 520,
+        "column": 44,
+        "condition": "marker",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 520,
+        "column": 24,
+        "condition": "lib_has_acf",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 524,
+        "column": 42,
+        "condition": "gd.get(\"is_vapor\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 524,
+        "column": 21,
+        "condition": "gd.get(\"is_atom\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 533,
+        "column": 20,
+        "condition": "lib_has_acf",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 535,
+        "column": 24,
+        "condition": "acf_buildid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 537,
+        "column": 20,
+        "condition": "marker",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 542,
+        "column": 22,
+        "condition": "is_atom_flag",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 543,
+        "column": 37,
+        "condition": "gd.get(\"source\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 544,
+        "column": 22,
+        "condition": "lib_has_acf",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 546,
+        "column": 28,
+        "condition": "gd.get(\"source\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 546,
+        "column": 48,
+        "condition": "gd.get(\"source\") in (\"database\", \"history\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 555,
+        "column": 44,
+        "condition": "atom_info.get(\"install_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 555,
+        "column": 12,
+        "condition": "isinstance(atom_info, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 557,
+        "column": 16,
+        "condition": "os.path.isdir(atom_path)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 560,
+        "column": 37,
+        "condition": "atom_info.get(\"library_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 561,
+        "column": 36,
+        "condition": "atom_info.get(\"installdir\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 562,
+        "column": 41,
+        "condition": "atom_info.get(\"appmanifest_path\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 563,
+        "column": 60,
+        "condition": "gd.get(\"buildid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/game_modes.py",
+        "line": 563,
+        "column": 32,
+        "condition": "atom_info.get(\"buildid\")",
+        "never": "evaluated"
       }
     ],
-    "tried": 560,
+    "tried": 581,
     "kept": 0
   },
   "runtime": {
     "program": "python3",
-    "version": "Python 3.14.10"
+    "version": "Python 3.13.18"
   },
   "invocation": {
     "args": [
       "record",
-      "rust/game-modes-rs"
+      "rust/game-modes-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-game-modes-rs.jsonl"
     ],
     "cwd": "../.."
   }

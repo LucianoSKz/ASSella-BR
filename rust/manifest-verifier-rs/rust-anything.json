@@ -7,62 +7,9 @@
   "crate_name": "manifest-verifier-rs",
   "exports": [
     {
-      "name": "parse_utc_timestamp",
-      "file": "src/utils/manifest_verifier.py",
-      "line": 20,
-      "params": [
-        {
-          "name": "val",
-          "ts_type": "string | int | number | undefined",
-          "optional": false,
-          "rest": false,
-          "positional_only": false
-        }
-      ],
-      "returns": "datetime | undefined",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
-      "name": "verify_hubcap_freshness",
-      "file": "src/utils/manifest_verifier.py",
-      "line": 53,
-      "params": [
-        {
-          "name": "app_id",
-          "ts_type": "string",
-          "optional": false,
-          "rest": false,
-          "positional_only": false
-        },
-        {
-          "name": "hubcap_status_data",
-          "ts_type": "Record<string, unknown> | undefined",
-          "optional": false,
-          "rest": false,
-          "positional_only": false
-        },
-        {
-          "name": "steam_timeupdated",
-          "ts_type": "string | int | number | undefined",
-          "optional": true,
-          "rest": false,
-          "default": "None",
-          "positional_only": false
-        }
-      ],
-      "returns": "Tuple",
-      "is_async": false,
-      "is_generator": false,
-      "type_params": [],
-      "uses_instanceof": false
-    },
-    {
       "name": "verify_extracted_zip_manifest",
       "file": "src/utils/manifest_verifier.py",
-      "line": 145,
+      "line": 17,
       "params": [
         {
           "name": "app_id",
@@ -80,6 +27,22 @@
         },
         {
           "name": "is_update",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False",
+          "positional_only": false
+        },
+        {
+          "name": "expected_gids",
+          "ts_type": "Record<string, string> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None",
+          "positional_only": false
+        },
+        {
+          "name": "require_expected",
           "ts_type": "boolean",
           "optional": true,
           "rest": false,

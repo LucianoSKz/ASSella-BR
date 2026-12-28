@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/lua_parsing.py",
   "files": 1,
-  "fingerprint": "48da1d2b5f76899d",
+  "fingerprint": "566b56cff57d59c9",
   "file_sha256": {
-    "src/utils/lua_parsing.py": "3aebf8a1b0a1b35c32c188b084c2bc0e256e24477735b388b14f50b0fe99c69c"
+    "src/utils/lua_parsing.py": "734d543a6a4c56ffb1a32e0ffab4a25c4a17c82f9a2496a04d95854c2841bbb6"
   },
   "closure": 2,
   "producer": {
@@ -27,27 +27,27 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 2851,
-  "cases_hash": "8e058d49d6514d9a",
+  "cases": 4318,
+  "cases_hash": "8dce09bcd01c84ec",
   "coverage": {
-    "lines": 199,
-    "reached": 174,
+    "lines": 248,
+    "reached": 194,
     "files": [
       {
         "file": "src/utils/lua_parsing.py",
-        "lines": 199,
-        "reached": 174,
-        "missed": "89, 91, 94, 132, 192, 200, 224-227, 240, 249, 263, 332, 349-351, 360-366, 368"
+        "lines": 248,
+        "reached": 194,
+        "missed": "89, 91, 94, 132, 192, 200, 224-227, 240, 249, 263, 313-324, 326-329, 358, 375-377, 386-392, 394, 404-414, 416-417"
       }
     ]
   },
-  "generated": 2851,
+  "generated": 4318,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 140,
+    "outcomes": 150,
     "reached": 105,
     "unreached": [
       {
@@ -157,28 +157,28 @@
       },
       {
         "file": "src/utils/lua_parsing.py",
-        "line": 331,
+        "line": 357,
         "column": 16,
         "condition": "match",
         "never": "true"
       },
       {
         "file": "src/utils/lua_parsing.py",
-        "line": 338,
+        "line": 364,
         "column": 38,
         "condition": "match",
         "never": "true"
       },
       {
         "file": "src/utils/lua_parsing.py",
-        "line": 359,
+        "line": 385,
         "column": 8,
         "condition": "appid is not None",
         "never": "true"
       },
       {
         "file": "src/utils/lua_parsing.py",
-        "line": 370,
+        "line": 396,
         "column": 12,
         "condition": "find_live(content, r\"[hidden]\", re.IGNORECASE) is not None",
         "never": "true"
@@ -215,44 +215,81 @@
       },
       {
         "file": "src/utils/lua_parsing.py",
-        "line": 350,
+        "line": 314,
+        "column": 12,
+        "condition": "matches",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 317,
+        "column": 8,
+        "condition": "expected_appid is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 319,
+        "column": 12,
+        "condition": "aid is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 323,
+        "column": 17,
+        "condition": "coerce_depot_id(match.group(1).split(\",\")[0].strip().strip(\"...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 326,
+        "column": 12,
+        "condition": "index is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/lua_parsing.py",
+        "line": 376,
         "column": 20,
         "condition": "tok",
         "never": "evaluated"
       },
       {
         "file": "src/utils/lua_parsing.py",
-        "line": 350,
+        "line": 376,
         "column": 12,
         "condition": "aid",
         "never": "evaluated"
       },
       {
         "file": "src/utils/lua_parsing.py",
-        "line": 361,
+        "line": 387,
         "column": 12,
         "condition": "aid",
         "never": "evaluated"
       },
       {
         "file": "src/utils/lua_parsing.py",
-        "line": 363,
+        "line": 389,
         "column": 17,
         "condition": "find_live( content, r'[hidden]' + re.escape(aid) + r'[hidden...",
         "never": "evaluated"
       }
     ],
-    "tried": 6000,
-    "kept": 36
+    "tried": 3600,
+    "kept": 0
   },
   "runtime": {
     "program": "python3",
-    "version": "Python 3.14.10"
+    "version": "Python 3.13.18"
   },
   "invocation": {
     "args": [
       "record",
-      "rust/lua-parsing-rs"
+      "rust/lua-parsing-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-lua-parsing-rs.jsonl"
     ],
     "cwd": "../.."
   }

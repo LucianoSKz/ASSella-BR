@@ -1,9 +1,9 @@
 {
   "unit": "src/ui/dialogs/depot_selection/depot_metadata.py",
   "files": 1,
-  "fingerprint": "46749614c7229a42",
+  "fingerprint": "941d1f1a91befa7a",
   "file_sha256": {
-    "src/ui/dialogs/depot_selection/depot_metadata.py": "07a9a497441a545cced2c533fdae96e55396f14bde2c5265d3dd88d217622afd"
+    "src/ui/dialogs/depot_selection/depot_metadata.py": "06cab50b432b5418d3754a3a9d26470fd3bb8cb8d54de1f1ccac50131f4fc1a4"
   },
   "closure": 2,
   "producer": {
@@ -27,32 +27,32 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 374,
-  "cases_hash": "0cdf0714f06d7f51",
+  "cases": 607,
+  "cases_hash": "adaffd98199ab909",
   "coverage": {
-    "lines": 135,
-    "reached": 54,
+    "lines": 159,
+    "reached": 61,
     "files": [
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "lines": 135,
-        "reached": 54,
-        "missed": "99-100, 102, 104-106, 108-114, 116-119, 121-122, 124-126, 130-133, 135-146, 151-152, 154-156, 174-177, 179-181, 183-190, 192-198, 200-203, 205-207, 209, 214, 216-218, 224-227"
+        "lines": 159,
+        "reached": 61,
+        "missed": "99-100, 102, 104-106, 108-114, 116-119, 121-122, 124-126, 130-133, 135-144, 150-155, 160-161, 163-165, 183-186, 188-190, 192-199, 201-207, 209-212, 214-216, 218, 223, 225-227, 233-236, 244-254, 256-257"
       }
     ]
   },
-  "generated": 374,
+  "generated": 607,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 142,
+    "outcomes": 150,
     "reached": 35,
     "unreached": [
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 155,
+        "line": 164,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
@@ -271,79 +271,79 @@
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 145,
+        "line": 150,
+        "column": 45,
+        "condition": "d_data.get(\"language\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+        "line": 150,
+        "column": 16,
+        "condition": "info.get(\"language\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+        "line": 152,
+        "column": 45,
+        "condition": "d_data.get(\"dlcappid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+        "line": 152,
+        "column": 16,
+        "condition": "info.get(\"dlcappid\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+        "line": 154,
         "column": 20,
         "condition": "is_base",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 145,
+        "line": 154,
         "column": 33,
         "condition": "info.get(\"is_dlc\")",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 145,
+        "line": 154,
         "column": 56,
         "condition": "d_data.get(\"dlcappid\")",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 145,
+        "line": 154,
         "column": 83,
         "condition": "str(d_data.get(\"dlcappid\")) != base_aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 154,
+        "line": 163,
         "column": 16,
         "condition": "parse_depots_ini()",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 174,
+        "line": 183,
         "column": 18,
         "condition": "app_depots",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 175,
+        "line": 184,
         "column": 26,
         "condition": "cached_enrichments",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 184,
-        "column": 12,
-        "condition": "isinstance(source, dict)",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 186,
-        "column": 16,
-        "condition": "size",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 189,
-        "column": 44,
-        "condition": "source.get(field)",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 189,
-        "column": 24,
-        "condition": "info.get(field)",
         "never": "evaluated"
       },
       {
@@ -356,83 +356,111 @@
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
         "line": 195,
+        "column": 16,
+        "condition": "size",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+        "line": 198,
         "column": 44,
         "condition": "source.get(field)",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 195,
+        "line": 198,
         "column": 24,
         "condition": "info.get(field)",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 197,
+        "line": 202,
+        "column": 12,
+        "condition": "isinstance(source, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+        "line": 204,
+        "column": 44,
+        "condition": "source.get(field)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+        "line": 204,
+        "column": 24,
+        "condition": "info.get(field)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
+        "line": 206,
         "column": 41,
         "condition": "source.get(\"size_bytes\")",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 197,
+        "line": 206,
         "column": 20,
         "condition": "info.get(\"size\")",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 200,
+        "line": 209,
         "column": 16,
         "condition": "info.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 201,
+        "line": 210,
         "column": 34,
         "condition": "ini_names is not None",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 202,
+        "line": 211,
         "column": 16,
         "condition": "did_str in names",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 206,
+        "line": 215,
         "column": 40,
         "condition": "info.get(\"size\")",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 206,
+        "line": 215,
         "column": 16,
         "condition": "info.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 224,
+        "line": 233,
         "column": 31,
         "condition": "dirs is not None",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/depot_metadata.py",
-        "line": 225,
+        "line": 234,
         "column": 12,
         "condition": "(Path(search_dir) / f\"[hidden]\").exists()",
         "never": "evaluated"
       }
     ],
-    "tried": 205,
-    "kept": 2
+    "tried": 82,
+    "kept": 0
   },
   "runtime": {
     "program": "python3",
@@ -441,9 +469,9 @@
   "invocation": {
     "args": [
       "record",
+      "rust/depot-metadata-rs",
       "--inputs",
-      "/tmp/opencode/dm-inputs.jsonl",
-      "rust/depot-metadata-rs"
+      "/tmp/opencode/old-inputs-depot-metadata-rs.jsonl"
     ],
     "cwd": "../.."
   }

@@ -115,7 +115,7 @@ def _rust_anything_manifest_verifier_rs():
     sys.path.insert(0, at)
     try:
         native = importlib.import_module("manifest_verifier_rs")
-        missing = [name for name in ["parse_utc_timestamp", "verify_hubcap_freshness", "verify_extracted_zip_manifest"] if not callable(getattr(native, name, None))]
+        missing = [name for name in ["verify_extracted_zip_manifest"] if not callable(getattr(native, name, None))]
         if missing:
             raise ImportError("the Rust module does not provide " + ", ".join(missing))
     except ImportError:
@@ -124,7 +124,7 @@ def _rust_anything_manifest_verifier_rs():
         return
     finally:
         sys.path.remove(at)
-    globals().update({name: getattr(native, name) for name in ["parse_utc_timestamp", "verify_hubcap_freshness", "verify_extracted_zip_manifest"]})
+    globals().update({name: getattr(native, name) for name in ["verify_extracted_zip_manifest"]})
 
 
 _rust_anything_manifest_verifier_rs()

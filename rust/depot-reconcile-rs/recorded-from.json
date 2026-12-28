@@ -1,9 +1,9 @@
 {
   "unit": "src/core/tasks/depot_reconcile.py",
   "files": 1,
-  "fingerprint": "b5c15ae3e74f7b3a",
+  "fingerprint": "aede11164c2b4cf0",
   "file_sha256": {
-    "src/core/tasks/depot_reconcile.py": "2dca69140732939028f586daeb3d90d30d4fea6892d41862ee83ae0ee7cbe95b"
+    "src/core/tasks/depot_reconcile.py": "3cb9281c0f106b9fc1226978776c774b5ab9e63cacef02863d6bccda1922960d"
   },
   "closure": 2,
   "producer": {
@@ -27,69 +27,433 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 659,
-  "cases_hash": "5eaa3511d2f35ede",
+  "cases": 1312,
+  "cases_hash": "f1a49dacdf4a3589",
   "coverage": {
-    "lines": 66,
-    "reached": 59,
+    "lines": 169,
+    "reached": 31,
     "files": [
       {
         "file": "src/core/tasks/depot_reconcile.py",
-        "lines": 66,
-        "reached": 59,
-        "missed": "50-51, 104-107, 109"
+        "lines": 169,
+        "reached": 31,
+        "missed": "31-32, 34-54, 56-61, 71-74, 76-78, 80-87, 92-100, 104-111, 126-127, 129-138, 140-144, 146, 151-167, 172-195, 200-203, 205, 213-223, 225-226"
       }
     ]
   },
-  "generated": 659,
+  "generated": 1312,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 38,
-    "reached": 32,
+    "outcomes": 114,
+    "reached": 8,
     "unreached": [
       {
         "file": "src/core/tasks/depot_reconcile.py",
-        "line": 39,
-        "column": 53,
-        "condition": "fname.endswith(\".manifest\")",
-        "never": "false"
+        "line": 37,
+        "column": 5,
+        "condition": "except zlib.error as exc",
+        "never": "run"
       },
       {
         "file": "src/core/tasks/depot_reconcile.py",
-        "line": 48,
-        "column": 16,
-        "condition": "len(parts) == 2",
-        "never": "false"
+        "line": 69,
+        "column": 12,
+        "condition": "os.path.isdir(ddm_dir)",
+        "never": "true"
       },
       {
         "file": "src/core/tasks/depot_reconcile.py",
-        "line": 50,
+        "line": 85,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/core/tasks/depot_reconcile.py",
-        "line": 66,
-        "column": 12,
-        "condition": "isinstance(selected, list)",
-        "never": "false"
+        "line": 98,
+        "column": 5,
+        "condition": "except (OSError, ValueError) as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 123,
+        "column": 52,
+        "condition": "os.path.isdir(install_path)",
+        "never": "true"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 165,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 191,
+        "column": 13,
+        "condition": "except OSError",
+        "never": "run"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 193,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
       }
     ],
     "never_evaluated": [
       {
         "file": "src/core/tasks/depot_reconcile.py",
-        "line": 107,
+        "line": 39,
+        "column": 27,
+        "condition": "decoder.unused_data",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 39,
+        "column": 12,
+        "condition": "decoder.eof",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 43,
+        "column": 11,
+        "condition": "pos < len(data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 47,
+        "column": 12,
+        "condition": "tag != 10",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 47,
+        "column": 25,
+        "condition": "end > len(data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 53,
+        "column": 12,
+        "condition": "(key_tag, value_tag) != (8, 16)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 53,
+        "column": 47,
+        "condition": "pos != end",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 53,
+        "column": 61,
+        "condition": "str(did) in gids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 56,
+        "column": 16,
+        "condition": "0 < did < 2**32",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 56,
+        "column": 39,
+        "condition": "0 < gid < 2**64 - 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 59,
+        "column": 38,
+        "condition": "set(map(str, selected)).issubset(gids)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 59,
+        "column": 12,
+        "condition": "gids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 59,
+        "column": 21,
+        "condition": "selected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 61,
+        "column": 56,
+        "condition": "selected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 74,
+        "column": 16,
+        "condition": "fname.startswith(f\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 74,
+        "column": 53,
+        "condition": "fname.endswith(\".manifest\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 83,
+        "column": 16,
+        "condition": "len(parts) == 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 94,
+        "column": 75,
+        "condition": "meta_json.is_file()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 94,
+        "column": 45,
+        "condition": "meta_json.is_symlink()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 94,
+        "column": 12,
+        "condition": "meta_json.parent.is_symlink()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 97,
+        "column": 24,
+        "condition": "isinstance(data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 106,
+        "column": 62,
+        "condition": "isinstance(recorded, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 106,
+        "column": 46,
+        "condition": "selected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 106,
+        "column": 12,
+        "condition": "isinstance(selected, list)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 109,
+        "column": 12,
+        "condition": "all(n.isdecimal() and 0 < int(n) < 2**64 for pair in gids.it...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 109,
+        "column": 16,
+        "condition": "n.isdecimal()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 109,
+        "column": 34,
+        "condition": "0 < int(n) < 2**64",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 131,
+        "column": 8,
+        "condition": "recorded",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 132,
+        "column": 26,
+        "condition": "recorded != saved_depots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 133,
+        "column": 33,
+        "condition": "metadata.get(\"selected_depots_list\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 134,
+        "column": 8,
+        "condition": "selected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 135,
+        "column": 64,
+        "condition": "did in selected",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 136,
+        "column": 12,
+        "condition": "kept",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 136,
+        "column": 21,
+        "condition": "kept != reconciled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 142,
+        "column": 12,
+        "condition": "installed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 142,
+        "column": 26,
+        "condition": "installed != reconciled[did]",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 153,
+        "column": 16,
+        "condition": "Path(depot_file).exists()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 158,
+        "column": 24,
+        "condition": "line",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 158,
+        "column": 32,
+        "condition": "\":\" not in line",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 163,
+        "column": 28,
+        "condition": "mid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 163,
+        "column": 20,
+        "condition": "did",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 173,
+        "column": 12,
+        "condition": "install_path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 176,
+        "column": 12,
+        "condition": "ddm_dir.is_dir()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 181,
+        "column": 16,
+        "condition": "len(parts) != 2",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 181,
+        "column": 39,
+        "condition": "parts[0].isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 181,
+        "column": 65,
+        "condition": "parts[1].isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 185,
+        "column": 16,
+        "condition": "previous is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 189,
+        "column": 20,
+        "condition": "mf.stat().st_mtime > (ddm_dir / f\"[hidden]\").stat().st_mtime",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/tasks/depot_reconcile.py",
+        "line": 203,
         "column": 62,
         "condition": "x[0].isdigit()",
         "never": "evaluated"
       }
     ],
-    "tried": 577,
-    "kept": 2
+    "tried": 794,
+    "kept": 0
   },
   "runtime": {
     "program": "python3",
@@ -100,7 +464,7 @@
       "record",
       "rust/depot-reconcile-rs",
       "--inputs",
-      "/tmp/opencode/depot-reconcile-inputs.jsonl"
+      "/tmp/opencode/old-inputs-depot-reconcile-rs.jsonl"
     ],
     "cwd": "../.."
   }

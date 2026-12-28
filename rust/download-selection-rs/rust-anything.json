@@ -1,0 +1,116 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/utils/download_selection.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "download-selection-rs",
+  "exports": [
+    {
+      "name": "positive_uint64_id",
+      "file": "src/utils/download_selection.py",
+      "line": 114,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "freeze_accepted_selection",
+      "file": "src/utils/download_selection.py",
+      "line": 322,
+      "params": [
+        {
+          "name": "branch",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "keyword_only": true,
+          "positional_only": false
+        },
+        {
+          "name": "targets",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "keyword_only": true,
+          "positional_only": false
+        },
+        {
+          "name": "build_id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "keyword_only": true,
+          "positional_only": false
+        },
+        {
+          "name": "pinned",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "keyword_only": true,
+          "positional_only": false
+        },
+        {
+          "name": "require_proxy",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "keyword_only": true,
+          "positional_only": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "apply_accepted_selection",
+      "file": "src/utils/download_selection.py",
+      "line": 368,
+      "params": [
+        {
+          "name": "job_data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        },
+        {
+          "name": "selection",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "positional_only": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "build_selection_snapshot",
+      "file": "src/utils/download_selection.py",
+      "line": 229,
+      "reason": "takes `*args`"
+    }
+  ]
+}

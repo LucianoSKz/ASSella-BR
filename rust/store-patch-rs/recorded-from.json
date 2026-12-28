@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/store_patch.py",
   "files": 1,
-  "fingerprint": "26cec6693866e255",
+  "fingerprint": "199190bca17a40df",
   "file_sha256": {
-    "src/utils/store_patch.py": "a7b926ee44b55506bd93a215caeaae21a7f90552de5c735dce6ed9db78588a1c"
+    "src/utils/store_patch.py": "e0bb9b1b7531beeecade7c2bada6234fa8a3733f8b61cbe7e215a61debcc4b8c"
   },
   "closure": 2,
   "producer": {
@@ -27,67 +27,109 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 24,
-  "cases_hash": "6731fca8b0bf6b99",
+  "cases": 48,
+  "cases_hash": "74c55e3312788ac7",
   "coverage": {
-    "lines": 190,
-    "reached": 46,
+    "lines": 319,
+    "reached": 58,
     "files": [
       {
         "file": "src/utils/store_patch.py",
-        "lines": 190,
-        "reached": 46,
-        "missed": "35, 37, 41, 43, 48, 52, 54, 61-62, 64-68, 70-73, 75-77, 82-83, 92-94, 96-106, 118-123, 125-139, 141-142, 147-148, 150-158, 168, 170-185, 187, 189-195, 198-204, 222-226, 240-262, 270-280, 282-283"
+        "lines": 319,
+        "reached": 58,
+        "missed": "38, 40, 44, 46, 51, 55, 57, 64-66, 68-72, 74-79, 82-96, 101-102, 107, 112, 121-123, 125-140, 143, 145-159, 171-176, 178-192, 194-195, 206-211, 213-218, 220-229, 231-234, 236, 238-243, 249-253, 263-268, 270-289, 291-292, 299-310, 315, 317-328, 336-340, 349-355, 357, 359-365, 368-374, 392-396, 412-430, 435-442, 450-460, 462-463"
       }
     ]
   },
-  "generated": 24,
+  "generated": 48,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 78,
+    "outcomes": 138,
     "reached": 6,
     "unreached": [
       {
         "file": "src/utils/store_patch.py",
-        "line": 67,
+        "line": 71,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 104,
-        "column": 5,
+        "line": 89,
+        "column": 9,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 135,
+        "line": 132,
         "column": 13,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 138,
+        "line": 152,
+        "column": 9,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 188,
+        "column": 13,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 191,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 156,
+        "line": 224,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 176,
+        "line": 251,
+        "column": 5,
+        "condition": "except Exception as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 285,
+        "column": 13,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 288,
+        "column": 5,
+        "condition": "except OSError as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 301,
+        "column": 5,
+        "condition": "except ValueError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 323,
         "column": 9,
         "condition": "except Exception as e",
         "never": "run"
@@ -96,231 +138,420 @@
     "never_evaluated": [
       {
         "file": "src/utils/store_patch.py",
-        "line": 65,
-        "column": 27,
-        "condition": "Path(steam_path).is_dir()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/store_patch.py",
-        "line": 65,
+        "line": 69,
         "column": 12,
         "condition": "steam_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 75,
-        "column": 12,
+        "line": 85,
+        "column": 16,
         "condition": "candidate.is_dir()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 83,
-        "column": 17,
-        "condition": "path",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/store_patch.py",
-        "line": 93,
-        "column": 8,
-        "condition": "path is None",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/store_patch.py",
-        "line": 97,
+        "line": 92,
         "column": 12,
+        "condition": "resolved in seen",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 102,
+        "column": 50,
+        "condition": "roots",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 122,
+        "column": 12,
+        "condition": "paths",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 125,
+        "column": 8,
         "condition": "enabled",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 100,
+        "line": 135,
+        "column": 16,
+        "condition": "succeeded",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 137,
         "column": 12,
+        "condition": "failed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 149,
+        "column": 16,
         "condition": "path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 118,
+        "line": 155,
+        "column": 8,
+        "condition": "failed_rm",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 157,
+        "column": 8,
+        "condition": "removed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 171,
         "column": 8,
         "condition": "sys.platform != \"linux\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 122,
+        "line": 175,
         "column": 8,
         "condition": "now - cached_at < _DECKY_RUNNING_TTL",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 128,
+        "line": 181,
         "column": 20,
         "condition": "pid.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 132,
+        "line": 185,
         "column": 20,
         "condition": "comm == \"[hidden]\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 151,
+        "line": 215,
+        "column": 12,
+        "condition": "installed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 216,
+        "column": 29,
+        "condition": "info.get(\"settings\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 221,
         "column": 16,
-        "condition": "uran.get(\"installed\")",
+        "condition": "SETTING_KEY in raw",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 153,
+        "line": 227,
+        "column": 12,
+        "condition": "SETTING_KEY in raw",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 231,
+        "column": 12,
+        "condition": "enabled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 233,
+        "column": 24,
+        "condition": "decky_running",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 233,
+        "column": 10,
+        "condition": "installed",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 250,
         "column": 16,
-        "condition": "is_decky_running()",
+        "condition": "resolve_store_button_state()[\"owner\"] == \"uran\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 155,
-        "column": 22,
-        "condition": "uran.get(\"settings\")",
+        "line": 263,
+        "column": 8,
+        "condition": "sys.platform != \"linux\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 173,
+        "line": 267,
+        "column": 8,
+        "condition": "now - cached_at < _PIPE_MODE_TTL",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 273,
+        "column": 20,
+        "condition": "pid.isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 278,
+        "column": 20,
+        "condition": "comm != \"steamwebhelper\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 282,
+        "column": 20,
+        "condition": "b\"--remote-debugging-pipe\" in args",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 300,
+        "column": 31,
+        "condition": "url",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 303,
+        "column": 8,
+        "condition": "parsed.scheme not in (\"http\", \"https\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 305,
+        "column": 8,
+        "condition": "(parsed.hostname or \"\").lower() != STORE_HOST",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 305,
+        "column": 9,
+        "condition": "parsed.hostname",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 307,
+        "column": 12,
+        "condition": "parsed.path",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 308,
+        "column": 8,
+        "condition": "path == \"/marketingmessages/list\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 308,
+        "column": 45,
+        "condition": "path.startswith(\"/marketingmessages/list/\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 320,
         "column": 16,
         "condition": "resp.status_code != 200",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 179,
-        "column": 16,
+        "line": 326,
+        "column": 12,
         "condition": "isinstance(tabs, list)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 185,
-        "column": 62,
+        "line": 327,
+        "column": 46,
+        "condition": "isinstance(t, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 340,
+        "column": 48,
+        "condition": "is_store_url(str(tab.get(\"url\", \"\")))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 340,
+        "column": 12,
         "condition": "tab.get(\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 185,
-        "column": 20,
-        "condition": "STORE_HOST in str(tab.get(\"url\", \"\"))",
+        "line": 350,
+        "column": 8,
+        "condition": "port is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 193,
+        "line": 355,
+        "column": 56,
+        "condition": "is_store_url(str(tab.get(\"url\", \"\")))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 355,
+        "column": 20,
+        "condition": "tab.get(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 363,
         "column": 25,
         "condition": "store_tab",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 194,
+        "line": 364,
         "column": 35,
         "condition": "store_tab",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 222,
+        "line": 392,
         "column": 8,
         "condition": "uran_active is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 240,
+        "line": 412,
         "column": 12,
         "condition": "at0m_enabled",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 242,
+        "line": 414,
         "column": 8,
         "condition": "uran_active is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 244,
+        "line": 416,
         "column": 8,
         "condition": "uran_active",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 245,
+        "line": 417,
         "column": 20,
         "condition": "cef.get(\"available\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 245,
+        "line": 417,
         "column": 12,
         "condition": "cef",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 246,
+        "line": 418,
         "column": 16,
         "condition": "cef.get(\"store_tab\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 250,
-        "column": 12,
-        "condition": "is_enabled()",
+        "line": 422,
+        "column": 8,
+        "condition": "enabled is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 252,
+        "line": 424,
+        "column": 12,
+        "condition": "enabled",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 426,
         "column": 8,
         "condition": "cef is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 254,
+        "line": 428,
         "column": 12,
         "condition": "cef.get(\"available\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 255,
+        "line": 429,
+        "column": 12,
+        "condition": "pipe_mode",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/store_patch.py",
+        "line": 435,
         "column": 12,
         "condition": "sentinel_present is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 257,
+        "line": 437,
         "column": 12,
         "condition": "sentinel_present",
         "never": "evaluated"
       },
       {
         "file": "src/utils/store_patch.py",
-        "line": 260,
+        "line": 440,
         "column": 12,
         "condition": "cef.get(\"store_tab\")",
         "never": "evaluated"
@@ -336,7 +567,9 @@
   "invocation": {
     "args": [
       "record",
-      "rust/store-patch-rs"
+      "rust/store-patch-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-store-patch-rs.jsonl"
     ],
     "cwd": "../.."
   }

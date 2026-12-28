@@ -12,28 +12,8 @@ const LANGUAGE_TAGS: &str =
 const OTHER_LANGUAGE_TAGS: &str =
     "french\ngerman\nspanish\nitalian\njapanese\nchinese\nrussian\nkorean\nportuguese\npolish";
 
-const DECIMAL_RANGES: &str = "48-57,1632-1641,1776-1785,1984-1993,2406-2415,2534-2543,2662-2671,2790-2799,2918-2927,3046-3055,3174-3183,3302-3311,3430-3439,3558-3567,3664-3673,3792-3801,3872-3881,4160-4169,4240-4249,6112-6121,6160-6169,6470-6479,6608-6617,6784-6793,6800-6809,6992-7001,7088-7097,7232-7241,7248-7257,42528-42537,43216-43225,43264-43273,43472-43481,43504-43513,43600-43609,44016-44025,65296-65305,66720-66729,68912-68921,68928-68937,69734-69743,69872-69881,69942-69951,70096-70105,70384-70393,70736-70745,70864-70873,71248-71257,71360-71369,71376-71395,71472-71481,71904-71913,72016-72025,72688-72697,72784-72793,73040-73049,73120-73129,73552-73561,90416-90425,92768-92777,92864-92873,93008-93017,93552-93561,118000-118009,120782-120831,123200-123209,123632-123641,124144-124153,124401-124410,125264-125273,130032-130041";
-
-fn decimal_digit(c: char) -> Option<u8> {
-    let cp = c as u32;
-    for part in DECIMAL_RANGES.split(',') {
-        if let Some((a, b)) = part.split_once('-') {
-            let a: u32 = a.parse().ok()?;
-            let b: u32 = b.parse().ok()?;
-            if (a..=b).contains(&cp) {
-                return Some((cp - a) as u8);
-            }
-        }
-    }
-    None
-}
-
-fn py_isspace(c: char) -> bool {
-    c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)
-}
-
 fn py_strip(text: &str) -> &str {
-    text.trim_matches(py_isspace)
+    text.trim_matches(|c: char| c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c))
 }
 
 fn marker_type_name(map: &Map<String, Value>) -> Option<&str> {
@@ -282,10 +262,10 @@ fn py_str(value: &Value) -> String {
 }
 
 fn field_or_empty(value: &Value, key: &str) -> Result<Value, String> {
-    Ok(match dict_get(value, key)? {
-        Some(found) if py_truthy(found) => found.clone(),
-        _ => Value::String(String::new()),
-    })
+    Ok(dict_get(value, key)?
+        .filter(|f| py_truthy(f))
+        .cloned()
+        .unwrap_or(Value::String(String::new())))
 }
 
 fn field_lower(value: &Value, key: &str) -> Result<String, String> {
@@ -303,60 +283,196 @@ fn field_text(value: &Value, key: &str) -> Result<String, String> {
 }
 
 fn py_concat(left: &Value, right: &Value) -> Result<String, String> {
-    let left_text = match left {
-        Value::String(text) => text,
-        Value::Array(_) => {
-            return Err("TypeError: can only concatenate list (not \"str\") to list".to_string());
-        }
-        other => {
-            return Err(format!(
-                "TypeError: unsupported operand type(s) for +: '{}' and '{}'",
-                py_type_name(other),
-                py_type_name(right)
-            ));
-        }
+    if matches!(left, Value::Array(_)) {
+        return Err("TypeError: can only concatenate list (not \"str\") to list".to_string());
+    }
+    let Value::String(left_text) = left else {
+        return Err(format!(
+            "TypeError: unsupported operand type(s) for +: '{}' and '{}'",
+            py_type_name(left),
+            py_type_name(right)
+        ));
     };
-    match right {
-        Value::String(text) => Ok(format!("{left_text}{text}")),
-        other => Err(format!(
+    let Value::String(right_text) = right else {
+        return Err(format!(
             "TypeError: can only concatenate str (not \"{}\") to str",
-            py_type_name(other)
-        )),
+            py_type_name(right)
+        ));
+    };
+    Ok(format!("{left_text}{right_text}"))
+}
+
+// --- `utils/depot_platforms.py` (inlined, pure) -------------------------------
+
+const ALL_PLATFORMS: [&str; 4] = ["windows", "linux", "macos", "android"];
+const _ALL_WORDS: &str = "all multi shared common crossplatform cross-platform";
+const _DECK_WORDS: &str = "deck steamdeck steam_deck steam-deck";
+
+fn platform_alias(token: &str) -> Option<&'static str> {
+    Some(match token {
+        "windows" | "win" | "win32" | "win64" => "windows",
+        "linux" | "linux32" | "linux64" => "linux",
+        "macos" | "macosx" | "mac" | "osx" | "apple" | "darwin" => "macos",
+        "android" => "android",
+        _ => return None,
+    })
+}
+
+fn tokens(text: &Value) -> Vec<String> {
+    let lower = py_str(text).to_lowercase();
+    lower
+        .split(|c: char| {
+            !(c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '_' | '+' | '-'))
+        })
+        .filter(|t| !t.is_empty())
+        .flat_map(|t| t.split('+').filter(|p| !p.is_empty()).map(str::to_string))
+        .collect()
+}
+
+fn has_word(toks: &[String], words: &str) -> bool {
+    toks.iter().any(|t| words.split(' ').any(|w| w == t))
+}
+
+fn aliases(toks: &[String]) -> Vec<&'static str> {
+    let mut found = Vec::new();
+    for t in toks {
+        if let Some(p) = platform_alias(t)
+            && !found.contains(&p)
+        {
+            found.push(p);
+        }
+    }
+    found
+}
+
+fn ordered(found: &[&'static str]) -> Vec<&'static str> {
+    ALL_PLATFORMS
+        .iter()
+        .copied()
+        .filter(|p| found.contains(p))
+        .collect()
+}
+
+fn oslist_text(data: &Value) -> (String, bool) {
+    let cfg = data.get("config").filter(|c| is_py_dict(c));
+    let raw = [
+        data.get("oslist"),
+        cfg.and_then(|c| c.get("oslist")),
+        cfg.and_then(|c| c.get("os")),
+        data.get("os"),
+    ]
+    .into_iter()
+    .flatten()
+    .find(|r| !matches!(r, Value::String(s) if py_strip(s).is_empty()));
+    let Some(raw) = raw else {
+        return (String::new(), false);
+    };
+    if let Value::Array(items) = raw {
+        let joined = items.iter().map(py_str).collect::<Vec<_>>().join(",");
+        let present = !py_strip(&joined).is_empty();
+        return (joined, present);
+    }
+    let text = py_str(raw);
+    let present = !py_strip(&text).is_empty();
+    (text, present)
+}
+
+fn is_steamdeck_depot(data: &Value) -> bool {
+    let cfg = data.get("config").filter(|c| is_py_dict(c));
+    let flags = [data.get("steamdeck"), cfg.and_then(|c| c.get("steamdeck"))];
+    if flags.into_iter().flatten().any(|v| {
+        matches!(v, Value::Bool(true))
+            || v.as_str()
+                .is_some_and(|s| matches!(s.trim().to_lowercase().as_str(), "1" | "true" | "yes"))
+            || v.as_i64() == Some(1)
+    }) {
+        return true;
+    }
+    let text: String = ["oslist", "desc", "name"]
+        .iter()
+        .map(|k| {
+            data.get(*k)
+                .filter(|v| py_truthy(v))
+                .map(py_str)
+                .unwrap_or_default()
+        })
+        .collect::<Vec<_>>()
+        .join(" ");
+    has_word(&tokens(&Value::String(text.clone())), _DECK_WORDS)
+        || text.to_lowercase().replace('-', " ").contains("steam deck")
+}
+
+fn fallback_platforms(data: &Value) -> Vec<&'static str> {
+    let get = |k: &str| {
+        data.get(k)
+            .filter(|v| py_truthy(v))
+            .map(py_str)
+            .unwrap_or_default()
+    };
+    let text = format!("{} {}", get("desc"), get("name"));
+    let mut found = aliases(&tokens(&Value::String(text.clone())));
+    if text.to_lowercase().contains(".exe") && !found.contains(&"windows") {
+        found.push("windows");
+    }
+    if !found.is_empty() {
+        return ordered(&found);
+    }
+    if is_steamdeck_depot(data) {
+        vec!["linux"]
+    } else {
+        Vec::new()
     }
 }
 
+fn platforms_for_depot_value(data: &Value) -> Result<Vec<&'static str>, String> {
+    if !is_py_dict(data) {
+        return Ok(ALL_PLATFORMS.to_vec());
+    }
+    let (oslist, present) = oslist_text(data);
+    if present {
+        let toks = tokens(&Value::String(oslist));
+        if has_word(&toks, _ALL_WORDS) {
+            return Ok(ALL_PLATFORMS.to_vec());
+        }
+        let found = aliases(&toks);
+        if !found.is_empty() {
+            return Ok(ordered(&found));
+        }
+        if has_word(&toks, _DECK_WORDS) {
+            return Ok(vec!["linux"]);
+        }
+        return Ok(fallback_platforms(data));
+    }
+    let fallback = fallback_platforms(data);
+    Ok(if fallback.is_empty() {
+        ALL_PLATFORMS.to_vec()
+    } else {
+        fallback
+    })
+}
+
 fn depot_matches_platform(depot_data: &Value, platform: &str) -> Result<bool, String> {
-    let oslist = field_lower(depot_data, "oslist")?;
-    let desc = field_lower(depot_data, "desc")?;
-    let platform = platform.to_lowercase();
-    Ok(oslist.is_empty() || oslist.contains(&platform) || desc.contains(&format!("[{platform}]")))
+    if !is_py_dict(depot_data) {
+        return Ok(false);
+    }
+    let Some(plat) = platform_alias(platform.trim().to_lowercase().as_str()) else {
+        return Ok(false);
+    };
+    let plats = platforms_for_depot_value(depot_data)?;
+    Ok(plats == ALL_PLATFORMS.to_vec() || plats.contains(&plat))
 }
 
-fn has_windows_or_linux(oslist: &str, desc: &str) -> bool {
-    oslist.contains("windows")
-        || oslist.contains("win")
-        || oslist.contains("linux")
-        || desc.contains("[windows]")
-        || desc.contains("[linux]")
+fn platforms_of(depot_data: &Value) -> Result<Vec<&'static str>, String> {
+    if is_py_dict(depot_data) {
+        platforms_for_depot_value(depot_data)
+    } else {
+        Ok(Vec::new())
+    }
 }
 
-fn depot_is_macos(depot_data: &Value) -> Result<bool, String> {
-    let oslist = field_lower(depot_data, "oslist")?;
-    let desc = field_lower(depot_data, "desc")?;
-    Ok(!has_windows_or_linux(&oslist, &desc)
-        && (oslist == "macosx"
-            || oslist == "macos"
-            || desc.contains("[macos]")
-            || desc.contains("[macosx]")))
-}
-
-fn depot_is_android(depot_data: &Value) -> Result<bool, String> {
-    let oslist = field_lower(depot_data, "oslist")?;
-    let desc = field_lower(depot_data, "desc")?;
-    Ok(
-        !has_windows_or_linux(&oslist, &desc)
-            && (oslist == "android" || desc.contains("[android]")),
-    )
+fn depot_is_only(depot_data: &Value, platform: &str) -> Result<bool, String> {
+    let plats = platforms_of(depot_data)?;
+    Ok(plats.contains(&platform) && !plats.contains(&"windows") && !plats.contains(&"linux"))
 }
 
 fn is_bonus_or_media_depot_value(depot_data: &Value) -> Result<bool, String> {
@@ -372,58 +488,16 @@ pub fn is_bonus_or_media_depot(depot_data: Value) -> Result<bool, String> {
     is_bonus_or_media_depot_value(&depot_data)
 }
 
-fn extract_arch_code(depot_data: &Value, desc: &Value) -> Result<Option<&'static str>, String> {
-    let direct = dict_get(depot_data, "osarch")?
-        .cloned()
-        .unwrap_or(Value::Null);
-    let config = dict_get(depot_data, "config")?
-        .cloned()
-        .unwrap_or(Value::Null);
-    let from_config = if is_py_dict(&config) {
-        dict_get(&config, "osarch")?.cloned().unwrap_or(Value::Null)
-    } else {
-        Value::Null
+fn extract_arch_code(depot_data: &Value, desc: &Value) -> Result<Option<String>, String> {
+    let Value::String(desc) = desc else {
+        let kind = if matches!(desc, Value::Null) {
+            "None"
+        } else {
+            py_type_name(desc)
+        };
+        return Err(format!("TypeError: '{kind}' is not an instance of 'str'"));
     };
-    let chosen = if py_truthy(&direct) {
-        direct
-    } else if py_truthy(&from_config) {
-        from_config
-    } else {
-        Value::String(String::new())
-    };
-    let arch = py_strip(&py_str(&chosen)).to_lowercase();
-    if matches!(
-        arch.as_str(),
-        "64" | "x64" | "amd64" | "x86_64" | "win64" | "linux64"
-    ) {
-        return Ok(Some("x64"));
-    }
-    if matches!(
-        arch.as_str(),
-        "32" | "86" | "x86" | "win32" | "i386" | "i686"
-    ) {
-        return Ok(Some("x86"));
-    }
-    let text = format!(
-        "{} {} {}",
-        py_str(desc),
-        field_text(depot_data, "desc")?,
-        field_text(depot_data, "name")?
-    )
-    .to_lowercase();
-    if ["64-bit", "64 bit", "x64", "win64", "[64]", "[x64]"]
-        .iter()
-        .any(|k| text.contains(k))
-    {
-        return Ok(Some("x64"));
-    }
-    if ["32-bit", "32 bit", "x86", "win32", "[32]", "[x86]"]
-        .iter()
-        .any(|k| text.contains(k))
-    {
-        return Ok(Some("x86"));
-    }
-    Ok(None)
+    depot_tag_helpers_rs::port::extract_arch_code(depot_data.clone(), desc.clone())
 }
 
 /// Port of `get_smart_default_depots` (`src/ui/dialogs/depot_selection/rules.py:89`).
@@ -448,26 +522,25 @@ pub fn get_smart_default_depots(
 
     let mut has_linux = false;
     for (_, d_data) in &dicts {
-        if depot_is_macos(d_data)? || depot_is_android(d_data)? {
+        if depot_is_only(d_data, "macos")? || depot_is_only(d_data, "android")? {
             continue;
         }
-        let oslist = field_lower(d_data, "oslist")?;
-        let desc = field_lower(d_data, "desc")?;
-        let is_lin = oslist.contains("linux") || desc.contains("[linux]");
-        let is_win = oslist.contains("windows")
-            || oslist.contains("win")
-            || desc.contains("[windows]")
-            || desc.contains(".exe");
-        if is_lin && !is_win {
+        let plats = platforms_for_depot_value(d_data)?;
+        if plats != ALL_PLATFORMS.to_vec()
+            && plats.contains(&"linux")
+            && !plats.contains(&"windows")
+        {
             has_linux = true;
             break;
         }
     }
 
-    let active_platform = if target_platform.to_lowercase() == "linux" {
-        if has_linux { "linux" } else { "windows" }
-    } else {
-        "windows"
+    let target_lower = target_platform.to_lowercase();
+    let active_platform = match target_lower.as_str() {
+        "macosx" | "macos" => "macos",
+        "android" => "android",
+        "linux" if has_linux => "linux",
+        _ => "windows",
     };
 
     let mut has_64 = false;
@@ -476,7 +549,7 @@ pub fn get_smart_default_depots(
             continue;
         }
         let desc = field_or_empty(d_data, "desc")?;
-        if extract_arch_code(d_data, &desc)? == Some("x64") {
+        if extract_arch_code(d_data, &desc)?.as_deref() == Some("x64") {
             has_64 = true;
             break;
         }
@@ -499,15 +572,23 @@ pub fn get_smart_default_depots(
     let language_lower = language.to_lowercase();
     let mut selected: Vec<Value> = Vec::new();
     for (d_id, d_data) in &dicts {
-        if depot_is_macos(d_data)?
-            || is_bonus_or_media_depot_value(d_data)?
+        if active_platform != "macos" && depot_is_only(d_data, "macos")? {
+            continue;
+        }
+        if active_platform != "android" && depot_is_only(d_data, "android")? {
+            continue;
+        }
+        if platforms_of(d_data)?.is_empty() {
+            continue;
+        }
+        if is_bonus_or_media_depot_value(d_data)?
             || !depot_matches_platform(d_data, active_platform)?
         {
             continue;
         }
         if has_64 {
             let desc = field_or_empty(d_data, "desc")?;
-            if extract_arch_code(d_data, &desc)? == Some("x86") {
+            if extract_arch_code(d_data, &desc)?.as_deref() == Some("x86") {
                 continue;
             }
         }
@@ -530,8 +611,8 @@ pub fn get_smart_default_depots(
 
     if selected.is_empty() {
         for (d_id, d_data) in &dicts {
-            if !depot_is_macos(d_data)?
-                && !depot_is_android(d_data)?
+            if !depot_is_only(d_data, "macos")?
+                && !depot_is_only(d_data, "android")?
                 && depot_matches_platform(d_data, active_platform)?
             {
                 selected.push(Value::String(py_str(d_id)));
@@ -539,98 +620,14 @@ pub fn get_smart_default_depots(
         }
     }
 
-    if selected.is_empty() {
-        selected = entries
-            .iter()
-            .map(|(k, _)| Value::String(py_str(k)))
-            .collect();
-    }
-
     Ok(selected)
-}
-
-fn parse_py_int(text: &str) -> Option<f64> {
-    let trimmed = py_strip(text);
-    let (negative, body) = match trimmed.strip_prefix('-') {
-        Some(rest) => (true, rest),
-        None => (false, trimmed.strip_prefix('+').unwrap_or(trimmed)),
-    };
-    if body.is_empty() || body.starts_with('_') || body.ends_with('_') || body.contains("__") {
-        return None;
-    }
-    let mut digits = String::new();
-    for c in body.chars() {
-        if c == '_' {
-            continue;
-        }
-        digits.push(char::from(b'0' + decimal_digit(c)?));
-    }
-    if digits.is_empty() {
-        return None;
-    }
-    let magnitude = digits.parse::<f64>().ok()?;
-    if !magnitude.is_finite() {
-        return None;
-    }
-    Some(if negative { -magnitude } else { magnitude })
-}
-
-fn py_int_trunc(value: &Value) -> Option<f64> {
-    match value {
-        Value::Bool(flag) => Some(if *flag { 1.0 } else { 0.0 }),
-        Value::Number(number) => {
-            if let Some(v) = number.as_i64() {
-                return Some(v as f64);
-            }
-            if let Some(v) = number.as_u64() {
-                return Some(v as f64);
-            }
-            let f = number.as_f64()?;
-            f.is_finite().then(|| f.trunc())
-        }
-        Value::String(text) => parse_py_int(text),
-        Value::Object(map) => {
-            if let Some(digits) = map.get("$int").and_then(Value::as_str) {
-                parse_py_int(digits)
-            } else if let Some(digits) = map.get("$float").and_then(Value::as_str) {
-                let f = digits.parse::<f64>().ok()?;
-                f.is_finite().then(|| f.trunc())
-            } else {
-                None
-            }
-        }
-        _ => None,
-    }
 }
 
 /// Port of `format_size` (`src/ui/dialogs/depot_selection/rules.py:196`).
 pub fn format_size(size_bytes: Value) -> Result<Value, String> {
-    if !py_truthy(&size_bytes) {
-        return Ok(Value::String("0.00 B".to_string()));
-    }
-    let Some(mut value) = py_int_trunc(&size_bytes) else {
-        return Ok(Value::String("Unknown".to_string()));
-    };
-    if !value.is_finite() {
-        return Ok(Value::String("Unknown".to_string()));
-    }
-    if value <= 0.0 {
-        return Ok(Value::String("0.00 B".to_string()));
-    }
-    for unit in ["B", "KiB", "MiB", "GiB", "TiB"] {
-        if value < 1024.0 {
-            return Ok(Value::String(format!("{value:.2} {unit}")));
-        }
-        value /= 1024.0;
-    }
-    Ok(Value::String(format!("{value:.2} PiB")))
-}
-
-fn tuple_value(items: Vec<Value>) -> Value {
-    Value::Object(Map::from_iter([(
-        "$tuple".to_string(),
-        Value::Array(items),
-    )]))
+    Ok(Value::String(executable_scanner_rs::port::format_size(
+        size_bytes,
+    )?))
 }
 
 fn dict_set(entries: &mut Vec<(String, Value)>, key: String, value: Value) {
@@ -645,7 +642,12 @@ fn dict_set(entries: &mut Vec<(String, Value)>, key: String, value: Value) {
 ///
 /// `app_id` defaults to `""` in the source.
 pub fn get_effective_single_depot(depots: Value, app_id: String) -> Result<Value, String> {
-    let tail = |id: &str, value: Value| tuple_value(vec![Value::String(id.to_string()), value]);
+    let tail = |id: &str, value: Value| {
+        Value::Object(Map::from_iter([(
+            "$tuple".to_string(),
+            Value::Array(vec![Value::String(id.to_string()), value]),
+        )]))
+    };
     if !is_py_dict(&depots) || !py_truthy(&depots) {
         return Ok(tail(&app_id, Value::Object(Map::new())));
     }
@@ -657,8 +659,8 @@ pub fn get_effective_single_depot(depots: Value, app_id: String) -> Result<Value
             continue;
         }
         if is_py_dict(d_data)
-            && (depot_is_macos(d_data)?
-                || depot_is_android(d_data)?
+            && (depot_is_only(d_data, "macos")?
+                || depot_is_only(d_data, "android")?
                 || is_bonus_or_media_depot_value(d_data)?)
         {
             continue;

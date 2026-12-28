@@ -98,50 +98,80 @@ fn py_repr(value: &Value) -> String {
     }
 }
 
-fn extract_pattern() -> Result<Regex, String> {
-    Regex::new(r"/app/(\p{Nd}+)").map_err(|error| error.to_string())
-}
-
 /// Port of `_extract_appid` (`src/utils/cef_store_injector.py:28`).
 pub fn _extract_appid(url: Value) -> Result<String, String> {
-    let text = if py_truthy(&url) {
-        py_str(&url)
-    } else {
-        String::new()
+    let text = match url {
+        Value::String(text) if !text.is_empty() => text,
+        _ => return Ok(String::new()),
     };
-    let pattern = extract_pattern()?;
+    let path = urllib_path(&text);
+    let pattern = Regex::new(r"^/app/(\p{Nd}+)").map_err(|error| error.to_string())?;
     Ok(pattern
-        .captures(&text)
+        .captures(&path)
         .and_then(|caps| caps.get(1))
         .map(|m| m.as_str().to_string())
         .unwrap_or_default())
 }
 
-const INJECT_TEMPLATE: &str = r##"(function() {{
-  try {{
-    function log(msg){{ try {{ console.log('ASSELLA-STORE:' + msg); }} catch(e){{}} }}
-    var ASSELLA_ADD_TAG = {json.dumps(_ASSELLA_ADD_TAG)};
-    var ASSELLA_REFETCH_TAG = {json.dumps(_ASSELLA_REFETCH_TAG)};
+fn is_whatwg_c0_or_space(c: char) -> bool {
+    c <= '\u{20}'
+}
+
+/// Python `urllib.parse.urlsplit` path component for a string URL.
+fn urllib_path(raw: &str) -> String {
+    let mut url: String = raw
+        .trim_start_matches(is_whatwg_c0_or_space)
+        .chars()
+        .filter(|c| !matches!(c, '\t' | '\r' | '\n'))
+        .collect();
+    let bytes = url.as_bytes();
+    if let Some(idx) = url.find(':')
+        && idx > 0
+        && bytes[0].is_ascii_alphabetic()
+        && url[..idx]
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'+' | b'-' | b'.'))
+    {
+        url = url[idx + 1..].to_string();
+    }
+    if url.starts_with("//") {
+        let rest = &url[2..];
+        let delim = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+        url = rest[delim..].to_string();
+    }
+    if let Some(idx) = url.find('#') {
+        url.truncate(idx);
+    }
+    if let Some(idx) = url.find('?') {
+        url.truncate(idx);
+    }
+    url
+}
+
+const INJECT_SCRIPT: &str = r########"(function() {
+  try {
+    var ASSELLA_ADD_TAG = "ASSELLA_ADD:";
+    var ASSELLA_REFETCH_TAG = "ASSELLA_REFETCH:";
     var BASE_BLUE_BG = 'rgba(103, 193, 245, 0.2)';
     var BASE_BLUE_HOVER_BG = 'linear-gradient(-60deg, #417a9b 5%, #67c1f5 95%)';
     var TEXT_COLOR = '#67c1f5';
     var TEXT_HOVER_COLOR = '#ffffff';
 
-    function getState() {{
-      if (!window.__assellaStoreState) {{
-        window.__assellaStoreState = {{
+    function getState() {
+      if (!window.__assellaStoreState) {
+        window.__assellaStoreState = {
           appId: '',
           label: 'Add to at0-m',
           tooltip: 'Add game to at0-m library',
           actionTag: ASSELLA_ADD_TAG,
           clickLabel: 'Adding...',
           locked: false
-        }};
-      }}
+        };
+      }
       return window.__assellaStoreState;
-    }}
+    }
 
-    function makeButton(text, tag, clickLabel, disabled, isWishlistStyle) {{
+    function makeButton(text, tag, clickLabel, disabled, isWishlistStyle) {
       var S = getState();
       var b = document.createElement('button');
       b.type = 'button';
@@ -164,37 +194,36 @@ const INJECT_TEMPLATE: &str = r##"(function() {{
         : 'display:inline-block;background:' + BASE_BLUE_BG + ';border:none;border-radius:2px;padding:1px;box-sizing:border-box;cursor:' + (disabled ? 'default;' : 'pointer;') + 'opacity:' + (disabled ? '0.7;' : '1;') + 'text-decoration:none;';
 
       b.appendChild(span);
-      if (disabled) {{
+      b.onclick = function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        if (b.disabled) return;
+        var cur = getState();
+        span.textContent = cur.clickLabel || 'Adding...';
+        b.style.opacity = '0.7';
         b.disabled = true;
-      }} else {{
-        b.onclick = function(e) {{
-          e.stopPropagation();
-          e.preventDefault();
-          if (b.disabled) return;
-          var cur = getState();
-          span.textContent = cur.clickLabel || 'Adding...';
-          b.style.opacity = '0.7';
-          b.disabled = true;
-          console.log(cur.actionTag + cur.appId);
-        }};
-        b.onmouseenter = function() {{ if (!b.disabled) {{ b.style.background = BASE_BLUE_HOVER_BG; span.style.color = TEXT_HOVER_COLOR; }} }};
-        b.onmouseleave = function() {{ if (!b.disabled) {{ b.style.background = BASE_BLUE_BG; span.style.color = TEXT_COLOR; }} }};
-      }}
+        console.log(cur.actionTag + cur.appId);
+      };
+      b.onmouseenter = function() { if (!b.disabled) { b.style.background = BASE_BLUE_HOVER_BG; span.style.color = TEXT_HOVER_COLOR; } };
+      b.onmouseleave = function() { if (!b.disabled) { b.style.background = BASE_BLUE_BG; span.style.color = TEXT_COLOR; } };
+      if (disabled) {
+        b.disabled = true;
+      }
       return b;
-    }}
+    }
 
-    function findExisting() {{
-      var all = document.querySelectorAll('#Uran-btns, #assella-purchase-slot');
+    function findExisting() {
+      var all = document.querySelectorAll('#assella-purchase-slot, [data-assella-appid]');
       for (var i = 1; i < all.length; i++) all[i].remove();
       return all[0] || null;
-    }}
+    }
 
-    function updateExisting(existing) {{
+    function updateExisting(existing) {
       if (!existing) return false;
       var S = getState();
       if (existing.getAttribute('data-assella-appid') !== S.appId) return false;
       var btn = existing.querySelector('button[data-assella-action]');
-      if (btn) {{
+      if (btn) {
         btn.setAttribute('data-assella-action', S.actionTag);
         var span = btn.querySelector('span');
         if (span) span.textContent = S.label;
@@ -203,26 +232,26 @@ const INJECT_TEMPLATE: &str = r##"(function() {{
         btn.style.opacity = S.locked ? '0.7' : '1';
         btn.style.cursor = S.locked ? 'default' : 'pointer';
         btn.disabled = !!S.locked;
-      }}
+      }
       return true;
-    }}
+    }
 
-    function createWrapper(isWishlistStyle) {{
+    function createWrapper(isWishlistStyle) {
       var S = getState();
       var w = document.createElement('div');
-      w.id = 'Uran-btns';
+      w.id = 'assella-purchase-slot';
       w.setAttribute('data-assella-appid', S.appId);
-      if (isWishlistStyle) {{
+      if (isWishlistStyle) {
         w.style.cssText = 'width:100%;grid-column:1 / -1;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;';
-      }} else {{
-        w.className = 'queue_control_button queue_btn_uran';
-        w.style.cssText = 'flex-grow:0;';
-      }}
+      } else {
+        w.className = 'queue_control_button queue_btn_assella';
+        w.style.cssText = 'flex-grow:0;display:inline-block;margin-right:4px;';
+      }
       w.appendChild(makeButton(S.label, S.actionTag, S.clickLabel, S.locked, isWishlistStyle));
       return w;
-    }}
+    }
 
-    function injectNearWishlist() {{
+    function injectNearWishlist() {
       var q = document.getElementById('queueActionsCtn');
       if (!q || q.offsetHeight === 0) return false;
       var w = createWrapper(false);
@@ -230,62 +259,94 @@ const INJECT_TEMPLATE: &str = r##"(function() {{
       if (follow && follow.parentElement === q) q.insertBefore(w, follow.nextSibling);
       else q.appendChild(w);
       return true;
-    }}
+    }
 
-    function injectReactPurchaseRow() {{
+    function injectReactPurchaseRow() {
       var ft = document.getElementById('FeatureTarget_purchase-options');
       if (!ft || ft.offsetHeight === 0) return false;
       var target = ft.querySelector('.StoreSalePriceWidgetContainer, [class*="StoreSalePriceWidgetContainer"], button[title*="Cart" i], button[aria-label*="cart" i]');
       if (!target || !target.parentElement) return false;
       target.parentElement.insertBefore(createWrapper(false), target);
       return true;
-    }}
+    }
 
-    function injectOldSteamAction() {{
+    function injectOldSteamAction() {
       var area = document.querySelector('.game_purchase_action');
       if (!area || area.offsetHeight === 0) return false;
       var w = createWrapper(false);
       if (area.firstChild) area.insertBefore(w, area.firstChild);
       else area.appendChild(w);
       return true;
-    }}
+    }
 
-    function injectFromState() {{
+    function injectBigPictureInterest() {
+      var interest = document.getElementById('FeatureTarget_interest-buttons');
+      if (!interest || interest.offsetHeight === 0) return false;
+      interest.appendChild(createWrapper(true));
+      return true;
+    }
+
+    function injectOtherSiteInfo() {
+      var headerRow = document.querySelector('.apphub_OtherSiteInfo');
+      if (!headerRow || headerRow.offsetHeight === 0) return false;
+      headerRow.appendChild(createWrapper(false));
+      return true;
+    }
+
+    function hasForeignUranWrapper() {
+      var u = document.getElementById('Uran-btns');
+      return !!(u && !u.hasAttribute('data-assella-appid'));
+    }
+
+    function removeAssellaWrappers() {
+      var s = document.querySelectorAll('#assella-purchase-slot, [data-assella-appid]');
+      for (var i = 0; i < s.length; i++) s[i].remove();
+    }
+
+    function injectFromState() {
       var S = getState();
       if (!S.appId) return;
+      if (hasForeignUranWrapper()) {
+        removeAssellaWrappers();
+        return;
+      }
       var existing = findExisting();
-      if (existing) {{
+      if (existing) {
         if (updateExisting(existing)) return;
         existing.remove();
-      }}
+      }
       if (injectNearWishlist()) return;
       if (injectReactPurchaseRow()) return;
       if (injectOldSteamAction()) return;
-    }}
+      if (injectBigPictureInterest()) return;
+      if (injectOtherSiteInfo()) return;
+    }
 
     window.__assellaInjectFromState = injectFromState;
-    if (!window.__assellaObserverInstalled) {{
-      window.__assellaObserverInstalled = true;
-      var mo = new MutationObserver(function() {{
-        if (!window.__assellaStoreState || !window.__assellaStoreState.appId) return;
-        var cur = findExisting();
-        if (!cur) window.__assellaInjectFromState();
-        else updateExisting(cur);
-      }});
-      mo.observe(document.body, {{ childList: true, subtree: true }});
-    }}
+    if (!window.__assellaObserverInstalled) {
+      var observeRoot = document.documentElement || document.body;
+      if (observeRoot) {
+        window.__assellaObserverInstalled = true;
+        var mo = new MutationObserver(function() {
+          if (!window.__assellaStoreState || !window.__assellaStoreState.appId) return;
+          if (hasForeignUranWrapper()) {
+            removeAssellaWrappers();
+            return;
+          }
+          var cur = findExisting();
+          if (!cur) window.__assellaInjectFromState();
+          else updateExisting(cur);
+        });
+        mo.observe(observeRoot, { childList: true, subtree: true });
+      }
+    }
     injectFromState();
-  }} catch(err) {{
-    try {{ console.log('ASSELLA-STORE: error ' + err); }} catch(e){{}}
-  }}
-}})();"##;
+  } catch(err) {
+    try { console.log('ASSELLA-STORE: error ' + err); } catch(e){}
+  }
+})();"########;
 
 /// Port of `_build_inject_script` (`src/utils/cef_store_injector.py:33`).
 pub fn _build_inject_script() -> Result<String, String> {
-    let expanded = INJECT_TEMPLATE
-        .replace("{{", "{")
-        .replace("}}", "}")
-        .replace("{json.dumps(_ASSELLA_ADD_TAG)}", "\"ASSELLA_ADD:\"")
-        .replace("{json.dumps(_ASSELLA_REFETCH_TAG)}", "\"ASSELLA_REFETCH:\"");
-    Ok(expanded)
+    Ok(INJECT_SCRIPT.to_string())
 }

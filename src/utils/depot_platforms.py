@@ -199,3 +199,29 @@ def depot_matches_platform(data, platform: str) -> bool:
 def is_shared_depot(data) -> bool:
     """Whether a depot is unmarked/multi-platform, i.e. for every platform."""
     return platforms_for_depot(data) == ALL_PLATFORMS
+# >>> rust-anything: depot-platforms-rs is on. `rust-anything disable ../../rust/depot-platforms-rs` removes this block.
+# While this block is here, callers get the Rust port: edits to the functions it lists have no effect until the port changes too. `rust-anything map --check` tells when the original changed.
+def _rust_anything_depot_platforms_rs():
+    import importlib, os, sys
+    mode = os.environ.get("RUST_ANYTHING_MODE")
+    if mode == "old" or os.environ.get("RUST_ANYTHING_UNIT_DEPOT_PLATFORMS") == "original":
+        return
+    at = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../rust/depot-platforms-rs/python"))
+    sys.path.insert(0, at)
+    try:
+        native = importlib.import_module("depot_platforms_rs")
+        missing = [name for name in ["normalize_platform", "is_steamdeck_depot", "platforms_for_depot", "depot_matches_platform", "is_shared_depot"] if not callable(getattr(native, name, None))]
+        if missing:
+            raise ImportError("the Rust module does not provide " + ", ".join(missing))
+    except ImportError:
+        if mode == "new":
+            raise
+        return
+    finally:
+        sys.path.remove(at)
+    globals().update({name: getattr(native, name) for name in ["normalize_platform", "is_steamdeck_depot", "platforms_for_depot", "depot_matches_platform", "is_shared_depot"]})
+
+
+_rust_anything_depot_platforms_rs()
+del _rust_anything_depot_platforms_rs
+# <<< rust-anything: depot-platforms-rs

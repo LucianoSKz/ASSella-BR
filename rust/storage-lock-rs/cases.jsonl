@@ -209,86 +209,296 @@
 {"fn": "_shorten_path", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true}
 {"fn": "_shorten_path", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true}
 {"fn": "_shorten_path", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true}
-{"fn": "_shorten_path", "args": [""], "ok": "", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/"], "ok": "/", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["//"], "ok": "//", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["///"], "ok": "/", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["////"], "ok": "/", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/a"], "ok": "/a", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/a/b"], "ok": "/a/b", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/a/b/c"], "ok": "/a/b/..", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/b/c"], "ok": "a/b/..", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a//b///c/"], "ok": "a/b/..", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["./a/./b/../c"], "ok": "a/c", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/../a"], "ok": "/a", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["../../a/b/c"], "ok": "../../..", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/a/b/.."], "ok": "/a", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/b/.."], "ok": "a", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/b/."], "ok": "a/b", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["....//"], "ok": "....", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/..//"], "ok": "/", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["//a/b/c"], "ok": "/a/b/..", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/"], "ok": "a", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a//"], "ok": "a", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/home/aiwin/.local/share/Steam"], "ok": "/home/aiwin/..", "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["x"], "ok": "x", "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/a/b/c/d/e"], "ok": "/a/b/..", "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/./b/./c"], "ok": "a/b/..", "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/../b/../c"], "ok": "c", "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["../.."], "ok": "../..", "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["../../.."], "ok": "../../..", "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": [".."], "ok": "..", "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["."], "ok": ".", "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["./."], "ok": ".", "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a..b/c..d/e..f"], "ok": "a..b/c..d/..", "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/a/.."], "ok": "/", "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/a/../b"], "ok": "/b", "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/b/../../.."], "ok": "..", "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/b/c/../../d"], "ok": "a/d", "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["é/日本/👍/x"], "ok": "é/日本/..", "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["/é/日本/👍"], "ok": "/é/日本/..", "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a\\b\\c\\d"], "ok": "a\\b\\c\\d", "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/b/c/../.."], "ok": "a", "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a/b/c/../d"], "ok": "a/b/..", "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/storage-lock-inputs.jsonl"}}
-{"fn": "_shorten_path", "args": ["a."], "ok": "a.", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b"], "ok": "a.b", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b."], "ok": "a.b.", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca"], "ok": "a.b.ca.b.ca.b.ca", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca."], "ok": "a.b.ca.b.ca.b.ca.", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.c"], "ok": "a.b.ca.b.ca.b.c", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b.ca"], "ok": "a.b.ca", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b.ca."], "ok": "a.b.ca.", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca.b.ca.b.ca.b"], "ok": "a.b.ca.b.ca.b.ca.b.ca.b.ca.b", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca.b.ca.b.ca.b."], "ok": "a.b.ca.b.ca.b.ca.b.ca.b.ca.b.", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca.b.ca.b.ca."], "ok": "a.b.ca.b.ca.b.ca.b.ca.b.ca.", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["éé"], "ok": "éé", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["é"], "ok": "é", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["éééé"], "ok": "éééé", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["éééééééééééééééé"], "ok": "éééééééééééééééé", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["éééééé"], "ok": "éééééé", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["éééééééééééééééééééééééééééé"], "ok": "éééééééééééééééééééééééééééé", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aa"], "ok": "aa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaa"], "ok": "aaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaa"], "ok": "aaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaa"], "ok": "aaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaaa"], "ok": "aaaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaaaa"], "ok": "aaaaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["ke"], "ok": "ke", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key"], "ok": "key", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["k"], "ok": "k", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_"], "ok": "key_", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_n"], "ok": "key_n", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_name-1key_na"], "ok": "key_name-1key_na", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_name-1key_nam"], "ok": "key_name-1key_nam", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_name-1key_n"], "ok": "key_name-1key_n", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_na"], "ok": "key_na", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_nam"], "ok": "key_nam", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_name-1key_name-1key_name"], "ok": "key_name-1key_name-1key_name", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_name-1key_name-1key_name-"], "ok": "key_name-1key_name-1key_name-", "post": true,"from":{"source":"boundary"}}
-{"fn": "_shorten_path", "args": ["key_name-1key_name-1key_nam"], "ok": "key_name-1key_name-1key_nam", "post": true,"from":{"source":"boundary"}}
+{"fn": "_shorten_path", "args": ["a.b.c"], "ok": "a.b.c", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀c"], "ok": "a😀b😀c", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1"], "ok": "key_name-1", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["src/a/b.tsa"], "ok": "src/a/..", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a"], "ok": "a", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a..b"], "ok": "a..b", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["é"], "ok": "é", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [""], "ok": "", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello"], "ok": "hello", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["İstanbul"], "ok": "İstanbul", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["HELLO﻿bom"], "ok": "HELLO﻿bom", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["straße"], "ok": "straße", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ns:key.pathemoji 👍🏽 mix"], "ok": "ns:key.pathemoji 👍🏽 mix", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["abc"], "ok": "abc", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [".leading"], "ok": ".leading", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ns:key.path"], "ok": "ns:key.path", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ünïcödé"], "ok": "ünïcödé", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["src/a/b.ts"], "ok": "src/a/..", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mix"], "ok": "emoji 👍🏽 mix", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["trailing."], "ok": "trailing.", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["😀"], "ok": "😀", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["line1\nline2a😀b😀c"], "ok": "line1\nline2a😀b😀c", "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["tab\tseparated"], "ok": "tab\tseparated", "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["日本語のテキスト"], "ok": "日本語のテキスト", "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ΣΊΣΥΦΟΣ"], "ok": "ΣΊΣΥΦΟΣ", "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["﻿bom"], "ok": "﻿bom", "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["日本語のテキスト日本語のテキスト"], "ok": "日本語のテキスト日本語のテキスト", "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [":a"], "ok": ":a", "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["  padded  "], "ok": "  padded  ", "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["line1\nline2"], "ok": "line1\nline2", "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello worldns:key.path"], "ok": "hello worldns:key.path", "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hellosrc/a/b.ts"], "ok": "hellosrc/a/..", "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello world"], "ok": "hello world", "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["{name} has {count} items"], "ok": "{name} has {count} items", "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:c"], "ok": "a:b:c", "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["HELLOHELLO"], "ok": "HELLOHELLO", "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1ab"], "ok": "key_name-1ab", "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ab"], "ok": "ab", "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:c{name} has {count} items"], "ok": "a:b:c{name} has {count} items", "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["HELLO"], "ok": "HELLO", "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀c:"], "ok": "a😀b😀c:", "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀c.leading"], "ok": "a😀b😀c.leading", "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["﻿bomline1\nline2"], "ok": "﻿bomline1\nline2", "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["trailing..leading"], "ok": "trailing..leading", "post": true,"from":{"source":"inputs","line":44,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["HELLOstraße"], "ok": "HELLOstraße", "post": true,"from":{"source":"inputs","line":45,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éa:b:c"], "ok": "éa:b:c", "post": true,"from":{"source":"inputs","line":46,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ans:key.path"], "ok": "ans:key.path", "post": true,"from":{"source":"inputs","line":47,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["😀line1\nline2"], "ok": "😀line1\nline2", "post": true,"from":{"source":"inputs","line":48,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello World"], "ok": "Hello World", "post": true,"from":{"source":"inputs","line":49,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["  padded  a😀b😀c"], "ok": "  padded  a😀b😀c", "post": true,"from":{"source":"inputs","line":50,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [":"], "ok": ":", "post": true,"from":{"source":"inputs","line":51,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["tab\tseparated日本語のテキスト"], "ok": "tab\tseparated日本語のテキスト", "post": true,"from":{"source":"inputs","line":52,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["./x/**/*.json"], "ok": "x/**/..", "post": true,"from":{"source":"inputs","line":53,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éa"], "ok": "éa", "post": true,"from":{"source":"inputs","line":54,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello World😀"], "ok": "Hello World😀", "post": true,"from":{"source":"inputs","line":55,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ünïcödéé"], "ok": "ünïcödéé", "post": true,"from":{"source":"inputs","line":56,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éé"], "ok": "éé", "post": true,"from":{"source":"inputs","line":57,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["straßea..b"], "ok": "straßea..b", "post": true,"from":{"source":"inputs","line":58,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["./x/**/*.json:"], "ok": "x/**/..", "post": true,"from":{"source":"inputs","line":59,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": "İstanbulΣΊΣΥΦΟΣ", "post": true,"from":{"source":"inputs","line":60,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": "a..bΣΊΣΥΦΟΣ", "post": true,"from":{"source":"inputs","line":61,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["{name} has {count} itemstrailing."], "ok": "{name} has {count} itemstrailing.", "post": true,"from":{"source":"inputs","line":62,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["straßeHELLO"], "ok": "straßeHELLO", "post": true,"from":{"source":"inputs","line":63,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éab"], "ok": "éab", "post": true,"from":{"source":"inputs","line":64,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello worldé"], "ok": "hello worldé", "post": true,"from":{"source":"inputs","line":65,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ns:key.pathkey_name-1"], "ok": "ns:key.pathkey_name-1", "post": true,"from":{"source":"inputs","line":66,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["helloab"], "ok": "helloab", "post": true,"from":{"source":"inputs","line":67,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:ctab\tseparated"], "ok": "a:b:ctab\tseparated", "post": true,"from":{"source":"inputs","line":68,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mixΣΊΣΥΦΟΣ"], "ok": "emoji 👍🏽 mixΣΊΣΥΦΟΣ", "post": true,"from":{"source":"inputs","line":69,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["tab\tseparated{name} has {count} items"], "ok": "tab\tseparated{name} has {count} items", "post": true,"from":{"source":"inputs","line":70,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:ca"], "ok": "a:b:ca", "post": true,"from":{"source":"inputs","line":71,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["😀é"], "ok": "😀é", "post": true,"from":{"source":"inputs","line":72,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["日本語のテキストemoji 👍🏽 mix"], "ok": "日本語のテキストemoji 👍🏽 mix", "post": true,"from":{"source":"inputs","line":73,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ünïcödéhello"], "ok": "ünïcödéhello", "post": true,"from":{"source":"inputs","line":74,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["helloabc"], "ok": "helloabc", "post": true,"from":{"source":"inputs","line":75,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1src/a/b.ts"], "ok": "key_name-1src/a/..", "post": true,"from":{"source":"inputs","line":76,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [":hello"], "ok": ":hello", "post": true,"from":{"source":"inputs","line":77,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.cab"], "ok": "a.b.cab", "post": true,"from":{"source":"inputs","line":78,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["trailing.a:b:c"], "ok": "trailing.a:b:c", "post": true,"from":{"source":"inputs","line":79,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.c{name} has {count} items"], "ok": "a.b.c{name} has {count} items", "post": true,"from":{"source":"inputs","line":80,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["trailing.hello world"], "ok": "trailing.hello world", "post": true,"from":{"source":"inputs","line":81,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ünïcödéa..b"], "ok": "ünïcödéa..b", "post": true,"from":{"source":"inputs","line":82,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["abcstraße"], "ok": "abcstraße", "post": true,"from":{"source":"inputs","line":83,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ababc"], "ok": "ababc", "post": true,"from":{"source":"inputs","line":84,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [".leading:"], "ok": ".leading:", "post": true,"from":{"source":"inputs","line":85,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["İstanbulhello world"], "ok": "İstanbulhello world", "post": true,"from":{"source":"inputs","line":86,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["{name} has {count} itemsns:key.path"], "ok": "{name} has {count} itemsns:key.path", "post": true,"from":{"source":"inputs","line":87,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["straßea😀b😀c"], "ok": "straßea😀b😀c", "post": true,"from":{"source":"inputs","line":88,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["abhello world"], "ok": "abhello world", "post": true,"from":{"source":"inputs","line":89,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["abünïcödé"], "ok": "abünïcödé", "post": true,"from":{"source":"inputs","line":90,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mixa.b.c"], "ok": "emoji 👍🏽 mixa.b.c", "post": true,"from":{"source":"inputs","line":91,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a﻿bom"], "ok": "a﻿bom", "post": true,"from":{"source":"inputs","line":92,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1a"], "ok": "key_name-1a", "post": true,"from":{"source":"inputs","line":93,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello Worldkey_name-1"], "ok": "Hello Worldkey_name-1", "post": true,"from":{"source":"inputs","line":94,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["tab\tseparatedline1\nline2"], "ok": "tab\tseparatedline1\nline2", "post": true,"from":{"source":"inputs","line":95,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["straße./x/**/*.json"], "ok": "straße./x/..", "post": true,"from":{"source":"inputs","line":96,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["straßehello"], "ok": "straßehello", "post": true,"from":{"source":"inputs","line":97,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["src/a/b.tsé"], "ok": "src/a/..", "post": true,"from":{"source":"inputs","line":98,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aba:b:c"], "ok": "aba:b:c", "post": true,"from":{"source":"inputs","line":99,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["😀日本語のテキスト"], "ok": "😀日本語のテキスト", "post": true,"from":{"source":"inputs","line":100,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello😀"], "ok": "hello😀", "post": true,"from":{"source":"inputs","line":101,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello WorldHello World"], "ok": "Hello WorldHello World", "post": true,"from":{"source":"inputs","line":102,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["日本語のテキストhello"], "ok": "日本語のテキストhello", "post": true,"from":{"source":"inputs","line":103,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:cemoji 👍🏽 mix"], "ok": "a:b:cemoji 👍🏽 mix", "post": true,"from":{"source":"inputs","line":104,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["./x/**/*.json./x/**/*.json"], "ok": "x/**/..", "post": true,"from":{"source":"inputs","line":105,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["trailing.😀"], "ok": "trailing.😀", "post": true,"from":{"source":"inputs","line":106,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["line1\nline2😀"], "ok": "line1\nline2😀", "post": true,"from":{"source":"inputs","line":107,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["trailing.abc"], "ok": "trailing.abc", "post": true,"from":{"source":"inputs","line":108,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:cünïcödé"], "ok": "a:b:cünïcödé", "post": true,"from":{"source":"inputs","line":109,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["HELLO  padded  "], "ok": "HELLO  padded  ", "post": true,"from":{"source":"inputs","line":110,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:csrc/a/b.ts"], "ok": "a:b:csrc/a/..", "post": true,"from":{"source":"inputs","line":111,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "ok": "Hello WorldΣΊΣΥΦΟΣ", "post": true,"from":{"source":"inputs","line":112,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["line1\nline2a.b.c"], "ok": "line1\nline2a.b.c", "post": true,"from":{"source":"inputs","line":113,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:ctrailing."], "ok": "a:b:ctrailing.", "post": true,"from":{"source":"inputs","line":114,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["abé"], "ok": "abé", "post": true,"from":{"source":"inputs","line":115,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["日本語のテキスト.leading"], "ok": "日本語のテキスト.leading", "post": true,"from":{"source":"inputs","line":116,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["😀.leading"], "ok": "😀.leading", "post": true,"from":{"source":"inputs","line":117,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a..b./x/**/*.json"], "ok": "a..b./x/..", "post": true,"from":{"source":"inputs","line":118,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["helloünïcödé"], "ok": "helloünïcödé", "post": true,"from":{"source":"inputs","line":119,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["src/a/b.tsünïcödé"], "ok": "src/a/..", "post": true,"from":{"source":"inputs","line":120,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aline1\nline2"], "ok": "aline1\nline2", "post": true,"from":{"source":"inputs","line":121,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["./x/**/*.jsonΣΊΣΥΦΟΣ"], "ok": "x/**/..", "post": true,"from":{"source":"inputs","line":122,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ns:key.pathHELLO"], "ok": "ns:key.pathHELLO", "post": true,"from":{"source":"inputs","line":123,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ΣΊΣΥΦΟΣsrc/a/b.ts"], "ok": "ΣΊΣΥΦΟΣsrc/a/..", "post": true,"from":{"source":"inputs","line":124,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mixstraße"], "ok": "emoji 👍🏽 mixstraße", "post": true,"from":{"source":"inputs","line":125,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ns:key.path  padded  "], "ok": "ns:key.path  padded  ", "post": true,"from":{"source":"inputs","line":126,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [".leadingns:key.path"], "ok": ".leadingns:key.path", "post": true,"from":{"source":"inputs","line":127,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [":Hello World"], "ok": ":Hello World", "post": true,"from":{"source":"inputs","line":128,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["{name} has {count} itemsHello World"], "ok": "{name} has {count} itemsHello World", "post": true,"from":{"source":"inputs","line":129,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀ctab\tseparated"], "ok": "a😀b😀ctab\tseparated", "post": true,"from":{"source":"inputs","line":130,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aünïcödé"], "ok": "aünïcödé", "post": true,"from":{"source":"inputs","line":131,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["{name} has {count} itemsline1\nline2"], "ok": "{name} has {count} itemsline1\nline2", "post": true,"from":{"source":"inputs","line":132,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello worldstraße"], "ok": "hello worldstraße", "post": true,"from":{"source":"inputs","line":133,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ctrailing."], "ok": "a.b.ctrailing.", "post": true,"from":{"source":"inputs","line":134,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello World﻿bom"], "ok": "Hello World﻿bom", "post": true,"from":{"source":"inputs","line":135,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["é😀"], "ok": "é😀", "post": true,"from":{"source":"inputs","line":136,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mixhello world"], "ok": "emoji 👍🏽 mixhello world", "post": true,"from":{"source":"inputs","line":137,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello worlda:b:c"], "ok": "hello worlda:b:c", "post": true,"from":{"source":"inputs","line":138,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["😀😀"], "ok": "😀😀", "post": true,"from":{"source":"inputs","line":139,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["étrailing."], "ok": "étrailing.", "post": true,"from":{"source":"inputs","line":140,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1key_name-1"], "ok": "key_name-1key_name-1", "post": true,"from":{"source":"inputs","line":141,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["﻿bomhello"], "ok": "﻿bomhello", "post": true,"from":{"source":"inputs","line":142,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ünïcödésrc/a/b.ts"], "ok": "ünïcödésrc/a/..", "post": true,"from":{"source":"inputs","line":143,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éns:key.path"], "ok": "éns:key.path", "post": true,"from":{"source":"inputs","line":144,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [":emoji 👍🏽 mix"], "ok": ":emoji 👍🏽 mix", "post": true,"from":{"source":"inputs","line":145,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["trailing.tab\tseparated"], "ok": "trailing.tab\tseparated", "post": true,"from":{"source":"inputs","line":146,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["line1\nline2:"], "ok": "line1\nline2:", "post": true,"from":{"source":"inputs","line":147,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ns:key.patha"], "ok": "ns:key.patha", "post": true,"from":{"source":"inputs","line":148,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello Worldhello"], "ok": "Hello Worldhello", "post": true,"from":{"source":"inputs","line":149,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello world😀"], "ok": "hello world😀", "post": true,"from":{"source":"inputs","line":150,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["tab\tseparateda"], "ok": "tab\tseparateda", "post": true,"from":{"source":"inputs","line":151,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello world{name} has {count} items"], "ok": "hello world{name} has {count} items", "post": true,"from":{"source":"inputs","line":152,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mixHELLO"], "ok": "emoji 👍🏽 mixHELLO", "post": true,"from":{"source":"inputs","line":153,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["﻿bomemoji 👍🏽 mix"], "ok": "﻿bomemoji 👍🏽 mix", "post": true,"from":{"source":"inputs","line":154,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["  padded  日本語のテキスト"], "ok": "  padded  日本語のテキスト", "post": true,"from":{"source":"inputs","line":155,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [":HELLO"], "ok": ":HELLO", "post": true,"from":{"source":"inputs","line":156,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a:b:ckey_name-1"], "ok": "a:b:ckey_name-1", "post": true,"from":{"source":"inputs","line":157,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["日本語のテキストstraße"], "ok": "日本語のテキストstraße", "post": true,"from":{"source":"inputs","line":158,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["﻿bomtab\tseparated"], "ok": "﻿bomtab\tseparated", "post": true,"from":{"source":"inputs","line":159,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["tab\tseparated:"], "ok": "tab\tseparated:", "post": true,"from":{"source":"inputs","line":160,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["{name} has {count} items日本語のテキスト"], "ok": "{name} has {count} items日本語のテキスト", "post": true,"from":{"source":"inputs","line":161,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["😀trailing."], "ok": "😀trailing.", "post": true,"from":{"source":"inputs","line":162,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello Worldtab\tseparated"], "ok": "Hello Worldtab\tseparated", "post": true,"from":{"source":"inputs","line":163,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mixHello World"], "ok": "emoji 👍🏽 mixHello World", "post": true,"from":{"source":"inputs","line":164,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["abc.leading"], "ok": "abc.leading", "post": true,"from":{"source":"inputs","line":165,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["tab\tseparateda😀b😀c"], "ok": "tab\tseparateda😀b😀c", "post": true,"from":{"source":"inputs","line":166,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mixtab\tseparated"], "ok": "emoji 👍🏽 mixtab\tseparated", "post": true,"from":{"source":"inputs","line":167,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["﻿boma"], "ok": "﻿boma", "post": true,"from":{"source":"inputs","line":168,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["{name} has {count} itemsİstanbul"], "ok": "{name} has {count} itemsİstanbul", "post": true,"from":{"source":"inputs","line":169,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀c﻿bom"], "ok": "a😀b😀c﻿bom", "post": true,"from":{"source":"inputs","line":170,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1﻿bom"], "ok": "key_name-1﻿bom", "post": true,"from":{"source":"inputs","line":171,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀chello world"], "ok": "a😀b😀chello world", "post": true,"from":{"source":"inputs","line":172,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a..ba.b.c"], "ok": "a..ba.b.c", "post": true,"from":{"source":"inputs","line":173,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["emoji 👍🏽 mix./x/**/*.json"], "ok": "emoji 👍🏽 mix./x/..", "post": true,"from":{"source":"inputs","line":174,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ab.leading"], "ok": "ab.leading", "post": true,"from":{"source":"inputs","line":175,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["😀hello"], "ok": "😀hello", "post": true,"from":{"source":"inputs","line":176,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ns:key.path.leading"], "ok": "ns:key.path.leading", "post": true,"from":{"source":"inputs","line":177,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ünïcödéa"], "ok": "ünïcödéa", "post": true,"from":{"source":"inputs","line":178,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a..bns:key.path"], "ok": "a..bns:key.path", "post": true,"from":{"source":"inputs","line":179,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello Worldtrailing."], "ok": "Hello Worldtrailing.", "post": true,"from":{"source":"inputs","line":180,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["日本語のテキスト./x/**/*.json"], "ok": "日本語のテキスト./x/..", "post": true,"from":{"source":"inputs","line":181,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.chello"], "ok": "a.b.chello", "post": true,"from":{"source":"inputs","line":182,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [":日本語のテキスト"], "ok": ":日本語のテキスト", "post": true,"from":{"source":"inputs","line":183,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["{name} has {count} itemsstraße"], "ok": "{name} has {count} itemsstraße", "post": true,"from":{"source":"inputs","line":184,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀cns:key.path"], "ok": "a😀b😀cns:key.path", "post": true,"from":{"source":"inputs","line":185,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ab日本語のテキスト"], "ok": "ab日本語のテキスト", "post": true,"from":{"source":"inputs","line":186,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["line1\nline2abc"], "ok": "line1\nline2abc", "post": true,"from":{"source":"inputs","line":187,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["./x/**/*.jsona.b.c"], "ok": "x/**/..", "post": true,"from":{"source":"inputs","line":188,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["İstanbul😀"], "ok": "İstanbul😀", "post": true,"from":{"source":"inputs","line":189,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ünïcödéünïcödé"], "ok": "ünïcödéünïcödé", "post": true,"from":{"source":"inputs","line":190,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ΣΊΣΥΦΟΣ😀"], "ok": "ΣΊΣΥΦΟΣ😀", "post": true,"from":{"source":"inputs","line":191,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["hello worldHello World"], "ok": "hello worldHello World", "post": true,"from":{"source":"inputs","line":192,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["helloa😀b😀c"], "ok": "helloa😀b😀c", "post": true,"from":{"source":"inputs","line":193,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["Hello World:"], "ok": "Hello World:", "post": true,"from":{"source":"inputs","line":194,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["﻿bomns:key.path"], "ok": "﻿bomns:key.path", "post": true,"from":{"source":"inputs","line":195,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀c日本語のテキスト"], "ok": "a😀b😀c日本語のテキスト", "post": true,"from":{"source":"inputs","line":196,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["straßesrc/a/b.ts"], "ok": "straßesrc/a/..", "post": true,"from":{"source":"inputs","line":197,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b😀ca:b:c"], "ok": "a😀b😀ca:b:c", "post": true,"from":{"source":"inputs","line":198,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["tab\tseparatedHELLO"], "ok": "tab\tseparatedHELLO", "post": true,"from":{"source":"inputs","line":199,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["  padded  .leading"], "ok": "  padded  .leading", "post": true,"from":{"source":"inputs","line":200,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["héllo wörld"], "ok": "héllo wörld", "post": true,"from":{"source":"inputs","line":201,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["👍🏽 thumbs"], "ok": "👍🏽 thumbs", "post": true,"from":{"source":"inputs","line":202,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["日本語"], "ok": "日本語", "post": true,"from":{"source":"inputs","line":203,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ılık ırmak"], "ok": "ılık ırmak", "post": true,"from":{"source":"inputs","line":204,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["👨‍👩‍👧 family"], "ok": "👨‍👩‍👧 family", "post": true,"from":{"source":"inputs","line":205,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a b"], "ok": "a b", "post": true,"from":{"source":"inputs","line":206,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a😀b"], "ok": "a😀b", "post": true,"from":{"source":"inputs","line":207,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a²b x½ y①"], "ok": "a²b x½ y①", "post": true,"from":{"source":"inputs","line":208,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aⅠb Ⅻ"], "ok": "aⅠb Ⅻ", "post": true,"from":{"source":"inputs","line":209,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a𐐀b 𝐀bc"], "ok": "a𐐀b 𝐀bc", "post": true,"from":{"source":"inputs","line":210,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["कि ٣٤"], "ok": "कि ٣٤", "post": true,"from":{"source":"inputs","line":211,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/"], "ok": "/", "post": true,"from":{"source":"inputs","line":212,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["//"], "ok": "//", "post": true,"from":{"source":"inputs","line":213,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["///"], "ok": "/", "post": true,"from":{"source":"inputs","line":214,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["////"], "ok": "/", "post": true,"from":{"source":"inputs","line":215,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/a"], "ok": "/a", "post": true,"from":{"source":"inputs","line":216,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/a/b"], "ok": "/a/b", "post": true,"from":{"source":"inputs","line":217,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/a/b/c"], "ok": "/a/b/..", "post": true,"from":{"source":"inputs","line":218,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/b/c"], "ok": "a/b/..", "post": true,"from":{"source":"inputs","line":219,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a//b///c/"], "ok": "a/b/..", "post": true,"from":{"source":"inputs","line":220,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["./a/./b/../c"], "ok": "a/c", "post": true,"from":{"source":"inputs","line":221,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/../a"], "ok": "/a", "post": true,"from":{"source":"inputs","line":222,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["../../a/b/c"], "ok": "../../..", "post": true,"from":{"source":"inputs","line":223,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/a/b/.."], "ok": "/a", "post": true,"from":{"source":"inputs","line":224,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/b/.."], "ok": "a", "post": true,"from":{"source":"inputs","line":225,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/b/."], "ok": "a/b", "post": true,"from":{"source":"inputs","line":226,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["....//"], "ok": "....", "post": true,"from":{"source":"inputs","line":227,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/..//"], "ok": "/", "post": true,"from":{"source":"inputs","line":228,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["//a/b/c"], "ok": "/a/b/..", "post": true,"from":{"source":"inputs","line":229,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/"], "ok": "a", "post": true,"from":{"source":"inputs","line":230,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a//"], "ok": "a", "post": true,"from":{"source":"inputs","line":231,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/home/aiwin/.local/share/Steam"], "ok": "/home/aiwin/..", "post": true,"from":{"source":"inputs","line":232,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["x"], "ok": "x", "post": true,"from":{"source":"inputs","line":233,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/a/b/c/d/e"], "ok": "/a/b/..", "post": true,"from":{"source":"inputs","line":234,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/./b/./c"], "ok": "a/b/..", "post": true,"from":{"source":"inputs","line":235,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/../b/../c"], "ok": "c", "post": true,"from":{"source":"inputs","line":236,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["../.."], "ok": "../..", "post": true,"from":{"source":"inputs","line":237,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["../../.."], "ok": "../../..", "post": true,"from":{"source":"inputs","line":238,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": [".."], "ok": "..", "post": true,"from":{"source":"inputs","line":239,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["."], "ok": ".", "post": true,"from":{"source":"inputs","line":240,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["./."], "ok": ".", "post": true,"from":{"source":"inputs","line":241,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a..b/c..d/e..f"], "ok": "a..b/c..d/..", "post": true,"from":{"source":"inputs","line":242,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/a/.."], "ok": "/", "post": true,"from":{"source":"inputs","line":243,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/a/../b"], "ok": "/b", "post": true,"from":{"source":"inputs","line":244,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/b/../../.."], "ok": "..", "post": true,"from":{"source":"inputs","line":245,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/b/c/../../d"], "ok": "a/d", "post": true,"from":{"source":"inputs","line":246,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["é/日本/👍/x"], "ok": "é/日本/..", "post": true,"from":{"source":"inputs","line":247,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["/é/日本/👍"], "ok": "/é/日本/..", "post": true,"from":{"source":"inputs","line":248,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a\\b\\c\\d"], "ok": "a\\b\\c\\d", "post": true,"from":{"source":"inputs","line":249,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/b/c/../.."], "ok": "a", "post": true,"from":{"source":"inputs","line":250,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a/b/c/../d"], "ok": "a/b/..", "post": true,"from":{"source":"inputs","line":251,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a."], "ok": "a.", "post": true,"from":{"source":"inputs","line":252,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b"], "ok": "a.b", "post": true,"from":{"source":"inputs","line":253,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b."], "ok": "a.b.", "post": true,"from":{"source":"inputs","line":254,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca"], "ok": "a.b.ca.b.ca.b.ca", "post": true,"from":{"source":"inputs","line":255,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca."], "ok": "a.b.ca.b.ca.b.ca.", "post": true,"from":{"source":"inputs","line":256,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.c"], "ok": "a.b.ca.b.ca.b.c", "post": true,"from":{"source":"inputs","line":257,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ca"], "ok": "a.b.ca", "post": true,"from":{"source":"inputs","line":258,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ca."], "ok": "a.b.ca.", "post": true,"from":{"source":"inputs","line":259,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca.b.ca.b.ca.b"], "ok": "a.b.ca.b.ca.b.ca.b.ca.b.ca.b", "post": true,"from":{"source":"inputs","line":260,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca.b.ca.b.ca.b."], "ok": "a.b.ca.b.ca.b.ca.b.ca.b.ca.b.", "post": true,"from":{"source":"inputs","line":261,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["a.b.ca.b.ca.b.ca.b.ca.b.ca."], "ok": "a.b.ca.b.ca.b.ca.b.ca.b.ca.", "post": true,"from":{"source":"inputs","line":262,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éé"], "ok": "éé", "post": true,"from":{"source":"inputs","line":263,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["é"], "ok": "é", "post": true,"from":{"source":"inputs","line":264,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éééé"], "ok": "éééé", "post": true,"from":{"source":"inputs","line":265,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éééééééééééééééé"], "ok": "éééééééééééééééé", "post": true,"from":{"source":"inputs","line":266,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éééééé"], "ok": "éééééé", "post": true,"from":{"source":"inputs","line":267,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["éééééééééééééééééééééééééééé"], "ok": "éééééééééééééééééééééééééééé", "post": true,"from":{"source":"inputs","line":268,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aa"], "ok": "aa", "post": true,"from":{"source":"inputs","line":269,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaa"], "ok": "aaa", "post": true,"from":{"source":"inputs","line":270,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaa"], "ok": "aaaa", "post": true,"from":{"source":"inputs","line":271,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaa"], "ok": "aaaaa", "post": true,"from":{"source":"inputs","line":272,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaa", "post": true,"from":{"source":"inputs","line":273,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"inputs","line":274,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaa", "post": true,"from":{"source":"inputs","line":275,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaaa"], "ok": "aaaaaa", "post": true,"from":{"source":"inputs","line":276,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaaaa"], "ok": "aaaaaaa", "post": true,"from":{"source":"inputs","line":277,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"inputs","line":278,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"inputs","line":279,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaa"], "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaa", "post": true,"from":{"source":"inputs","line":280,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["ke"], "ok": "ke", "post": true,"from":{"source":"inputs","line":281,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key"], "ok": "key", "post": true,"from":{"source":"inputs","line":282,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["k"], "ok": "k", "post": true,"from":{"source":"inputs","line":283,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_"], "ok": "key_", "post": true,"from":{"source":"inputs","line":284,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_n"], "ok": "key_n", "post": true,"from":{"source":"inputs","line":285,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1key_na"], "ok": "key_name-1key_na", "post": true,"from":{"source":"inputs","line":286,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1key_nam"], "ok": "key_name-1key_nam", "post": true,"from":{"source":"inputs","line":287,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1key_n"], "ok": "key_name-1key_n", "post": true,"from":{"source":"inputs","line":288,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_na"], "ok": "key_na", "post": true,"from":{"source":"inputs","line":289,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_nam"], "ok": "key_nam", "post": true,"from":{"source":"inputs","line":290,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1key_name-1key_name"], "ok": "key_name-1key_name-1key_name", "post": true,"from":{"source":"inputs","line":291,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1key_name-1key_name-"], "ok": "key_name-1key_name-1key_name-", "post": true,"from":{"source":"inputs","line":292,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}
+{"fn": "_shorten_path", "args": ["key_name-1key_name-1key_nam"], "ok": "key_name-1key_name-1key_nam", "post": true,"from":{"source":"inputs","line":293,"file":"/tmp/opencode/old-inputs-storage-lock-rs.jsonl"}}

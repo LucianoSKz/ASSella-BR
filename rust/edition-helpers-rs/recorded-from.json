@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/edition_helpers.py",
   "files": 1,
-  "fingerprint": "69bc3ee14e7e606e",
+  "fingerprint": "ce60e480f7bcf54b",
   "file_sha256": {
-    "src/utils/edition_helpers.py": "e75d08b35fc35b8b454c50439a60b8c4c49ea72e9e628cbdb5e13aad319e46a8"
+    "src/utils/edition_helpers.py": "9c84e4b676adcc1fc1541279969cbbd1f329eed24ff24fd9ba5b9eca4363b240"
   },
   "closure": 2,
   "producer": {
@@ -27,172 +27,263 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 834,
-  "cases_hash": "09a8046f08e02b11",
+  "cases": 1546,
+  "cases_hash": "549783f1de3cb328",
   "coverage": {
-    "lines": 459,
-    "reached": 79,
+    "lines": 566,
+    "reached": 94,
     "files": [
       {
         "file": "src/utils/edition_helpers.py",
-        "lines": 459,
-        "reached": 79,
-        "missed": "37-38, 40-41, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 74-76, 105, 107-109, 111-112, 115-117, 119-120, 122-126, 128-129, 131-134, 136-142, 146-151, 154-155, 157-158, 160, 171-172, 174-176, 185-187, 189-190, 192-194, 203-204, 206-217, 219-224, 227-232, 234-236, 238-239, 241-246, 251-254, 266-268, 271-273, 275-278, 280-286, 289-301, 322, 329-338, 343, 345-347, 349-355, 357-359, 361-367, 372-374, 376-379, 381-383, 385-386, 388-392, 394-398, 400-402, 404-405, 409-417, 423-440, 442-444, 446, 448-453, 455, 457-463, 466-474, 479-487, 489-493, 495-497, 499, 502-515, 517-519, 521, 523-531, 535-541, 543-558, 560-561, 563, 569-570, 572-573, 575-583, 585-594, 598-606, 610-613, 615, 632-634, 636-643, 645-650, 652"
+        "lines": 566,
+        "reached": 94,
+        "missed": "30-31, 43-47, 64-65, 67-68, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 101-103, 132, 134-136, 138-139, 142-144, 146-147, 149-153, 155-156, 158-161, 163-169, 173-178, 181-182, 184-185, 187, 192-194, 196-201, 203-209, 226-228, 230-233, 235-240, 243-246, 248-249, 251-253, 262-264, 266-267, 269-271, 280-282, 284-289, 292-297, 299-301, 313-314, 316-317, 320-321, 323-327, 329-340, 342-344, 346-359, 362, 364-369, 374-377, 389-391, 394-396, 398-401, 403-409, 412-424, 445, 452-461, 466, 468-470, 472-478, 480-482, 484-490, 495-497, 499-502, 504-506, 508-509, 511-515, 517-521, 523-525, 527-528, 532-540, 546-563, 565-567, 569, 571-576, 578, 580-586, 589-597, 602-610, 612-616, 618-620, 622, 625-638, 640-642, 644, 646-654, 658-664, 666-681, 683-684, 686, 692-693, 695-696, 698-706, 708-717, 721-729, 733-736, 738, 755-757, 759-767, 769-771, 774-786, 788, 810-820, 822-823"
       }
     ]
   },
-  "generated": 834,
+  "generated": 1546,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 422,
-    "reached": 27,
+    "outcomes": 474,
+    "reached": 28,
     "unreached": [
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 51,
+        "line": 30,
+        "column": 1,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 33,
+        "column": 63,
+        "condition": "_GeventTimeout is not None",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 78,
         "column": 8,
         "condition": "\"complete\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 51,
+        "line": 78,
         "column": 36,
         "condition": "\"all dlc\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 53,
+        "line": 80,
         "column": 8,
         "condition": "\"deluxe\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 55,
+        "line": 82,
         "column": 8,
         "condition": "\"vault\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 57,
+        "line": 84,
         "column": 8,
         "condition": "\"premium\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 59,
+        "line": 86,
         "column": 8,
         "condition": "\"ultimate\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 61,
+        "line": 88,
         "column": 8,
         "condition": "\"gold\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 63,
+        "line": 90,
         "column": 8,
         "condition": "\"standard\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 63,
+        "line": 90,
         "column": 36,
         "condition": "\"base game\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 65,
+        "line": 92,
         "column": 8,
         "condition": "\"goty\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 65,
+        "line": 92,
         "column": 32,
         "condition": "\"game of the year\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 67,
+        "line": 94,
         "column": 8,
         "condition": "\"collection\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 69,
+        "line": 96,
         "column": 8,
         "condition": "\"dark arisen\" in name_lower",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 73,
+        "line": 100,
         "column": 8,
         "condition": "\" - \" in clean",
         "never": "true"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 238,
+        "line": 232,
         "column": 9,
+        "condition": "except Exception as _proton_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 243,
+        "column": 9,
+        "condition": "except Exception as _supported_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 329,
+        "column": 9,
+        "condition": "except (KeyboardInterrupt, SystemExit)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 331,
+        "column": 9,
+        "condition": "except BaseException as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 353,
+        "column": 13,
+        "condition": "except (KeyboardInterrupt, SystemExit)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 355,
+        "column": 13,
+        "condition": "except _PICS_TIMEOUT_TYPES as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 357,
+        "column": 13,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 416,
+        "line": 359,
+        "column": 13,
+        "condition": "except BaseException as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 539,
         "column": 13,
         "condition": "except Exception as _e",
         "never": "run"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 428,
+        "line": 551,
         "column": 9,
         "condition": "except Exception as _e",
         "never": "run"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 433,
+        "line": 556,
         "column": 9,
         "condition": "except Exception as _e",
         "never": "run"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 485,
+        "line": 608,
         "column": 9,
         "condition": "except Exception as _e",
         "never": "run"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 560,
+        "line": 683,
         "column": 9,
         "condition": "except Exception as exc",
         "never": "run"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 660,
+        "line": 769,
+        "column": 5,
+        "condition": "except (KeyboardInterrupt, SystemExit)",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 771,
+        "column": 5,
+        "condition": "except _PICS_TIMEOUT_TYPES as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 776,
+        "column": 5,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 778,
+        "column": 5,
+        "condition": "except BaseException as e",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 796,
         "column": 59,
         "condition": "str(d).strip()",
         "never": "false"
@@ -201,1316 +292,1449 @@
     "never_evaluated": [
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 38,
+        "line": 43,
+        "column": 8,
+        "condition": "_pics_timeout_logged",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 65,
         "column": 57,
         "condition": "ch.isalnum()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 41,
+        "line": 68,
         "column": 24,
         "condition": "bool(b)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 41,
+        "line": 68,
         "column": 12,
         "condition": "bool(a)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 41,
+        "line": 68,
         "column": 37,
         "condition": "a == b",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 41,
+        "line": 68,
         "column": 47,
         "condition": "a in b",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 41,
+        "line": 68,
         "column": 57,
         "condition": "b in a",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 75,
+        "line": 102,
         "column": 12,
         "condition": "len(sub) >= 3",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 75,
+        "line": 102,
         "column": 30,
         "condition": "len(sub) <= max_len",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 111,
+        "line": 138,
         "column": 12,
         "condition": "appid",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 123,
+        "line": 150,
         "column": 71,
         "condition": "_depot_is_android(d_data)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 123,
+        "line": 150,
         "column": 44,
         "condition": "_depot_is_macos(d_data)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 123,
+        "line": 150,
         "column": 16,
         "condition": "isinstance(d_data, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 125,
+        "line": 152,
         "column": 19,
         "condition": "d_data.get(\"oslist\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 126,
+        "line": 153,
         "column": 17,
         "condition": "d_data.get(\"desc\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 128,
+        "line": 155,
         "column": 18,
         "condition": "\"linux\" in oslist",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 128,
+        "line": 155,
         "column": 39,
         "condition": "\"[hidden]\" in desc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 129,
+        "line": 156,
         "column": 18,
         "condition": "\"windows\" in oslist",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 129,
+        "line": 156,
         "column": 41,
         "condition": "\"win\" in oslist",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 129,
+        "line": 156,
         "column": 60,
         "condition": "\"[hidden]\" in desc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 129,
+        "line": 156,
         "column": 83,
         "condition": "\".exe\" in desc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 131,
+        "line": 158,
         "column": 27,
         "condition": "is_win",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 131,
+        "line": 158,
         "column": 12,
         "condition": "is_lin",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 133,
+        "line": 160,
         "column": 12,
         "condition": "is_win",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 137,
+        "line": 164,
         "column": 8,
         "condition": "supported",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 138,
+        "line": 165,
         "column": 30,
         "condition": "hide_linux",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 138,
+        "line": 165,
         "column": 12,
         "condition": "has_linux",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 140,
+        "line": 167,
         "column": 43,
         "condition": "hide_windows",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 140,
+        "line": 167,
         "column": 12,
         "condition": "\"windows\" in supported",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 142,
+        "line": 169,
         "column": 16,
         "condition": "platforms",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 146,
+        "line": 173,
         "column": 16,
         "condition": "\"linux\" in supported",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 148,
+        "line": 175,
         "column": 18,
         "condition": "\"windows\" in supported",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 150,
+        "line": 177,
         "column": 12,
         "condition": "platforms",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 154,
+        "line": 181,
         "column": 26,
         "condition": "hide_linux",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 154,
+        "line": 181,
         "column": 8,
         "condition": "has_linux",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 157,
+        "line": 184,
         "column": 32,
         "condition": "platforms",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 157,
+        "line": 184,
         "column": 12,
         "condition": "hide_windows",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 160,
+        "line": 187,
         "column": 25,
         "condition": "platforms",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 174,
+        "line": 192,
+        "column": 12,
+        "condition": "value",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 196,
+        "column": 8,
+        "condition": "isinstance(value, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 197,
+        "column": 50,
+        "condition": "v",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 198,
+        "column": 10,
+        "condition": "isinstance(value, (list, tuple, set, frozenset))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 200,
+        "column": 10,
+        "condition": "isinstance(value, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 207,
+        "column": 12,
+        "condition": "plat",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 226,
+        "column": 8,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 230,
+        "column": 16,
+        "condition": "is_proton_forced(appid)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 236,
+        "column": 26,
+        "condition": "appid",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 236,
+        "column": 12,
+        "condition": "supported",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 245,
+        "column": 8,
+        "condition": "\"windows\" in supported",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 245,
+        "column": 35,
+        "condition": "\"linux\" not in supported",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 251,
         "column": 8,
         "condition": "\"linux\" in platforms",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 186,
+        "line": 263,
         "column": 12,
         "condition": "aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 186,
+        "line": 263,
         "column": 27,
         "condition": "aid_str.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 189,
+        "line": 266,
         "column": 8,
         "condition": "aid_str in _STORE_PACKAGES_CACHE",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 203,
+        "line": 280,
+        "column": 12,
+        "condition": "isinstance(pdata, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 286,
+        "column": 8,
+        "condition": "isinstance(raw_apps, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 287,
+        "column": 60,
+        "condition": "str(a).isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 288,
+        "column": 10,
+        "condition": "isinstance(raw_apps, (list, tuple))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 289,
+        "column": 51,
+        "condition": "str(a).isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 294,
+        "column": 8,
+        "condition": "isinstance(raw_depots, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 295,
+        "column": 64,
+        "condition": "str(d).isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 296,
+        "column": 10,
+        "condition": "isinstance(raw_depots, (list, tuple))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 297,
+        "column": 55,
+        "condition": "str(d).isdigit()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 313,
         "column": 12,
         "condition": "package_ids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 206,
+        "line": 316,
         "column": 52,
         "condition": "str(p) not in _PACKAGE_CONTENTS_CACHE",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 207,
+        "line": 317,
         "column": 8,
         "condition": "missing_pids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 212,
-        "column": 24,
+        "line": 334,
+        "column": 55,
+        "condition": "isinstance(omega_res.data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 334,
+        "column": 38,
+        "condition": "omega_res.ok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 334,
+        "column": 12,
+        "condition": "omega_res is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 337,
+        "column": 16,
+        "condition": "isinstance(pkgs_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 340,
+        "column": 56,
+        "condition": "str(p) not in _PACKAGE_CONTENTS_CACHE",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 342,
+        "column": 12,
+        "condition": "missing_pids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/edition_helpers.py",
+        "line": 349,
+        "column": 28,
         "condition": "isinstance(res, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 212,
-        "column": 16,
+        "line": 349,
+        "column": 20,
         "condition": "res",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 215,
-        "column": 28,
-        "condition": "isinstance(pdata, dict)",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 221,
-        "column": 24,
-        "condition": "isinstance(raw_apps, dict)",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 222,
-        "column": 76,
-        "condition": "str(a).isdigit()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 223,
-        "column": 26,
-        "condition": "isinstance(raw_apps, (list, tuple))",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 224,
-        "column": 67,
-        "condition": "str(a).isdigit()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 229,
-        "column": 24,
-        "condition": "isinstance(raw_depots, dict)",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 230,
-        "column": 80,
-        "condition": "str(d).isdigit()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 231,
-        "column": 26,
-        "condition": "isinstance(raw_depots, (list, tuple))",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 232,
-        "column": 71,
-        "condition": "str(d).isdigit()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/edition_helpers.py",
-        "line": 244,
+        "line": 367,
         "column": 12,
         "condition": "p_str in _PACKAGE_CONTENTS_CACHE",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 252,
+        "line": 375,
         "column": 53,
         "condition": "v",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 254,
+        "line": 377,
         "column": 12,
         "condition": "bool(game_name)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 254,
+        "line": 377,
         "column": 32,
         "condition": "norm(name) == norm(game_name)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 272,
+        "line": 395,
         "column": 39,
         "condition": "ed.get(\"depot_ids\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 273,
+        "line": 396,
         "column": 39,
         "condition": "ed.get(\"unavailable_depots\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 275,
+        "line": 398,
         "column": 12,
         "condition": "key not in groups",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 281,
+        "line": 404,
         "column": 20,
         "condition": "ed.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 283,
+        "line": 406,
         "column": 18,
         "condition": "_is_exact_game_name(name, game_name)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 284,
+        "line": 407,
         "column": 18,
         "condition": "edition_catalog.is_currency_option(\"\", name)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 285,
+        "line": 408,
         "column": 18,
         "condition": "ed.get(\"source\") == \"bundle\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 293,
+        "line": 416,
         "column": 24,
         "condition": "e.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 293,
+        "line": 416,
         "column": 67,
         "condition": "e.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 293,
+        "line": 416,
         "column": 85,
         "condition": "e.get(\"name\") != keep.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 294,
+        "line": 417,
         "column": 12,
         "condition": "aliases",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 298,
+        "line": 421,
         "column": 28,
         "condition": "e.get(\"unavailable_depots\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 330,
+        "line": 453,
         "column": 12,
         "condition": "depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 350,
+        "line": 473,
         "column": 16,
         "condition": "isinstance(d_data, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 352,
+        "line": 475,
         "column": 39,
         "condition": "_depot_is_android(d_data)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 352,
+        "line": 475,
         "column": 12,
         "condition": "_depot_is_macos(d_data)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 355,
+        "line": 478,
         "column": 42,
         "condition": "d_data.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 355,
+        "line": 478,
         "column": 20,
         "condition": "d_data.get(\"desc\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 358,
+        "line": 481,
         "column": 12,
         "condition": "is_base_game_main_depot(did_str, desc, aid_str)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 361,
+        "line": 484,
         "column": 12,
         "condition": "is_dlc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 362,
+        "line": 485,
         "column": 24,
         "condition": "d_data.get(\"dlcappid\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 363,
+        "line": 486,
         "column": 33,
         "condition": "cand",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 363,
+        "line": 486,
         "column": 42,
         "condition": "cand != aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 365,
+        "line": 488,
         "column": 14,
         "condition": "_depot_matches_platform(d_data, target_platform)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 366,
+        "line": 489,
         "column": 51,
         "condition": "smart_candidates",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 366,
+        "line": 489,
         "column": 16,
         "condition": "did_str in smart_candidates",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 374,
+        "line": 497,
         "column": 51,
         "condition": "_depot_matches_platform(d_data, target_platform)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 377,
+        "line": 500,
         "column": 17,
         "condition": "d_data.get(\"size\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 379,
+        "line": 502,
         "column": 16,
         "condition": "did in matched_dids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 381,
+        "line": 504,
         "column": 12,
         "condition": "matched_dids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 381,
+        "line": 504,
         "column": 29,
         "condition": "matched_size > 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 386,
+        "line": 509,
         "column": 55,
         "condition": "int(d_data.get(\"size\") or 0) > 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 386,
+        "line": 509,
         "column": 59,
         "condition": "d_data.get(\"size\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 388,
+        "line": 511,
         "column": 16,
         "condition": "content_dids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 396,
+        "line": 519,
         "column": 24,
         "condition": "matched_dids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 400,
+        "line": 523,
         "column": 28,
         "condition": "dlc_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 400,
+        "line": 523,
         "column": 12,
         "condition": "base_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 409,
+        "line": 532,
         "column": 64,
         "condition": "include_store",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 411,
+        "line": 534,
         "column": 8,
         "condition": "store_pkgs",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 412,
+        "line": 535,
         "column": 60,
         "condition": "p.get(\"packageid\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 412,
+        "line": 535,
         "column": 83,
         "condition": "str(p.get(\"packageid\")).isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 413,
+        "line": 536,
         "column": 12,
         "condition": "pids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 425,
+        "line": 548,
         "column": 8,
         "condition": "include_store",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 427,
+        "line": 550,
         "column": 49,
         "condition": "edition_catalog.get_dlc_appids(aid_str, allow_network=True)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 427,
+        "line": 550,
         "column": 119,
         "condition": "str(d).strip()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 432,
+        "line": 555,
         "column": 27,
         "condition": "(DatabaseManager().get_app_info(aid_str, bypass_expiration=T...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 432,
+        "line": 555,
         "column": 28,
         "condition": "DatabaseManager().get_app_info(aid_str, bypass_expiration=Tr...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 436,
+        "line": 559,
         "column": 12,
         "condition": "isinstance(_d, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 437,
+        "line": 560,
         "column": 25,
         "condition": "_d.get(\"dlcappid\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 438,
+        "line": 561,
         "column": 16,
         "condition": "_cand",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 438,
+        "line": 561,
         "column": 26,
         "condition": "_cand != aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 443,
+        "line": 566,
         "column": 90,
         "condition": "pics_depots.get(did)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 443,
+        "line": 566,
         "column": 37,
         "condition": "depots.get(int(did) if str(did).isdigit() else 0)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 443,
+        "line": 566,
         "column": 18,
         "condition": "depots.get(did)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 443,
+        "line": 566,
         "column": 60,
         "condition": "str(did).isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 444,
+        "line": 567,
         "column": 69,
         "condition": "isinstance(d_data, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 444,
+        "line": 567,
         "column": 20,
         "condition": "(d_data or {}).get(\"dlcappid\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 444,
+        "line": 567,
         "column": 21,
         "condition": "d_data",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 448,
+        "line": 571,
         "column": 45,
         "condition": "aid_str in apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 451,
+        "line": 574,
         "column": 16,
         "condition": "did in direct_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 451,
+        "line": 574,
         "column": 40,
         "condition": "did in apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 451,
+        "line": 574,
         "column": 56,
         "condition": "owner",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 451,
+        "line": 574,
         "column": 66,
         "condition": "owner in apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 460,
+        "line": 583,
         "column": 67,
         "condition": "isinstance(d_data, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 460,
+        "line": 583,
         "column": 20,
         "condition": "did.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 460,
+        "line": 583,
         "column": 37,
         "condition": "did in known_depot_ids",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 462,
+        "line": 585,
         "column": 20,
         "condition": "_depot_matches_platform(d_data, target_platform)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 466,
+        "line": 589,
         "column": 25,
         "condition": "d_data.get(\"dlcappid\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 467,
+        "line": 590,
         "column": 20,
         "condition": "owner",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 467,
+        "line": 590,
         "column": 29,
         "condition": "owner == aid_str",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 467,
+        "line": 590,
         "column": 49,
         "condition": "owner not in apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 469,
+        "line": 592,
         "column": 155,
         "condition": "d_data.get(\"language\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 469,
+        "line": 592,
         "column": 72,
         "condition": "d_data.get(\"language\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 469,
+        "line": 592,
         "column": 24,
         "condition": "(d_data.get(\"config\") or {}).get(\"language\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 469,
+        "line": 592,
         "column": 25,
         "condition": "d_data.get(\"config\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 469,
+        "line": 592,
         "column": 113,
         "condition": "isinstance(d_data.get(\"config\"), dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 470,
+        "line": 593,
         "column": 16,
         "condition": "lang",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 470,
+        "line": 593,
         "column": 25,
         "condition": "lang != language.lower()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 472,
+        "line": 595,
         "column": 16,
         "condition": "str(d_data.get(\"size\") or \"1\") != \"0\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 472,
+        "line": 595,
         "column": 20,
         "condition": "d_data.get(\"size\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 479,
+        "line": 602,
         "column": 58,
         "condition": "store_pkgs",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 480,
+        "line": 603,
         "column": 65,
         "condition": "pkg_contents.get(str(p.get(\"packageid\")))",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 482,
+        "line": 605,
         "column": 23,
         "condition": "include_store",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 482,
+        "line": 605,
         "column": 8,
         "condition": "unresolved",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 487,
+        "line": 610,
         "column": 21,
         "condition": "pkg_contents",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 492,
+        "line": 615,
         "column": 16,
         "condition": "pkg_name",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 495,
+        "line": 618,
         "column": 17,
         "condition": "pkg_contents.get(str(pkg_id))",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 496,
+        "line": 619,
         "column": 20,
         "condition": "{str(a) for a in (pinfo.get(\"appids\") or set())}",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 496,
+        "line": 619,
         "column": 38,
         "condition": "pinfo.get(\"appids\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 497,
+        "line": 620,
         "column": 47,
         "condition": "pinfo.get(\"depotids\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 499,
+        "line": 622,
         "column": 24,
         "condition": "pkg_depots_direct",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 499,
+        "line": 622,
         "column": 12,
         "condition": "pkg_apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 504,
+        "line": 627,
         "column": 16,
         "condition": "outsiders",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 504,
+        "line": 627,
         "column": 31,
         "condition": "aid_str not in pkg_apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 504,
+        "line": 627,
         "column": 58,
         "condition": "len(outsiders) > len(family)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 508,
+        "line": 631,
         "column": 20,
         "condition": "pkg_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 512,
+        "line": 635,
         "column": 18,
         "condition": "any_data",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 514,
+        "line": 637,
         "column": 16,
         "condition": "_is_same_game_name(pkg_name, game_name)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 514,
+        "line": 637,
         "column": 59,
         "condition": "\"standard\" in pkg_lower",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 514,
+        "line": 637,
         "column": 86,
         "condition": "\"base\" in pkg_lower",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 515,
+        "line": 638,
         "column": 45,
         "condition": "base_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 526,
+        "line": 649,
         "column": 41,
         "condition": "_is_exact_game_name(pkg_name, game_name)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 535,
+        "line": 658,
         "column": 8,
         "condition": "include_store",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 538,
+        "line": 661,
         "column": 85,
         "condition": "str(a).strip()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 540,
+        "line": 663,
         "column": 55,
         "condition": "family_apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 540,
+        "line": 663,
         "column": 20,
         "condition": "aid_str not in bundle_apps",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 544,
+        "line": 667,
         "column": 24,
         "condition": "bundle_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 546,
+        "line": 669,
         "column": 28,
         "condition": "bundle.get(\"name\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 547,
+        "line": 670,
         "column": 32,
         "condition": "any(e[\"name\"] == name for e in editions)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 547,
+        "line": 670,
         "column": 24,
         "condition": "name",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 547,
+        "line": 670,
         "column": 36,
         "condition": "e[\"name\"] == name",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 549,
+        "line": 672,
         "column": 33,
         "condition": "bundle.get(\"id\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 570,
+        "line": 693,
         "column": 20,
         "condition": "set(e.get(\"depot_ids\") or set()) == depot_set",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 570,
+        "line": 693,
         "column": 24,
         "condition": "e.get(\"depot_ids\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 572,
+        "line": 695,
         "column": 47,
         "condition": "any( set(e.get(\"depot_ids\") or set()) >= complete_depots for...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 572,
+        "line": 695,
         "column": 23,
         "condition": "complete_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 572,
+        "line": 695,
         "column": 8,
         "condition": "dlc_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 573,
+        "line": 696,
         "column": 9,
         "condition": "set(e.get(\"depot_ids\") or set()) >= complete_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 573,
+        "line": 696,
         "column": 13,
         "condition": "e.get(\"depot_ids\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 585,
+        "line": 708,
         "column": 43,
         "condition": "_covered(base_depots)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 585,
+        "line": 708,
         "column": 23,
         "condition": "base_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 585,
+        "line": 708,
         "column": 8,
         "condition": "dlc_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 598,
+        "line": 721,
         "column": 12,
         "condition": "editions",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 599,
+        "line": 722,
         "column": 23,
         "condition": "game_name",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 605,
+        "line": 728,
         "column": 45,
         "condition": "complete_depots",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 610,
+        "line": 733,
         "column": 8,
         "condition": "editions",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 613,
+        "line": 736,
         "column": 32,
         "condition": "len(e.get(\"depot_ids\", set())) == max_d_count",
         "never": "evaluated"
       },
       {
         "file": "src/utils/edition_helpers.py",
-        "line": 649,
+        "line": 785,
         "column": 9,
         "condition": "\",\".join(platforms)",
         "never": "evaluated"
       }
     ],
-    "tried": 1421,
-    "kept": 0
+    "tried": 2098,
+    "kept": 2
   },
   "runtime": {
     "program": "python3",
@@ -1519,7 +1743,9 @@
   "invocation": {
     "args": [
       "record",
-      "rust/edition-helpers-rs"
+      "rust/edition-helpers-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-edition-helpers-rs.jsonl"
     ],
     "cwd": "../.."
   }

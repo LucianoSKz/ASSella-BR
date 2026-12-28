@@ -1,9 +1,9 @@
 {
   "unit": "src/core/native_steam/steam_manifest_pinning.py",
   "files": 1,
-  "fingerprint": "bf6ed6c44ba0dc7d",
+  "fingerprint": "ebaeb23d149b4db6",
   "file_sha256": {
-    "src/core/native_steam/steam_manifest_pinning.py": "9e6c8b0173028150e4cd88fb6943240bc419619128c77722f56bdf71d4ecb3e7"
+    "src/core/native_steam/steam_manifest_pinning.py": "1c9c50ed49ac4454d67d201862f4a036dd306f0b1bcebf2eba6f1f69a4ce1305"
   },
   "closure": 2,
   "producer": {
@@ -27,123 +27,123 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 141,
-  "cases_hash": "73316890c52a3412",
+  "cases": 147,
+  "cases_hash": "33460d94397d3e8c",
   "coverage": {
-    "lines": 308,
-    "reached": 39,
+    "lines": 347,
+    "reached": 54,
     "files": [
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "lines": 308,
-        "reached": 39,
-        "missed": "28-29, 31-33, 35-37, 39-41, 43-44, 46-52, 54, 56-62, 64, 69-70, 105-107, 109-113, 115-116, 120, 122-123, 126-131, 133-135, 137, 139-141, 143-144, 146, 148-150, 155-156, 158-163, 165-167, 169-170, 173, 175-176, 178-184, 186, 188-190, 192-193, 195-197, 207-208, 212-218, 220-224, 226-229, 231-232, 234-235, 237, 241-244, 246, 250-257, 260-264, 266-269, 271, 274-281, 283-287, 289-291, 294-304, 306-308, 310-312, 315-336, 338-340, 342-346, 348-350, 353, 358-359, 361-365, 367-376, 378-389, 391-401, 403, 413-415, 417-425, 427-428, 430-435"
+        "lines": 347,
+        "reached": 54,
+        "missed": "39-41, 46-48, 53-54, 56-58, 60-62, 64-66, 68-69, 71-77, 79, 81-87, 89, 94-95, 135-137, 139-143, 145-146, 150, 152-153, 156-161, 163-165, 167, 169-171, 173-174, 176, 178-180, 185-186, 188-193, 195-197, 199-200, 203, 205-206, 208-214, 216, 218-220, 222-223, 225-227, 237-238, 242-244, 246, 250-256, 258-262, 264-267, 269-270, 272-273, 275, 279-282, 284, 288-295, 298-302, 304-307, 309, 312-319, 321-325, 327-329, 332-342, 344-346, 348-350, 353-355, 357-376, 378-380, 382-386, 388-390, 393, 399-400, 402-406, 408-417, 419-430, 432-442, 444, 454-456, 458-466, 468-469, 471-476, 484-494, 496-497"
       }
     ]
   },
-  "generated": 141,
+  "generated": 147,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 222,
-    "reached": 14,
+    "outcomes": 236,
+    "reached": 16,
     "unreached": [
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 35,
+        "line": 60,
         "column": 5,
         "condition": "except OSError as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 148,
+        "line": 178,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 195,
+        "line": 225,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 216,
+        "line": 254,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 231,
+        "line": 269,
         "column": 9,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 256,
+        "line": 294,
         "column": 9,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 290,
+        "line": 328,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 311,
+        "line": 349,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 343,
+        "line": 383,
         "column": 17,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 345,
+        "line": 385,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 363,
+        "line": 404,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 375,
+        "line": 416,
         "column": 9,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 400,
+        "line": 441,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 422,
+        "line": 463,
         "column": 13,
         "condition": "except Exception as e",
         "never": "run"
@@ -152,685 +152,727 @@
     "never_evaluated": [
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 28,
+        "line": 39,
+        "column": 8,
+        "condition": "pinned is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/native_steam/steam_manifest_pinning.py",
+        "line": 41,
+        "column": 31,
+        "condition": "pinned",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/native_steam/steam_manifest_pinning.py",
+        "line": 46,
+        "column": 12,
+        "condition": "isinstance(game_data, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/native_steam/steam_manifest_pinning.py",
+        "line": 48,
+        "column": 12,
+        "condition": "str(game_data.get(PIN_MODE_KEY) or \"\").strip().lower() == PI...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/native_steam/steam_manifest_pinning.py",
+        "line": 48,
+        "column": 16,
+        "condition": "game_data.get(PIN_MODE_KEY)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/native_steam/steam_manifest_pinning.py",
+        "line": 53,
         "column": 12,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 40,
+        "line": 65,
         "column": 12,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 49,
+        "line": 74,
         "column": 12,
         "condition": "\"#\" in line",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 56,
+        "line": 81,
         "column": 16,
         "condition": "line_part",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 56,
+        "line": 81,
         "column": 29,
         "condition": "\":\" not in line_part",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 61,
+        "line": 86,
         "column": 12,
         "condition": "depot_id.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 61,
+        "line": 86,
         "column": 35,
         "condition": "gid.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 106,
+        "line": 136,
         "column": 12,
         "condition": "manifest_map",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 111,
+        "line": 141,
         "column": 16,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 127,
+        "line": 157,
         "column": 69,
         "condition": "x.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 129,
+        "line": 159,
         "column": 35,
         "condition": "c",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 134,
+        "line": 164,
         "column": 12,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 139,
+        "line": 169,
         "column": 16,
         "condition": "_atomic_write(config_path, content)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 155,
+        "line": 185,
         "column": 31,
         "condition": "depot_ids",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 155,
+        "line": 185,
         "column": 12,
         "condition": "config_path",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 160,
+        "line": 190,
         "column": 16,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 166,
+        "line": 196,
         "column": 16,
         "condition": "bounds",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 173,
+        "line": 203,
         "column": 70,
         "condition": "d not in depot_set",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 175,
+        "line": 205,
         "column": 12,
         "condition": "len(remaining_map) == len(current_map)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 178,
+        "line": 208,
         "column": 12,
         "condition": "remaining_map",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 180,
+        "line": 210,
         "column": 75,
         "condition": "x.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 182,
+        "line": 212,
         "column": 39,
         "condition": "c",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 189,
+        "line": 219,
         "column": 16,
         "condition": "_atomic_write(config_path, content)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 215,
+        "line": 242,
+        "column": 8,
+        "condition": "is_unpinned_job(game_data)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/core/native_steam/steam_manifest_pinning.py",
+        "line": 253,
         "column": 60,
         "condition": "_cfg_path",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 221,
+        "line": 259,
         "column": 9,
         "condition": "game_data.get(\"pin_build\") is True",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 222,
+        "line": 260,
         "column": 12,
         "condition": "game_data.get(\"_pin_build\") is True",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 223,
+        "line": 261,
         "column": 12,
         "condition": "game_data.get(\"is_rollback\") is True",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 226,
+        "line": 264,
         "column": 12,
         "condition": "is_pinned",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 234,
+        "line": 272,
         "column": 12,
         "condition": "is_pinned",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 242,
+        "line": 280,
         "column": 8,
         "condition": "overrides",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 250,
+        "line": 288,
         "column": 8,
         "condition": "config_pins",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 254,
+        "line": 292,
         "column": 20,
         "condition": "gid",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 254,
+        "line": 292,
         "column": 28,
         "condition": "str(gid).isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 254,
+        "line": 292,
         "column": 51,
         "condition": "int(str(gid)) > 0",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 261,
+        "line": 299,
         "column": 8,
         "condition": "isinstance(gd_depots, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 263,
+        "line": 301,
         "column": 16,
         "condition": "isinstance(depot_info, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 264,
+        "line": 302,
         "column": 23,
         "condition": "depot_info.get(\"manifest_id\")",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 266,
+        "line": 304,
         "column": 21,
         "condition": "gid",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 267,
+        "line": 305,
         "column": 25,
         "condition": "str(gid).isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 268,
+        "line": 306,
         "column": 25,
         "condition": "int(str(gid)) > 0",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 269,
+        "line": 307,
         "column": 25,
         "condition": "str(depot_id) not in manifest_map",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 277,
+        "line": 315,
         "column": 25,
         "condition": "os.path.exists(acf_path)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 277,
+        "line": 315,
         "column": 12,
         "condition": "acf_path",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 279,
+        "line": 317,
         "column": 32,
         "condition": "acf_data.get(\"[hidden]\", {}).get(\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 280,
+        "line": 318,
         "column": 20,
         "condition": "isinstance(dinfo, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 283,
+        "line": 321,
         "column": 25,
         "condition": "mid",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 284,
+        "line": 322,
         "column": 29,
         "condition": "str(mid).isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 285,
+        "line": 323,
         "column": 29,
         "condition": "int(str(mid)) > 0",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 286,
+        "line": 324,
         "column": 29,
         "condition": "str(did) not in manifest_map",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 287,
+        "line": 325,
         "column": 29,
         "condition": "str(did) != appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 297,
+        "line": 335,
         "column": 12,
         "condition": "install_path",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 300,
+        "line": 338,
         "column": 20,
         "condition": "os.path.isdir(dd_dir)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 302,
+        "line": 340,
         "column": 34,
         "condition": "re.match(r\"[hidden]\", fname)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 303,
+        "line": 341,
         "column": 28,
         "condition": "m_file",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 306,
+        "line": 344,
         "column": 33,
         "condition": "int(mid) > 0",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 307,
+        "line": 345,
         "column": 37,
         "condition": "did not in manifest_map",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 308,
+        "line": 346,
         "column": 37,
         "condition": "did != appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 318,
+        "line": 358,
         "column": 12,
         "condition": "hubcap_dir.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 320,
+        "line": 360,
         "column": 17,
         "condition": "game_data.get(\"buildid\")",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 321,
-        "column": 77,
+        "line": 361,
+        "column": 75,
         "condition": "settings",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 324,
+        "line": 364,
         "column": 16,
         "condition": "build_id",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 326,
+        "line": 366,
         "column": 20,
         "condition": "specific.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 334,
+        "line": 374,
         "column": 38,
         "condition": "re.match(r\"[hidden]\", base_name)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 335,
+        "line": 375,
         "column": 32,
         "condition": "m_file",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 338,
+        "line": 378,
         "column": 37,
         "condition": "int(mid) > 0",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 339,
+        "line": 379,
         "column": 41,
         "condition": "did not in manifest_map",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 340,
+        "line": 380,
         "column": 41,
         "condition": "did != appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 348,
+        "line": 388,
         "column": 8,
         "condition": "manifest_map",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 367,
+        "line": 408,
         "column": 8,
         "condition": "get_plugin_game is not None",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 370,
+        "line": 411,
         "column": 16,
         "condition": "isinstance(rec, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 371,
+        "line": 412,
         "column": 26,
         "condition": "rec.get(\"depots\")",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 373,
+        "line": 414,
         "column": 24,
         "condition": "ds.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 373,
+        "line": 414,
         "column": 41,
         "condition": "ds != appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 373,
+        "line": 414,
         "column": 61,
         "condition": "ds not in SHARED_REDISTS",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 378,
+        "line": 419,
         "column": 8,
         "condition": "isinstance(game_data, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 380,
+        "line": 421,
         "column": 12,
         "condition": "isinstance(raw_deps, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 383,
+        "line": 424,
         "column": 20,
         "condition": "ds.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 383,
+        "line": 424,
         "column": 37,
         "condition": "ds != appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 383,
+        "line": 424,
         "column": 57,
         "condition": "ds not in SHARED_REDISTS",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 385,
+        "line": 426,
         "column": 14,
         "condition": "isinstance(raw_deps, (list, tuple, set))",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 388,
+        "line": 429,
         "column": 20,
         "condition": "ds.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 388,
+        "line": 429,
         "column": 37,
         "condition": "ds != appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 388,
+        "line": 429,
         "column": 57,
         "condition": "ds not in SHARED_REDISTS",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 393,
+        "line": 434,
         "column": 42,
         "condition": "game_data",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 394,
+        "line": 435,
         "column": 25,
         "condition": "os.path.exists(acf_path)",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 394,
+        "line": 435,
         "column": 12,
         "condition": "acf_path",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 396,
+        "line": 437,
         "column": 23,
         "condition": "acf_data.get(\"[hidden]\", {}).get(\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 398,
+        "line": 439,
         "column": 20,
         "condition": "ds.isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 398,
+        "line": 439,
         "column": 37,
         "condition": "ds != appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 398,
+        "line": 439,
         "column": 57,
         "condition": "ds not in SHARED_REDISTS",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 414,
+        "line": 455,
         "column": 12,
         "condition": "appid_str",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 417,
+        "line": 458,
         "column": 8,
         "condition": "manifest_ids is None",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 418,
+        "line": 459,
         "column": 12,
         "condition": "config_path is None",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 427,
+        "line": 468,
         "column": 12,
         "condition": "manifest_ids",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 433,
+        "line": 474,
         "column": 12,
         "condition": "gid",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 433,
+        "line": 474,
         "column": 20,
         "condition": "str(gid).isdigit()",
         "never": "evaluated"
       },
       {
         "file": "src/core/native_steam/steam_manifest_pinning.py",
-        "line": 433,
+        "line": 474,
         "column": 43,
         "condition": "int(str(gid)) > 0",
         "never": "evaluated"
       }
     ],
-    "tried": 70,
+    "tried": 158,
     "kept": 0
   },
   "runtime": {
@@ -842,7 +884,7 @@
       "record",
       "rust/steam-manifest-pinning-rs",
       "--inputs",
-      "/tmp/opencode/smp-inputs.jsonl"
+      "/tmp/opencode/old-inputs-steam-manifest-pinning-rs.jsonl"
     ],
     "cwd": "../.."
   }

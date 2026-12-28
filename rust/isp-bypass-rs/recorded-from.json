@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/isp_bypass.py",
   "files": 1,
-  "fingerprint": "10f3715daedd7a52",
+  "fingerprint": "76c0ac5b40e9d348",
   "file_sha256": {
-    "src/utils/isp_bypass.py": "b511ec6dff83f41c62ac222d123a185cccfd1789de084d86a88b323503fa303d"
+    "src/utils/isp_bypass.py": "8e55d62b85370823fe146bac0de4aa5533e48778a46cdf3aea9fb70fc6611b3c"
   },
   "closure": 2,
   "producer": {
@@ -27,27 +27,27 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 1,
-  "cases_hash": "30254856f27c2246",
+  "cases": 2,
+  "cases_hash": "092b82deb3b6950c",
   "coverage": {
-    "lines": 615,
-    "reached": 94,
+    "lines": 686,
+    "reached": 112,
     "files": [
       {
         "file": "src/utils/isp_bypass.py",
-        "lines": 615,
-        "reached": 94,
-        "missed": "47-51, 53-55, 57, 69-75, 80-83, 85-87, 98-100, 102-105, 107-108, 111-114, 116-119, 121-122, 124-132, 135-140, 144-148, 150, 152-154, 156-159, 167-176, 178, 185-189, 191-193, 196-202, 205-208, 211-213, 215, 239-240, 245-257, 268-270, 276-277, 280-285, 288-298, 300-301, 303-304, 306, 311-314, 319-320, 322-326, 328-329, 331-337, 339, 344-354, 359-366, 371-377, 382-411, 419-421, 424-425, 427-429, 431-433, 435-436, 438, 440-446, 448-451, 460-464, 469-480, 485-498, 503-505, 507-516, 521-524, 526-531, 533-534, 536-537, 539-544, 546-548, 550-552, 554-558, 563-575, 583-585, 588-598, 601-611, 613, 646-648, 651-654, 657, 659-662, 665-671, 673-684, 686-696, 698-706, 708-718, 721-723, 725, 728-735, 737-738, 740-741, 743-748, 750-752, 755, 758-768, 770-773, 775-776, 778-783, 786-791, 793-802, 805-811, 813-822, 825-826, 834-844, 846-847"
+        "lines": 686,
+        "reached": 112,
+        "missed": "47-51, 53-55, 57, 69-75, 80-83, 85-87, 98-100, 102-105, 107-108, 111-114, 116-119, 121-122, 124-132, 135-140, 144-148, 150, 152-154, 156-159, 167-176, 178, 185-189, 191-193, 196-202, 205-208, 211-213, 215, 239-240, 245-257, 275-277, 282-283, 286-291, 294-304, 306-307, 309-311, 313, 318-321, 326-333, 335-339, 341-344, 349, 354-364, 369-376, 381-387, 392-421, 429-431, 434-435, 437-439, 441-443, 445-446, 448, 450-456, 458-461, 470-474, 479-490, 495-508, 513-515, 517-526, 531-534, 536-541, 543-544, 546-547, 549-554, 556-558, 560-562, 564-568, 573-585, 593, 595-596, 598-600, 603-613, 616-626, 628, 670-673, 678, 680-683, 687-689, 692-696, 699-700, 703-709, 711-722, 724-734, 736-744, 746-756, 759-761, 763, 766-773, 775-776, 778-779, 781-786, 790-798, 803-804, 806-812, 814-823, 826, 829-839, 841-844, 846-847, 849-854, 857-864, 866-875, 878-884, 886-895, 898-900, 914-926, 935-945, 947-948"
       }
     ]
   },
-  "generated": 1,
+  "generated": 2,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 310,
+    "outcomes": 330,
     "reached": 0,
     "unreached": [
       {
@@ -108,133 +108,112 @@
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 284,
+        "line": 290,
         "column": 9,
         "condition": "except (ValueError, TypeError) as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 295,
+        "line": 301,
         "column": 17,
         "condition": "except (ValueError, TypeError) as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 297,
+        "line": 303,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 352,
+        "line": 362,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 364,
+        "line": 374,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 449,
+        "line": 459,
         "column": 5,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 478,
+        "line": 488,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 496,
+        "line": 506,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 514,
+        "line": 524,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 544,
+        "line": 554,
         "column": 9,
         "condition": "except requests.exceptions.HTTPError",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 548,
+        "line": 558,
         "column": 9,
         "condition": "except requests.exceptions.RequestException",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 556,
+        "line": 566,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 573,
+        "line": 583,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 597,
+        "line": 612,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 610,
+        "line": 625,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 741,
-        "column": 9,
-        "condition": "except HubcapRateLimitError",
-        "never": "run"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 744,
-        "column": 9,
-        "condition": "except (",
-        "never": "run"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 767,
-        "column": 17,
-        "condition": "except Exception",
-        "never": "run"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 780,
+        "line": 779,
         "column": 9,
         "condition": "except HubcapRateLimitError",
         "never": "run"
@@ -243,33 +222,68 @@
         "file": "src/utils/isp_bypass.py",
         "line": 782,
         "column": 9,
-        "condition": "except Exception as doh_err",
+        "condition": "except (",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 799,
+        "line": 820,
         "column": 5,
         "condition": "except HubcapRateLimitError",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 801,
+        "line": 822,
         "column": 5,
-        "condition": "except Exception as wc_err",
+        "condition": "except Exception as _st_err",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 819,
+        "line": 838,
+        "column": 17,
+        "condition": "except Exception",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 851,
         "column": 9,
         "condition": "except HubcapRateLimitError",
         "never": "run"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 821,
+        "line": 853,
+        "column": 9,
+        "condition": "except Exception as doh_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 872,
+        "column": 5,
+        "condition": "except HubcapRateLimitError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 874,
+        "column": 5,
+        "condition": "except Exception as wc_err",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 892,
+        "column": 9,
+        "condition": "except HubcapRateLimitError",
+        "never": "run"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 894,
         "column": 9,
         "condition": "except Exception as tor_err",
         "never": "run"
@@ -280,7 +294,7 @@
         "file": "src/utils/isp_bypass.py",
         "line": 49,
         "column": 16,
-        "condition": "host == TARGET_DOMAIN",
+        "condition": "host == domain",
         "never": "evaluated"
       },
       {
@@ -439,812 +453,875 @@
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 281,
+        "line": 287,
         "column": 8,
         "condition": "hdr_retry",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 290,
+        "line": 296,
         "column": 12,
         "condition": "isinstance(body, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 292,
+        "line": 298,
         "column": 16,
         "condition": "\"retry_after\" in body",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 311,
+        "line": 318,
         "column": 8,
         "condition": "resp.status_code == 429",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 322,
-        "column": 12,
-        "condition": "_hubcap_backoff_until > now",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 328,
-        "column": 15,
-        "condition": "_hubcap_request_timestamps",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 328,
-        "column": 46,
-        "condition": "_hubcap_request_timestamps[0] <= now - per_seconds",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
         "line": 331,
-        "column": 12,
-        "condition": "len(_hubcap_request_timestamps) >= max_requests",
+        "column": 16,
+        "condition": "backoff > now",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 333,
-        "column": 16,
+        "line": 336,
+        "column": 23,
+        "condition": "stamps",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 336,
+        "column": 34,
+        "condition": "stamps[0] <= now - per_seconds",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 338,
+        "column": 20,
+        "condition": "len(stamps) >= max_requests",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 343,
+        "column": 12,
         "condition": "sleep_needed > 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 336,
-        "column": 19,
-        "condition": "_hubcap_request_timestamps",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 336,
-        "column": 50,
-        "condition": "_hubcap_request_timestamps[0] <= now - per_seconds",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 347,
+        "line": 357,
         "column": 26,
         "condition": "custom_wc.strip()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 347,
+        "line": 357,
         "column": 12,
         "condition": "custom_wc",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 349,
+        "line": 359,
         "column": 20,
         "condition": "url.startswith(\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 349,
+        "line": 359,
         "column": 54,
         "condition": "url.startswith(\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 362,
+        "line": 372,
         "column": 18,
         "condition": "p.strip()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 362,
+        "line": 372,
         "column": 12,
         "condition": "p",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 371,
+        "line": 381,
         "column": 13,
         "condition": "worker_base",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 372,
+        "line": 382,
         "column": 8,
         "condition": "\"[hidden]\" in url",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 373,
+        "line": 383,
         "column": 31,
         "condition": "base.endswith(\"/hubcap\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 375,
+        "line": 385,
         "column": 8,
         "condition": "\"hubcapmanifest.com\" in url",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 382,
+        "line": 392,
         "column": 8,
         "condition": "isinstance(e, requests.exceptions.HTTPError)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 383,
+        "line": 393,
         "column": 42,
         "condition": "e.response is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 384,
+        "line": 394,
         "column": 12,
         "condition": "code == 400",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 385,
+        "line": 395,
         "column": 12,
         "condition": "code == 401",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 386,
+        "line": 396,
         "column": 12,
         "condition": "code == 403",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 387,
+        "line": 397,
         "column": 12,
         "condition": "code == 404",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 388,
+        "line": 398,
         "column": 12,
         "condition": "code == 428",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 389,
+        "line": 399,
         "column": 12,
         "condition": "code == 429",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 390,
+        "line": 400,
         "column": 12,
         "condition": "code == 500",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 391,
+        "line": 401,
         "column": 12,
         "condition": "code == 502",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 392,
+        "line": 402,
         "column": 12,
         "condition": "code == 503",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 393,
+        "line": 403,
         "column": 12,
         "condition": "code == 504",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 395,
+        "line": 405,
         "column": 8,
         "condition": "isinstance(e, requests.exceptions.Timeout)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 397,
+        "line": 407,
         "column": 8,
         "condition": "isinstance(e, requests.exceptions.SSLError)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 399,
+        "line": 409,
         "column": 8,
         "condition": "isinstance(e, requests.exceptions.ConnectionError)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 401,
+        "line": 411,
         "column": 12,
         "condition": "\"refused\" in msg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 403,
+        "line": 413,
         "column": 12,
         "condition": "\"name or service not known\" in msg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 403,
+        "line": 413,
         "column": 50,
         "condition": "\"nodename\" in msg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 403,
+        "line": 413,
         "column": 71,
         "condition": "\"dns\" in msg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 405,
+        "line": 415,
         "column": 12,
         "condition": "\"block\" in msg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 405,
+        "line": 415,
         "column": 30,
         "condition": "\"html\" in msg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 405,
+        "line": 415,
         "column": 47,
         "condition": "\"intercept\" in msg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 409,
+        "line": 419,
         "column": 8,
         "condition": "\"No Tor\" in msg",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 419,
+        "line": 429,
         "column": 8,
         "condition": "resp is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 424,
+        "line": 434,
         "column": 12,
         "condition": "getattr(resp, \"status_code\", None) == 304",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 427,
+        "line": 437,
         "column": 18,
         "condition": "resp.headers.get(\"content-type\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 428,
+        "line": 438,
         "column": 12,
         "condition": "\"text/html\" in ctype",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 431,
+        "line": 441,
         "column": 39,
         "condition": "hasattr(resp, \"content\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 432,
+        "line": 442,
         "column": 12,
         "condition": "raw.startswith(b\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 435,
+        "line": 445,
         "column": 12,
         "condition": "len(raw) == 0",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 440,
+        "line": 450,
         "column": 13,
         "condition": "raw_lower.startswith(b\"<\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 441,
+        "line": 451,
         "column": 16,
         "condition": "raw_lower.startswith(b\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 442,
+        "line": 452,
         "column": 16,
         "condition": "raw_lower.startswith(b\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 443,
+        "line": 453,
         "column": 16,
         "condition": "b\"[hidden]\" in raw_lower",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 444,
+        "line": 454,
         "column": 17,
         "condition": "b\"cloudflare\" in raw_lower",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 444,
+        "line": 454,
         "column": 48,
         "condition": "b\"blocked\" in raw_lower",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 445,
+        "line": 455,
         "column": 16,
         "condition": "b\"access denied\" in raw_lower",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 446,
+        "line": 456,
         "column": 16,
         "condition": "b\"just a moment\" in raw_lower",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 462,
+        "line": 472,
         "column": 8,
         "condition": "tok",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 474,
+        "line": 484,
         "column": 12,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 488,
+        "line": 498,
         "column": 16,
         "condition": "resolved_ip",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 504,
+        "line": 514,
         "column": 12,
         "condition": "TorManager.start_tor_if_needed()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 523,
+        "line": 533,
         "column": 73,
         "condition": "custom_url.strip()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 523,
+        "line": 533,
         "column": 58,
         "condition": "custom_url",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 526,
+        "line": 536,
         "column": 12,
-        "condition": "worker_base.startswith(\"[hidden]\")",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 526,
-        "column": 51,
-        "condition": "worker_base.startswith(\"[hidden]\")",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 533,
-        "column": 16,
-        "condition": "worker_base.startswith(\"[hidden]\")",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 533,
-        "column": 58,
         "condition": "worker_base.startswith(\"[hidden]\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
         "line": 536,
+        "column": 51,
+        "condition": "worker_base.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 543,
+        "column": 16,
+        "condition": "worker_base.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 543,
+        "column": 58,
+        "condition": "worker_base.startswith(\"[hidden]\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 546,
         "column": 38,
         "condition": "worker_base.endswith(\"/hubcap\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 542,
+        "line": 552,
         "column": 16,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 563,
+        "line": 573,
         "column": 9,
         "condition": "proxy_url",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 564,
+        "line": 574,
         "column": 12,
         "condition": "p",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 593,
+        "line": 595,
+        "column": 8,
+        "condition": "is_hard_offline()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 608,
         "column": 50,
         "condition": "a.get(\"type\") == 1",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 594,
+        "line": 609,
         "column": 16,
         "condition": "ips",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 606,
+        "line": 621,
         "column": 50,
         "condition": "a.get(\"type\") == 1",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 607,
+        "line": 622,
         "column": 16,
         "condition": "ips",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 647,
-        "column": 8,
-        "condition": "method_upper not in (\"GET\", \"HEAD\")",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 651,
-        "column": 20,
-        "condition": "headers",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 653,
-        "column": 8,
-        "condition": "tok",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 653,
-        "column": 16,
-        "condition": "\"X-Assella-Token\" not in headers",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/isp_bypass.py",
-        "line": 661,
+        "line": 672,
         "column": 8,
         "condition": "settings",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 665,
+        "line": 680,
+        "column": 57,
+        "condition": "is_hard_offline()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 680,
+        "column": 8,
+        "condition": "mode not in (\"tor\", \"proxy\", \"custom_proxy\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 688,
+        "column": 8,
+        "condition": "method_upper not in (\"GET\", \"HEAD\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 692,
+        "column": 20,
+        "condition": "headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 693,
+        "column": 8,
+        "condition": "attach_token",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 695,
+        "column": 12,
+        "condition": "tok",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 695,
+        "column": 20,
+        "condition": "\"X-Assella-Token\" not in headers",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 699,
+        "column": 33,
+        "condition": "rate_limit",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 703,
         "column": 8,
         "condition": "mode == \"direct\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 665,
+        "line": 703,
         "column": 28,
         "condition": "mode == \"disabled\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 669,
+        "line": 707,
         "column": 27,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 669,
+        "line": 707,
         "column": 16,
         "condition": "stream",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 673,
+        "line": 711,
         "column": 8,
         "condition": "mode == \"doh\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 675,
+        "line": 713,
         "column": 16,
         "condition": "resolved_ip",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 682,
+        "line": 720,
         "column": 31,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 682,
+        "line": 720,
         "column": 20,
         "condition": "stream",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 686,
+        "line": 724,
         "column": 8,
         "condition": "mode == \"tor\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 687,
+        "line": 725,
         "column": 16,
         "condition": "TorManager.start_tor_if_needed()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 694,
+        "line": 732,
         "column": 27,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 694,
+        "line": 732,
         "column": 16,
         "condition": "stream",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 698,
+        "line": 736,
         "column": 8,
         "condition": "mode == \"wirecutter\"",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 704,
+        "line": 742,
         "column": 27,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 704,
+        "line": 742,
         "column": 16,
         "condition": "stream",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 708,
+        "line": 746,
         "column": 8,
         "condition": "mode in (\"proxy\", \"custom_proxy\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 710,
+        "line": 748,
         "column": 16,
         "condition": "custom_p",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 716,
+        "line": 754,
         "column": 27,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 716,
+        "line": 754,
         "column": 16,
         "condition": "stream",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 722,
+        "line": 760,
         "column": 8,
         "condition": "_direct_connection_failed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 722,
+        "line": 760,
         "column": 38,
         "condition": "now - _last_direct_check_time < 300",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 728,
+        "line": 766,
         "column": 8,
         "condition": "use_direct",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 737,
+        "line": 775,
         "column": 31,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 737,
+        "line": 775,
         "column": 20,
         "condition": "stream",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 759,
+        "line": 790,
+        "column": 16,
+        "condition": "isinstance(e, (requests.exceptions.ConnectionError, requests...",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 791,
+        "column": 20,
+        "condition": "is_hard_offline(force=True)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 807,
+        "column": 12,
+        "condition": "_warm_proxy",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 816,
+        "column": 31,
+        "condition": "is_html_or_blocked_payload(resp)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 816,
+        "column": 20,
+        "condition": "stream",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 830,
         "column": 8,
         "condition": "resolved_ip",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 762,
+        "line": 833,
         "column": 32,
         "condition": "headers",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 763,
+        "line": 834,
         "column": 16,
         "condition": "\"User-Agent\" not in doh_headers",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 775,
+        "line": 846,
         "column": 31,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 775,
+        "line": 846,
         "column": 20,
         "condition": "stream",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 795,
+        "line": 858,
+        "column": 16,
+        "condition": "allow_wirecutter",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/isp_bypass.py",
+        "line": 868,
         "column": 27,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 795,
+        "line": 868,
         "column": 16,
         "condition": "stream",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 805,
+        "line": 878,
         "column": 8,
         "condition": "TorManager.start_tor_if_needed()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 815,
+        "line": 888,
         "column": 31,
         "condition": "is_html_or_blocked_payload(resp)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/isp_bypass.py",
-        "line": 815,
+        "line": 888,
         "column": 20,
         "condition": "stream",
         "never": "evaluated"
@@ -1260,7 +1337,9 @@
   "invocation": {
     "args": [
       "record",
-      "rust/isp-bypass-rs"
+      "rust/isp-bypass-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-isp-bypass-rs.jsonl"
     ],
     "cwd": "../.."
   }

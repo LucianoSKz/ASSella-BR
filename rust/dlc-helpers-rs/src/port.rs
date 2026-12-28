@@ -371,6 +371,7 @@ pub fn filter_dlc_depots_only(
     base_appid: Value,
     depots_meta: Option<Value>,
     dlc_appids: Option<Value>,
+    keep_unknown_explicit: bool,
 ) -> Result<Vec<String>, String> {
     let appid_str = py_strip(&py_str(&base_appid)).to_string();
     let dlc_set = dlc_set_from(dlc_appids.as_ref())?;
@@ -429,18 +430,8 @@ pub fn filter_dlc_depots_only(
                 None,
             )?
         };
-        if depot_for_dlc {
+        if depot_for_dlc || (keep_unknown_explicit && !py_truthy(&d_meta)) {
             filtered.push(d_str);
-        } else if !is_base_game_main_depot(
-            d_str.clone(),
-            desc.clone(),
-            appid_str.clone(),
-            meta_opt.clone(),
-        )? {
-            let meta_empty = matches!(&meta_dict, Value::Object(m) if m.is_empty());
-            if meta_empty {
-                filtered.push(d_str);
-            }
         }
     }
     Ok(filtered)

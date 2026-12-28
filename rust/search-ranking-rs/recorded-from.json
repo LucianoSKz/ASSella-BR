@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/search_ranking.py",
   "files": 1,
-  "fingerprint": "678794cadbd52b0e",
+  "fingerprint": "779c656a6e438193",
   "file_sha256": {
-    "src/utils/search_ranking.py": "b4c569e3dc2cc02a2bd0ce8a9c664514fb8042250737246362b59c680501ecd2"
+    "src/utils/search_ranking.py": "6d70ad23c6f86e0806a5e98edbd7f93d5417ebfb17ac286465b34b89ceb14f2c"
   },
   "closure": 2,
   "producer": {
@@ -27,28 +27,28 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 3386,
-  "cases_hash": "278fadff6c1c7232",
+  "cases": 5917,
+  "cases_hash": "8b2cd602d8981d15",
   "coverage": {
-    "lines": 179,
-    "reached": 160,
+    "lines": 239,
+    "reached": 147,
     "files": [
       {
         "file": "src/utils/search_ranking.py",
-        "lines": 179,
-        "reached": 160,
-        "missed": "114-116, 126-127, 142, 148, 153, 155-156, 161, 176-177, 179-181, 183, 185, 223"
+        "lines": 239,
+        "reached": 147,
+        "missed": "114-116, 126-127, 142, 158-180, 182-195, 200-217, 227, 233-236, 242, 247, 249-250, 255, 270-271, 273-275, 277, 279, 317, 369-379, 381-382"
       }
     ]
   },
-  "generated": 3386,
+  "generated": 5917,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 91,
-    "reached": 60,
+    "outcomes": 169,
+    "reached": 63,
     "unreached": [
       {
         "file": "src/utils/search_ranking.py",
@@ -73,56 +73,77 @@
       },
       {
         "file": "src/utils/search_ranking.py",
+        "line": 138,
+        "column": 8,
+        "condition": "isinstance(game, dict)",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
         "line": 141,
+        "column": 16,
+        "condition": "isinstance(value, str)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 226,
         "column": 12,
         "condition": "bool(game.get(flag_key))",
         "never": "true"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 147,
+        "line": 232,
+        "column": 8,
+        "condition": "explicit",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 241,
         "column": 12,
         "condition": "isinstance(value, str)",
         "never": "true"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 152,
+        "line": 246,
         "column": 12,
         "condition": "isinstance(value, str)",
         "never": "true"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 154,
+        "line": 248,
         "column": 14,
         "condition": "isinstance(value, (list, tuple, set))",
         "never": "true"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 160,
+        "line": 254,
         "column": 8,
         "condition": "meta_text",
         "never": "true"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 173,
+        "line": 267,
         "column": 8,
         "condition": "size <= 0",
         "never": "false"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 222,
+        "line": 316,
         "column": 8,
         "condition": "size > 0",
         "never": "true"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 262,
+        "line": 356,
         "column": 13,
         "condition": "g.get(\"manifest_available\", True) is not False",
         "never": "false"
@@ -138,79 +159,333 @@
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 147,
+        "line": 141,
+        "column": 43,
+        "condition": "value.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 160,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", joined)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 162,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", joined)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 164,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", joined)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 166,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", joined)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 168,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", joined)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 170,
+        "column": 8,
+        "condition": "isinstance(game, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 171,
+        "column": 12,
+        "condition": "game.get(\"is_dlc\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 173,
+        "column": 12,
+        "condition": "game.get(\"is_demo\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 175,
+        "column": 12,
+        "condition": "game.get(\"is_soundtrack\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 177,
+        "column": 35,
+        "condition": "game.get(\"is_server\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 177,
+        "column": 12,
+        "condition": "game.get(\"is_tool\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 179,
+        "column": 8,
+        "condition": "\"game\" in explicit",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 182,
+        "column": 8,
+        "condition": "name is None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 183,
+        "column": 43,
+        "condition": "isinstance(game, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 184,
+        "column": 14,
+        "condition": "name",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 185,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", title)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 187,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", title)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 189,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", title)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 191,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", title)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 193,
+        "column": 8,
+        "condition": "re.search(r\"[hidden]\", title)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 200,
+        "column": 12,
+        "condition": "isinstance(item, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 203,
+        "column": 18,
+        "condition": "item.get(\"type\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 204,
+        "column": 8,
+        "condition": "type_value",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 205,
+        "column": 24,
+        "condition": "item.get(\"type\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 206,
+        "column": 28,
+        "condition": "item.get(\"app_type\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 208,
+        "column": 8,
+        "condition": "platforms",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 209,
+        "column": 48,
+        "condition": "isinstance(platforms, dict)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 210,
+        "column": 8,
+        "condition": "item.get(\"header_image\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 212,
+        "column": 8,
+        "condition": "item.get(\"tiny_image\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 215,
+        "column": 22,
+        "condition": "bool(item.get(\"is_dlc\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 215,
+        "column": 50,
+        "condition": "label == \"DLC\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 216,
+        "column": 23,
+        "condition": "bool(item.get(\"is_demo\"))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 216,
+        "column": 52,
+        "condition": "label == \"Demo\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 233,
+        "column": 12,
+        "condition": "_EXPLICIT_BLACKLIST_TYPE_RE.search(\" \".join(explicit))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 235,
+        "column": 12,
+        "condition": "\"game\" in explicit",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/search_ranking.py",
+        "line": 241,
         "column": 39,
         "condition": "value",
         "never": "evaluated"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 156,
+        "line": 250,
         "column": 56,
         "condition": "item is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 160,
+        "line": 254,
         "column": 22,
         "condition": "any(token in meta_text for token in _BLACKLIST_META_TOKENS)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 160,
+        "line": 254,
         "column": 26,
         "condition": "token in meta_text",
         "never": "evaluated"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 176,
+        "line": 270,
         "column": 8,
         "condition": "size <= 5000",
         "never": "evaluated"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 176,
+        "line": 270,
         "column": 25,
         "condition": "_LANGUAGE_VARIANT_RE.search(name)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 179,
+        "line": 273,
         "column": 25,
         "condition": "any( token in name for token in (\"[hidden]\", \"[hidden]\", \"[h...",
         "never": "evaluated"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 179,
+        "line": 273,
         "column": 8,
         "condition": "size <= 2000",
         "never": "evaluated"
       },
       {
         "file": "src/utils/search_ranking.py",
-        "line": 180,
+        "line": 274,
         "column": 9,
         "condition": "token in name",
         "never": "evaluated"
       }
     ],
-    "tried": 6000,
-    "kept": 16
+    "tried": 3600,
+    "kept": 0
   },
   "runtime": {
     "program": "python3",
-    "version": "Python 3.14.10"
+    "version": "Python 3.13.18"
   },
   "invocation": {
     "args": [
       "record",
-      "rust/search-ranking-rs"
+      "rust/search-ranking-rs",
+      "--inputs",
+      "/tmp/opencode/old-inputs-search-ranking-rs.jsonl"
     ],
     "cwd": "../.."
   }

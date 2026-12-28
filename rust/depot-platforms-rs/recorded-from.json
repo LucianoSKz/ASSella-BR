@@ -1,0 +1,350 @@
+{
+  "unit": "src/utils/depot_platforms.py",
+  "files": 1,
+  "fingerprint": "d8fdf86f7694f7e9",
+  "file_sha256": {
+    "src/utils/depot_platforms.py": "d66c4ed32c16e14b781368271683345b671b7be07f1a792c624413058bba2ad5"
+  },
+  "closure": 2,
+  "producer": {
+    "version": "6.4.0",
+    "sha256": "0ba05f1dbfb5bf0ed211813a416818830ddbe80a7178be88bf9d62ab813f0355",
+    "target": "x86_64-linux"
+  },
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null,
+    "localtime": "America/Fortaleza"
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "pt_BR.UTF-8"
+  },
+  "cases": 1254,
+  "cases_hash": "0781eccecac54be1",
+  "coverage": {
+    "lines": 131,
+    "reached": 90,
+    "files": [
+      {
+        "file": "src/utils/depot_platforms.py",
+        "lines": 131,
+        "reached": 90,
+        "missed": "74, 76-77, 84-86, 88, 93, 112-114, 128, 130, 132, 152, 154, 170-176, 178, 181-184, 209-219, 221-222"
+      }
+    ]
+  },
+  "generated": 1254,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "reach": {
+    "outcomes": 88,
+    "reached": 30,
+    "unreached": [
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 75,
+        "column": 42,
+        "condition": "text",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 87,
+        "column": 8,
+        "condition": "exe_hint",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 98,
+        "column": 19,
+        "condition": "isinstance(cfg, dict)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 104,
+        "column": 8,
+        "condition": "raw is None",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 106,
+        "column": 8,
+        "condition": "raw is None",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 108,
+        "column": 8,
+        "condition": "raw is None",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 110,
+        "column": 8,
+        "condition": "raw is None",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 127,
+        "column": 12,
+        "condition": "value is True",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 129,
+        "column": 12,
+        "condition": "isinstance(value, str)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 131,
+        "column": 12,
+        "condition": "isinstance(value, int)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 134,
+        "column": 13,
+        "condition": "data.get(k)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 137,
+        "column": 12,
+        "condition": "bool(tokens & _DECK_WORDS)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 137,
+        "column": 42,
+        "condition": "\"steam deck\" in text.lower().replace(\"-\", \" \")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 145,
+        "column": 16,
+        "condition": "data.get(\"desc\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 146,
+        "column": 16,
+        "condition": "data.get(\"name\")",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 149,
+        "column": 34,
+        "condition": "\".exe\" in text.lower()",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 151,
+        "column": 8,
+        "condition": "found",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 153,
+        "column": 8,
+        "condition": "is_steamdeck_depot(data)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 169,
+        "column": 8,
+        "condition": "present",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 187,
+        "column": 12,
+        "condition": "_fallback_platforms(data)",
+        "never": "true"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 196,
+        "column": 12,
+        "condition": "plats == ALL_PLATFORMS",
+        "never": "false"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 201,
+        "column": 12,
+        "condition": "platforms_for_depot(data) == ALL_PLATFORMS",
+        "never": "false"
+      }
+    ],
+    "never_evaluated": [
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 77,
+        "column": 12,
+        "condition": "part",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 85,
+        "column": 12,
+        "condition": "plat",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 93,
+        "column": 42,
+        "condition": "p in found",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 104,
+        "column": 53,
+        "condition": "raw.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 104,
+        "column": 24,
+        "condition": "isinstance(raw, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 106,
+        "column": 53,
+        "condition": "raw.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 106,
+        "column": 24,
+        "condition": "isinstance(raw, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 108,
+        "column": 53,
+        "condition": "raw.strip()",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 108,
+        "column": 24,
+        "condition": "isinstance(raw, str)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 112,
+        "column": 8,
+        "condition": "isinstance(raw, (list, tuple, set))",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 114,
+        "column": 22,
+        "condition": "str(raw).strip() != \"\"",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 129,
+        "column": 39,
+        "condition": "value.strip().lower() in (\"1\", \"true\", \"yes\")",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 131,
+        "column": 39,
+        "condition": "value == 1",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 171,
+        "column": 12,
+        "condition": "set(tokens) & _ALL_WORDS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 174,
+        "column": 12,
+        "condition": "found",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 176,
+        "column": 12,
+        "condition": "set(tokens) & _DECK_WORDS",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 182,
+        "column": 12,
+        "condition": "fallback",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/depot_platforms.py",
+        "line": 196,
+        "column": 38,
+        "condition": "plat in plats",
+        "never": "evaluated"
+      }
+    ],
+    "tried": 3515,
+    "kept": 0
+  },
+  "runtime": {
+    "program": "python3",
+    "version": "Python 3.13.18"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/depot-platforms-rs"
+    ],
+    "cwd": "../.."
+  }
+}

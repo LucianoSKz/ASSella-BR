@@ -371,12 +371,16 @@ pub fn normalize_manifest_overrides(overrides: Value) -> Result<Value, String> {
             Value::Null => String::new(),
             value => py_strip(&py_str(value)).to_string(),
         };
-        if depot_id.chars().all(py_isdigit)
-            && !depot_id.is_empty()
-            && gid_str.chars().all(py_isdigit)
-            && !gid_str.is_empty()
-            && positive_int(&gid_str)?
-        {
+        if depot_id.is_empty() || !depot_id.chars().all(py_isdigit) {
+            continue;
+        }
+        if !positive_int(&depot_id)? {
+            continue;
+        }
+        if gid_str.is_empty() || !gid_str.chars().all(py_isdigit) {
+            continue;
+        }
+        if positive_int(&gid_str)? {
             normalized.insert(depot_id, Value::String(gid_str));
         }
     }

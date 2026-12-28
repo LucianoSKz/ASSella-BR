@@ -132,6 +132,15 @@
           "rest": false,
           "default": "None",
           "positional_only": false
+        },
+        {
+          "name": "keep_unknown_explicit",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False",
+          "keyword_only": true,
+          "positional_only": false
         }
       ],
       "returns": "string[]",
