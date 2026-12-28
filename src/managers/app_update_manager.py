@@ -65,6 +65,17 @@ def _is_qt_alive(obj) -> bool:
     return True
 
 
+_ARCH_PACKAGE_ROOT = Path("/usr/lib/assella")
+
+
+def _running_from_arch_package() -> bool:
+    """True when the running code is the pacman-installed package, not an AppImage or checkout."""
+    if os.environ.get("APPIMAGE", "") not in ("", "1"):
+        return False
+    root = _ARCH_PACKAGE_ROOT.resolve()
+    return Paths.BASE_DIR == root / "src" and (root / ".venv").is_dir()
+
+
 def _resolve_appimage_path() -> str:
     """Resolve the installed AppImage target path, following any symlink."""
     from utils.helpers import is_arm64
@@ -740,10 +751,11 @@ class AppUpdateManager(QObject):
 
         try:
             self._last_failed_server = None
+            is_package = _running_from_arch_package()
             # Resolve the installed AppImage target (following symlinks so shutil.move
             # updates the real binary instead of overwriting a launcher symlink).
-            appimage_path = _resolve_appimage_path()
-            if not os.path.exists(appimage_path):
+            appimage_path = "" if is_package else _resolve_appimage_path()
+            if not is_package and not os.path.exists(appimage_path):
                 self._clear_active_state()
                 ThemedMessageBox.information(
                     self._parent, tr('Self-Update'),
@@ -1049,7 +1061,42 @@ class AppUpdateManager(QObject):
             _cleanup_scratch_files(dest_dir, appimage_name, installed_path=appimage_file)
             return "installed"
 
+        def _run_pacman_update() -> None:
+            try:
+                if cancel_event.is_set():
+                    return
+                _invoke_progress("setLabelText", Q_ARG(str, tr("Updating package via pacman...")))
+                _invoke_progress("setValue", Q_ARG(int, 5))
+                rc, was_cancelled = _run_delta_subprocess(
+                    ["pkexec", "pacman", "-Syu", "--noconfirm", "assella"],
+                    tool_name="pacman",
+                    cancel_event=cancel_event,
+                    progress=progress,
+                    timeout=1800,
+                )
+                if was_cancelled or cancel_event.is_set():
+                    return
+                if rc != 0:
+                    raise RuntimeError(
+                        tr("pacman failed (rc={0}). Run 'sudo pacman -Syu assella' manually.").format(rc)
+                    )
+                _invoke_progress("setValue", Q_ARG(int, 100))
+                _invoke_progress("finish")
+                self._clear_active_state()
+                _invoke_parent("_on_update_success")
+            except Exception as e:
+                logger.error(tr('Self-update failed: {0}').format(e), exc_info=True)
+                self._last_failed_server = update_server
+                _invoke_progress("finish")
+                self._clear_active_state()
+                _invoke_parent("_on_update_failed", Q_ARG(str, str(e)))
+            finally:
+                self._clear_active_state()
+
         def _download_worker():
+            if is_package:
+                _run_pacman_update()
+                return
             appimage_file = Path(appimage_path)
             dest_dir = appimage_file.parent
             appimage_name = appimage_file.name

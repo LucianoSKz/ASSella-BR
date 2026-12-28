@@ -1766,6 +1766,56 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
             self.assertIn("https://github.com/v3.1.1/ASSella-arm64.AppImage.zsync", invoked_cmds[0])
 
 
+    def _run_pacman_update(self, returncode):
+        import managers.app_update_manager as aum
+
+        class _FakePopen:
+            def __init__(self, cmd, *args, **kwargs):
+                self.cmd = cmd
+                self.stdout = io.BytesIO(b":: Synchronizing package databases...\n")
+                self.returncode = returncode
+                self.pid = 999997
+
+            def poll(self):
+                return self.returncode
+
+            def wait(self, timeout=None):
+                return self.returncode
+
+        parent = _make_parent("3.3.0beta2", update_server="auto", update_channel="beta")
+        invoked = []
+
+        def fake_popen(cmd, *args, **kwargs):
+            invoked.append(cmd)
+            return _FakePopen(cmd, *args, **kwargs)
+
+        with (
+            patch.dict(os.environ, {"APPIMAGE": ""}, clear=False),
+            patch.object(aum, "_running_from_arch_package", return_value=True),
+            patch(
+                "managers.app_update_manager.ThemedMessageBox.question",
+                return_value=ThemedMessageBox.StandardButton.Yes,
+            ),
+            patch("managers.app_update_manager.subprocess.Popen", side_effect=fake_popen),
+        ):
+            AppUpdateManager(parent).run_self_update()
+            _pump_until(self.app, parent.finished.is_set)
+        return parent, invoked
+
+    def test_arch_package_update_runs_pkexec_pacman(self):
+        parent, invoked = self._run_pacman_update(0)
+        self.assertTrue(parent.finished.is_set())
+        self.assertIsNone(parent.error)
+        self.assertTrue(parent.succeeded)
+        self.assertEqual(invoked, [["pkexec", "pacman", "-Syu", "--noconfirm", "assella"]])
+
+    def test_arch_package_update_reports_pacman_failure(self):
+        parent, invoked = self._run_pacman_update(1)
+        self.assertTrue(parent.finished.is_set())
+        self.assertFalse(parent.succeeded)
+        self.assertIn("pacman failed (rc=1)", parent.error or "")
+        self.assertEqual(invoked, [["pkexec", "pacman", "-Syu", "--noconfirm", "assella"]])
+
 if __name__ == "__main__":
     runner = unittest.main(exit=False)
     app = QApplication.instance()

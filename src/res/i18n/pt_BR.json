@@ -6203,5 +6203,7 @@
   "⟳  Checking...": "⟳  Verificando...",
   "⟳  Loading full history...": "⟳  Carregando histórico completo...",
   "⟳  Refresh": "⟳  Atualizar",
-  "⟳ Update All (0)": "⟳ Atualizar tudo (0)"
+  "⟳ Update All (0)": "⟳ Atualizar tudo (0)",
+  "Updating package via pacman...": "Atualizando pacote via pacman...",
+  "pacman failed (rc={0}). Run 'sudo pacman -Syu assella' manually.": "O pacman falhou (rc={0}). Execute 'sudo pacman -Syu assella' manualmente."
 }

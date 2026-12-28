@@ -174,7 +174,12 @@ class MainWindowSelfUpdateMixin:
         )
         inst_branch = "main"
         releases_url = "https://github.com/LucianoSKz/ASSella-BR/releases"
-        install_cmd = f"curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/{inst_branch}/install.sh | bash"
+        from managers.app_update_manager import _running_from_arch_package
+
+        if _running_from_arch_package():
+            install_cmd = "sudo pacman -Syu assella"
+        else:
+            install_cmd = f"curl -fsSL https://raw.githubusercontent.com/LucianoSKz/ASSella-BR/{inst_branch}/install.sh | bash"
         body = (
             tr('Failed to download or apply the update.\n\nError: {0}\n\nGitHub Releases:\n{1}\n\nManual installer command:\n{2}').format(error_msg, releases_url, install_cmd)
         )
