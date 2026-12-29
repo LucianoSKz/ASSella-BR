@@ -1792,6 +1792,7 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
         with (
             patch.dict(os.environ, {"APPIMAGE": ""}, clear=False),
             patch.object(aum, "_running_from_arch_package", return_value=True),
+            patch.object(aum, "_pacman_conf_for_channel", return_value=None),
             patch(
                 "managers.app_update_manager.ThemedMessageBox.question",
                 return_value=ThemedMessageBox.StandardButton.Yes,
@@ -1815,6 +1816,26 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
         self.assertFalse(parent.succeeded)
         self.assertIn("pacman failed (rc=1)", parent.error or "")
         self.assertEqual(invoked, [["pkexec", "pacman", "-Syu", "--noconfirm", "assella"]])
+
+    def test_pacman_conf_for_channel_overrides_assella_server(self):
+        import managers.app_update_manager as aum
+
+        with tempfile.TemporaryDirectory() as td:
+            conf = Path(td) / "pacman.conf"
+            conf.write_text(
+                "[options]\nColor\n\n[assella]\nSigLevel = Optional TrustAll\n"
+                "Server = https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo\n",
+                encoding="utf-8",
+            )
+            with patch.object(aum, "_PACMAN_CONF", conf):
+                beta_conf = aum._pacman_conf_for_channel("beta")
+                stable_conf = aum._pacman_conf_for_channel("stable")
+            self.assertIsNotNone(beta_conf)
+            self.assertIn("arch-repo-beta", Path(beta_conf).read_text(encoding="utf-8"))
+            self.assertNotIn("arch-repo\n", Path(beta_conf).read_text(encoding="utf-8"))
+            self.assertIn("arch-repo\n", Path(stable_conf).read_text(encoding="utf-8"))
+            Path(beta_conf).unlink()
+            Path(stable_conf).unlink()
 
 if __name__ == "__main__":
     runner = unittest.main(exit=False)

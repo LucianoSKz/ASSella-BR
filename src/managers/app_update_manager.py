@@ -698,6 +698,49 @@ def _verify_sha256_file(
     logger.info(tr('SHA-256 verified: {0}').format(actual))
 
 
+_PACMAN_CONF = Path("/etc/pacman.conf")
+_ARCH_REPO_SERVERS = {
+    "stable": "https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo",
+    "beta": "https://github.com/LucianoSKz/ASSella-BR/releases/download/arch-repo-beta",
+}
+
+
+def _pacman_conf_for_channel(channel: str) -> Optional[str]:
+    """Write a temp pacman.conf whose [assella] Server matches ``channel``; None if unavailable."""
+    server = _ARCH_REPO_SERVERS.get(str(channel or "stable").strip().lower())
+    if not server or not _PACMAN_CONF.exists():
+        return None
+    import tempfile
+    try:
+        lines = _PACMAN_CONF.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    out = []
+    in_section = False
+    wrote_server = False
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            if in_section and not wrote_server:
+                out.append(f"Server = {server}")
+            in_section = stripped == "[assella]"
+            wrote_server = False
+            out.append(line)
+            continue
+        if in_section and stripped.startswith("Server") and "=" in stripped:
+            if not wrote_server:
+                out.append(f"Server = {server}")
+                wrote_server = True
+            continue
+        out.append(line)
+    if in_section and not wrote_server:
+        out.append(f"Server = {server}")
+    fd, path = tempfile.mkstemp(prefix="assella-pacman-", suffix=".conf")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out) + "\n")
+    return path
+
+
 class AppUpdateManager(QObject):
     """Handles self-update: release lookup, delta (appimageupdatetool/zsync) and
     full-download install. Lives outside MainWindow to keep that file manageable."""
@@ -1062,13 +1105,19 @@ class AppUpdateManager(QObject):
             return "installed"
 
         def _run_pacman_update() -> None:
+            tmp_conf = None
             try:
                 if cancel_event.is_set():
                     return
                 _invoke_progress("setLabelText", Q_ARG(str, tr("Updating package via pacman...")))
                 _invoke_progress("setValue", Q_ARG(int, 5))
+                cmd = ["pkexec", "pacman", "-Syu", "--noconfirm"]
+                tmp_conf = _pacman_conf_for_channel(channel)
+                if tmp_conf:
+                    cmd += ["--config", tmp_conf]
+                cmd.append("assella")
                 rc, was_cancelled = _run_delta_subprocess(
-                    ["pkexec", "pacman", "-Syu", "--noconfirm", "assella"],
+                    cmd,
                     tool_name="pacman",
                     cancel_event=cancel_event,
                     progress=progress,
@@ -1091,6 +1140,11 @@ class AppUpdateManager(QObject):
                 self._clear_active_state()
                 _invoke_parent("_on_update_failed", Q_ARG(str, str(e)))
             finally:
+                if tmp_conf:
+                    try:
+                        os.unlink(tmp_conf)
+                    except OSError:
+                        pass
                 self._clear_active_state()
 
         def _download_worker():
