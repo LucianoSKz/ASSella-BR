@@ -30,7 +30,7 @@ def create_steamdb_section(dialog) -> QWidget:
 
     from core.steamdb_scraper import ByparrManager
 
-    byparr_card, byparr_layout = dialog._create_card_frame("SteamDB / Cloudflare Solver (Byparr)")
+    byparr_card, byparr_layout = dialog._create_card_frame(tr("SteamDB / Cloudflare Solver (Byparr)"))
     byparr_layout.setContentsMargins(10, 8, 10, 10)
     byparr_layout.setSpacing(8)
 
@@ -218,7 +218,7 @@ def create_steamgriddb_section(dialog) -> QWidget:
     layout.setContentsMargins(0, 0, 0, 0)
     layout.setSpacing(12)
 
-    card, card_lay = dialog._create_card_frame("SteamGridDB")
+    card, card_lay = dialog._create_card_frame(tr("SteamGridDB"))
     card_lay.setSpacing(8)
 
     def _test(key, status, btn):
@@ -237,12 +237,12 @@ def create_steamgriddb_section(dialog) -> QWidget:
 
     key_layout, dialog.sgdb_key_input = create_api_key_setting(
         dialog,
-        "API key",
-        "Paste your SteamGridDB API key",
+        tr("API key"),
+        tr("Paste your SteamGridDB API key"),
         sgdb.SETTING_KEY,
         help_url=sgdb.KEY_URL,
-        help_text="Free with a SteamGridDB account (Profile -> Preferences -> API). "
-                  "Community artwork for grids, heroes, logos and icons.",
+        help_text=tr("Free with a SteamGridDB account (Profile -> Preferences -> API). "
+                  "Community artwork for grids, heroes, logos and icons."),
         hubcap_sync=False,
         on_test=_test,
     )
@@ -264,7 +264,7 @@ def create_steamgriddb_section(dialog) -> QWidget:
     style_row.addStretch(1)
     style_combo = ModernComboBox()
     for value, text in sgdb.STYLES:
-        style_combo.addItem(text, value)
+        style_combo.addItem(tr(text), value)
     style_combo.setFixedWidth(150)
     idx = style_combo.findData(dialog.settings.value(sgdb.SETTING_STYLE, "any", type=str))
     style_combo.setCurrentIndex(idx if idx >= 0 else 0)
@@ -274,10 +274,10 @@ def create_steamgriddb_section(dialog) -> QWidget:
     card_lay.addLayout(style_row)
 
     for setting, text, tip in (
-        (sgdb.SETTING_FETCH_LOGOS, "Fetch game title graphics (Logos)",
-         "On: lazy-loads official transparent title logos from SteamGridDB inside Game Details."),
-        (sgdb.SETTING_NSFW, "Allow NSFW artwork", "Off: adult artwork is filtered out."),
-        (sgdb.SETTING_HUMOR, "Allow humor artwork", "Off: joke / meme artwork is filtered out."),
+        (sgdb.SETTING_FETCH_LOGOS, tr("Fetch game title graphics (Logos)"),
+         tr("On: lazy-loads official transparent title logos from SteamGridDB inside Game Details.")),
+        (sgdb.SETTING_NSFW, tr("Allow NSFW artwork"), tr("Off: adult artwork is filtered out.")),
+        (sgdb.SETTING_HUMOR, tr("Allow humor artwork"), tr("Off: joke / meme artwork is filtered out.")),
     ):
         row = QHBoxLayout()
         lbl = QLabel(text)

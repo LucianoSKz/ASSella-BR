@@ -106,18 +106,18 @@ def _alive_widget(dialog, name: str):
 # count.  The speed limit (``download_speed_limit_mbps``) is an
 # omega_factor-only cap.  Neither takes effect on a job that is already
 # running; both are picked up by the next download job.
-_MAX_DL_TOOLTIP_DDM = (
+_MAX_DL_TOOLTIP_DDM = tr(
     "DepotDownloaderMod only: downloads use exactly this fixed number of "
     "concurrent chunk downloads. Applies to the next download job, not a "
     "download that is already running."
 )
-_MAX_DL_TOOLTIP_OMEGA = (
+_MAX_DL_TOOLTIP_OMEGA = tr(
     "Not used by omega_factor: this fixed concurrency applies only to "
     "DepotDownloaderMod (select it under Settings -> Advanced -> Download "
     "Engine). Your saved value is kept unchanged. Applies to the next "
     "download job."
 )
-_SPEED_TOOLTIP_OMEGA = (
+_SPEED_TOOLTIP_OMEGA = tr(
     "omega_factor only: maximum total download speed in MB/s (decimal: "
     "1 MB = 1,000,000 bytes), adjustable in fine fractional steps. "
     "The slider always has 1,000 steps across its current range (see "
@@ -125,14 +125,14 @@ _SPEED_TOOLTIP_OMEGA = (
     "0.015 MB/s. 0 means Unlimited. Applies to the next download job, "
     "not a download that is already running."
 )
-_SPEED_RANGE_TOOLTIP_MANUAL = (
+_SPEED_RANGE_TOOLTIP_MANUAL = tr(
     "Manual slider range only: this maximum sizes the slider's display "
     "range in MB/s. It does not cap downloads and does not change your "
     "configured speed limit. When it is below your current limit, the "
     "display range expands to your current limit so that limit stays "
     "reachable. Applies to the next download job."
 )
-_SPEED_RANGE_TOOLTIP_AUTO = (
+_SPEED_RANGE_TOOLTIP_AUTO = tr(
     "Auto slider range: the display range follows the fastest sustained "
     "speed observed during ordinary uncapped downloads (default "
     "20 MB/s until one is observed), expanded to include your current "
@@ -140,29 +140,29 @@ _SPEED_RANGE_TOOLTIP_AUTO = (
     "delivery, not your line capacity; no speed-test traffic is "
     "generated. Applies to the next download job."
 )
-_SPEED_RANGE_HINT_DDM = (
+_SPEED_RANGE_HINT_DDM = tr(
     "Not supported by DepotDownloaderMod — the slider range is not used "
     "with that engine; your saved limit, manual max, mode and observed "
     "estimate are kept unchanged."
 )
-_SPEED_TOOLTIP_DDM = (
+_SPEED_TOOLTIP_DDM = tr(
     "Not supported by DepotDownloaderMod: no speed cap is applied with "
     "that engine. This limit applies only to omega_factor (select it "
     "under Settings -> Advanced -> Download Engine). Your saved value is "
     "kept unchanged. Applies to the next download job."
 )
-_MAX_DL_HINT_DDM = (
+_MAX_DL_HINT_DDM = tr(
     "DepotDownloaderMod only: exactly this fixed count is used. "
     "Applies to the next download job."
 )
-_MAX_DL_HINT_OMEGA = (
+_MAX_DL_HINT_OMEGA = tr(
     "Not used by omega_factor — this fixed count is for "
     "DepotDownloaderMod only; your saved value is kept unchanged."
 )
-_SPEED_HINT_OMEGA = (
+_SPEED_HINT_OMEGA = tr(
     "omega_factor only. 0 = Unlimited. Applies to the next download job."
 )
-_SPEED_HINT_DDM = (
+_SPEED_HINT_DDM = tr(
     "Not supported by DepotDownloaderMod — no speed cap is applied "
     "with that engine; your saved value is kept unchanged."
 )
@@ -248,46 +248,47 @@ def refresh_download_speed_range_hint(dialog) -> None:
                 range_max = get_download_speed_effective_range_max_mbps(settings)
         range_text = format_download_speed_limit_mbps(range_max)
         expanded = float(range_max) > float(manual_max if not is_auto else auto_base)
-        truthful = (
+        truthful = tr(
             "Observed speed reflects what the Steam CDN/proxy path actually "
             "delivered during normal downloads, not your line capacity."
         )
         if is_auto:
             if observed > 0:
-                head = (
-                    f"Auto range: fastest sustained uncapped speed observed so "
-                    f"far ≈ {format_download_speed_limit_mbps(observed)}."
-                )
+                head = tr(
+                    "Auto range: fastest sustained uncapped speed observed so "
+                    "far ≈ {0}."
+                ).format(format_download_speed_limit_mbps(observed))
             else:
-                head = (
-                    "Auto range: default maximum "
-                    f"{format_download_speed_limit_mbps(DOWNLOAD_SPEED_LIMIT_DEFAULT_RANGE_MBPS)} "
-                    "until an uncapped download is observed; no speed-test "
-                    "traffic is generated."
+                head = tr(
+                    "Auto range: default maximum {0} until an uncapped download "
+                    "is observed; no speed-test traffic is generated."
+                ).format(
+                    format_download_speed_limit_mbps(DOWNLOAD_SPEED_LIMIT_DEFAULT_RANGE_MBPS)
                 )
             body = head
             if expanded:
-                body += (
-                    f" Range expanded to {range_text} to include your current "
-                    f"limit of {format_download_speed_limit_mbps(current_mbps)}; the "
-                    "limit itself is unchanged."
-                )
+                body += tr(
+                    " Range expanded to {0} to include your current limit of "
+                    "{1}; the limit itself is unchanged."
+                ).format(range_text, format_download_speed_limit_mbps(current_mbps))
             else:
-                body += f" Slider range is 0–{range_text}."
+                body += tr(" Slider range is 0–{0}.").format(range_text)
             hint.setText(f"{body} {truthful}")
         else:
-            body = (
-                f"Manual max {format_download_speed_limit_mbps(manual_max)} sets the "
-                "slider range only — it does not cap downloads and does not "
-                f"change your current limit of {format_download_speed_limit_mbps(current_mbps)}."
+            body = tr(
+                "Manual max {0} sets the slider range only — it does not cap "
+                "downloads and does not change your current limit of {1}."
+            ).format(
+                format_download_speed_limit_mbps(manual_max),
+                format_download_speed_limit_mbps(current_mbps),
             )
             if expanded:
-                body += (
-                    f" Display range expanded to {range_text} so your current "
-                    "limit stays reachable; your limit itself is unchanged."
-                )
+                body += tr(
+                    " Display range expanded to {0} so your current limit stays "
+                    "reachable; your limit itself is unchanged."
+                ).format(range_text)
             else:
-                body += f" Slider range is 0–{range_text}."
+                body += tr(" Slider range is 0–{0}.").format(range_text)
             hint.setText(body)
         hint.setToolTip(_SPEED_RANGE_TOOLTIP_AUTO if is_auto else _SPEED_RANGE_TOOLTIP_MANUAL)
     except Exception as err:
@@ -323,7 +324,7 @@ def refresh_download_policy_controls(dialog) -> None:
     max_label = _alive_widget(dialog, "max_downloads_label")
     if max_label is not None:
         max_label.setText(
-            "Concurrent Downloads (DDM only):" if is_omega else "Concurrent Downloads:"
+            tr("Concurrent Downloads (DDM only):") if is_omega else tr("Concurrent Downloads:")
         )
         max_label.setStyleSheet(label_off if is_omega else label_on)
         max_label.setToolTip(_MAX_DL_TOOLTIP_OMEGA if is_omega else _MAX_DL_TOOLTIP_DDM)
@@ -349,7 +350,7 @@ def refresh_download_policy_controls(dialog) -> None:
     speed_label = _alive_widget(dialog, "download_speed_limit_label")
     if speed_label is not None:
         speed_label.setText(
-            "Download Speed Limit:" if is_omega else "Download Speed Limit (Omega only):"
+            tr("Download Speed Limit:") if is_omega else tr("Download Speed Limit (Omega only):")
         )
         speed_label.setStyleSheet(label_on if is_omega else label_off)
         speed_label.setToolTip(_SPEED_TOOLTIP_DDM if not is_omega else _SPEED_TOOLTIP_OMEGA)
@@ -739,15 +740,15 @@ def create_downloads_tab(dialog) -> QWidget:
     def _update_speed_accessible(mbps: float) -> None:
         text = format_download_speed_limit_mbps(mbps)
         dialog.download_speed_limit_slider.setAccessibleName(
-            f"Download Speed Limit: {text}"
+            tr("Download Speed Limit: {0}").format(text)
         )
         dialog.download_speed_limit_val_lbl.setAccessibleName(
             tr("Download speed limit value")
         )
         dialog.download_speed_limit_val_lbl.setAccessibleDescription(
-            "Unlimited — no speed limit"
+            tr("Unlimited — no speed limit")
             if mbps == 0
-            else f"{text[:-len(' MB/s')]} decimal megabytes per second"
+            else tr("{0} decimal megabytes per second").format(text[:-len(' MB/s')])
         )
 
     _update_speed_accessible(current_speed_mbps)
@@ -972,7 +973,7 @@ def create_downloads_tab(dialog) -> QWidget:
 
     region_label = QLabel(tr("Download Region:"))
     region_label.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
-    region_tooltip = (
+    region_tooltip = tr(
         "Steam CDN cell region. Auto (0) picks edges near your IP/proxy geolocation; "
         "override if ISP peering or GeoIP is suboptimal. This is only a routing hint "
         "and does not guarantee the nearest server or server locality. The saved "
@@ -986,7 +987,7 @@ def create_downloads_tab(dialog) -> QWidget:
     dialog.download_region_combo.setCursor(Qt.CursorShape.PointingHandCursor)
     dialog.download_region_combo.setToolTip(region_tooltip)
     for label, cid in STEAM_DOWNLOAD_REGIONS:
-        dialog.download_region_combo.addItem(label, cid)
+        dialog.download_region_combo.addItem(tr(label), cid)
     dialog.download_region_combo.addItem(tr("Custom Cell ID..."), "custom")
 
     dialog.download_cell_id_input = QLineEdit()
@@ -1336,13 +1337,13 @@ def create_downloads_tab(dialog) -> QWidget:
     )
     sel_card_lay.addWidget(dialog.show_hidden_depots_selector_checkbox)
     dialog.classic_depot_selector_checkbox = create_checkbox_setting(
-        "Use the classic depot selector",
+        tr("Use the classic depot selector"),
         "use_classic_depot_selector",
         False,
         dialog,
-        "Off by default: normal installs open the content view, with the base game, DLC, soundtracks "
+        tr("Off by default: normal installs open the content view, with the base game, DLC, soundtracks "
         "and extras grouped on the left and their depots on the right. Turn this on for the original "
-        "single-list window.",
+        "single-list window."),
     )
     sel_card_lay.addWidget(dialog.classic_depot_selector_checkbox)
     dialog.ignore_steam_demos_checkbox = create_checkbox_setting(
@@ -1376,5 +1377,5 @@ def create_downloads_tab(dialog) -> QWidget:
         dl_subtabs.setCurrentIndex(dialog.stealth_subtab_index)
 
     layout.addWidget(dl_subtabs)
-    dialog.tab_widget.addTab(tab, tr("Downloads"))
+    dialog.tab_widget.addTab(tab, "Downloads")
     return tab

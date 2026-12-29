@@ -601,7 +601,8 @@ class SettingsDialog(QDialog):
                     )
                     return self._stack.indexOf(capture)
                 idx = self._stack.addWidget(widget)
-                item = QListWidgetItem(label)
+                item = QListWidgetItem(tr(label))
+                item.setData(Qt.ItemDataRole.UserRole, label)
                 item.setFont(self._nav.font())
                 item.setTextAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
                 self._nav.addItem(item)
@@ -614,7 +615,9 @@ class SettingsDialog(QDialog):
 
             def tabText(self, index):
                 item = self._nav.item(index)
-                return item.text() if item else ""
+                if not item:
+                    return ""
+                return item.data(Qt.ItemDataRole.UserRole) or item.text()
 
             def widget(self, index):
                 return self._stack.widget(index)
@@ -763,7 +766,7 @@ class SettingsDialog(QDialog):
 
         # Like every page creator: hand the page to addTab, which puts it in
         # the lazy holder.
-        self.tab_widget.addTab(create_companions_tab(self), tr("Companions"))
+        self.tab_widget.addTab(create_companions_tab(self), "Companions")
 
     def _build_sls_tab(self):
         # SLS imports the assfixer/version stack; keep it out of cold import.

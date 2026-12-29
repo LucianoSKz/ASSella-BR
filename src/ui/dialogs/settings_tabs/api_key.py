@@ -174,7 +174,7 @@ def create_api_key_setting(
     api_key_input.keyChanged.connect(_store)
 
     if not api_key_input.key():
-        set_key_status(status, "Not set", "muted")
+        set_key_status(status, tr("Not set"), "muted")
 
     return layout, api_key_input
 

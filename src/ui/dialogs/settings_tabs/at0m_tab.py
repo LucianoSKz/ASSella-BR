@@ -249,7 +249,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
     """Steam Store button: shared switch, .cef-enable-remote-debugging, and Uran gate."""
     from utils import store_patch
 
-    card, cl = dialog._create_card_frame("Steam store button")
+    card, cl = dialog._create_card_frame(tr("Steam store button"))
     blurb = QLabel(
         tr('Adds an "Add to at0-m" button to Steam Store pages. Turning this on '
         "creates Steam's .cef-enable-remote-debugging file and starts the injector; "
@@ -261,11 +261,11 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
     cl.addWidget(blurb)
 
     toggle = create_checkbox_setting(
-        "Show the button inside Steam",
+        tr("Show the button inside Steam"),
         store_patch.SETTING_KEY,
         False,
         None,
-        tooltip="Shared with Uran and Epsilon. Managed by ASSella when Decky/Uran is not active.",
+        tooltip=tr("Shared with Uran and Epsilon. Managed by ASSella when Decky/Uran is not active."),
         show_description=False,
     )
     initial_state = store_patch.resolve_store_button_state()
@@ -283,7 +283,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
     row.setSpacing(8)
     check_btn = QPushButton(tr("Check again"))
     cef_btn = QPushButton(
-        "Disable CEF debugging" if store_patch.is_cef_sentinel_present() else "Enable CEF debugging"
+        tr("Disable CEF debugging") if store_patch.is_cef_sentinel_present() else tr("Enable CEF debugging")
     )
     for btn in (check_btn, cef_btn):
         btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -311,7 +311,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
     def refresh_cef_btn(uran_active: bool, sentinel_present: bool) -> None:
         if sip.isdeleted(cef_btn):
             return
-        cef_btn.setText("Disable CEF debugging" if sentinel_present else "Enable CEF debugging")
+        cef_btn.setText(tr("Disable CEF debugging") if sentinel_present else tr("Enable CEF debugging"))
         if not master_on():
             cef_btn.setEnabled(False)
             cef_btn.setToolTip(tr("Enable the at0-m engine first"))
@@ -416,7 +416,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
             if not ok:
                 ThemedMessageBox.warning(dialog, tr("CEF debugging"), msg)
             elif not quiet_if_already_open or not (last_probe.get("cef") or {}).get("available"):
-                title = "Steam store button" if quiet_if_already_open else "CEF debugging"
+                title = tr("Steam store button") if quiet_if_already_open else tr("CEF debugging")
                 ThemedMessageBox.information(dialog, title, msg)
             start_probe()
 
@@ -1164,7 +1164,7 @@ def create_at0m_tab(dialog) -> QWidget:
     atom_subtabs.addTab(advanced_tab, tr("Advanced"))
     main_layout.addWidget(atom_subtabs)
 
-    dialog.tab_widget.addTab(tab, tr('at0-m'))
+    dialog.tab_widget.addTab(tab, 'at0-m')
     return tab
 
 

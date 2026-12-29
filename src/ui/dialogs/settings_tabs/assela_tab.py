@@ -161,7 +161,7 @@ def create_assela_tab(dialog) -> QWidget:
 
     dialog.language_combo = ModernComboBox()
     dialog.language_combo.addItem(tr("Automatic (system)"), "auto")
-    dialog.language_combo.addItem("English", "en")
+    dialog.language_combo.addItem(tr("English"), "en")
     for _code in available_languages():
         if _code != "en":
             dialog.language_combo.addItem(language_name(_code), _code)
@@ -223,11 +223,11 @@ def create_assela_tab(dialog) -> QWidget:
     dialog.download_animation_combo.addItem(tr("Pac-Man & Dots"), "pacman")
     dialog.download_animation_combo.addItem(tr("Flying Witch & Stardust"), "witch")
     dialog.download_animation_combo.addItem(tr("Goku (Kamehameha)"), "goku")
-    dialog.download_animation_combo.addItem("Sonic (Green Hill)", "sonic")
+    dialog.download_animation_combo.addItem(tr("Sonic (Green Hill)"), "sonic")
     dialog.download_animation_combo.addItem(tr("Super Mario (Coins)"), "mario")
     dialog.download_animation_combo.addItem(tr("Shinobi Duel (Ninja Clash)"), "shinobi")
     dialog.download_animation_combo.addItem(tr("Nyan Cat (Rainbow)"), "nyancat")
-    dialog.download_animation_combo.addItem("Mega Man (Buster)", "megaman")
+    dialog.download_animation_combo.addItem(tr("Mega Man (Buster)"), "megaman")
     dialog.download_animation_combo.addItem(tr("Pokémon (Pokéball)"), "pokemon")
     dialog.download_animation_combo.addItem(tr("City Drive (Retro Car)"), "car")
     dialog.download_animation_combo.addItem(tr("Jack-o'-Lantern"), "lantern")
@@ -353,7 +353,7 @@ def create_assela_tab(dialog) -> QWidget:
     scroll.setWidget(container)
     outer_layout.addWidget(scroll)
 
-    dialog.tab_widget.addTab(tab, tr("ASSella"))
+    dialog.tab_widget.addTab(tab, "ASSella")
     return tab
 
 

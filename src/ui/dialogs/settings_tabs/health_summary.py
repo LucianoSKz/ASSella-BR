@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from typing import Optional
 
+from utils.i18n import tr
+
 # A tile reading is (state, text, present) as the tab extracts it.
 Tile = tuple[str, str, bool]
 
@@ -41,92 +43,92 @@ def evaluate_health_summary(
     # palette: "error"/"warn" are problems, "neutral" is pending/unknown.
     issues: list[tuple[str, str, str, str]] = []
 
-    bin_missing = bin_present and (bin_state == "error" or bin_text == "Not Detected")
+    bin_missing = bin_present and (bin_state == "error" or bin_text == tr("Not Detected"))
     if not bin_present:
         pass  # counted once as "status unknown" below
     elif bin_missing:
         issues.append((
             "binary", "error",
-            "SLSsteam not detected. Install SLSsteam with h3adcrab below, then Refresh.",
-            "SLSsteam not detected",
+            tr("SLSsteam not detected. Install SLSsteam with h3adcrab below, then Refresh."),
+            tr("SLSsteam not detected"),
         ))
-    elif bin_text.startswith("Checking"):
+    elif bin_text.startswith(tr("Checking")):
         issues.append((
             "binary", "neutral",
-            "Checking for the SLSsteam binary…",
-            "Checking SLSsteam…",
+            tr("Checking for the SLSsteam binary…"),
+            tr("Checking SLSsteam…"),
         ))
     elif bin_state != "ok":
         issues.append((
             "binary", "neutral",
-            "SLSsteam binary status unknown. Refresh to check again.",
-            "SLSsteam status unknown",
+            tr("SLSsteam binary status unknown. Refresh to check again."),
+            tr("SLSsteam status unknown"),
         ))
 
     if not ver_present:
         pass  # counted once as "status unknown" below
-    elif ver_text.startswith("Checking"):
+    elif ver_text.startswith(tr("Checking")):
         issues.append((
             "version", "neutral",
-            "Checking the SLSsteam version…",
-            "Checking SLSsteam…",
+            tr("Checking the SLSsteam version…"),
+            tr("Checking SLSsteam…"),
         ))
     elif ver_state == "warn":
         issues.append((
             "version", "warn",
-            "SLSsteam update available. Run h3adcrab below to update.",
-            "SLSsteam update available",
+            tr("SLSsteam update available. Run h3adcrab below to update."),
+            tr("SLSsteam update available"),
         ))
     elif ver_state == "error":
         issues.append((
             "version", "error",
-            "SLSsteam version could not be confirmed. Refresh to check again.",
-            "Version not confirmed",
+            tr("SLSsteam version could not be confirmed. Refresh to check again."),
+            tr("Version not confirmed"),
         ))
-    elif ver_state != "ok" and not (bin_missing and ver_text == "Not Installed"):
+    elif ver_state != "ok" and not (bin_missing and ver_text == tr("Not Installed")):
         # Neutral answers (Unverified / Headcrab / Unknown / a contradictory
         # Not Installed) mean the version could not be confirmed; binary
         # missing already explains a plain Not Installed.
         issues.append((
             "version", "warn",
-            "SLSsteam version could not be confirmed. Refresh to check again.",
-            "Version not confirmed",
+            tr("SLSsteam version could not be confirmed. Refresh to check again."),
+            tr("Version not confirmed"),
         ))
 
     if not proc_present:
         pass  # counted once as "status unknown" below
-    elif proc_text.startswith("Checking"):
+    elif proc_text.startswith(tr("Checking")):
         issues.append((
             "process", "neutral",
-            "Checking the SLSsteam process…",
-            "Checking SLSsteam…",
+            tr("Checking the SLSsteam process…"),
+            tr("Checking SLSsteam…"),
         ))
     elif proc_state == "warn" or (proc_state != "ok" and not bin_missing):
         # A neutral Inactive next to a missing binary is the same finding
         # restated; a warn (or any non-ok with a binary) stands on its own.
         proc_msg = (
-            "SLSsteam process not running. Start Steam after installing SLSsteam, then Refresh."
+            tr("SLSsteam process not running. Start Steam after installing SLSsteam, then Refresh.")
             if bin_missing
-            else "SLSsteam is not running. Start Steam, then Refresh."
+            else tr("SLSsteam is not running. Start Steam, then Refresh.")
         )
-        issues.append(("process", "warn", proc_msg, "SLSsteam is not running"))
+        issues.append(("process", "warn", proc_msg, tr("SLSsteam is not running")))
 
     if not (bin_present and ver_present and proc_present):
         issues.append((
             "status", "neutral",
-            "SLSsteam status unknown. Refresh to check the SLSsteam status again.",
-            "SLSsteam status unknown",
+            tr("SLSsteam status unknown. Refresh to check the SLSsteam status again."),
+            tr("SLSsteam status unknown"),
         ))
 
     # Independent findings that live outside the three tiles.
     if pysocks_text:
-        issues.append(("pysocks", "warn", pysocks_text, "PySocks missing"))
+        issues.append(("pysocks", "warn", pysocks_text, tr("PySocks missing")))
     if config_text.startswith("[!]"):
         cfg_detail = config_text[3:].strip()
         issues.append((
             "config", "warn",
-            f"SLS config needs repair/resync: {cfg_detail}" if cfg_detail
-            else "SLS config needs repair/resync.",
+            tr("SLS config needs repair/resync: {0}").format(cfg_detail) if cfg_detail
+            else tr("SLS config needs repair/resync."),
             "SLS config needs repair",
         ))
 
@@ -135,11 +137,11 @@ def evaluate_health_summary(
 
     if not issues:
         kind = "ok"
-        title = "All systems go"
-        if ver_text == "Up to date!":
-            detail = "SLSsteam is detected, up to date and running."
+        title = tr("All systems go")
+        if ver_text == tr("Up to date!"):
+            detail = tr("SLSsteam is detected, up to date and running.")
         else:
-            detail = "SLSsteam is detected and running."
+            detail = tr("SLSsteam is detected and running.")
     else:
         detail = "\n".join(f"• {message}" for _src, _k, message, _t in issues)
         if any(k == "error" for _s, k, _m, _t in problems):
@@ -151,12 +153,12 @@ def evaluate_health_summary(
         if len(problems) == 1 and not pending:
             title = problems[0][3]
         elif problems:
-            title = f"{len(problems)} health issue(s) need attention"
+            title = tr("{0} health issue(s) need attention").format(len(problems))
             if pending:
-                title += " — still checking"
+                title += tr(" — still checking")
         elif any("Checking" in message for _s, _k, message, _t in pending):
             title = "Checking SLSsteam…"
         else:
-            title = "SLSsteam status unknown"
+            title = tr("SLSsteam status unknown")
 
     return kind, title, detail

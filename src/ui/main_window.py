@@ -2310,7 +2310,7 @@ class MainWindow(
         count = int(getattr(self, "_downloads_queue_count", 0) or 0)
         if tab is not None and not getattr(self, "_downloads_open", False):
             tab.setToolTip(
-                f"Show downloads ({count} queued)" if count > 0 else "Show downloads"
+                tr("Show downloads ({0} queued)").format(count) if count > 0 else tr("Show downloads")
             )
         state = getattr(self, "_downloads_last_state", None)
         active_name = getattr(self, "_downloads_active_info", ("",))[0]
@@ -2554,7 +2554,7 @@ class MainWindow(
                 first or name or "Downloads",
                 "",
                 None,
-                full_detail=f"{count} queued" if count > 0 else "",
+                full_detail=tr("{0} queued").format(count) if count > 0 else "",
             )
             return
         info = getattr(self, "_downloads_active_info", ("", "", "", None))
@@ -2578,6 +2578,7 @@ class MainWindow(
             "completed": "Completed",
             "failed": "Failed",
         }
+        phase_words = {k: tr(v) for k, v in phase_words.items()}
         if phase in phase_words:
             full.append(phase_words[phase])
         if progress_value is not None:
@@ -2588,9 +2589,9 @@ class MainWindow(
             else:
                 full.append(speed_text)
         if count > 0:
-            full.append(f"{count} queued")
+            full.append(tr("{0} queued").format(count))
         self._set_downloads_bar(
-            name or "Downloads",
+            name or tr("Downloads"),
             "",
             progress_value,
             full_detail=" \u00b7 ".join(full),

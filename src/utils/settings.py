@@ -461,7 +461,7 @@ def format_download_speed_limit_mbps(value: Any) -> str:
     """
     mbps = clamp_download_speed_limit_mbps(value)
     if mbps == 0:
-        return "Unlimited"
+        return tr("Unlimited")
     # Half-up (not banker's) rounding, so the smallest tick at a 15 MB/s
     # range displays as 0.02 MB/s rather than the float-formatting 0.01.
     shown = Decimal(str(mbps)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)

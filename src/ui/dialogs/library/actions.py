@@ -782,7 +782,7 @@ class LibraryActionsMixin:
         if selection_bar is not None:
             selection_bar.setVisible(self._select_mode and count > 0)
         if hasattr(self, "selection_count_label") and self.selection_count_label:
-            self.selection_count_label.setText(f"{count} selected")
+            self.selection_count_label.setText(tr("{0} selected").format(count))
 
         # Legacy floating button, if a host still provides one.
         if hasattr(self, "selection_fab") and self.selection_fab:

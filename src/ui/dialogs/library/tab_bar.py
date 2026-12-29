@@ -74,8 +74,8 @@ class LibraryTabBar(QWidget):
         self.btn_atom.setCheckable(True)
         self.btn_atom.setFixedHeight(34)
         self.btn_atom.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_atom.setAccessibleName("AT0-M games")
-        self.btn_atom.setToolTip("AT0-M games")
+        self.btn_atom.setAccessibleName(tr("AT0-M games"))
+        self.btn_atom.setToolTip(tr("AT0-M games"))
         self.btn_atom.clicked.connect(lambda: self._on_button_clicked(TAB_ATOM))
 
         self.btn_steam = QPushButton(tr("Steam (Beta)"))
@@ -237,7 +237,7 @@ class LibraryTabBar(QWidget):
         c_atom = self._counts[TAB_ATOM]
         c_steam = self._counts[TAB_STEAM]
 
-        self.btn_accela.setText(f"ASSella {c_accela}" if c_accela > 0 else "ASSella")
+        self.btn_accela.setText(tr("ASSella {0}").format(c_accela) if c_accela > 0 else "ASSella")
         self.btn_atom.setText(f"AT0-M {c_atom}" if c_atom > 0 else "AT0-M")
         if self._is_scanning.get(TAB_STEAM):
             self.btn_steam.setText(tr("Steam (Beta) …"))

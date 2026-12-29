@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable, Tuple
 
+from utils.i18n import tr
+
 
 @dataclass(frozen=True)
 class HealthIssue:
@@ -67,41 +69,41 @@ def evaluate_visor_health(
     if checking and not external:
         return VisorHealthStatus(
             state="checking",
-            label="Checking...",
-            tooltip="Checking System & SLS Health status...",
+            label=tr("Checking..."),
+            tooltip=tr("Checking System & SLS Health status..."),
         )
 
     issues: list[HealthIssue] = []
     if not checking:
         if not sls_detected:
-            issues.append(_issue("sls_binary", "SLSsteam binary not found", "error"))
+            issues.append(_issue("sls_binary", tr("SLSsteam binary not found"), "error"))
         elif not version_ok:
             if version_label:
                 issues.append(_issue(
                     "sls_version",
-                    f"SLSsteam update available ({version_label})",
+                    tr("SLSsteam update available ({0})").format(version_label),
                 ))
             else:
-                issues.append(_issue("sls_version", "SLSsteam outdated"))
+                issues.append(_issue("sls_version", tr("SLSsteam outdated")))
 
         if not config_ok:
-            issues.append(_issue("sls_config", "SLS config needs repair/resync"))
+            issues.append(_issue("sls_config", tr("SLS config needs repair/resync")))
 
         if not sls_api_enabled:
             issues.append(_issue(
                 "sls_api",
-                "SLS Native API disabled in settings",
+                tr("SLS Native API disabled in settings"),
             ))
         elif not sls_process_active and steam_running:
             issues.append(_issue(
                 "sls_injection",
-                "SLS process not injected into Steam",
+                tr("SLS process not injected into Steam"),
             ))
 
         if watcher_dead:
             issues.append(_issue(
                 "sls_watcher",
-                "SLS filewatcher crashed (Restart Steam)",
+                tr("SLS filewatcher crashed (Restart Steam)"),
                 "error",
             ))
 
@@ -110,35 +112,37 @@ def evaluate_visor_health(
 
     if issues:
         tooltip = (
-            "Health: Attention required\n"
+            tr("Health: Attention required")
+            + "\n"
             + "\n".join(f"• {issue.message}" for issue in issues)
-            + "\n\nClick to open Health settings."
+            + "\n\n"
+            + tr("Click to open Health settings.")
         )
         return VisorHealthStatus(
             state="attention",
-            label="Attention",
+            label=tr("Attention"),
             tooltip=tooltip,
             issues=tuple(issues),
         )
 
     lines = [
-        "Health: Good",
-        "• SLSsteam Binary: Detected",
+        tr("Health: Good"),
+        "• " + tr("SLSsteam Binary: Detected"),
     ]
     if version_label:
-        lines.append(f"• SLSsteam Version: Up to date ({version_label})")
+        lines.append("• " + tr("SLSsteam Version: Up to date ({0})").format(version_label))
     else:
-        lines.append("• SLSsteam Version: Up to date")
-    lines.append("• SLS Config: Optimal")
+        lines.append("• " + tr("SLSsteam Version: Up to date"))
+    lines.append("• " + tr("SLS Config: Optimal"))
     if steam_running:
-        lines.append("• SLS Native API: Active")
+        lines.append("• " + tr("SLS Native API: Active"))
     else:
-        lines.append("• SLS Native API: Enabled (Steam offline)")
-        lines.append("• Steam: Offline (SLS not injected)")
-    lines.extend(("", "Click to open Health settings."))
+        lines.append("• " + tr("SLS Native API: Enabled (Steam offline)"))
+        lines.append("• " + tr("Steam: Offline (SLS not injected)"))
+    lines.extend(("", tr("Click to open Health settings.")))
 
     return VisorHealthStatus(
         state="good",
-        label="Good",
+        label=tr("Good"),
         tooltip="\n".join(lines),
     )

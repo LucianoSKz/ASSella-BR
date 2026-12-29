@@ -1135,9 +1135,9 @@ class DownloadsPreview(QWidget):
             _stats_layout.addWidget(wrap)
             return val
 
-        self.speed_label = _stat_block("▂▄▆ NETWORK", "downloadSpeed", "Download speed")
-        self.peak_label = _stat_block("▲ PEAK", "downloadPeak", "Peak download speed")
-        self.disk_label = _stat_block("⬇ DISK", "downloadDisk", "Disk write speed")
+        self.speed_label = _stat_block(tr("▂▄▆ NETWORK"), "downloadSpeed", tr("Download speed"))
+        self.peak_label = _stat_block(tr("▲ PEAK"), "downloadPeak", tr("Peak download speed"))
+        self.disk_label = _stat_block(tr("⬇ DISK"), "downloadDisk", tr("Disk write speed"))
         header_layout.addWidget(self._stats_row)
         root_layout.addLayout(header_layout)
 
@@ -1848,25 +1848,25 @@ class DownloadsPreview(QWidget):
         if phase == download_status.RUNNING:
             return self._phase_verb or "Downloading"
         if phase == download_status.PAUSED:
-            return "Paused"
+            return tr("Paused")
         if phase == download_status.CANCELLING:
-            return "Cancelling"
+            return tr("Cancelling")
         if phase == download_status.COMPLETED:
-            return "Completed"
+            return tr("Completed")
         if phase == download_status.FAILED:
-            return "Failed"
+            return tr("Failed")
         if phase == download_status.IDLE:
-            return "Idle"
-        return phase.replace("_", " ").title() or "Downloading"
+            return tr("Idle")
+        return phase.replace("_", " ").title() or tr("Downloading")
 
     def _placeholder_title(self, phase: str) -> str:
         return {
-            download_status.RUNNING: "Download in progress",
-            download_status.PAUSED: "Paused download",
-            download_status.CANCELLING: "Cancelling download",
-            download_status.COMPLETED: "Completed download",
-            download_status.FAILED: "Failed download",
-        }.get(phase, "Download in progress")
+            download_status.RUNNING: tr("Download in progress"),
+            download_status.PAUSED: tr("Paused download"),
+            download_status.CANCELLING: tr("Cancelling download"),
+            download_status.COMPLETED: tr("Completed download"),
+            download_status.FAILED: tr("Failed download"),
+        }.get(phase, tr("Download in progress"))
 
     def _refresh_active_texts(self, phase: str) -> None:
         title = self._active_name or self._derived_name or self._placeholder_title(phase)
@@ -1880,7 +1880,7 @@ class DownloadsPreview(QWidget):
 
         subtitle = self._active_subtitle
         if not subtitle and phase == download_status.FAILED:
-            subtitle = "Download failed"
+            subtitle = tr("Download failed")
         self.subtitle_label.setText(subtitle)
         self.subtitle_label.setVisible(bool(subtitle))
         self.subtitle_label.setAccessibleName(subtitle)

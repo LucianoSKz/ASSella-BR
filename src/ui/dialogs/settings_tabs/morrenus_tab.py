@@ -60,7 +60,7 @@ def create_morrenus_tab(dialog) -> QWidget:
     hubcap_layout.setSpacing(12)
 
     # 0. Primary Manifest Provider Toggle Card
-    hubcap_prov_card, hubcap_prov_layout = dialog._create_card_frame("Manifest Provider")
+    hubcap_prov_card, hubcap_prov_layout = dialog._create_card_frame(tr("Manifest Provider"))
     hubcap_prov_layout.setSpacing(6)
     dialog.hubcap_primary_checkbox = QCheckBox(tr("Use Hubcap as primary manifest provider"))
     dialog.hubcap_primary_checkbox.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: bold;")
@@ -116,7 +116,7 @@ def create_morrenus_tab(dialog) -> QWidget:
     ryu_layout.setContentsMargins(0, 8, 0, 0)
     ryu_layout.setSpacing(12)
 
-    ryu_prov_card, ryu_prov_layout = dialog._create_card_frame("Manifest Provider")
+    ryu_prov_card, ryu_prov_layout = dialog._create_card_frame(tr("Manifest Provider"))
     ryu_prov_layout.setSpacing(6)
     dialog.ryu_primary_checkbox = QCheckBox(tr("Use Ryu (beta) as primary manifest provider"))
     dialog.ryu_primary_checkbox.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: bold;")
@@ -130,7 +130,7 @@ def create_morrenus_tab(dialog) -> QWidget:
     ryu_prov_layout.addWidget(ryu_prov_desc)
     ryu_layout.addWidget(ryu_prov_card)
 
-    ryu_key_card, ryu_key_layout = dialog._create_card_frame("Ryu Auth Key")
+    ryu_key_card, ryu_key_layout = dialog._create_card_frame(tr("Ryu Auth Key"))
     ryu_key_layout.setSpacing(8)
     ryu_key_desc = QLabel(
         tr('Permanent auth code from <a href="https://generator.ryuu.lol/login" style="color: #8ab4f8;">generator.ryuu.lol/login</a>. '
@@ -182,7 +182,7 @@ def create_morrenus_tab(dialog) -> QWidget:
 
     ryu_layout.addStretch()
     ryu_scroll.setWidget(ryu_container)
-    integ_subtabs.addTab(ryu_scroll, "Ryu (beta)")
+    integ_subtabs.addTab(ryu_scroll, tr("Ryu (beta)"))
 
     from ui.dialogs.settings_tabs.luatools_tab import create_luatools_tab
     luatools_scroll = create_luatools_tab(dialog)
@@ -214,10 +214,10 @@ def create_morrenus_tab(dialog) -> QWidget:
     ov_layout.addWidget(ov_title)
     ov_layout.addStretch()
 
-    integ_subtabs.addTab(openvalve_tab, "OpenValve")
+    integ_subtabs.addTab(openvalve_tab, tr("OpenValve"))
 
     def _on_integ_subtab_changed(idx: int) -> None:
-        if integ_subtabs.tabText(idx) == "LuaTools":
+        if integ_subtabs.tabText(idx) == tr("LuaTools"):
             if hasattr(dialog, "update_luatools_ui_status"):
                 dialog.update_luatools_ui_status(validate=True)
 

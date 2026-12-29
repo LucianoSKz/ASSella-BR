@@ -221,7 +221,7 @@ def create_style_tab(dialog) -> QWidget:
     from utils.theme_manager import load_all_themes
     all_themes = load_all_themes()
     for tid, tinfo in all_themes.items():
-        dialog.preset_combo.addItem(tinfo["name"], tid)
+        dialog.preset_combo.addItem(tr(tinfo["name"]), tid)
     dialog.preset_combo.setMinimumWidth(180)
 
     saved_preset = dialog.settings.value("material_preset", "ocean", type=str)
@@ -241,11 +241,11 @@ def create_style_tab(dialog) -> QWidget:
     disp_card, disp_layout = dialog._create_card_frame(tr('Display & Presentation'))
 
     dialog.titlebar_position_checkbox = create_checkbox_setting(
-        "Window Controls at Top",
+        tr("Window Controls at Top"),
         "titlebar_position",
         True,
         dialog,
-        "Places the window controls and navigation tabs at the top instead of the bottom.",
+        tr("Places the window controls and navigation tabs at the top instead of the bottom."),
         show_description=False,
     )
     is_top = dialog.settings.value("titlebar_position", "top", type=str) != "bottom"
@@ -291,7 +291,7 @@ def create_style_tab(dialog) -> QWidget:
     layout.addWidget(disp_card)
     layout.addStretch(1)
 
-    dialog.tab_widget.addTab(tab, tr("Theme"))
+    dialog.tab_widget.addTab(tab, "Theme")
     return tab
 
 

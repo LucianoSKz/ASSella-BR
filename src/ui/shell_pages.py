@@ -8,6 +8,8 @@ methods at call time, so late-bound/stubbed window methods are honoured.
 from dataclasses import dataclass
 from typing import Any, Callable
 
+from utils.i18n import tr
+
 
 @dataclass(frozen=True)
 class ShellPage:
@@ -41,9 +43,9 @@ def _toggle_downloads_surface(window: Any) -> None:
 
 
 SHELL_PAGES = {
-    "home": ShellPage("Home", _show_home),
-    "health": ShellPage("Health", _open_health, "Show health"),
-    "library": ShellPage("Library", _open_game_library),
-    "settings": ShellPage("Settings", _open_settings),
-    "downloads": ShellPage("Downloads", _toggle_downloads_surface, "Show downloads"),
+    "home": ShellPage(tr("Home"), _show_home),
+    "health": ShellPage(tr("Health"), _open_health, tr("Show health")),
+    "library": ShellPage(tr("Library"), _open_game_library),
+    "settings": ShellPage(tr("Settings"), _open_settings),
+    "downloads": ShellPage(tr("Downloads"), _toggle_downloads_surface, tr("Show downloads")),
 }

@@ -248,27 +248,27 @@ def _describe(dialog, key: str) -> tuple:
     manifest = getattr(dialog, "_component_manifest", None)
     if not manifest:
         if is_component_available(key):
-            return "Installed.", "Update", False
+            return tr("Installed."), tr("Update"), False
         return tr("Not installed."), tr("Download"), True
 
     st = get_status(key, manifest)
 
     if not st.get("known"):
-        return tr("Not listed in the remote manifest."), "Unavailable", False
+        return tr("Not listed in the remote manifest."), tr("Unavailable"), False
 
     mb = (st.get("size_bytes") or 0) / 1048576
     size_txt = f"{mb:.1f} MB" if mb else "unknown size"
 
     if not st.get("installed"):
-        return f"Not installed ({size_txt}).", "Download", True
+        return tr("Not installed ({0}).").format(size_txt), tr("Download"), True
     if st.get("current") is True:
-        return tr('Installed and up to date ({0}).').format(size_txt), "Update", False
+        return tr('Installed and up to date ({0}).').format(size_txt), tr("Update"), False
     if st.get("current") is None:
         return (
             tr("Bundled with an older ASSella build; download to get the current version."),
-            "Download", True,
+            tr("Download"), True,
         )
-    return f"Update available ({size_txt}).", "Update", True
+    return tr("Update available ({0}).").format(size_txt), tr("Update"), True
 
 
 def on_tools_tab_opened(dialog) -> None:

@@ -587,5 +587,5 @@ def create_sls_tab(dialog) -> QWidget:
     sls_subtabs.addTab(tickets_widget, tr("Tickets"))
 
     layout.addWidget(sls_subtabs)
-    dialog.tab_widget.addTab(tab, tr("SLS"))
+    dialog.tab_widget.addTab(tab, "SLS")
     return tab

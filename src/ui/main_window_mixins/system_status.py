@@ -262,13 +262,13 @@ class MainWindowSystemStatusMixin:
 
         # (kind, object name, accessible name, click handler or None)
         item_defs = [
-            ("health", "shell_health_name", "Health status", _open_health),
-            ("stealth", "shell_stealth_name", "Stealth status", _open("stealth")),
-            ("api", "shell_api_name", "API status", _open("Providers")),
-            ("sls", "shell_sls_name", "SLSsteam status", _open_health),
-            ("steam", "shell_steam_name", "Steam status", None),
-            ("provider", "shell_provider_name", "Provider status", _open("Providers")),
-            ("assella", "shell_assella_name", "ASSella update status", None),
+            ("health", "shell_health_name", tr("Health status"), _open_health),
+            ("stealth", "shell_stealth_name", tr("Stealth status"), _open("stealth")),
+            ("api", "shell_api_name", tr("API status"), _open("Providers")),
+            ("sls", "shell_sls_name", tr("SLSsteam status"), _open_health),
+            ("steam", "shell_steam_name", tr("Steam status"), None),
+            ("provider", "shell_provider_name", tr("Provider status"), _open("Providers")),
+            ("assella", "shell_assella_name", tr("ASSella update status"), None),
         ]
         self._shell_status_items = []
         self.shell_status_labels = {}
@@ -328,11 +328,11 @@ class MainWindowSystemStatusMixin:
         # kind -> (value attr, fixed name or None, max API-quota chars,
         #           extra tooltip source attr, caption source attr)
         specs = {
-            "health": ("health_status_value", "Health", 24, None, None),
-            "stealth": ("stealth_status_value", "Stealth", 24, None, None),
+            "health": ("health_status_value", tr("Health"), 24, None, None),
+            "stealth": ("stealth_status_value", tr("Stealth"), 24, None, None),
             "api": ("hubcap_api_value", None, 24, None, None),
             "sls": ("slssteam_status_value", "SLS", 24, "sls_status_value", None),
-            "steam": ("steam_conn_value", "Steam", 24, None, None),
+            "steam": ("steam_conn_value", tr("Steam"), 24, None, None),
             "provider": ("hubcap_conn_value", None, 24, None, "hubcap_conn_lbl"),
             "assella": ("assella_status_value", "ASSella", 24, None, None),
         }
@@ -354,9 +354,9 @@ class MainWindowSystemStatusMixin:
                 if kind == "provider":
                     caption = getattr(self, caption_attr, None) if caption_attr else None
                     cap_text = (caption.text() if caption is not None else "") or ""
-                    name = cap_text.strip().rstrip(":").strip() or "Provider"
+                    name = cap_text.strip().rstrip(":").strip() or tr("Provider")
                 elif kind == "api":
-                    name = "API"
+                    name = tr("API")
                 else:
                     name = fixed_name or kind
                 if kind == "api":
@@ -382,7 +382,7 @@ class MainWindowSystemStatusMixin:
                 if dot is not None:
                     dot.set_color(color)
                 if kind == "api":
-                    tip_lines = [raw] if raw else ["API"]
+                    tip_lines = [raw] if raw else [tr("API")]
                 else:
                     tip_lines = [f"{name}: {raw}" if raw else name]
                 value_tip = (value_widget.toolTip() or "").strip()
@@ -393,7 +393,7 @@ class MainWindowSystemStatusMixin:
                     if extra is not None:
                         extra_raw = re.sub(r"<[^>]+>", "", extra.text() or "").strip()
                         if extra_raw:
-                            tip_lines.append(f"SLS Config: {extra_raw}")
+                            tip_lines.append(tr("SLS Config: {0}").format(extra_raw))
                         extra_tip = (extra.toolTip() or "").strip()
                         if extra_tip and extra_tip != extra_raw:
                             tip_lines.append(extra_tip)
@@ -630,32 +630,32 @@ class MainWindowSystemStatusMixin:
                 warm_state = get_stealth_warmup_state()
                 stealth_status = get_stealth_status()
                 if warm_state == "warming":
-                    self.stealth_status_value.setText("Warming...")
+                    self.stealth_status_value.setText(tr("Warming..."))
                     self.stealth_status_value.setStyleSheet(self._get_status_style("warning"))
                     self.stealth_status_value.setToolTip(tr("Stealth proxy is warming up in the background..."))
                 elif stealth_status.get("backoff_remaining", 0) > 0:
                     remaining = int(stealth_status["backoff_remaining"]) + 1
-                    self.stealth_status_value.setText("Bypassing")
+                    self.stealth_status_value.setText(tr("Bypassing"))
                     self.stealth_status_value.setStyleSheet(self._get_status_style("error"))
-                    tip = (
-                        f"Stealth proxy failed; requests go direct for the next {remaining}s "
+                    tip = tr(
+                        "Stealth proxy failed; requests go direct for the next {0}s "
                         "before retrying the tunnel."
-                    )
+                    ).format(remaining)
                     if stealth_status.get("last_error"):
-                        tip += f"\nLast error: {stealth_status['last_error']}"
+                        tip += tr("\nLast error: {0}").format(stealth_status["last_error"])
                     self.stealth_status_value.setToolTip(tip)
                 elif warm_state == "offline":
                     self.stealth_status_value.setText(tr("Offline"))
                     self.stealth_status_value.setStyleSheet(self._get_status_style("error"))
-                    tip = "Stealth proxy failed to connect. Requests will fall back to direct."
+                    tip = tr("Stealth proxy failed to connect. Requests will fall back to direct.")
                     if stealth_status.get("last_error"):
-                        tip += f"\nLast error: {stealth_status['last_error']}"
+                        tip += tr("\nLast error: {0}").format(stealth_status["last_error"])
                     self.stealth_status_value.setToolTip(tip)
                 else:
                     rotation = st_settings.value("stealth_rotation_enabled", False, type=bool)
                     if rotation:
                         candidates = StealthPoolManager.get_pool_candidates(st_settings)
-                        st_label = f"Pool ({len(candidates)})" if candidates else "Pool (Empty)"
+                        st_label = tr("Pool ({0})").format(len(candidates)) if candidates else tr("Pool (Empty)")
                     else:
                         mode = st_settings.value("stealth_proxy_mode", "warp", type=str).lower().strip()
                         if mode == "warp":
@@ -673,26 +673,26 @@ class MainWindowSystemStatusMixin:
                             else:
                                 st_label = "Active"
                         else:
-                            st_label = "Active"
+                            st_label = tr("Active")
                     self.stealth_status_value.setText(st_label)
                     self.stealth_status_value.setStyleSheet(self._get_status_style("success"))
-                    st_tip = f"Stealth proxy active ({st_label}). Click to configure."
+                    st_tip = tr("Stealth proxy active ({0}). Click to configure.").format(st_label)
                     verified_age = stealth_status.get("last_verified_age_s")
                     if verified_age is not None:
                         if verified_age > 180:
                             self.stealth_status_value.setStyleSheet(self._get_status_style("warning"))
-                            st_tip += (
-                                f"\nTunnel peer last verified {int(verified_age)}s ago — "
+                            st_tip += tr(
+                                "\nTunnel peer last verified {0}s ago — "
                                 "may be stale; re-verification runs automatically."
-                            )
+                            ).format(int(verified_age))
                         else:
-                            st_tip += f"\nTunnel peer verified {int(verified_age)}s ago."
+                            st_tip += tr("\nTunnel peer verified {0}s ago.").format(int(verified_age))
                     fb = get_stealth_fallback_info()
                     if fb.get("count"):
-                        st_tip += (
-                            f"\n{fb['count']} request(s) fell back to a direct connection. "
-                            f"Last: {fb.get('last_error') or 'unknown'}"
-                        )
+                        st_tip += tr(
+                            "\n{0} request(s) fell back to a direct connection. "
+                            "Last: {1}"
+                        ).format(fb["count"], fb.get("last_error") or tr("unknown"))
                     self.stealth_status_value.setToolTip(st_tip)
 
         if hasattr(self, "steam_updates_value") and self.steam_updates_value:
@@ -836,9 +836,9 @@ class MainWindowSystemStatusMixin:
                 self.health_status_value.setText(tr("Attention"))
                 self.health_status_value.setStyleSheet(self._get_status_style("warning"))
                 self.health_status_value.setToolTip(
-                    "Health: Attention required\n"
-                    f"• Health check failed: {e}\n\n"
-                    "Click to open Health settings."
+                    tr("Health: Attention required\n"
+                       "• Health check failed: {0}\n\n"
+                       "Click to open Health settings.").format(e)
                 )
 
         # SteamDB Visor Sync (never probe Byparr HTTP/PID synchronously on GUI thread)
@@ -1050,11 +1050,11 @@ class MainWindowSystemStatusMixin:
 
         if not active_provider_supports(Capability.ACCOUNT_STATS):
             if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
-                self.hubcap_api_value.setText("API: N/A")
+                self.hubcap_api_value.setText(tr("API: N/A"))
                 self.hubcap_api_value.setStyleSheet(f"color: {self._shell_tokens()[3]['ink_muted']}; font-style: italic;")
-                self.hubcap_api_value.setToolTip(f"No API quota tracked for {prov_full}.")
+                self.hubcap_api_value.setToolTip(tr("No API quota tracked for {0}.").format(prov_full))
             if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:
-                self.active_hubcap_label.setText(f"{prov_short}: Active")
+                self.active_hubcap_label.setText(tr("{0}: Active").format(prov_short))
                 self.active_hubcap_label.setStyleSheet(f"color: {self._shell_tokens()[3]['ink_muted']};")
             self._sync_shell_status_strip()
             return
@@ -1116,7 +1116,7 @@ class MainWindowSystemStatusMixin:
             self.hubcap_conn_lbl.setText(f"{prov_short}:")
         if hasattr(self, "hubcap_conn_value") and self.hubcap_conn_value:
             if prov_ok:
-                lbl = f"Online ({prov_mode})" if prov_mode and prov_mode not in ("Online", "Direct") else "Online"
+                lbl = tr("Online ({0})").format(prov_mode) if prov_mode and prov_mode not in ("Online", "Direct") else tr("Online")
                 self.hubcap_conn_value.setText(lbl)
                 self.hubcap_conn_value.setStyleSheet(self._get_status_style("success"))
             else:
@@ -1157,7 +1157,7 @@ class MainWindowSystemStatusMixin:
         if not isinstance(stats, dict) or "error" in stats:
             err_msg = stats.get("error", "Unknown error") if isinstance(stats, dict) else "Invalid response"
             logger.warning(f"Failed to load user stats: {err_msg}")
-            val = "No Key" if "key is not set" in err_msg.lower() else "Error"
+            val = tr("No Key") if "key is not set" in err_msg.lower() else tr("Error")
             if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
                 self.hubcap_api_value.setText(val)
             if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:

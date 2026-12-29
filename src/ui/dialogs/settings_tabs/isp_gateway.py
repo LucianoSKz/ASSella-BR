@@ -113,7 +113,7 @@ def handle_gateway_test_done(dialog, data) -> None:
 
 def create_isp_gateway_card(dialog) -> Tuple[QFrame, QVBoxLayout]:
     """Create the Hubcap Gateway configuration and health tester card."""
-    gateway_card, gateway_layout = dialog._create_card_frame("Hubcap Gateway")
+    gateway_card, gateway_layout = dialog._create_card_frame(tr("Hubcap Gateway"))
     gateway_layout.setSpacing(8)
 
     isp_row = QHBoxLayout()

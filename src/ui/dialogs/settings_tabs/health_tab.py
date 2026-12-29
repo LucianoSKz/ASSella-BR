@@ -516,7 +516,7 @@ def create_health_tab(dialog) -> QWidget:
     summary_col.addWidget(dialog.health_summary_detail_lbl)
     summary_layout.addLayout(summary_col, 1)
 
-    dialog.health_refresh_btn = _pill_button("Refresh")
+    dialog.health_refresh_btn = _pill_button(tr("Refresh"))
     dialog.health_refresh_btn.setToolTip(tr("Re-check SLSsteam binary, version and process."))
     dialog.health_refresh_btn.clicked.connect(lambda: refresh_health_tab_status(dialog))
     summary_layout.addWidget(dialog.health_refresh_btn, 0, Qt.AlignmentFlag.AlignTop)
@@ -534,7 +534,7 @@ def create_health_tab(dialog) -> QWidget:
     # ── 1. SLSsteam status rows ───────────────────────────────────────────
     left_layout.addWidget(_section_title("SLSsteam"))
 
-    dialog.health_sls_bin_btn = HealthStatusTile("Binary")
+    dialog.health_sls_bin_btn = HealthStatusTile(tr("Binary"))
     dialog.health_sls_bin_btn.clicked.connect(lambda: on_sls_bin_tile_clicked(dialog))
     left_layout.addWidget(dialog.health_sls_bin_btn)
     # The binary row's description is the detected path (set on refresh).
@@ -546,20 +546,20 @@ def create_health_tab(dialog) -> QWidget:
     dialog.health_sls_ver_btn.clicked.connect(lambda: on_sls_version_tile_clicked(dialog))
     left_layout.addWidget(dialog.health_sls_ver_btn)
 
-    dialog.health_sls_proc_btn = HealthStatusTile("Process")
+    dialog.health_sls_proc_btn = HealthStatusTile(tr("Process"))
     dialog.health_sls_proc_btn.clicked.connect(lambda: refresh_health_tab_status(dialog))
     left_layout.addWidget(dialog.health_sls_proc_btn)
 
     # ── 2. SLS Config (Linux/Steam Deck) ──────────────────────────────────
     if sys.platform == "linux":
-        left_layout.addWidget(_section_title("Config"))
+        left_layout.addWidget(_section_title(tr("Config")))
 
         cfg_row, cfg_btns, _cfg_desc = _flat_row(
             "config.yaml",
-            "Compare ~/.config/SLSsteam/config.yaml with the upstream template.",
+            tr("Compare ~/.config/SLSsteam/config.yaml with the upstream template."),
         )
 
-        dialog.assfixer_restore_btn = _pill_button("Restore Backup")
+        dialog.assfixer_restore_btn = _pill_button(tr("Restore Backup"))
         try:
             from utils.assfixer import has_config_backup
             dialog.assfixer_restore_btn.setEnabled(has_config_backup())
@@ -568,7 +568,7 @@ def create_health_tab(dialog) -> QWidget:
         dialog.assfixer_restore_btn.clicked.connect(lambda: run_assfixer_restore(dialog))
         cfg_btns.addWidget(dialog.assfixer_restore_btn)
 
-        dialog.assfixer_check_btn = _pill_button("Check")
+        dialog.assfixer_check_btn = _pill_button(tr("Check"))
         dialog.assfixer_check_btn.clicked.connect(lambda: run_assfixer_check(dialog))
         cfg_btns.addWidget(dialog.assfixer_check_btn)
 
@@ -608,20 +608,20 @@ def create_health_tab(dialog) -> QWidget:
             dialog.assfixer_repair_btn.hide()
 
     # ── 3. Maintenance tools ──────────────────────────────────────────────
-    left_layout.addWidget(_section_title("Maintenance tools"))
+    left_layout.addWidget(_section_title(tr("Maintenance tools")))
 
     from utils.helpers import is_arm64, is_nixos
     _crab_unsupported_reason = ""
     if is_nixos():
-        _crab_unsupported_reason = "Headcrab is not supported on NixOS"
+        _crab_unsupported_reason = tr("Headcrab is not supported on NixOS")
     elif is_arm64():
-        _crab_unsupported_reason = "Headcrab is not supported on ARM64"
+        _crab_unsupported_reason = tr("Headcrab is not supported on ARM64")
 
     h3_row, h3_btns, _h3_desc = _flat_row(
         "h3adcrab",
-        _crab_unsupported_reason or "Install or update SLSsteam via the Headcrab installer.",
+        _crab_unsupported_reason or tr("Install or update SLSsteam via the Headcrab installer."),
     )
-    dialog.health_h3adcrab_btn = _pill_button("Run")
+    dialog.health_h3adcrab_btn = _pill_button(tr("Run"))
     if _crab_unsupported_reason:
         dialog.health_h3adcrab_btn.setEnabled(False)
         dialog.health_h3adcrab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
@@ -632,8 +632,8 @@ def create_health_tab(dialog) -> QWidget:
     h3_btns.addWidget(dialog.health_h3adcrab_btn)
     left_layout.addWidget(h3_row)
 
-    small_row, small_btns, _small_desc = _flat_row("smallcrab", "Unavailable")
-    dialog.health_smallcrab_btn = _pill_button("Run")
+    small_row, small_btns, _small_desc = _flat_row("smallcrab", tr("Unavailable"))
+    dialog.health_smallcrab_btn = _pill_button(tr("Run"))
     dialog.health_smallcrab_btn.setEnabled(False)
     dialog.health_smallcrab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
     dialog.health_smallcrab_btn.setToolTip(tr("smallcrab installer is temporarily disabled"))
@@ -642,9 +642,9 @@ def create_health_tab(dialog) -> QWidget:
 
     r3_row, r3_btns, _r3_desc = _flat_row(
         "r3set-crab",
-        _crab_unsupported_reason or "Uninstall SLSsteam/Headcrab and reset Steam to vanilla.",
+        _crab_unsupported_reason or tr("Uninstall SLSsteam/Headcrab and reset Steam to vanilla."),
     )
-    dialog.health_r3set_crab_btn = _pill_button("Reset…")
+    dialog.health_r3set_crab_btn = _pill_button(tr("Reset…"))
     if _crab_unsupported_reason:
         dialog.health_r3set_crab_btn.setEnabled(False)
         dialog.health_r3set_crab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
@@ -656,9 +656,9 @@ def create_health_tab(dialog) -> QWidget:
     r3_btns.addWidget(dialog.health_r3set_crab_btn)
     left_layout.addWidget(r3_row)
 
-    steam_row, steam_btns, steam_desc = _flat_row("Steam updates", "")
+    steam_row, steam_btns, steam_desc = _flat_row(tr("Steam updates"), "")
     dialog.health_steam_updates_lbl = steam_desc
-    dialog.health_steam_updates_btn = _pill_button("Disable Steam Updates")
+    dialog.health_steam_updates_btn = _pill_button(tr("Disable Steam Updates"))
     dialog.health_steam_updates_btn.setToolTip(tr("Steam reads steam.cfg when it starts, so this applies on the next Steam start."))
     dialog.health_steam_updates_btn.clicked.connect(lambda: on_steam_updates_clicked(dialog))
     steam_btns.addWidget(dialog.health_steam_updates_btn)
@@ -685,7 +685,7 @@ def create_health_tab(dialog) -> QWidget:
     rec_title_lbl.setStyleSheet(f"font-size: 11pt; font-weight: bold; color: {_ink}; border: none; background: transparent;")
     rec_header_row.addWidget(rec_title_lbl, 1)
 
-    dialog.rec_score_badge = QLabel(f"{status_dot()} Checking...")
+    dialog.rec_score_badge = QLabel(f"{status_dot()} {tr('Checking...')}")
     dialog.rec_score_badge.setStyleSheet(
         f"font-size: 8.5pt; font-weight: bold; color: rgba({_ov}, 0.65); "
         f"background: rgba({_ov}, 0.08); border: 1px solid rgba({_ov}, 0.15); "
@@ -707,8 +707,8 @@ def create_health_tab(dialog) -> QWidget:
     dialog.twp_chk_sls_api.setChecked(dialog.settings.value("experimental_acf_independent", False, type=bool))
     dialog.twp_chk_sls_api.toggled.connect(lambda checked: _on_rec_toggle(dialog, "sls_api", checked))
     rec_layout.addWidget(create_rec_setting_row(
-        "SLSsteam Native API",
-        "Registers games with Steam automatically.",
+        tr("SLSsteam Native API"),
+        tr("Registers games with Steam automatically."),
         dialog.twp_chk_sls_api,
     ))
 
@@ -716,8 +716,8 @@ def create_health_tab(dialog) -> QWidget:
     dialog.twp_chk_achievements.setChecked(not dialog.settings.value("generate_achievements", True, type=bool))
     dialog.twp_chk_achievements.toggled.connect(lambda checked: _on_rec_toggle(dialog, "achievements", checked))
     rec_layout.addWidget(create_rec_setting_row(
-        "Skip achievement generation",
-        "Faster downloads.",
+        tr("Skip achievement generation"),
+        tr("Faster downloads."),
         dialog.twp_chk_achievements,
     ))
 
@@ -725,8 +725,8 @@ def create_health_tab(dialog) -> QWidget:
     dialog.twp_chk_macos.setChecked(dialog.settings.value("hide_macos_depots", False, type=bool))
     dialog.twp_chk_macos.toggled.connect(lambda checked: _on_rec_toggle(dialog, "platform", checked))
     rec_layout.addWidget(create_rec_setting_row(
-        "Hide platform clutter",
-        "Hides macOS and Android depots.",
+        tr("Hide platform clutter"),
+        tr("Hides macOS and Android depots."),
         dialog.twp_chk_macos,
     ))
 
@@ -776,7 +776,7 @@ def create_health_tab(dialog) -> QWidget:
     outer_layout.addWidget(scroll)
 
     _sync_health_summary(dialog)
-    dialog.tab_widget.addTab(tab, tr("Health"))
+    dialog.tab_widget.addTab(tab, "Health")
     QTimer.singleShot(50, lambda: refresh_health_tab_status(dialog, automatic=True))
     return tab
 
@@ -825,11 +825,11 @@ def refresh_health_tab_status(dialog, automatic: bool = False) -> None:
 
         res = check_slssteam_binary_is_latest(cached_only=True)
         if not installed:
-            dialog.health_sls_ver_btn.set_state("neutral", "Not Installed")
+            dialog.health_sls_ver_btn.set_state("neutral", tr("Not Installed"))
         elif res.get("status") != "checking":
             handle_sls_version_check_done(dialog, res)
     else:
-        dialog.health_sls_ver_btn.set_state("neutral", "Checking...")
+        dialog.health_sls_ver_btn.set_state("neutral", tr("Checking..."))
 
         def _ver_worker():
             try:
@@ -858,13 +858,13 @@ def handle_sls_version_check_done(dialog, result: dict) -> None:
             dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
         if hasattr(dialog.health_sls_ver_btn, "detail_lbl"):
             dialog.health_sls_ver_btn.detail_lbl.setText(tag)
-        dialog.health_sls_ver_btn.set_state("ok", "Up to date!")
+        dialog.health_sls_ver_btn.set_state("ok", tr("Up to date!"))
     elif status == "outdated":
         if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
             dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
         if hasattr(dialog.health_sls_ver_btn, "detail_lbl"):
             dialog.health_sls_ver_btn.detail_lbl.setText(tag)
-        dialog.health_sls_ver_btn.set_state("warn", "Update!")
+        dialog.health_sls_ver_btn.set_state("warn", tr("Update!"))
     elif status == "no_local":
         if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
             dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
@@ -876,11 +876,11 @@ def handle_sls_version_check_done(dialog, result: dict) -> None:
             if is_headcrab_installed():
                 if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
                     dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
-                dialog.health_sls_ver_btn.set_state("neutral", "Headcrab")
+                dialog.health_sls_ver_btn.set_state("neutral", tr("Headcrab"))
             else:
                 if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
                     dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
-                dialog.health_sls_ver_btn.set_state("neutral", "Unverified")
+                dialog.health_sls_ver_btn.set_state("neutral", tr("Unverified"))
         else:
             if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
                 dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
@@ -924,7 +924,7 @@ def on_sls_version_tile_clicked(dialog) -> None:
 
     if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
         dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
-    dialog.health_sls_ver_btn.set_state("neutral", "Checking...")
+    dialog.health_sls_ver_btn.set_state("neutral", tr("Checking..."))
     _sync_health_summary(dialog)
 
     def _ver_worker():
@@ -1104,7 +1104,7 @@ def handle_assfixer_check_done(dialog, result) -> None:
         dialog.assfixer_repair_btn.setEnabled(True)
         dialog.assfixer_repair_btn.show()
         _start_assfixer_blink(dialog)
-        dialog.assfixer_status_lbl.setText(f"[!] {summary}")
+        dialog.assfixer_status_lbl.setText(tr("[!] {0}").format(summary))
         dialog.assfixer_status_lbl.setStyleSheet("color: #e0af68; font-size: 8.5pt; margin-top: 2px; border: none; background: transparent;")
         if details:
             dialog.assfixer_status_lbl.setToolTip("\n".join(details))

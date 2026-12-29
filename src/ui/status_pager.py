@@ -120,10 +120,10 @@ class StatusPagerWidget(QFrame):
     def _idle_text(self) -> str:
         """The rest-state headline for the latest actionable count."""
         if self._update_count == 1:
-            return "1 update ready"
+            return tr("1 update ready")
         if self._update_count > 1:
-            return f"{self._update_count} updates ready"
-        return self._IDLE_MSG
+            return tr("{0} updates ready").format(self._update_count)
+        return tr("Ready · Drag and drop a ZIP to install")
 
     def _show_idle(self) -> None:
         """Show the idle headline for the latest count (locks permitting)."""

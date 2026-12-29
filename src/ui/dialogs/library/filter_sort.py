@@ -126,7 +126,7 @@ class LibraryFilterSortMixin:
     def _on_sort_changed(self) -> None:
         if hasattr(self, "sort_button") and hasattr(self, "sort_combo"):
             self.sort_button.setText(f"{self.sort_combo.currentText()} ▾")
-            self.sort_button.setToolTip(f"Sort by: {self.sort_combo.currentText()}")
+            self.sort_button.setToolTip(tr("Sort by: {0}").format(self.sort_combo.currentText()))
         if self.settings:
             sort_option = self.sort_combo.currentData()
             self.settings.setValue("library_sort_option", sort_option)

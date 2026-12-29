@@ -274,5 +274,5 @@ def create_mrc_settings_tab(dialog) -> QWidget:
     outer_layout.addWidget(scroll)
 
     # The tab is named "Testing"
-    dialog.tab_widget.addTab(tab, tr("Testing"))
+    dialog.tab_widget.addTab(tab, "Testing")
     return tab

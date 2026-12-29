@@ -97,7 +97,7 @@ def create_luatools_tab(dialog) -> QWidget:
     main_lay.setSpacing(12)
 
     # ── Card 1: Manifest Provider & Account Status ──
-    prov_card, prov_layout = dialog._create_card_frame("Manifest Provider & Account")
+    prov_card, prov_layout = dialog._create_card_frame(tr("Manifest Provider & Account"))
     prov_layout.setSpacing(6)
 
     dialog.luatools_primary_checkbox = QCheckBox(tr("Use LuaTools (Luie) as primary manifest provider"))
@@ -249,7 +249,7 @@ def create_luatools_tab(dialog) -> QWidget:
     main_lay.addWidget(prov_card)
 
     # ── Card 3: Community Fixes & Online Patches ──
-    fixes_card, fixes_layout = dialog._create_card_frame("Community Fixes & Patches")
+    fixes_card, fixes_layout = dialog._create_card_frame(tr("Community Fixes & Patches"))
     fixes_layout.setSpacing(8)
 
     dialog.luatools_show_fixes_checkbox = QCheckBox(tr("Show LuaTools fixes"))
@@ -268,11 +268,11 @@ def create_luatools_tab(dialog) -> QWidget:
 
     from utils.helpers import create_checkbox_setting
     dialog.ignore_online_fixes_checkbox = create_checkbox_setting(
-        "Ignore Online Fixes",
+        tr("Ignore Online Fixes"),
         "luatools_ignore_online_fixes",
         False,
         dialog,
-        "Hide fixes that only contain online multiplayer patches. If a game has only online fixes, the LuaFix tab will remain hidden.",
+        tr("Hide fixes that only contain online multiplayer patches. If a game has only online fixes, the LuaFix tab will remain hidden."),
     )
     dialog.ignore_online_fixes_checkbox.setEnabled(show_fixes_init)
     fixes_layout.addWidget(dialog.ignore_online_fixes_checkbox)

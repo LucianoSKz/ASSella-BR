@@ -128,9 +128,9 @@ class SimplifiedTerminalWidget(QWidget):
         btn.set_loading(bool(loading))
         # Spinner-only while checking (centred in the pill); the words
         # come back untouched when the check finishes.
-        btn.setText("" if loading else "Check again")
+        btn.setText("" if loading else tr("Check again"))
         btn.setToolTip(
-            "Checking for updates..." if loading else "Force re-check updates for all games"
+            tr("Checking for updates...") if loading else tr("Force re-check updates for all games")
         )
 
     def _pager_row_layout(self):
@@ -280,7 +280,7 @@ class SimplifiedTerminalWidget(QWidget):
             headline_layout.parentWidget() if headline_layout is not None else self.panel_mid
         )
 
-        self.refresh_updates_btn = ProgressButton("Check again", pill_parent)
+        self.refresh_updates_btn = ProgressButton(tr("Check again"), pill_parent)
         self.refresh_updates_btn.setObjectName("check_again_button")
         self.refresh_updates_btn.setFixedHeight(36)
         self.refresh_updates_btn.setMinimumWidth(104)
@@ -501,7 +501,7 @@ class SimplifiedTerminalWidget(QWidget):
         # If scan is currently running and no games have been populated yet
         is_scanning = getattr(gm, "is_scanning", False)
         if total_games == 0 and is_scanning:
-            placeholder = self._updates_placeholder_widget("Scanning installed games...")
+            placeholder = self._updates_placeholder_widget(tr("Scanning installed games..."))
             self._update_rows = {}
             self._reconcile_layout(
                 self.updates_scroll_layout, [placeholder], keep_detached=(placeholder,)
@@ -555,7 +555,7 @@ class SimplifiedTerminalWidget(QWidget):
 
         if hasattr(self, "update_all_btn") and self.update_all_btn:
             if total_updates > 0:
-                if self.update_all_btn.text() != "Update all":
+                if self.update_all_btn.text() != tr("Update all"):
                     self.update_all_btn.setText(tr("Update all"))
 
                 is_all_running = getattr(self.main_window, "_update_all_running", False)
@@ -639,7 +639,7 @@ class SimplifiedTerminalWidget(QWidget):
         )
 
         def _row_label(g):
-            name = g.get("game_name", "Unknown Game")
+            name = g.get("game_name", tr("Unknown Game"))
             appid = str(g.get("appid", ""))
             from utils.dlc_helpers import is_dlc_only_mode
             if appid and is_dlc_only_mode(appid):
@@ -699,7 +699,7 @@ class SimplifiedTerminalWidget(QWidget):
                 badge.setText(badge_text)
             btn = getattr(row, "action_btn", None)
             if btn is not None:
-                want_text = "Syncing…" if running else action_text
+                want_text = tr("Syncing…") if running else action_text
                 if btn.text() != want_text:
                     btn.setText(want_text)
                 if btn.isEnabled() == running:
@@ -1108,17 +1108,17 @@ class SimplifiedTerminalWidget(QWidget):
         if hasattr(self, "active_game_card") and self.active_game_card:
             if stage == "download":
                 if status == "in_progress":
-                    self.active_game_card.set_sub_status("Downloading game files...")
+                    self.active_game_card.set_sub_status(tr("Downloading game files..."))
                 elif status == "completed":
                     self.active_game_card.set_sub_status(tr("Download complete · Post-processing..."))
             elif stage == "achievements" and status == "in_progress":
-                self.active_game_card.set_sub_status("Generating achievements...")
+                self.active_game_card.set_sub_status(tr("Generating achievements..."))
             elif stage == "steamless" and status == "in_progress":
-                self.active_game_card.set_sub_status("Applying game fixes...")
+                self.active_game_card.set_sub_status(tr("Applying game fixes..."))
 
     def reset_stages(self):
         if hasattr(self, "active_game_card") and self.active_game_card:
-            self.active_game_card.set_sub_status("Preparing download...")
+            self.active_game_card.set_sub_status(tr("Preparing download..."))
 
     def show_idle(self):
         self.layout.setCurrentIndex(0)
@@ -1128,7 +1128,7 @@ class SimplifiedTerminalWidget(QWidget):
         if hasattr(self.main_window, "_update_tool_update_visibility"):
             self.main_window._update_tool_update_visibility()
 
-    def show_active_job(self, game_name: str = "Installing Game...", appid: str = ""):
+    def show_active_job(self, game_name: str = "", appid: str = ""):
         """Swap the browsing dashboard for the legacy hero card view.
 
         The unified shell (a real ``downloads_bar`` exists) carries the

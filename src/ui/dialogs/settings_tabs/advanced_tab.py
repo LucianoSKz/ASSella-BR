@@ -51,29 +51,29 @@ def _workshop_slider_style(color: str) -> str:
     """ % (color, color)
 
 
-_WORKSHOP_MAX_TOOLTIP_DDM = (
+_WORKSHOP_MAX_TOOLTIP_DDM = tr(
     "DepotDownloaderMod workshop downloads only: exactly this fixed number "
     "of concurrent workshop downloads is used. Applies to the next "
     "workshop download."
 )
-_WORKSHOP_MAX_TOOLTIP_OMEGA = (
+_WORKSHOP_MAX_TOOLTIP_OMEGA = tr(
     "Not used by omega_factor: workshop downloads use the global Omega "
     "download speed limit (Settings -> Downloads -> Download Speed "
     "Limit), so no separate workshop cap is needed. This fixed count "
     "applies only to DepotDownloaderMod. Your saved value is kept "
     "unchanged. Applies to the next workshop download."
 )
-_WORKSHOP_MAX_TOOLTIP_OFF = "Enable the workshop downloader to change this fixed count."
-_WORKSHOP_MAX_HINT_DDM = (
+_WORKSHOP_MAX_TOOLTIP_OFF = tr("Enable the workshop downloader to change this fixed count.")
+_WORKSHOP_MAX_HINT_DDM = tr(
     "DepotDownloaderMod only: exactly this fixed count is used for "
     "workshop downloads. Applies to the next workshop download."
 )
-_WORKSHOP_MAX_HINT_OMEGA = (
+_WORKSHOP_MAX_HINT_OMEGA = tr(
     "omega_factor selected: workshop downloads use the global Omega "
     "speed limit (Downloads tab) — no separate workshop cap needed. "
     "This fixed count is kept unchanged."
 )
-_WORKSHOP_MAX_HINT_OFF = "Workshop downloader is off."
+_WORKSHOP_MAX_HINT_OFF = tr("Workshop downloader is off.")
 
 
 def _ws_alive_widget(dialog, name: str):
@@ -176,9 +176,9 @@ def refresh_workshop_policy_controls(dialog) -> None:
     max_label = _ws_alive_widget(dialog, "workshop_max_dl_label")
     if max_label is not None:
         max_label.setText(
-            "Max Concurrent Workshop Downloads (DDM only):"
+            tr("Max Concurrent Workshop Downloads (DDM only):")
             if is_omega
-            else "Max Concurrent Workshop Downloads:"
+            else tr("Max Concurrent Workshop Downloads:")
         )
         color = tokens["ink"] if effective else tokens["ink_disabled"]
         max_label.setStyleSheet(f"color: {color}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
@@ -368,7 +368,7 @@ def create_advanced_tab(dialog) -> QWidget:
         set_selected_download_engine,
     )
 
-    eng_card, eng_layout = dialog._create_card_frame("Advanced Download Settings")
+    eng_card, eng_layout = dialog._create_card_frame(tr("Advanced Download Settings"))
     eng_row = QHBoxLayout()
     eng_row.setContentsMargins(2, 2, 2, 2)
     eng_row.setSpacing(10)
@@ -383,8 +383,12 @@ def create_advanced_tab(dialog) -> QWidget:
 
     dialog.download_engine_combo = ModernComboBox()
     dialog.download_engine_combo.setCursor(Qt.CursorShape.PointingHandCursor)
+    engine_labels = {
+        "omega_factor": tr("omega_factor (Default — Native Rust)"),
+        "depotdownloader": tr("DepotDownloaderMod (Legacy .NET)"),
+    }
     for label, key in DOWNLOAD_ENGINE_OPTIONS:
-        dialog.download_engine_combo.addItem(label, key)
+        dialog.download_engine_combo.addItem(engine_labels.get(key, label), key)
 
     cur_engine = get_selected_download_engine(dialog.settings)
     cur_idx = dialog.download_engine_combo.findData(cur_engine)
@@ -446,24 +450,24 @@ def create_advanced_tab(dialog) -> QWidget:
     layout.addWidget(eng_card)
 
     # Workshop Downloader Settings Card
-    ws_card, ws_layout = dialog._create_card_frame("Workshop settings (deprecated)")
+    ws_card, ws_layout = dialog._create_card_frame(tr("Workshop settings (deprecated)"))
 
     dialog.enable_workshop_downloader_checkbox = create_checkbox_setting(
-        "Enable workshop downloader",
+        tr("Enable workshop downloader"),
         "enable_workshop_downloader",
         False,
         dialog,
-        "Enable legacy Steam Workshop downloader. Deprecated feature.",
+        tr("Enable legacy Steam Workshop downloader. Deprecated feature."),
         show_description=False,
     )
     ws_layout.addWidget(dialog.enable_workshop_downloader_checkbox)
 
     dialog.workshop_steam_checkbox = create_checkbox_setting(
-        "Enable Steam Integration for Workshop Downloads",
+        tr("Enable Steam Integration for Workshop Downloads"),
         "workshop_steam_enabled",
         True,
         dialog,
-        "Directs workshop downloads to your detected Steam library directories.",
+        tr("Directs workshop downloads to your detected Steam library directories."),
         show_description=False,
     )
     ws_layout.addWidget(dialog.workshop_steam_checkbox)
@@ -622,7 +626,7 @@ def create_advanced_tab(dialog) -> QWidget:
     layout.addWidget(pp_card)
     layout.addStretch()
 
-    dialog.tab_widget.addTab(tab, tr("Advanced"))
+    dialog.tab_widget.addTab(tab, "Advanced")
     return tab
 
 

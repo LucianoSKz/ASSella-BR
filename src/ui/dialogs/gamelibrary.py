@@ -511,7 +511,7 @@ class GameLibraryDialog(
             self.sort_combo.setCurrentIndex(index)
         if hasattr(self, "sort_button"):
             self.sort_button.setText(f"{label} ▾")
-            self.sort_button.setToolTip(f"Sort by: {label}")
+            self.sort_button.setToolTip(tr("Sort by: {0}").format(label))
 
 
 
@@ -698,7 +698,7 @@ class GameLibraryDialog(
         self.sort_button = QPushButton(f"{saved_label} ▾")
         self.sort_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.sort_button.setFixedHeight(34)
-        self.sort_button.setToolTip(f"Sort by: {saved_label}")
+        self.sort_button.setToolTip(tr("Sort by: {0}").format(saved_label))
         self.sort_button.setStyleSheet(_toolbar_btn_style)
         self.sort_button.clicked.connect(self._show_sort_menu)
         toolbar_layout.addWidget(self.sort_button)
@@ -733,7 +733,7 @@ class GameLibraryDialog(
         bulk_layout.setContentsMargins(0, 0, 0, 0)
         bulk_layout.setSpacing(8)
 
-        self.selection_count_label = QLabel("0 selected")
+        self.selection_count_label = QLabel(tr("0 selected"))
         self.selection_count_label.setStyleSheet("font-weight: 600;")
         bulk_layout.addWidget(self.selection_count_label)
         bulk_layout.addStretch(1)

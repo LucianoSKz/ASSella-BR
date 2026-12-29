@@ -207,7 +207,7 @@ def create_catalogs_card(dialog):
     from PyQt6.QtCore import QThread, pyqtSignal
     from PyQt6.QtWidgets import QLabel as _QLabel, QProgressBar as _QProgressBar
 
-    card, lay = dialog._create_card_frame("Manifest Catalogs & Caches")
+    card, lay = dialog._create_card_frame(tr("Manifest Catalogs & Caches"))
     lay.setSpacing(10)
 
     from utils.helpers import get_base_path
@@ -218,9 +218,9 @@ def create_catalogs_card(dialog):
 
     info_box = QVBoxLayout()
     info_box.setSpacing(2)
-    t = _QLabel("Ryuu Games Catalog (~52 MB)")
+    t = _QLabel(tr("Ryuu Games Catalog (~52 MB)"))
     t.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; background: transparent;")
-    hint = _QLabel("Full offline game manifest database from generator.ryuu.lol/files/games.json")
+    hint = _QLabel(tr("Full offline game manifest database from generator.ryuu.lol/files/games.json"))
     hint.setWordWrap(True)
     hint.setStyleSheet("color: rgba(255, 255, 255, 0.55); font-size: 8.5pt; background: transparent;")
     info_box.addWidget(t)
@@ -262,7 +262,7 @@ def create_catalogs_card(dialog):
 
     _update_status()
 
-    btn = QPushButton("Download" if not db_path.exists() else "Update")
+    btn = QPushButton(tr("Download") if not db_path.exists() else tr("Update"))
     btn.setCursor(Qt.CursorShape.PointingHandCursor)
     btn.setStyleSheet("""
         QPushButton {

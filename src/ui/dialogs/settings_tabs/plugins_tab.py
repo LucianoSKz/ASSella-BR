@@ -505,5 +505,5 @@ def create_plugins_tab(dialog, add_to_dialog: bool = False) -> QWidget:
     outer_layout.addWidget(scroll)
 
     if add_to_dialog and hasattr(dialog, "tab_widget") and dialog.tab_widget is not None:
-        dialog.tab_widget.addTab(tab, tr("Plugins"))
+        dialog.tab_widget.addTab(tab, "Plugins")
     return tab
