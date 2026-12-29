@@ -617,7 +617,11 @@ class SimplifiedTerminalWidget(QWidget):
             self.panel_mid.update()
 
         if total_downloads + total_key_syncs == 0:
-            msg = "No actionable updates (waiting for depot keys)" if has_key_pending else "All games up-to-date"
+            msg = (
+                tr("No actionable updates (waiting for depot keys)")
+                if has_key_pending
+                else tr("All games up-to-date")
+            )
             placeholder = self._updates_placeholder_widget(msg)
             self._update_rows = {}
             self._reconcile_layout(
@@ -630,8 +634,8 @@ class SimplifiedTerminalWidget(QWidget):
         sync_callback = getattr(self.main_window, "sync_at0m_keys", None)
         running_appids = getattr(self.main_window, "_at0m_key_syncs_running", None) or set()
         action_tooltip = (
-            "Fetch the decryption keys from the configured provider and add them to "
-            "SLSsteam. Steam downloads the game itself."
+            tr("Fetch the decryption keys from the configured provider and add them to "
+               "SLSsteam. Steam downloads the game itself.")
         )
 
         def _row_label(g):

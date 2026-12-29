@@ -1808,14 +1808,14 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
         self.assertTrue(parent.finished.is_set())
         self.assertIsNone(parent.error)
         self.assertTrue(parent.succeeded)
-        self.assertEqual(invoked, [["pkexec", "pacman", "-Syu", "--noconfirm", "assella"]])
+        self.assertEqual(invoked, [["pkexec", "pacman", "-Sy", "--noconfirm", "assella"]])
 
     def test_arch_package_update_reports_pacman_failure(self):
         parent, invoked = self._run_pacman_update(1)
         self.assertTrue(parent.finished.is_set())
         self.assertFalse(parent.succeeded)
         self.assertIn("pacman failed (rc=1)", parent.error or "")
-        self.assertEqual(invoked, [["pkexec", "pacman", "-Syu", "--noconfirm", "assella"]])
+        self.assertEqual(invoked, [["pkexec", "pacman", "-Sy", "--noconfirm", "assella"]])
 
     def test_pacman_conf_for_channel_overrides_assella_server(self):
         import managers.app_update_manager as aum
@@ -1831,9 +1831,12 @@ class AppUpdateProgressBridgeTests(unittest.TestCase):
                 beta_conf = aum._pacman_conf_for_channel("beta")
                 stable_conf = aum._pacman_conf_for_channel("stable")
             self.assertIsNotNone(beta_conf)
-            self.assertIn("arch-repo-beta", Path(beta_conf).read_text(encoding="utf-8"))
-            self.assertNotIn("arch-repo\n", Path(beta_conf).read_text(encoding="utf-8"))
-            self.assertIn("arch-repo\n", Path(stable_conf).read_text(encoding="utf-8"))
+            beta_text = Path(beta_conf).read_text(encoding="utf-8")
+            self.assertIn("arch-repo-beta", beta_text)
+            self.assertIn("[options]", beta_text)
+            self.assertNotIn("[core]", beta_text)
+            self.assertNotIn("[cachyos]", beta_text)
+            self.assertIn("arch-repo", Path(stable_conf).read_text(encoding="utf-8"))
             Path(beta_conf).unlink()
             Path(stable_conf).unlink()
 

@@ -715,26 +715,15 @@ def _pacman_conf_for_channel(channel: str) -> Optional[str]:
         lines = _PACMAN_CONF.read_text(encoding="utf-8").splitlines()
     except OSError:
         return None
+    # Only the [options] preamble and [assella]; syncing unrelated system repos
+    # can fail on their own signature/network errors and block the self-update.
     out = []
-    in_section = False
-    wrote_server = False
     for line in lines:
         stripped = line.strip()
-        if stripped.startswith("[") and stripped.endswith("]"):
-            if in_section and not wrote_server:
-                out.append(f"Server = {server}")
-            in_section = stripped == "[assella]"
-            wrote_server = False
-            out.append(line)
-            continue
-        if in_section and stripped.startswith("Server") and "=" in stripped:
-            if not wrote_server:
-                out.append(f"Server = {server}")
-                wrote_server = True
-            continue
+        if stripped.startswith("[") and stripped.endswith("]") and stripped != "[options]":
+            break
         out.append(line)
-    if in_section and not wrote_server:
-        out.append(f"Server = {server}")
+    out += ["", "[assella]", "SigLevel = Optional TrustAll", f"Server = {server}"]
     fd, path = tempfile.mkstemp(prefix="assella-pacman-", suffix=".conf")
     with os.fdopen(fd, "w", encoding="utf-8") as fh:
         fh.write("\n".join(out) + "\n")
@@ -1111,7 +1100,7 @@ class AppUpdateManager(QObject):
                     return
                 _invoke_progress("setLabelText", Q_ARG(str, tr("Updating package via pacman...")))
                 _invoke_progress("setValue", Q_ARG(int, 5))
-                cmd = ["pkexec", "pacman", "-Syu", "--noconfirm"]
+                cmd = ["pkexec", "pacman", "-Sy", "--noconfirm"]
                 tmp_conf = _pacman_conf_for_channel(channel)
                 if tmp_conf:
                     cmd += ["--config", tmp_conf]
