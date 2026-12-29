@@ -301,7 +301,7 @@ class UpdateItemWidget(QFrame):
         self.lbl.setStyleSheet("font-size: 9.5pt; font-weight: 600; background: transparent; border: none;")
         text_col.addWidget(self.lbl)
 
-        self.sub_lbl = QLabel("Update available")
+        self.sub_lbl = QLabel(tr("Update available"))
         self.sub_lbl.setStyleSheet("font-size: 8.5pt; background: transparent; border: none;")
         text_col.addWidget(self.sub_lbl)
         lay.addLayout(text_col, 1)

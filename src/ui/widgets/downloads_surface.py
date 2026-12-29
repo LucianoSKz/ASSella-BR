@@ -24,6 +24,8 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from utils.i18n import tr
+
 logger = logging.getLogger(__name__)
 
 
@@ -66,7 +68,7 @@ class DownloadsSurface(QWidget):
         self._preview = None
 
         self.setObjectName("downloadsSurface")
-        self.setAccessibleName("Downloads")
+        self.setAccessibleName(tr("Downloads"))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.setMinimumWidth(0)
         # Focusable so Escape reaches keyPressEvent even with no child

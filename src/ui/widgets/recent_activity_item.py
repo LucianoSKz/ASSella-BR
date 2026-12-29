@@ -257,7 +257,7 @@ class RecentActivityItemWidget(QFrame):
 
         if self.is_game:
             self.setCursor(Qt.CursorShape.PointingHandCursor)
-            self.setToolTip(f"Click to open Game Details for {game_name}")
+            self.setToolTip(tr("Click to open Game Details for {0}").format(game_name))
         self.apply_theme(self._bg, self._accent)
 
     def _apply_colors(self, bg: QColor, accent: str) -> None:

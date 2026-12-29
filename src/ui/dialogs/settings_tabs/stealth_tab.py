@@ -200,7 +200,7 @@ def create_stealth_subtab(dialog) -> QWidget:
     # Stealth masking scope: which destinations Stealth masks while the
     # master switch above is ON. Defaults mirror
     # utils.kuroko.categories.CATEGORY_SETTINGS exactly.
-    mask_scope_title = QLabel("Stealth masking scope")
+    mask_scope_title = QLabel(tr("Stealth masking scope"))
     mask_scope_title.setStyleSheet(f"font-size: 8.5pt; font-weight: bold; color: {accent_color}; border: none; background: transparent;")
     card_sub_options_layout.addWidget(mask_scope_title)
 
@@ -365,8 +365,8 @@ def create_stealth_subtab(dialog) -> QWidget:
     ):
         if state == "testing":
             btn.setEnabled(False)
-            btn.setText("Testing...")
-            btn.setToolTip("Benchmarking latency and 5 MB burst throughput...")
+            btn.setText(tr("Testing..."))
+            btn.setToolTip(tr("Benchmarking latency and 5 MB burst throughput..."))
             btn.setStyleSheet(f"""
                 QPushButton {{
                     background-color: #3b4261;
@@ -436,7 +436,7 @@ def create_stealth_subtab(dialog) -> QWidget:
             btn.setEnabled(True)
             btn.setText(tr("Failed"))
             err = err_msg or "Connection verification failed"
-            btn.setToolTip(f"{err}\n\n(Click to retry)")
+            btn.setToolTip(tr("{0}\n\n(Click to retry)").format(err))
             btn.setStyleSheet(f"""
                 QPushButton {{
                     background-color: #5c1d1d;
@@ -559,7 +559,7 @@ def create_stealth_subtab(dialog) -> QWidget:
 
     warp_hdr.addStretch()
 
-    warp_badge = QLabel("Built-in")
+    warp_badge = QLabel(tr("Built-in"))
     warp_badge.setStyleSheet("background-color: rgba(129, 199, 132, 0.15); border: 1px solid rgba(129, 199, 132, 0.4); border-radius: 8px; padding: 2px 8px; font-size: 7.5pt; font-weight: bold; color: #81C784;")
     warp_hdr.addWidget(warp_badge)
     card_warp_layout.addLayout(warp_hdr)
@@ -785,7 +785,7 @@ def create_stealth_subtab(dialog) -> QWidget:
         is_rot = dialog.stealth_rotation_checkbox.isChecked()
 
         if not profiles:
-            empty_lbl = QLabel("No WireGuard profiles imported yet.")
+            empty_lbl = QLabel(tr("No WireGuard profiles imported yet."))
             empty_lbl.setStyleSheet(f"color: rgba({_ov}, 0.4); font-size: 8.5pt; font-style: italic; padding: 4px 6px;")
             profiles_layout.addWidget(empty_lbl)
         else:
@@ -1059,7 +1059,7 @@ def create_stealth_subtab(dialog) -> QWidget:
     url_row = QHBoxLayout()
     url_row.setSpacing(8)
 
-    url_lbl = QLabel("Proxy URL:")
+    url_lbl = QLabel(tr("Proxy URL:"))
     url_lbl.setFixedWidth(70)
     url_lbl.setStyleSheet(f"color: {_ink}; font-size: 8.5pt; font-weight: 500;")
     url_row.addWidget(url_lbl)
@@ -1242,7 +1242,7 @@ def create_stealth_subtab(dialog) -> QWidget:
     def _on_benchmark_all():
         if _download_active():
             benchmark_summary_lbl.setVisible(True)
-            benchmark_summary_lbl.setText("Download in progress — benchmark skipped to avoid competing for bandwidth.")
+            benchmark_summary_lbl.setText(tr("Download in progress — benchmark skipped to avoid competing for bandwidth."))
             benchmark_summary_lbl.setStyleSheet("color: #E57373; font-size: 8.5pt; font-weight: bold;")
             return
         benchmark_all_btn.setEnabled(False)

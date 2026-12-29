@@ -1316,8 +1316,8 @@ class CanaryWelcomeDialog(QDialog):
         self.combo_font = ModernComboBox()
         self.combo_font.setFixedHeight(30)
         self.combo_font.addItem(tr("Open Sans (Default)"), 'Open Sans')
-        self.combo_font.addItem(tr("Google Sans"), 'Google Sans')
-        self.combo_font.addItem(tr("Roboto"), 'Roboto')
+        self.combo_font.addItem(tr("Google Sans"), tr('Google Sans'))
+        self.combo_font.addItem(tr("Roboto"), tr('Roboto'))
 
         saved_font = self.settings.value("font", "Open Sans", type=str)
         f_idx = self.combo_font.findData(saved_font)

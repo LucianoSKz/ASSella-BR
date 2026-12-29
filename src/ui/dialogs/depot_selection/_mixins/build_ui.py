@@ -389,8 +389,8 @@ class BuildUIMixin:
                 if (not is_category_masked(Category.THIRD_PARTY, settings=getattr(self, "_settings", None))
                         and not active_provider_supports(Capability.CONTENTS)
                         and active_provider_supports(Capability.LUA_SCRIPT)):
-                    self.refresh_keys_btn = QPushButton("Check missing keys")
-                    self.refresh_keys_btn.setToolTip("Ask the configured provider once for missing depot keys.")
+                    self.refresh_keys_btn = QPushButton(tr("Check missing keys"))
+                    self.refresh_keys_btn.setToolTip(tr("Ask the configured provider once for missing depot keys."))
                     self.refresh_keys_btn.clicked.connect(self._refresh_missing_keys_async)
                     layout.addWidget(self.refresh_keys_btn)
 
@@ -515,7 +515,7 @@ class BuildUIMixin:
                 }}
             """
 
-            self.edition_button = QPushButton("Edition ▾")
+            self.edition_button = QPushButton(tr("Edition ▾"))
             self.edition_button.setFixedHeight(30)
             self.edition_button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             self.edition_button.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -526,7 +526,7 @@ class BuildUIMixin:
 
             self._dlc_only_btn = None
 
-            browse_files_button = QPushButton("Browse Files...")
+            browse_files_button = QPushButton(tr("Browse Files..."))
             browse_files_button.setFixedHeight(30)
             browse_files_button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             browse_files_button.setCursor(Qt.CursorShape.PointingHandCursor)

@@ -313,7 +313,7 @@ def _start_service_action(dialog, action: str, label: str) -> None:
         ok, output = (False, str(result)) if isinstance(result, Exception) else result
         if not ok:
             ThemedMessageBox.critical(
-                dialog, "Service Error", f"Failed to {label}: {output or 'systemctl failed'}"
+                dialog, tr("Service Error"), f"Failed to {label}: {output or 'systemctl failed'}"
             )
             return
         update_service_status(dialog)
@@ -327,13 +327,13 @@ def _start_service_action(dialog, action: str, label: str) -> None:
             if isinstance(error_val, tuple) and len(error_val) > 1
             else error_val
         )
-        ThemedMessageBox.critical(dialog, "Service Error", f"Failed to {label}: {exc}")
+        ThemedMessageBox.critical(dialog, tr("Service Error"), f"Failed to {label}: {exc}")
 
     try:
         runner.run(_work, on_finished=_done, on_error=_error)
     except Exception as e:
         _set_service_buttons_enabled(dialog, True)
-        ThemedMessageBox.critical(dialog, "Service Error", f"Failed to {label}: {e}")
+        ThemedMessageBox.critical(dialog, tr("Service Error"), f"Failed to {label}: {e}")
 
 
 def start_service(dialog) -> None:

@@ -135,10 +135,10 @@ def create_tools_tab(dialog) -> QWidget:
     cat_label.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500;")
     cat_label.setToolTip(tr("Restrict logs to a specific module group."))
     dialog.log_category_combo = ModernComboBox()
-    dialog.log_category_combo.addItem(tr("All Modules"), "All Modules")
-    dialog.log_category_combo.addItem(tr("Only Steam Client & API"), "Only Steam Client & API")
-    dialog.log_category_combo.addItem(tr("Only Downloads & Manifests"), "Only Downloads & Manifests")
-    dialog.log_category_combo.addItem(tr("Only Database & Library"), "Only Database & Library")
+    dialog.log_category_combo.addItem(tr("All Modules"), tr("All Modules"))
+    dialog.log_category_combo.addItem(tr("Only Steam Client & API"), tr("Only Steam Client & API"))
+    dialog.log_category_combo.addItem(tr("Only Downloads & Manifests"), tr("Only Downloads & Manifests"))
+    dialog.log_category_combo.addItem(tr("Only Database & Library"), tr("Only Database & Library"))
     _current_cat = dialog.settings.value("log_filter_category", "All Modules") or "All Modules"
     cat_idx = dialog.log_category_combo.findData(_current_cat)
     dialog.log_category_combo.setCurrentIndex(cat_idx if cat_idx >= 0 else 0)
@@ -254,11 +254,11 @@ def create_catalogs_card(dialog):
         if db_path.exists():
             try:
                 sz_mb = db_path.stat().st_size / (1024 * 1024)
-                status_lbl.setText(f"Installed ({sz_mb:.1f} MB)")
+                status_lbl.setText(tr("Installed ({0} MB)").format(f"{sz_mb:.1f}"))
             except Exception:
-                status_lbl.setText("Installed")
+                status_lbl.setText(tr("Installed"))
         else:
-            status_lbl.setText("Not downloaded")
+            status_lbl.setText(tr("Not downloaded"))
 
     _update_status()
 
@@ -326,7 +326,7 @@ def create_catalogs_card(dialog):
         progress_bar.setVisible(True)
         progress_bar.setRange(0, 100)
         progress_bar.setValue(0)
-        status_lbl.setText("Downloading...")
+        status_lbl.setText(tr("Downloading..."))
 
         worker = _CatalogDownloader()
         dialog._catalog_worker = worker  # keep reference alive
@@ -342,9 +342,9 @@ def create_catalogs_card(dialog):
             _update_status()
             btn.setText("Update" if db_path.exists() else "Download")
             if ok:
-                ThemedMessageBox.information(dialog, "Catalog Download", msg)
+                ThemedMessageBox.information(dialog, tr("Catalog Download"), msg)
             else:
-                ThemedMessageBox.critical(dialog, "Download Error", f"Failed to download catalog:\n{msg}")
+                ThemedMessageBox.critical(dialog, tr("Download Error"), f"Failed to download catalog:\n{msg}")
 
         worker.progress.connect(_on_prog)
         worker.done.connect(_on_finish)

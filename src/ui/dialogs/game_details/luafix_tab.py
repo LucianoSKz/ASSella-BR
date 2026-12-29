@@ -406,7 +406,7 @@ def init_luafix_tab(dialog) -> None:
             parent=dialog,
         )
         dl_dialog.setWindowModality(Qt.WindowModality.WindowModal)
-        dl_dialog.setWindowTitle("Downloading Fix")
+        dl_dialog.setWindowTitle(tr("Downloading Fix"))
         state = {"cancelled": False, "settled": False}
         dl_dialog.canceled.connect(lambda: state.__setitem__("cancelled", True))
         dl_dialog.show()
@@ -474,9 +474,9 @@ def init_luafix_tab(dialog) -> None:
             if not selected_files:
                 ThemedMessageBox.information(
                     dialog,
-                    "No Files Selected",
-                    "You haven't selected any files to apply.\n\n"
-                    "No changes will be made to the game."
+                    tr("No Files Selected"),
+                    tr("You haven't selected any files to apply.\n\n"
+                    "No changes will be made to the game.")
                 )
                 return
 
@@ -506,10 +506,10 @@ def init_luafix_tab(dialog) -> None:
                     logger.debug(f"[LuaFix] Could not delete temp zip {zip_path}: {e}")
 
                 if ok:
-                    ThemedMessageBox.information(dialog, "Success", msg)
+                    ThemedMessageBox.information(dialog, tr("Success"), msg)
                     load_fixes()
                 else:
-                    ThemedMessageBox.critical(dialog, "Application Failed", msg)
+                    ThemedMessageBox.critical(dialog, tr("Application Failed"), msg)
             finally:
                 if hasattr(dialog, 'setStatusMessage'):
                     dialog.setStatusMessage("")
@@ -527,7 +527,7 @@ def init_luafix_tab(dialog) -> None:
             if cancelled or state["cancelled"]:
                 return
             if not zip_path:
-                ThemedMessageBox.critical(dialog, "Download Failed", f"Could not download fix:\n{err}")
+                ThemedMessageBox.critical(dialog, tr("Download Failed"), f"Could not download fix:\n{err}")
                 return
             _preview_and_apply(zip_path)
 
@@ -539,7 +539,7 @@ def init_luafix_tab(dialog) -> None:
                 return
             _exc_type, exc, _tb = error
             logger.error(f"[LuaFix] Fix download failed unexpectedly: {exc}", exc_info=False)
-            ThemedMessageBox.critical(dialog, "Download Failed", f"Could not download fix:\n{exc}")
+            ThemedMessageBox.critical(dialog, tr("Download Failed"), f"Could not download fix:\n{exc}")
 
         runner.run(
             _download_worker,

@@ -393,9 +393,9 @@ class DepotSelectionDialog(
         if self.show_storage:
             if not self.selected_storage_path:
                 if self.lock_storage:
-                    ThemedMessageBox.warning(self, "Install Location Unavailable", "Could not determine the existing install location. Refresh the library and try again.")
+                    ThemedMessageBox.warning(self, tr("Install Location Unavailable"), tr("Could not determine the existing install location. Refresh the library and try again."))
                 else:
-                    ThemedMessageBox.warning(self, "No Storage Selected", "Please select a storage location before proceeding.")
+                    ThemedMessageBox.warning(self, tr("No Storage Selected"), tr("Please select a storage location before proceeding."))
                 return
 
         # Ensure chosen storage library is registered in Steam libraryfolders.vdf (skip for standalone custom folders)
@@ -506,7 +506,7 @@ class DepotSelectionDialog(
             logger.error(f"[DepotSelection] Recovered manifest generation failed: {exc}")
             ThemedMessageBox.critical(
                 self,
-                "Manifest Generation Failed",
+                tr("Manifest Generation Failed"),
                 f"Could not generate the recovered manifest(s):\n{exc}",
             )
 

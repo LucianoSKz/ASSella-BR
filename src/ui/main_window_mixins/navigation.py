@@ -6,6 +6,7 @@ from PyQt6.QtGui import QKeySequence, QShortcut
 from PyQt6.QtWidgets import QApplication
 
 from ui.shell_pages import SHELL_PAGES
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 
@@ -176,7 +177,7 @@ class MainWindowNavigationMixin:
         shortcut.setEnabled(True)
         tab = getattr(self, "shell_downloads_button", None)
         if tab is not None:
-            tab.setToolTip("Back to main view (Esc)")
+            tab.setToolTip(tr("Back to main view (Esc)"))
         self._update_downloads_button_text()
         surface.setFocus()
         self._shell_previous_page = previous_page

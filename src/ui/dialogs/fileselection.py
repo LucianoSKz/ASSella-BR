@@ -969,7 +969,7 @@ class FileSelectionDialog(QDialog):
                     os.unlink(fl_path)
                 except OSError as rm_err:
                     logger.debug(f"[FileSelection] Failed filelist cleanup skipped: {rm_err}")
-            ThemedMessageBox.critical(self, "Error", f"Failed to write filelist: {e}")
+            ThemedMessageBox.critical(self, tr("Error"), f"Failed to write filelist: {e}")
             return
 
         from core.download_engine import (
@@ -991,7 +991,7 @@ class FileSelectionDialog(QDialog):
                     os.unlink(fl_path)
                 except OSError as rm_err:
                     logger.debug(f"[FileSelection] Rejected-launch filelist cleanup skipped: {rm_err}")
-                ThemedMessageBox.critical(self, "Error", _fallback_err)
+                ThemedMessageBox.critical(self, tr("Error"), _fallback_err)
                 return
         if omega_bin:
             # Shared Omega launch policy, snapshot at launch: internal AIMD

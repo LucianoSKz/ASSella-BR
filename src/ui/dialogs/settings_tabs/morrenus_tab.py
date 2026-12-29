@@ -62,11 +62,11 @@ def create_morrenus_tab(dialog) -> QWidget:
     # 0. Primary Manifest Provider Toggle Card
     hubcap_prov_card, hubcap_prov_layout = dialog._create_card_frame("Manifest Provider")
     hubcap_prov_layout.setSpacing(6)
-    dialog.hubcap_primary_checkbox = QCheckBox("Use Hubcap as primary manifest provider")
+    dialog.hubcap_primary_checkbox = QCheckBox(tr("Use Hubcap as primary manifest provider"))
     dialog.hubcap_primary_checkbox.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: bold;")
     hubcap_prov_desc = QLabel(
-        "When enabled, Hubcap supplies manifest bundles and depot keys. "
-        "Toggling this off switches to Ryu (beta) if a Ryu auth key is configured."
+        tr("When enabled, Hubcap supplies manifest bundles and depot keys. "
+        "Toggling this off switches to Ryu (beta) if a Ryu auth key is configured.")
     )
     hubcap_prov_desc.setStyleSheet("color: rgba(255, 255, 255, 0.65); font-size: 8.5pt;")
     hubcap_prov_desc.setWordWrap(True)
@@ -118,11 +118,11 @@ def create_morrenus_tab(dialog) -> QWidget:
 
     ryu_prov_card, ryu_prov_layout = dialog._create_card_frame("Manifest Provider")
     ryu_prov_layout.setSpacing(6)
-    dialog.ryu_primary_checkbox = QCheckBox("Use Ryu (beta) as primary manifest provider")
+    dialog.ryu_primary_checkbox = QCheckBox(tr("Use Ryu (beta) as primary manifest provider"))
     dialog.ryu_primary_checkbox.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: bold;")
     ryu_prov_desc = QLabel(
-        "Requires a Ryu auth key below. When enabled, Hubcap is disabled as primary, "
-        "Workshop Downloader is disabled, and Fetch & Download Manifest accepts AppIDs only."
+        tr("Requires a Ryu auth key below. When enabled, Hubcap is disabled as primary, "
+        "Workshop Downloader is disabled, and Fetch & Download Manifest accepts AppIDs only.")
     )
     ryu_prov_desc.setStyleSheet("color: rgba(255, 255, 255, 0.65); font-size: 8.5pt;")
     ryu_prov_desc.setWordWrap(True)
@@ -133,8 +133,8 @@ def create_morrenus_tab(dialog) -> QWidget:
     ryu_key_card, ryu_key_layout = dialog._create_card_frame("Ryu Auth Key")
     ryu_key_layout.setSpacing(8)
     ryu_key_desc = QLabel(
-        'Permanent auth code from <a href="https://generator.ryuu.lol/login" style="color: #8ab4f8;">generator.ryuu.lol/login</a>. '
-        "Required to enable Ryu (beta) as the primary manifest provider."
+        tr('Permanent auth code from <a href="https://generator.ryuu.lol/login" style="color: #8ab4f8;">generator.ryuu.lol/login</a>. '
+        "Required to enable Ryu (beta) as the primary manifest provider.")
     )
     ryu_key_desc.setOpenExternalLinks(True)
     ryu_key_desc.setStyleSheet("color: rgba(255, 255, 255, 0.7); font-size: 8.5pt;")
@@ -145,7 +145,7 @@ def create_morrenus_tab(dialog) -> QWidget:
     ryu_key_row.setSpacing(10)
     dialog.ryuu_auth_key_edit = QLineEdit()
     dialog.ryuu_auth_key_edit.setEchoMode(QLineEdit.EchoMode.Password)
-    dialog.ryuu_auth_key_edit.setPlaceholderText("Paste your Ryu auth key")
+    dialog.ryuu_auth_key_edit.setPlaceholderText(tr("Paste your Ryu auth key"))
     dialog.ryuu_auth_key_edit.setText(
         str(dialog.settings.value("ryuu_auth_key", "", type=str) or "")
     )
@@ -160,7 +160,7 @@ def create_morrenus_tab(dialog) -> QWidget:
 
     dialog.ryuu_auth_key_edit.editingFinished.connect(_save_ryuu_key)
 
-    show_ryu_btn = QPushButton("Show")
+    show_ryu_btn = QPushButton(tr("Show"))
     show_ryu_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     show_ryu_btn.setStyleSheet(
         "QPushButton { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);"
@@ -170,10 +170,10 @@ def create_morrenus_tab(dialog) -> QWidget:
     def _toggle_ryu_key_vis():
         if dialog.ryuu_auth_key_edit.echoMode() == QLineEdit.EchoMode.Password:
             dialog.ryuu_auth_key_edit.setEchoMode(QLineEdit.EchoMode.Normal)
-            show_ryu_btn.setText("Hide")
+            show_ryu_btn.setText(tr("Hide"))
         else:
             dialog.ryuu_auth_key_edit.setEchoMode(QLineEdit.EchoMode.Password)
-            show_ryu_btn.setText("Show")
+            show_ryu_btn.setText(tr("Show"))
 
     show_ryu_btn.clicked.connect(_toggle_ryu_key_vis)
     ryu_key_row.addWidget(show_ryu_btn)
@@ -186,7 +186,7 @@ def create_morrenus_tab(dialog) -> QWidget:
 
     from ui.dialogs.settings_tabs.luatools_tab import create_luatools_tab
     luatools_scroll = create_luatools_tab(dialog)
-    integ_subtabs.addTab(luatools_scroll, "LuaTools")
+    integ_subtabs.addTab(luatools_scroll, tr("LuaTools"))
 
     # ── Subtab: OpenValve (Coming Soon Placeholder) ──
     openvalve_tab = QWidget()
@@ -208,7 +208,7 @@ def create_morrenus_tab(dialog) -> QWidget:
         dialog._openvalve_movie = ov_movie
     ov_layout.addWidget(ov_gif_lbl)
 
-    ov_title = QLabel("OpenValve — Coming Soon")
+    ov_title = QLabel(tr("OpenValve — Coming Soon"))
     ov_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
     ov_title.setStyleSheet("color: rgba(255, 255, 255, 0.75); font-size: 10pt; font-weight: 600; background: transparent;")
     ov_layout.addWidget(ov_title)
@@ -232,8 +232,8 @@ def create_morrenus_tab(dialog) -> QWidget:
                 ws_chk.blockSignals(False)
                 ws_chk.setEnabled(False)
                 ws_chk.setToolTip(
-                    "Workshop Downloader is disabled when the primary provider "
-                    "does not support Workshop content."
+                    tr("Workshop Downloader is disabled when the primary provider "
+                    "does not support Workshop content.")
                 )
             else:
                 ws_chk.setEnabled(True)
@@ -301,8 +301,8 @@ def create_morrenus_tab(dialog) -> QWidget:
             if not dialog.ryuu_auth_key_edit.text().strip():
                 ThemedMessageBox.warning(
                     dialog,
-                    "Ryu Auth Key Required",
-                    "Please enter your Ryu auth key first before enabling Ryu (beta) as the primary provider.",
+                    tr("Ryu Auth Key Required"),
+                    tr("Please enter your Ryu auth key first before enabling Ryu (beta) as the primary provider."),
                 )
                 _set_active_provider(prev, persist=True)
             else:
@@ -317,8 +317,8 @@ def create_morrenus_tab(dialog) -> QWidget:
             if not LuaToolsAPI.is_authenticated():
                 ThemedMessageBox.warning(
                     dialog,
-                    "LuaTools Login Required",
-                    "Please log in to lua.tools in the LuaTools tab first before enabling LuaTools as the primary provider.",
+                    tr("LuaTools Login Required"),
+                    tr("Please log in to lua.tools in the LuaTools tab first before enabling LuaTools as the primary provider."),
                 )
                 _set_active_provider(prev, persist=True)
             else:

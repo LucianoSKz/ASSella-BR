@@ -85,6 +85,7 @@ from PyQt6.QtWidgets import (
 from core import download_status
 from ui.widgets.elided_label import ElidedLabel
 from ui.widgets.starfield import StarField, fleck_color, prefers_reduced_motion
+from utils.i18n import tr
 from utils.text_format import format_size
 
 # Distinct, harmonious thumbnail gradients for queue rows (cycled by index).
@@ -760,7 +761,7 @@ class _IdleBanner(QWidget):
         self._foreground_key = None
 
         self.setObjectName("idleBanner")
-        self.setAccessibleName("Ready to download")
+        self.setAccessibleName(tr("Ready to download"))
         self.setAutoFillBackground(False)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
@@ -1060,7 +1061,7 @@ class DownloadsPreview(QWidget):
         self._artwork_job_seq = 0
 
         self.setObjectName("downloadsPreview")
-        self.setAccessibleName("Downloads preview")
+        self.setAccessibleName(tr("Downloads preview"))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.setMinimumWidth(0)
         palette = self.palette()
@@ -1081,9 +1082,9 @@ class DownloadsPreview(QWidget):
         header_layout.setContentsMargins(0, 0, 0, 0)
         header_layout.setSpacing(8)
 
-        self.heading_label = QLabel("Downloads", self)
+        self.heading_label = QLabel(tr("Downloads"), self)
         self.heading_label.setObjectName("downloadsHeading")
-        self.heading_label.setAccessibleName("Downloads")
+        self.heading_label.setAccessibleName(tr("Downloads"))
         self.heading_label.setStyleSheet(
             f"color: {self._text_css}; font-size: 20px; font-weight: 700;"
             " background: transparent; border: none;"
@@ -1158,7 +1159,7 @@ class DownloadsPreview(QWidget):
 
         self.empty_label = _PreviewElidedLabel("Ready to download", self.idle_banner)
         self.empty_label.setObjectName("activeEmpty")
-        self.empty_label.setAccessibleName("Ready to download")
+        self.empty_label.setAccessibleName(tr("Ready to download"))
         self.empty_label.setStyleSheet(
             f"color: {self._banner_text_css}; font-size: 23px; font-weight: 800;"
             " background: transparent; border: none;"
@@ -1170,10 +1171,10 @@ class DownloadsPreview(QWidget):
         idle_buttons_row.setContentsMargins(0, 0, 0, 0)
         idle_buttons_row.setSpacing(8)
 
-        self.settings_button = QPushButton("Download settings", self.idle_banner)
+        self.settings_button = QPushButton(tr("Download settings"), self.idle_banner)
         self.settings_button.setObjectName("settingsButton")
-        self.settings_button.setAccessibleName("Download settings")
-        self.settings_button.setToolTip("Download settings")
+        self.settings_button.setAccessibleName(tr("Download settings"))
+        self.settings_button.setToolTip(tr("Download settings"))
         self.settings_button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.settings_button.setAutoDefault(False)
         self.settings_button.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -1218,7 +1219,7 @@ class DownloadsPreview(QWidget):
             parent=self.active_card,
         )
         self.active_thumbnail.setObjectName("activeThumbnail")
-        self.active_thumbnail.setAccessibleName("Abstract artwork")
+        self.active_thumbnail.setAccessibleName(tr("Abstract artwork"))
         self.active_thumbnail.setFixedSize(64, 64)
         top_row.addWidget(self.active_thumbnail)
 
@@ -1226,9 +1227,9 @@ class DownloadsPreview(QWidget):
         text_column.setContentsMargins(0, 0, 0, 0)
         text_column.setSpacing(2)
 
-        self.phase_label = QLabel("Downloading", self.active_card)
+        self.phase_label = QLabel(tr("Downloading"), self.active_card)
         self.phase_label.setObjectName("activePhase")
-        self.phase_label.setAccessibleName("Download phase")
+        self.phase_label.setAccessibleName(tr("Download phase"))
         text_column.addWidget(self.phase_label)
 
         self.title_label = _PreviewElidedLabel("", self.active_card)
@@ -1250,7 +1251,7 @@ class DownloadsPreview(QWidget):
 
         self.progress_bar = QProgressBar(self.active_card)
         self.progress_bar.setObjectName("downloadProgress")
-        self.progress_bar.setAccessibleName("Download progress")
+        self.progress_bar.setAccessibleName(tr("Download progress"))
         self.progress_bar.setTextVisible(False)
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
@@ -1262,7 +1263,7 @@ class DownloadsPreview(QWidget):
         # Wire-bytes row (structured stats only; hidden on the legacy route).
         self.wire_label = _PreviewElidedLabel("", self.active_card)
         self.wire_label.setObjectName("downloadWire")
-        self.wire_label.setAccessibleName("Downloaded network data")
+        self.wire_label.setAccessibleName(tr("Downloaded network data"))
         self.wire_label.setStyleSheet(
             f"color: {self._muted_css}; font-size: 11px; background: transparent; border: none;"
         )
@@ -1271,7 +1272,7 @@ class DownloadsPreview(QWidget):
 
         self.wire_bar = QProgressBar(self.active_card)
         self.wire_bar.setObjectName("downloadWireProgress")
-        self.wire_bar.setAccessibleName("Network data downloaded")
+        self.wire_bar.setAccessibleName(tr("Network data downloaded"))
         self.wire_bar.setTextVisible(False)
         self.wire_bar.setRange(0, 1000)
         self.wire_bar.setValue(0)
@@ -1300,7 +1301,7 @@ class DownloadsPreview(QWidget):
 
         self.percent_label = QLabel("", self.active_card)
         self.percent_label.setObjectName("downloadPercent")
-        self.percent_label.setAccessibleName("Download percent complete")
+        self.percent_label.setAccessibleName(tr("Download percent complete"))
         self.percent_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.percent_label.setStyleSheet(
             f"color: {self._text_css}; font-size: 12px; font-weight: 700;"
@@ -1313,20 +1314,20 @@ class DownloadsPreview(QWidget):
         buttons_row.setContentsMargins(0, 0, 0, 0)
         buttons_row.setSpacing(8)
 
-        self.pause_button = QPushButton("Pause", self.active_card)
+        self.pause_button = QPushButton(tr("Pause"), self.active_card)
         self.pause_button.setObjectName("pauseButton")
-        self.pause_button.setAccessibleName("Pause download")
-        self.pause_button.setToolTip("Pause download")
+        self.pause_button.setAccessibleName(tr("Pause download"))
+        self.pause_button.setToolTip(tr("Pause download"))
         self.pause_button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.pause_button.setAutoDefault(False)
         self.pause_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.pause_button.setStyleSheet(self._primary_button_style())
         buttons_row.addWidget(self.pause_button)
 
-        self.cancel_button = QPushButton("Cancel", self.active_card)
+        self.cancel_button = QPushButton(tr("Cancel"), self.active_card)
         self.cancel_button.setObjectName("cancelButton")
-        self.cancel_button.setAccessibleName("Cancel download")
-        self.cancel_button.setToolTip("Cancel download")
+        self.cancel_button.setAccessibleName(tr("Cancel download"))
+        self.cancel_button.setToolTip(tr("Cancel download"))
         self.cancel_button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.cancel_button.setAutoDefault(False)
         self.cancel_button.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -1341,9 +1342,9 @@ class DownloadsPreview(QWidget):
         queue_header.setContentsMargins(0, 0, 0, 0)
         queue_header.setSpacing(8)
 
-        self.queue_heading_label = QLabel("Up next", self)
+        self.queue_heading_label = QLabel(tr("Up next"), self)
         self.queue_heading_label.setObjectName("upNextHeading")
-        self.queue_heading_label.setAccessibleName("Up next")
+        self.queue_heading_label.setAccessibleName(tr("Up next"))
         self.queue_heading_label.setStyleSheet(
             f"color: {self._text_css}; font-size: 13px; font-weight: 700;"
             " background: transparent; border: none;"
@@ -1352,7 +1353,7 @@ class DownloadsPreview(QWidget):
 
         self.queue_count_label = QLabel("(0)", self)
         self.queue_count_label.setObjectName("queueCount")
-        self.queue_count_label.setAccessibleName("0 queued downloads")
+        self.queue_count_label.setAccessibleName(tr("0 queued downloads"))
         self.queue_count_label.setStyleSheet(
             f"color: {self._muted_css}; font-size: 11px; font-weight: 600;"
             f" background-color: {_rgba(overlay_rgb, 0.09 if not self._is_light else 0.07)};"
@@ -1371,7 +1372,7 @@ class DownloadsPreview(QWidget):
 
         self.queue_empty_label = _PreviewElidedLabel("No downloads queued", self)
         self.queue_empty_label.setObjectName("queueEmpty")
-        self.queue_empty_label.setAccessibleName("No downloads queued")
+        self.queue_empty_label.setAccessibleName(tr("No downloads queued"))
         self.queue_empty_label.setStyleSheet(
             f"color: {self._muted_css}; font-size: 12px; background: transparent; border: none;"
         )
@@ -1641,7 +1642,7 @@ class DownloadsPreview(QWidget):
         if progress_value is None:
             self.progress_bar.setRange(0, 0)
             self.progress_bar.setValue(0)
-            self.progress_bar.setAccessibleDescription("Indeterminate download progress")
+            self.progress_bar.setAccessibleDescription(tr("Indeterminate download progress"))
         else:
             self.progress_bar.setRange(0, 100)
             self.progress_bar.setValue(progress_value)
@@ -1903,7 +1904,7 @@ class DownloadsPreview(QWidget):
             except (TypeError, ValueError):
                 _wire_done = 0
             self.wire_label.setText(
-                f"Downloading data {format_size(_wire_done)} / {format_size(_wire_total)}"
+                tr("Downloading data {0} / {1}").format(format_size(_wire_done), format_size(_wire_total))
             )
             self.wire_bar.setValue(
                 max(0, min(1000, round(1000 * _wire_done / _wire_total)))

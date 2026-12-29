@@ -57,10 +57,10 @@ class FileCustomisationMixin:
             # unrouted fetch) rather than silently degraded.
             ThemedMessageBox.warning(
                 self,
-                "Browse Files Unavailable",
-                "Browsing depot files requires a network manifest listing, "
+                tr("Browse Files Unavailable"),
+                tr("Browsing depot files requires a network manifest listing, "
                 "which is unavailable under this job's required Stealth "
-                "route. Continue without custom file selection.",
+                "route. Continue without custom file selection."),
             )
             return
         checked = self._checked_downloadable_depots()

@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
 )
 
 from ui.widgets.switch_toggle import SwitchToggle
+from utils.i18n import tr
 
 _SMALL_BTN = (
     "QPushButton { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);"
@@ -82,13 +83,13 @@ def create_api_key_setting(
     api_key_input.setText(dialog.settings.value(setting_key, "", type=str))
     field_row.addWidget(api_key_input, 1)
 
-    toggle_btn = QPushButton("Show")
+    toggle_btn = QPushButton(tr("Show"))
     toggle_btn.setStyleSheet(_SMALL_BTN)
     toggle_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     toggle_btn.clicked.connect(lambda: toggle_api_key_visibility(api_key_input, toggle_btn))
     field_row.addWidget(toggle_btn)
 
-    paste_btn = QPushButton("Paste")
+    paste_btn = QPushButton(tr("Paste"))
     paste_btn.setStyleSheet(_SMALL_BTN)
     paste_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     field_row.addWidget(paste_btn)
@@ -97,13 +98,13 @@ def create_api_key_setting(
     foot = QHBoxLayout()
     foot.setSpacing(12)
     if help_url:
-        get_key_btn = QPushButton("Get an API key \u2197")
+        get_key_btn = QPushButton(tr("Get an API key \u2197"))
         get_key_btn.setStyleSheet(_LINK_BTN.format(accent=accent))
         get_key_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         get_key_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(help_url)))
         foot.addWidget(get_key_btn)
     if on_test is not None:
-        test_btn = QPushButton("Test key")
+        test_btn = QPushButton(tr("Test key"))
         test_btn.setStyleSheet(_SMALL_BTN)
         test_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         test_btn.clicked.connect(lambda: on_test(api_key_input.key(), status, test_btn))
@@ -121,10 +122,10 @@ def create_api_key_setting(
         is_sync_on = dialog.settings.value("atom_hubcap_sync_enabled", False, type=bool)
         atom_sync_toggle = SwitchToggle(checked=is_sync_on, active_color=accent, width=34, height=18)
         sync_state["toggle"] = atom_sync_toggle
-        sync_lbl = QLabel("AT0-M Sync")
+        sync_lbl = QLabel(tr("AT0-M Sync"))
         sync_lbl.setToolTip(
-            "Keep the Hubcap API key in ASSella and in katamari.conf.lua (used by the AT0-M plugins) the same; "
-            "the newer one wins."
+            tr("Keep the Hubcap API key in ASSella and in katamari.conf.lua (used by the AT0-M plugins) the same; "
+            "the newer one wins.")
         )
         conf_exists = get_hubcap_key_conf_path().is_file()
         if not conf_exists:
@@ -132,7 +133,7 @@ def create_api_key_setting(
             atom_sync_toggle.setReadOnly(True)
             sync_lbl.setStyleSheet("color: rgba(255, 255, 255, 0.35); font-size: 8.5pt; font-weight: 500;")
             atom_sync_toggle.setToolTip(
-                "AT0-M Sync needs katamari.conf.lua. Save the plugin settings in Settings -> AT0-M -> Advanced first."
+                tr("AT0-M Sync needs katamari.conf.lua. Save the plugin settings in Settings -> AT0-M -> Advanced first.")
             )
         else:
             sync_lbl.setStyleSheet("color: rgba(255, 255, 255, 0.85); font-size: 8.5pt; font-weight: 500;")
@@ -187,10 +188,10 @@ def toggle_api_key_visibility(input_field: QLineEdit, toggle_btn: QPushButton) -
         return
     if input_field.echoMode() == QLineEdit.EchoMode.Password:
         input_field.setEchoMode(QLineEdit.EchoMode.Normal)
-        toggle_btn.setText("Hide")
+        toggle_btn.setText(tr("Hide"))
     else:
         input_field.setEchoMode(QLineEdit.EchoMode.Password)
-        toggle_btn.setText("Show")
+        toggle_btn.setText(tr("Show"))
 
 
 class _KeyCheckThread(QThread):

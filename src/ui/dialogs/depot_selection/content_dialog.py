@@ -546,7 +546,7 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             appid_btn.setFixedHeight(20)
             appid_btn.setAutoDefault(False)
             appid_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-            appid_btn.setToolTip("Copy AppID")
+            appid_btn.setToolTip(tr("Copy AppID"))
             sub.addWidget(appid_btn)
         sub_lbl_text = "·  Choose DLCs to download" if getattr(self, "_dlc_only_mode", False) else "·  Choose what to download"
         tail = QLabel(sub_lbl_text)
@@ -1046,11 +1046,11 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
         # never reparents it). Parked on this page until first built.
         self._filter_edit = QLineEdit()
         self._filter_edit.setObjectName("csFilter")
-        self._filter_edit.setPlaceholderText("Filter add-ons…")
+        self._filter_edit.setPlaceholderText(tr("Filter add-ons…"))
         self._filter_edit.setClearButtonEnabled(True)
         self._filter_edit.setFixedHeight(34)
         self._filter_edit.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self._filter_edit.setAccessibleName("Filter add-ons")
+        self._filter_edit.setAccessibleName(tr("Filter add-ons"))
         self._filter_edit.textChanged.connect(self._on_filter)
         self._filter_edit.setVisible(False)
         self._addons_heading_widget = None
@@ -1060,9 +1060,9 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
 
         self._group_list = QListWidget()
         self._group_list.setObjectName("csGroupList")
-        self._group_list.setAccessibleName("Content groups")
+        self._group_list.setAccessibleName(tr("Content groups"))
         self._group_list.setAccessibleDescription(
-            "Base game and add-ons. Each row is a checkbox; click a group name to preview its depots."
+            tr("Base game and add-ons. Each row is a checkbox; click a group name to preview its depots.")
         )
         self._group_list.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self._group_list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -1087,9 +1087,9 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
 
         t = QTableWidget(0, 3)
         t.setObjectName("csDepotTable")
-        t.setAccessibleName("Raw depot list")
+        t.setAccessibleName(tr("Raw depot list"))
         t.setAccessibleDescription(
-            "Every depot with its id, content, size and status. Checked rows are included in the download."
+            tr("Every depot with its id, content, size and status. Checked rows are included in the download.")
         )
         t.horizontalHeader().setVisible(False)
         t.verticalHeader().setVisible(False)
@@ -1153,24 +1153,24 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
 
         self._summary = QLabel("0 B")
         self._summary.setObjectName("csBig")
-        self._summary.setAccessibleName("Selected download size")
+        self._summary.setAccessibleName(tr("Selected download size"))
         v.addWidget(self._summary)
-        self._summary_sub = QLabel("Nothing selected")
+        self._summary_sub = QLabel(tr("Nothing selected"))
         self._summary_sub.setObjectName("csSub")
         self._summary_sub.setWordWrap(True)
         v.addWidget(self._summary_sub)
         self._summary_platform = QLabel("Platform: —")
         self._summary_platform.setObjectName("csSub")
         self._summary_platform.setWordWrap(True)
-        self._summary_platform.setAccessibleName("Selected platform")
+        self._summary_platform.setAccessibleName(tr("Selected platform"))
         v.addWidget(self._summary_platform)
         self._summary_sizes = QLabel("")
         self._summary_sizes.setObjectName("csSub")
         self._summary_sizes.setWordWrap(True)
-        self._summary_sizes.setAccessibleName("Download estimate and additional disk space")
+        self._summary_sizes.setAccessibleName(tr("Download estimate and additional disk space"))
         v.addWidget(self._summary_sizes)
 
-        branch_lbl = QLabel("Branch")
+        branch_lbl = QLabel(tr("Branch"))
         branch_lbl.setObjectName("csLabel")
         v.addWidget(branch_lbl)
         combo = getattr(self, "branch_combo", None)
@@ -1189,7 +1189,7 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             branch_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             v.addWidget(branch_btn)
 
-        install_lbl = QLabel("Install to")
+        install_lbl = QLabel(tr("Install to"))
         install_lbl.setObjectName("csLabel")
         if getattr(self, "show_storage", True):
             v.addWidget(install_lbl)
@@ -1247,14 +1247,14 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
         bar.setContentsMargins(0, 0, 0, 0)
 
         # Always visible (outside the stack) so the raw list is never a dead end.
-        self._advanced_btn = QPushButton("Advanced: raw depot list")
+        self._advanced_btn = QPushButton(tr("Advanced: raw depot list"))
         self._advanced_btn.setObjectName("csPill")
         self._advanced_btn.setCheckable(True)
         self._advanced_btn.setFixedHeight(34)
         self._advanced_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self._advanced_btn.setAutoDefault(False)
-        self._advanced_btn.setAccessibleName("Show raw depot list")
-        self._advanced_btn.setToolTip("Show every depot, including platform variants and locked rows")
+        self._advanced_btn.setAccessibleName(tr("Show raw depot list"))
+        self._advanced_btn.setToolTip(tr("Show every depot, including platform variants and locked rows"))
         self._advanced_btn.toggled.connect(self._on_advanced_toggled)
         bar.addWidget(self._advanced_btn, 0)
 
@@ -1266,12 +1266,12 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
                 None,
             )
             if browse is not None:
-                browse.setText("Browse files")
+                browse.setText(tr("Browse files"))
                 browse.setObjectName("csPill")
                 browse.setStyleSheet("")
                 browse.setFixedHeight(34)
                 browse.setAutoDefault(False)
-                browse.setAccessibleName("Browse files to customize this download")
+                browse.setAccessibleName(tr("Browse files to customize this download"))
                 bar.addWidget(browse, 0)
 
         bar.addStretch(1)
@@ -1300,11 +1300,11 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             True,
         )
         if not target:
-            unavailable = QPushButton("Install location unavailable")
+            unavailable = QPushButton(tr("Install location unavailable"))
             unavailable.setFixedHeight(36)
             unavailable.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             unavailable.setEnabled(False)
-            unavailable.setToolTip("Could not determine the existing install location.")
+            unavailable.setToolTip(tr("Could not determine the existing install location."))
             self._locked_storage_unavailable = unavailable
             bar.addWidget(unavailable, 1)
             return
@@ -1371,7 +1371,7 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             self.selected_is_standalone = not is_path_in_steam_library(current)
         combo.setEnabled(not locked)
         if locked:
-            combo.setToolTip("Installed games keep their current location.")
+            combo.setToolTip(tr("Installed games keep their current location."))
         else:
             self._sync_drive_tooltip()
         combo.blockSignals(False)
@@ -1401,8 +1401,8 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             if not is_valid_download_directory(real_p):
                 ThemedMessageBox.warning(
                     self,
-                    "Invalid Location",
-                    "System temporary directories (/tmp, AppImage mounts, etc.) cannot be used as a download location.",
+                    tr("Invalid Location"),
+                    tr("System temporary directories (/tmp, AppImage mounts, etc.) cannot be used as a download location."),
                 )
                 combo.blockSignals(True)
                 combo.setCurrentIndex(getattr(self, "_prev_drive_idx", 0))
@@ -1743,7 +1743,7 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             btn.setFixedHeight(30)
             btn.setAutoDefault(False)
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn.setAccessibleName("Toggle every add-on")
+            btn.setAccessibleName(tr("Toggle every add-on"))
             btn.clicked.connect(self._toggle_all_addons)
             self._select_all_btn = btn
             top.addWidget(btn, 0, Qt.AlignmentFlag.AlignVCenter)

@@ -838,7 +838,7 @@ class MainWindow(
 
         choice = ThemedMessageBox.choices(
             self,
-            "Incomplete Downloads Found",
+            tr("Incomplete Downloads Found"),
             text,
             [("Resume", "resume"), ("Start Over", "start_over"), ("Later", "later")]
             if omega_conflict
@@ -914,11 +914,11 @@ class MainWindow(
                         else:
                             ThemedMessageBox.information(
                                 self,
-                                "Interrupted Attempt Discarded",
-                                "The interrupted attempt's markers/intent were "
+                                tr("Interrupted Attempt Discarded"),
+                                tr("The interrupted attempt's markers/intent were "
                                 "discarded. No installed or downloaded game "
                                 "files were deleted. Please retry your "
-                                "download/verify yourself now.",
+                                "download/verify yourself now."),
                             )
 
                     try:
@@ -1364,7 +1364,7 @@ class MainWindow(
         row1_layout.addStretch()
 
         # 1. API Stats
-        self.hubcap_api_value = QLabel("API: --/-- | --")
+        self.hubcap_api_value = QLabel(tr("API: --/-- | --"))
         self.hubcap_api_value.setStyleSheet(row_item_style)
         hubcap_api_item = QHBoxLayout()
         hubcap_api_item.setSpacing(4)
@@ -1409,7 +1409,7 @@ class MainWindow(
         self.health_status_value = QLabel(tr('Checking...'))
         self.health_status_value.setStyleSheet(self._get_status_style("neutral"))
         self.health_status_value.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.health_status_value.setToolTip("System & SLSsteam Health Status. Click to open Health settings.")
+        self.health_status_value.setToolTip(tr("System & SLSsteam Health Status. Click to open Health settings."))
 
         def _open_health_settings(_event):
             self.open_settings(initial_tab="Health")
@@ -1460,7 +1460,7 @@ class MainWindow(
         _init_prov_name = get_provider_label(_init_prov_id)
         self.hubcap_conn_lbl = QLabel(f"{_init_prov_name}:")
         self.hubcap_conn_lbl.setStyleSheet("color: rgba(255, 255, 255, 0.70); font-size: 11px; background: transparent; border: none;")
-        self.hubcap_conn_value = QLabel("Connecting...")
+        self.hubcap_conn_value = QLabel(tr("Connecting..."))
         self.hubcap_conn_value.setStyleSheet(self._get_status_style("neutral"))
         hubcap_conn_item = QHBoxLayout()
         hubcap_conn_item.setSpacing(4)
@@ -1472,16 +1472,16 @@ class MainWindow(
         stealth_lbl = QLabel(tr("Stealth:"))
         stealth_lbl.setStyleSheet("color: rgba(255, 255, 255, 0.70); font-size: 11px; background: transparent; border: none;")
         stealth_lbl.setCursor(Qt.CursorShape.PointingHandCursor)
-        stealth_lbl.setToolTip("Click to open Stealth settings")
+        stealth_lbl.setToolTip(tr("Click to open Stealth settings"))
 
         def _open_stealth_settings(_event):
             self.open_settings(initial_tab="stealth")
 
         stealth_lbl.mousePressEvent = _open_stealth_settings
-        self.stealth_status_value = QLabel("Checking...")
+        self.stealth_status_value = QLabel(tr("Checking..."))
         self.stealth_status_value.setStyleSheet(self._get_status_style("neutral"))
         self.stealth_status_value.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.stealth_status_value.setToolTip("Click to open Stealth settings")
+        self.stealth_status_value.setToolTip(tr("Click to open Stealth settings"))
         self.stealth_status_value.mousePressEvent = _open_stealth_settings
         stealth_item = QHBoxLayout()
         stealth_item.setSpacing(4)
@@ -1531,10 +1531,10 @@ class MainWindow(
         self.pager_row_layout = pager_row_layout
         pager_row_layout.addWidget(self.status_pager, 1)
 
-        self.add_game_button = QPushButton("+ Add game")
+        self.add_game_button = QPushButton(tr("+ Add game"))
         self.add_game_button.setObjectName("add_game_button")
-        self.add_game_button.setAccessibleName("Add game")
-        self.add_game_button.setToolTip("Search games by name or App ID")
+        self.add_game_button.setAccessibleName(tr("Add game"))
+        self.add_game_button.setToolTip(tr("Search games by name or App ID"))
         self.add_game_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.add_game_button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.add_game_button.setAutoDefault(False)
@@ -1613,14 +1613,14 @@ class MainWindow(
             logger.debug("Could not resolve media icon ink", exc_info=True)
         self.media_pause_button = QPushButton("")
         self.media_pause_button.setIcon(build_media_icon("pause", _ink))
-        self.media_pause_button.setToolTip("Pause")
-        self.media_pause_button.setAccessibleName("Pause")
+        self.media_pause_button.setToolTip(tr("Pause"))
+        self.media_pause_button.setAccessibleName(tr("Pause"))
         self.media_pause_button.setFixedSize(28, 24)
         self.media_pause_button._media_state = "pause"
         self.media_cancel_button = QPushButton("")
         self.media_cancel_button.setIcon(build_media_icon("stop", _ink))
-        self.media_cancel_button.setToolTip("Stop")
-        self.media_cancel_button.setAccessibleName("Stop")
+        self.media_cancel_button.setToolTip(tr("Stop"))
+        self.media_cancel_button.setAccessibleName(tr("Stop"))
         self.media_cancel_button.setFixedSize(28, 24)
 
         self.media_pause_button.clicked.connect(self.task_manager.toggle_pause)
@@ -1693,8 +1693,8 @@ class MainWindow(
         self._downloads_bar_styling = False
         bar = QPushButton(self.central_widget)
         bar.setObjectName("downloadsBar")
-        bar.setAccessibleName("Downloads")
-        bar.setToolTip("Show downloads")
+        bar.setAccessibleName(tr("Downloads"))
+        bar.setToolTip(tr("Show downloads"))
         bar.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         bar.setCursor(Qt.CursorShape.PointingHandCursor)
         bar.setAutoDefault(False)
@@ -1718,7 +1718,7 @@ class MainWindow(
 
         name = ElidedLabel("", bar)
         name.setObjectName("downloadsBarName")
-        name.setAccessibleName("Active download")
+        name.setAccessibleName(tr("Active download"))
         name.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         name.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
         layout.addWidget(name, 1)
@@ -1728,7 +1728,7 @@ class MainWindow(
         # pushes this cluster to the pill's right edge).
         percent = QLabel("", bar)
         percent.setObjectName("downloadsBarPercent")
-        percent.setAccessibleName("Download percent complete")
+        percent.setAccessibleName(tr("Download percent complete"))
         percent.setFixedWidth(54)
         percent.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         percent.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
@@ -1968,13 +1968,13 @@ class MainWindow(
             pixmap = self._downloads_artwork_pixmap(image)
             if not pixmap.isNull():
                 icon.setPixmap(pixmap)
-                icon.setAccessibleName("Download artwork")
+                icon.setAccessibleName(tr("Download artwork"))
                 self._downloads_artwork_shown = current
                 shown = True
         if not shown:
             accent = getattr(self, "accent_color", None) or "#a1c9fd"
             icon.setPixmap(self._download_tray_pixmap(str(accent), size=28))
-            icon.setAccessibleName("Download")
+            icon.setAccessibleName(tr("Download"))
             self._downloads_artwork_shown = None
         if not getattr(self, "_downloads_bar_styling", False):
             self._update_downloads_footer_style()
@@ -2898,7 +2898,7 @@ class MainWindow(
         exc = error_val[1] if isinstance(error_val, tuple) and len(error_val) > 1 else error_val
         logger.error(f"Failed to create temporary zip for dropped files: {exc}")
         ThemedMessageBox.critical(
-            self, "Error", f"Failed to package dropped files: {exc}"
+            self, tr("Error"), f"Failed to package dropped files: {exc}"
         )
 
     def _on_drop_packaged(self, result) -> None:
@@ -2924,7 +2924,7 @@ class MainWindow(
                 f"Failed to create temporary zip for dropped files: {result['error']}"
             )
             ThemedMessageBox.critical(
-                self, "Error", f"Failed to package dropped files: {result['error']}"
+                self, tr("Error"), f"Failed to package dropped files: {result['error']}"
             )
             return
 

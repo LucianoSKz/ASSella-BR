@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
 )
 
 from ui.widgets.modern_dropdown import ModernComboBox
+from utils.i18n import tr
 
 
 def on_isp_gateway_changed(dialog, index: int) -> None:
@@ -32,7 +33,7 @@ def on_isp_gateway_changed(dialog, index: int) -> None:
 def test_single_gateway(dialog, gateway_key: str, btn: QPushButton, label: str) -> None:
     """Runs an individual gateway health check in a background thread and updates button."""
     btn.setEnabled(False)
-    btn.setText("Testing...")
+    btn.setText(tr("Testing..."))
     btn.setStyleSheet("""
         QPushButton {
             background: #3b4261;
@@ -73,8 +74,8 @@ def handle_gateway_test_done(dialog, data) -> None:
     btn, label, ok, status, lat = data
     btn.setEnabled(True)
     if ok:
-        btn.setText(f"{label}: OK")
-        btn.setToolTip(f"{label} Gateway: {status}")
+        btn.setText(tr("{0}: OK").format(label))
+        btn.setToolTip(tr("{0} Gateway: {1}").format(label, status))
         btn.setStyleSheet("""
             QPushButton {
                 background: #1b5e20;
@@ -91,8 +92,8 @@ def handle_gateway_test_done(dialog, data) -> None:
             }
         """)
     else:
-        btn.setText(f"{label}: Fail")
-        btn.setToolTip(f"{label} Gateway: {status}")
+        btn.setText(tr("{0}: Fail").format(label))
+        btn.setToolTip(tr("{0} Gateway: {1}").format(label, status))
         btn.setStyleSheet("""
             QPushButton {
                 background: #5c1d1d;
@@ -117,18 +118,18 @@ def create_isp_gateway_card(dialog) -> Tuple[QFrame, QVBoxLayout]:
 
     isp_row = QHBoxLayout()
     isp_row.setContentsMargins(0, 0, 0, 0)
-    isp_lbl = QLabel("Hubcap Gateway Mode:")
+    isp_lbl = QLabel(tr("Hubcap Gateway Mode:"))
     isp_lbl.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
-    isp_lbl.setToolTip("Select how ASSella routes requests to Hubcap API (Auto Smart Fallback, Direct, DoH, Wirecutter, or Tor).")
+    isp_lbl.setToolTip(tr("Select how ASSella routes requests to Hubcap API (Auto Smart Fallback, Direct, DoH, Wirecutter, or Tor)."))
     isp_row.addWidget(isp_lbl)
     isp_row.addStretch()
 
     dialog.isp_gateway_combo = ModernComboBox()
-    dialog.isp_gateway_combo.addItem("Auto", "auto")
-    dialog.isp_gateway_combo.addItem("Direct", "direct")
-    dialog.isp_gateway_combo.addItem("DoH", "doh")
-    dialog.isp_gateway_combo.addItem("Tor", "tor")
-    dialog.isp_gateway_combo.addItem("Wire", "wirecutter")
+    dialog.isp_gateway_combo.addItem(tr("Auto"), "auto")
+    dialog.isp_gateway_combo.addItem(tr("Direct"), "direct")
+    dialog.isp_gateway_combo.addItem(tr("DoH"), "doh")
+    dialog.isp_gateway_combo.addItem(tr("Tor"), "tor")
+    dialog.isp_gateway_combo.addItem(tr("Wire"), "wirecutter")
     dialog.isp_gateway_combo.setFixedWidth(115)
 
     saved_mode = dialog.settings.value("isp_bypass_mode", "auto", type=str)
@@ -152,7 +153,7 @@ def create_isp_gateway_card(dialog) -> Tuple[QFrame, QVBoxLayout]:
     test_bar_box.setSpacing(4)
     test_bar_box.setContentsMargins(0, 2, 0, 0)
 
-    test_bar_lbl = QLabel("Gateway Health Check:")
+    test_bar_lbl = QLabel(tr("Gateway Health Check:"))
     test_bar_lbl.setStyleSheet("color: rgba(255, 255, 255, 0.6); font-size: 8.5pt; border: none; background: transparent;")
     test_bar_box.addWidget(test_bar_lbl)
 
@@ -181,28 +182,28 @@ def create_isp_gateway_card(dialog) -> Tuple[QFrame, QVBoxLayout]:
         }
     """
 
-    dialog.test_direct_btn = QPushButton("Direct")
+    dialog.test_direct_btn = QPushButton(tr("Direct"))
     dialog.test_direct_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     dialog.test_direct_btn.setStyleSheet(base_btn_css)
     dialog.test_direct_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     dialog.test_direct_btn.clicked.connect(lambda: test_single_gateway(dialog, "direct", dialog.test_direct_btn, "Direct"))
     dialog.gateway_btn_row.addWidget(dialog.test_direct_btn, 1)
 
-    dialog.test_doh_btn = QPushButton("DoH")
+    dialog.test_doh_btn = QPushButton(tr("DoH"))
     dialog.test_doh_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     dialog.test_doh_btn.setStyleSheet(base_btn_css)
     dialog.test_doh_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     dialog.test_doh_btn.clicked.connect(lambda: test_single_gateway(dialog, "doh", dialog.test_doh_btn, "DoH"))
     dialog.gateway_btn_row.addWidget(dialog.test_doh_btn, 1)
 
-    dialog.test_tor_btn = QPushButton("Tor")
+    dialog.test_tor_btn = QPushButton(tr("Tor"))
     dialog.test_tor_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     dialog.test_tor_btn.setStyleSheet(base_btn_css)
     dialog.test_tor_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     dialog.test_tor_btn.clicked.connect(lambda: test_single_gateway(dialog, "tor", dialog.test_tor_btn, "Tor"))
     dialog.gateway_btn_row.addWidget(dialog.test_tor_btn, 1)
 
-    dialog.test_wirecutter_btn = QPushButton("Wirecutter")
+    dialog.test_wirecutter_btn = QPushButton(tr("Wirecutter"))
     dialog.test_wirecutter_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     dialog.test_wirecutter_btn.setStyleSheet(base_btn_css)
     dialog.test_wirecutter_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)

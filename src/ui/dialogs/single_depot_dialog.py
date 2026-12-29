@@ -665,7 +665,7 @@ class SingleDepotSelectionDialog(QDialog):
             return
 
         if self.lock_storage:
-            btn = QPushButton("Install location unavailable")
+            btn = QPushButton(tr("Install location unavailable"))
             btn.setEnabled(False)
             layout.addWidget(btn, 1)
             return
@@ -741,8 +741,8 @@ class SingleDepotSelectionDialog(QDialog):
                 if not is_valid_download_directory(real_p):
                     ThemedMessageBox.warning(
                         self,
-                        "Invalid Location",
-                        "System temporary directories (/tmp, AppImage mounts, etc.) cannot be used as a download location.",
+                        tr("Invalid Location"),
+                        tr("System temporary directories (/tmp, AppImage mounts, etc.) cannot be used as a download location."),
                     )
                     combo.blockSignals(True)
                     combo.setCurrentIndex(self._prev_storage_idx)
@@ -853,10 +853,10 @@ class SingleDepotSelectionDialog(QDialog):
         ):
             ThemedMessageBox.warning(
                 self,
-                "Browse Files Unavailable",
-                "Browsing depot files requires a network manifest listing, "
+                tr("Browse Files Unavailable"),
+                tr("Browsing depot files requires a network manifest listing, "
                 "which is unavailable under this job's required Stealth "
-                "route. Continue without custom file selection.",
+                "route. Continue without custom file selection."),
             )
             return
         if not self.depot_checkbox.isChecked():
@@ -1023,7 +1023,7 @@ class SingleDepotSelectionDialog(QDialog):
             if _invalid:
                 ThemedMessageBox.warning(
                     self,
-                    "Branch Manifests Unavailable",
+                    tr("Branch Manifests Unavailable"),
                     f"Depot(s) {', '.join(_invalid)} have no usable manifest "
                     f"for branch '{_branch_now}' under this job's required "
                     "Stealth route. Deselect them to continue.",
@@ -1042,19 +1042,19 @@ class SingleDepotSelectionDialog(QDialog):
             except ValueError:
                 ThemedMessageBox.warning(
                     self,
-                    "Build Identity Unavailable",
-                    "The build ID for the selected branch is not known "
+                    tr("Build Identity Unavailable"),
+                    tr("The build ID for the selected branch is not known "
                     "locally, so this selection cannot be stamped under "
                     "the required Stealth route. Choose a branch with a "
-                    "known build ID.",
+                    "known build ID."),
                 )
                 return
             self._manifest_overrides = dict(_final)
         if self.show_storage and not self.selected_storage_path:
             if self.lock_storage:
-                ThemedMessageBox.warning(self, "Install Location Unavailable", "Could not determine the existing install location. Refresh the library and try again.")
+                ThemedMessageBox.warning(self, tr("Install Location Unavailable"), tr("Could not determine the existing install location. Refresh the library and try again."))
             else:
-                ThemedMessageBox.warning(self, "No Storage Selected", "Please select a storage location before proceeding.")
+                ThemedMessageBox.warning(self, tr("No Storage Selected"), tr("Please select a storage location before proceeding."))
             return
         if self.selected_storage_path:
             try:
@@ -1245,7 +1245,7 @@ class SingleDepotSelectionDialog(QDialog):
                         "build under this job's required Stealth route. "
                         f"Staying on branch '{getattr(self, 'branch', 'public')}'."
                     )
-                ThemedMessageBox.warning(self, "Branch Change Unavailable", _refusal_text)
+                ThemedMessageBox.warning(self, tr("Branch Change Unavailable"), _refusal_text)
                 return
         self.branch = new_branch
         b_info = self.branches.get(new_branch)
@@ -1406,10 +1406,10 @@ class SingleDepotSelectionDialog(QDialog):
         ):
             ThemedMessageBox.warning(
                 self,
-                "Browse Builds Unavailable",
-                "Browsing historical builds requires network lookups that "
+                tr("Browse Builds Unavailable"),
+                tr("Browsing historical builds requires network lookups that "
                 "cannot honor this job's required Stealth route. Staying on "
-                "the current build.",
+                "the current build."),
             )
             return
         active_bid = getattr(self, "_selected_build_id", None) or self.current_build_id

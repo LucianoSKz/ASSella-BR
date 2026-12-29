@@ -26,6 +26,7 @@ from PyQt6.QtWidgets import (
 )
 
 from ui.dialogs.themed_dialog import install_themed_frame
+from utils.i18n import tr
 
 MUTED = "rgba(255, 255, 255, 0.55)"
 
@@ -97,7 +98,7 @@ class SteamGameChooserDialog(QDialog):
         sub.setStyleSheet(f"color: {MUTED}; font-size: 8.5pt; background: transparent;")
         body.addWidget(sub)
 
-        prompt = QLabel("Steam manages this game. Choose what to open:")
+        prompt = QLabel(tr("Steam manages this game. Choose what to open:"))
         prompt.setWordWrap(True)
         prompt.setStyleSheet(
             "color: rgba(255, 255, 255, 0.85); font-size: 9.5pt; background: transparent;"
@@ -170,7 +171,7 @@ class SteamGameChooserDialog(QDialog):
         footer = QHBoxLayout()
         footer.setContentsMargins(0, 2, 0, 0)
         footer.addStretch()
-        cancel_btn = QPushButton("Cancel")
+        cancel_btn = QPushButton(tr("Cancel"))
         cancel_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         cancel_btn.setFixedHeight(30)
         cancel_btn.setStyleSheet(

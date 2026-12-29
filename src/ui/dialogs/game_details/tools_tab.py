@@ -696,7 +696,7 @@ def refresh_drm_emulation_state(dialog, is_applied=None) -> None:
             btn = getattr(dialog, name, None)
             if btn:
                 btn.setEnabled(False)
-                btn.setToolTip("Not available: Steam manages this installation.")
+                btn.setToolTip(tr("Not available: Steam manages this installation."))
         for name, active_sub, inactive_sub in (
             ("sls_tile", "Active", "Enable SLSonline"),
             ("netsock_tile", "Active", "Inactive"),
@@ -709,7 +709,7 @@ def refresh_drm_emulation_state(dialog, is_applied=None) -> None:
             tile.setChecked(False)
             tile.update_state(False, dialog.accent_color, active_sub=active_sub, inactive_sub=inactive_sub)
             tile.setEnabled(False)
-            tile.setToolTip("Not available: Steam manages this installation.")
+            tile.setToolTip(tr("Not available: Steam manages this installation."))
             tile.blockSignals(False)
         return
 
@@ -732,7 +732,7 @@ def refresh_drm_emulation_state(dialog, is_applied=None) -> None:
             tile.setChecked(False)
             tile.update_state(False, dialog.accent_color, active_sub=active_sub, inactive_sub=inactive_sub)
             tile.setEnabled(False)
-            tile.setToolTip("Not available in DLC-Only mode")
+            tile.setToolTip(tr("Not available in DLC-Only mode"))
             tile.blockSignals(False)
         if hasattr(dialog, "b_steamless_aio") and dialog.b_steamless_aio:
             dialog.b_steamless_aio.setEnabled(False)
@@ -806,7 +806,7 @@ def update_depot_label(dialog) -> None:
             btn_text = f"Depots: {len(sel)} Selected"
     if hasattr(dialog, "choose_depots_btn") and dialog.choose_depots_btn:
         # Fixed label; the selection count lives in the tooltip.
-        dialog.choose_depots_btn.setText("Manage Content…")
+        dialog.choose_depots_btn.setText(tr("Manage Content…"))
         dialog.choose_depots_btn.setToolTip(btn_text)
 
 

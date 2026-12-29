@@ -734,14 +734,14 @@ class LibraryActionsMixin:
             act_select_all.triggered.connect(self._on_select_all_action_clicked)
             menu.addAction(act_select_all)
 
-            act_clear = QAction("Clear Selection", menu)
+            act_clear = QAction(tr("Clear Selection"), menu)
             act_clear.setIcon(QIcon(str(Paths.icon("restore.svg"))))
             act_clear.setEnabled(len(getattr(self, "_selected_appids", ())) > 0)
             act_clear.triggered.connect(self._on_clear_selection_clicked)
             menu.addAction(act_clear)
 
-        act_lua = QAction("Scan for LUA", menu)
-        act_lua.setToolTip("Scan for user-provided .lua files in the cached_luas folder")
+        act_lua = QAction(tr("Scan for LUA"), menu)
+        act_lua.setToolTip(tr("Scan for user-provided .lua files in the cached_luas folder"))
         act_lua.triggered.connect(self._on_scan_imports_clicked)
         menu.addAction(act_lua)
 
@@ -800,7 +800,7 @@ class LibraryActionsMixin:
         if hasattr(self, "btn_update") and self.btn_update:
             self.btn_update.setEnabled(count > 0)
             if count == 0:
-                self.btn_update.setText("Update Selected")
+                self.btn_update.setText(tr("Update Selected"))
         if hasattr(self, "btn_uninstall") and self.btn_uninstall:
             self.btn_uninstall.setEnabled(count > 0)
         if hasattr(self, "btn_clear") and self.btn_clear:
@@ -1945,14 +1945,14 @@ class LibraryActionsMixin:
                     failed_str += f"\n\u2022 ...and {len(failed_names) - 10} more."
                 ThemedMessageBox.warning(
                     self,
-                    "Uninstall Summary",
+                    tr("Uninstall Summary"),
                     f"Successfully uninstalled {success_count} games.\n\n"
                     f"Failed to uninstall:\n{failed_str}"
                 )
             else:
                 ThemedMessageBox.information(
                     self,
-                    "Uninstall Complete",
+                    tr("Uninstall Complete"),
                     f"Successfully uninstalled all {success_count} selected games."
                 )
 
@@ -1966,7 +1966,7 @@ class LibraryActionsMixin:
             logger.error(f"[Library] Batch uninstall stopped unexpectedly: {exc}")
             ThemedMessageBox.critical(
                 self,
-                "Uninstall Failed",
+                tr("Uninstall Failed"),
                 f"The batch uninstall stopped unexpectedly:\n{exc}",
             )
 
@@ -2004,10 +2004,10 @@ class LibraryActionsMixin:
         # Disable the action so it can't be double-clicked
         if getattr(self, "selection_fab", None):
             self.selection_fab.setEnabled(False)
-            self.selection_fab.setText("Queueing...")
+            self.selection_fab.setText(tr("Queueing..."))
         if getattr(self, "btn_update", None):
             self.btn_update.setEnabled(False)
-            self.btn_update.setText("Queueing...")
+            self.btn_update.setText(tr("Queueing..."))
         self.info_label.setText(f"Queueing {len(selected_games)} game(s)...")
 
         # Exit select mode immediately
@@ -2285,7 +2285,7 @@ class LibraryActionsMixin:
         menu = QMenu(self)
         from utils.dlc_helpers import is_dlc_only_mode
         if is_dlc_only_mode(str(game_data.get("appid", ""))):
-            dlc_action = QAction("Configure DLCs", self)
+            dlc_action = QAction(tr("Configure DLCs"), self)
             dlc_action.triggered.connect(lambda: self._handle_steam_tab_game_clicked(game_data))
             menu.addAction(dlc_action)
         menu.setStyleSheet(
@@ -3083,8 +3083,8 @@ class LibraryActionsMixin:
                 self._active_fetches.discard(app_id)
                 _reset_btn()
                 ThemedMessageBox.warning(
-                    self, "Pinned Verify Unavailable",
-                    "The pinned build cannot yet be verified safely: its snapshot and installed build identity cannot be confirmed. Unpin only if you intend to verify the latest branch instead."
+                    self, tr("Pinned Verify Unavailable"),
+                    tr("The pinned build cannot yet be verified safely: its snapshot and installed build identity cannot be confirmed. Unpin only if you intend to verify the latest branch instead.")
                 )
                 return
             # Pinned verify: offline against the pinned snapshot bundle,
@@ -3173,12 +3173,12 @@ class LibraryActionsMixin:
                                 # required route (full rewrite out of scope).
                                 ThemedMessageBox.warning(
                                     self,
-                                    "Browse Builds Unavailable",
-                                    "Browsing historical builds requires "
+                                    tr("Browse Builds Unavailable"),
+                                    tr("Browsing historical builds requires "
                                     "unrouted network lookups, which are "
                                     "unavailable under this job's required "
                                     "Stealth route. Choose the recommended "
-                                    "or latest build instead.",
+                                    "or latest build instead."),
                                 )
                                 if hasattr(self, "_active_fetches"):
                                     self._active_fetches.discard(app_id)
@@ -3330,9 +3330,9 @@ class LibraryActionsMixin:
             self._dismiss_steam_loading_overlay()
             ThemedMessageBox.warning(
                 self,
-                "Verify Failed",
-                "Cannot confirm the installed game directory for this verify. "
-                "Rescan the game library and try again.",
+                tr("Verify Failed"),
+                tr("Cannot confirm the installed game directory for this verify. "
+                "Rescan the game library and try again."),
             )
             self._cancel_verify_fetch(app_id, dialog)
             return
@@ -3374,7 +3374,7 @@ class LibraryActionsMixin:
         """
         def _fail(detail: str) -> None:
             self._dismiss_steam_loading_overlay()
-            ThemedMessageBox.warning(self, "Pinned Verify Unavailable", detail)
+            ThemedMessageBox.warning(self, tr("Pinned Verify Unavailable"), detail)
             self._cancel_verify_fetch(app_id, dialog)
 
         verified_dir = _resolve_verify_install_dir(self, app_id, game_data)
@@ -3605,7 +3605,7 @@ class LibraryActionsMixin:
 
         provider_label = get_active_provider_label(full=True)
         if dialog and hasattr(dialog, "validate_btn") and dialog.validate_btn:
-            dialog.validate_btn.setText("Fetching depot keys...")
+            dialog.validate_btn.setText(tr("Fetching depot keys..."))
             dialog.validate_btn.setToolTip(
                 f"Asking {provider_label} for the depot keys Smart Update needs."
             )
@@ -3752,7 +3752,7 @@ class LibraryActionsMixin:
         self._dismiss_steam_loading_overlay()
         ThemedMessageBox.critical(
             self,
-            "Update Failed",
+            tr("Update Failed"),
             f"ASSella could not prepare the update for {name}.\n\n{message}",
         )
 
@@ -3766,7 +3766,7 @@ class LibraryActionsMixin:
         detail = f"\n\nDepot(s): {missing_text}" if missing_ids else ""
         ThemedMessageBox.critical(
             self,
-            "Depot Keys Missing",
+            tr("Depot Keys Missing"),
             f"ASSella could not get the depot keys Smart Update needs for {name} "
             f"from {provider_label}.{detail}\n\n"
             "The update was not installed. Refresh the provider in Settings, or choose "
@@ -4009,9 +4009,9 @@ class LibraryActionsMixin:
             self._dismiss_steam_loading_overlay()
             ThemedMessageBox.warning(
                 self,
-                "Verify Failed",
-                "The verify plan did not include the installed depot targets. "
-                "Cancel and run Verify again.",
+                tr("Verify Failed"),
+                tr("The verify plan did not include the installed depot targets. "
+                "Cancel and run Verify again."),
             )
             self._cancel_verify_fetch(appid, dialog)
             return
@@ -4041,7 +4041,7 @@ class LibraryActionsMixin:
             invalid = sorted(did for did, gid in verify_targets.items() if actual.get(str(did)) != str(gid))
             if invalid:
                 self._dismiss_steam_loading_overlay()
-                ThemedMessageBox.warning(self, "Verify Failed", "Required manifest(s) missing or stale: " + ", ".join(invalid))
+                ThemedMessageBox.warning(self, tr("Verify Failed"), "Required manifest(s) missing or stale: " + ", ".join(invalid))
                 self._cancel_verify_fetch(appid, dialog)
                 return
 
@@ -4064,7 +4064,7 @@ class LibraryActionsMixin:
                 )
                 if verify_targets and not is_valid_stage2:
                     self._dismiss_steam_loading_overlay()
-                    ThemedMessageBox.warning(self, "Verify Failed", warning_reason)
+                    ThemedMessageBox.warning(self, tr("Verify Failed"), warning_reason)
                     self._cancel_verify_fetch(appid, dialog)
                     return
 
@@ -4118,9 +4118,9 @@ class LibraryActionsMixin:
                 self._dismiss_steam_loading_overlay()
                 ThemedMessageBox.warning(
                     self,
-                    "Verify Failed",
-                    "Cannot confirm the installed game location for this verify. "
-                    "Rescan the game library and try again.",
+                    tr("Verify Failed"),
+                    tr("Cannot confirm the installed game location for this verify. "
+                    "Rescan the game library and try again."),
                 )
                 self._cancel_verify_fetch(appid, dialog)
                 return
@@ -4138,13 +4138,13 @@ class LibraryActionsMixin:
             self._dismiss_steam_loading_overlay()
             ThemedMessageBox.warning(
                 self,
-                "Recommended Build Unavailable",
-                "No locally cached depot overrides exist for the "
+                tr("Recommended Build Unavailable"),
+                tr("No locally cached depot overrides exist for the "
                 "recommended build, and resolving them needs a "
                 "network lookup that is unavailable under this "
                 "job's required Stealth route. The update was "
                 "not queued. Retry the update without the "
-                "recommended build.",
+                "recommended build."),
             )
             return True
 
@@ -4200,10 +4200,10 @@ class LibraryActionsMixin:
                 self._dismiss_steam_loading_overlay()
                 ThemedMessageBox.warning(
                     self,
-                    "Accepted Selection Unavailable",
-                    "The prepared manifest targets for this job are "
+                    tr("Accepted Selection Unavailable"),
+                    tr("The prepared manifest targets for this job are "
                     "malformed, so the selection cannot be validated under "
-                    "the required Stealth route. The update was not queued.",
+                    "the required Stealth route. The update was not queued."),
                 )
                 return None
             _wanted = [str(d) for d in (_selected or [])]
@@ -4218,7 +4218,7 @@ class LibraryActionsMixin:
                 self._dismiss_steam_loading_overlay()
                 ThemedMessageBox.warning(
                     self,
-                    "Accepted Selection Unavailable",
+                    tr("Accepted Selection Unavailable"),
                     f"Depot(s) {', '.join(_missing)} have no validated target "
                     "in the prepared job under the required Stealth route. "
                     "The update was not queued.",
@@ -4237,10 +4237,10 @@ class LibraryActionsMixin:
                 self._dismiss_steam_loading_overlay()
                 ThemedMessageBox.warning(
                     self,
-                    "Build Identity Unavailable",
-                    "The build ID for this selection is not known from the "
+                    tr("Build Identity Unavailable"),
+                    tr("The build ID for this selection is not known from the "
                     "prepared job, so it cannot be stamped under the "
-                    "required Stealth route. The update was not queued.",
+                    "required Stealth route. The update was not queued."),
                 )
                 return None
 
@@ -4441,10 +4441,10 @@ class LibraryActionsMixin:
                             self._dismiss_steam_loading_overlay()
                             ThemedMessageBox.warning(
                                 self,
-                                "Accepted Selection Unavailable",
-                                "The selection dialog did not produce a validated "
+                                tr("Accepted Selection Unavailable"),
+                                tr("The selection dialog did not produce a validated "
                                 "accepted selection under the required Stealth "
-                                "route. The update was not queued.",
+                                "route. The update was not queued."),
                             )
                             return
                     selected_depots = (
@@ -4544,7 +4544,7 @@ class LibraryActionsMixin:
             if selected_depots and verify_targets:
                 if set(map(str, selected_depots)) != set(verify_targets):
                     self._dismiss_steam_loading_overlay()
-                    ThemedMessageBox.warning(self, "Verify Failed", "The depot selection changed. Verify requires all installed target depots.")
+                    ThemedMessageBox.warning(self, tr("Verify Failed"), tr("The depot selection changed. Verify requires all installed target depots."))
                     self._cancel_verify_fetch(appid, dialog)
                     return
                 metadata["manifest_overrides"] = dict(verify_targets)
@@ -4572,7 +4572,7 @@ class LibraryActionsMixin:
         if verify_targets:
             if set(map(str, metadata.get("selected_depots_list") or [])) != set(verify_targets):
                 self._dismiss_steam_loading_overlay()
-                ThemedMessageBox.warning(self, "Verify Failed", "Cannot verify the complete installed depot selection.")
+                ThemedMessageBox.warning(self, tr("Verify Failed"), tr("Cannot verify the complete installed depot selection."))
                 self._cancel_verify_fetch(appid, dialog)
                 return
             metadata["manifest_overrides"] = dict(verify_targets)

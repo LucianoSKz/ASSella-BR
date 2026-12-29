@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import (
 from ui.dialogs.settings_tabs.api_key import _KeyCheckThread, create_api_key_setting, set_key_status
 from ui.widgets.modern_dropdown import ModernComboBox
 from ui.widgets.switch_toggle import SwitchToggle
+from utils.i18n import tr
 
 logger = logging.getLogger(__name__)
 
@@ -34,8 +35,8 @@ def create_steamdb_section(dialog) -> QWidget:
     byparr_layout.setSpacing(8)
 
     byparr_desc = QLabel(
-        "Bypasses Cloudflare Turnstile protection on SteamDB to discover build history, "
-        "patch metadata, and depot manifests."
+        tr("Bypasses Cloudflare Turnstile protection on SteamDB to discover build history, "
+        "patch metadata, and depot manifests.")
     )
     byparr_desc.setWordWrap(True)
     byparr_desc.setStyleSheet("color: rgba(255, 255, 255, 0.65); font-size: 8.5pt; line-height: 1.3;")
@@ -43,7 +44,7 @@ def create_steamdb_section(dialog) -> QWidget:
 
     status_row = QHBoxLayout()
     status_row.setSpacing(8)
-    status_tag = QLabel("Status:")
+    status_tag = QLabel(tr("Status:"))
     status_tag.setStyleSheet("color: rgba(255, 255, 255, 0.7); font-size: 8.5pt; font-weight: 600;")
     status_row.addWidget(status_tag)
 
@@ -55,7 +56,7 @@ def create_steamdb_section(dialog) -> QWidget:
     byparr_btn_row = QHBoxLayout()
     byparr_btn_row.setSpacing(8)
 
-    btn_toggle_local = QPushButton("Enable Byparr")
+    btn_toggle_local = QPushButton(tr("Enable Byparr"))
     btn_toggle_local.setCursor(Qt.CursorShape.PointingHandCursor)
     btn_toggle_local.setStyleSheet("""
         QPushButton {
@@ -73,7 +74,7 @@ def create_steamdb_section(dialog) -> QWidget:
         }
     """)
 
-    btn_configure_custom = QPushButton("Configure Custom Bypasser")
+    btn_configure_custom = QPushButton(tr("Configure Custom Bypasser"))
     btn_configure_custom.setCursor(Qt.CursorShape.PointingHandCursor)
     btn_configure_custom.setStyleSheet("""
         QPushButton {
@@ -95,16 +96,16 @@ def create_steamdb_section(dialog) -> QWidget:
 
     def _apply_byparr_badge(kind, url, running):
         if kind == "custom":
-            stat_text = "Online" if running else "Configured"
+            stat_text = tr("Online") if running else tr("Configured")
             color = "#81C784" if running else "#FFB74D"
-            byparr_status_badge.setText(f"Custom Bypasser ({stat_text}: {url})")
+            byparr_status_badge.setText(tr("Custom Bypasser ({0}: {1})").format(stat_text, url))
             byparr_status_badge.setStyleSheet(f"color: {color}; font-size: 8.5pt; font-weight: bold;")
-            btn_toggle_local.setText("Enable Byparr")
+            btn_toggle_local.setText(tr("Enable Byparr"))
         else:  # local managed
-            stat_text = "Online" if running else "Ready on Demand"
-            byparr_status_badge.setText(f"Local Managed ({stat_text})")
+            stat_text = tr("Online") if running else tr("Ready on Demand")
+            byparr_status_badge.setText(tr("Local Managed ({0})").format(stat_text))
             byparr_status_badge.setStyleSheet("color: #81C784; font-size: 8.5pt; font-weight: bold;")
-            btn_toggle_local.setText("Disable Byparr")
+            btn_toggle_local.setText(tr("Disable Byparr"))
 
     def _probe_byparr_running(kind, url):
         # is_running() opens a TCP socket; probe off the GUI thread.
@@ -146,13 +147,13 @@ def create_steamdb_section(dialog) -> QWidget:
             if ByparrManager.is_local_enabled():
                 _probe_byparr_running("local", "")
             else:
-                byparr_status_badge.setText("Local Managed (Disabled)")
+                byparr_status_badge.setText(tr("Local Managed (Disabled)"))
                 byparr_status_badge.setStyleSheet("color: rgba(255, 255, 255, 0.45); font-size: 8.5pt; font-weight: bold;")
-                btn_toggle_local.setText("Enable Byparr")
+                btn_toggle_local.setText(tr("Enable Byparr"))
         else:
-            byparr_status_badge.setText("Not Configured / Missing")
+            byparr_status_badge.setText(tr("Not Configured / Missing"))
             byparr_status_badge.setStyleSheet("color: #FFB74D; font-size: 8.5pt; font-weight: bold;")
-            btn_toggle_local.setText("Enable Byparr")
+            btn_toggle_local.setText(tr("Enable Byparr"))
 
     def _on_toggle_local():
         if not ByparrManager.find_byparr_dir():
@@ -252,12 +253,12 @@ def create_steamgriddb_section(dialog) -> QWidget:
     sep.setStyleSheet("background: rgba(255,255,255,0.08); border: none;")
     card_lay.addWidget(sep)
 
-    pref_title = QLabel("Artwork preferences")
+    pref_title = QLabel(tr("Artwork preferences"))
     pref_title.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 600; background: transparent;")
     card_lay.addWidget(pref_title)
 
     style_row = QHBoxLayout()
-    style_lbl = QLabel("Grid style")
+    style_lbl = QLabel(tr("Grid style"))
     style_lbl.setStyleSheet("color: rgba(255,255,255,0.85); font-size: 9pt; background: transparent;")
     style_row.addWidget(style_lbl)
     style_row.addStretch(1)
@@ -290,7 +291,7 @@ def create_steamgriddb_section(dialog) -> QWidget:
         row.addWidget(tog)
         card_lay.addLayout(row)
 
-    note = QLabel("SteamGridDB provides community cover art, hero banners, and game logos for installed titles.")
+    note = QLabel(tr("SteamGridDB provides community cover art, hero banners, and game logos for installed titles."))
     note.setWordWrap(True)
     note.setStyleSheet("color: rgba(255,255,255,0.45); font-size: 8pt; background: transparent;")
     card_lay.addWidget(note)

@@ -348,7 +348,7 @@ class GameItemWidget(QWidget):
             lbl.setToolTip(tr("In SLSsteam AdditionalApps; no game files on disk yet."))
         ml = getattr(self, "manifest_label", None)
         if ml is not None:
-            ml.setText("Not downloaded yet")
+            ml.setText(tr("Not downloaded yet"))
             ml.setStyleSheet(f"color: {_surface_ink_tokens(self.background_color)['ink_muted']}; font-size: 12px; font-style: italic;")
         for attr in ("pinned_build_label", "workshop_badge"):
             w = getattr(self, attr, None)
@@ -374,7 +374,7 @@ class GameItemWidget(QWidget):
             lbl.setToolTip("\n".join(issues) if issues else tr("Registered with SLSsteam; no game files yet."))
         ml = getattr(self, "manifest_label", None)
         if ml is not None:
-            ml.setText("Not downloaded yet")
+            ml.setText(tr("Not downloaded yet"))
             ml.setStyleSheet(f"color: {_surface_ink_tokens(self.background_color)['ink_muted']}; font-size: 12px; font-style: italic;")
         for attr in ("pinned_build_label", "workshop_badge"):
             w = getattr(self, attr, None)
@@ -506,7 +506,7 @@ class GameItemWidget(QWidget):
         self.workshop_badge.hide()
         self.duplicate_badge = QLabel(self)
         self.duplicate_badge.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
-        self.duplicate_badge.setText("Duplicate install")
+        self.duplicate_badge.setText(tr("Duplicate install"))
         self.duplicate_badge.setStyleSheet(
             f"color: {_legible_accent_text('#FFB74D', self.background_color)}; background-color: rgba(255, 183, 77, 0.15);"
             " border-radius: 8px; padding: 3px 10px; font-size: 11px; font-weight: bold;"
@@ -1106,8 +1106,8 @@ class GameTileWidget(GameItemWidget):
 
         self.dlc_mode_badge = None
         if dlc_mode:
-            self.dlc_mode_badge = QLabel("DLC", self)
-            self.dlc_mode_badge.setToolTip("DLC-only mode")
+            self.dlc_mode_badge = QLabel(tr("DLC"), self)
+            self.dlc_mode_badge.setToolTip(tr("DLC-only mode"))
             self.dlc_mode_badge.setStyleSheet(
                 f"color: {self.accent_color}; border: 1px solid {self.accent_color}; "
                 "border-radius: 3px; padding: 0px 4px; font-size: 8pt; font-weight: bold;"

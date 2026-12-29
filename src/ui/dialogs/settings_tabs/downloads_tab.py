@@ -388,9 +388,9 @@ def refresh_download_policy_controls(dialog) -> None:
     if reset_btn is not None:
         reset_btn.setEnabled(is_omega)
         reset_btn.setToolTip(
-            "Clear the observed-speed estimate (saved when Settings is "
+            tr("Clear the observed-speed estimate (saved when Settings is "
             "saved). Auto range then falls back to the 20 MB/s default; "
-            "your speed limit and manual max are unchanged."
+            "your speed limit and manual max are unchanged.")
         )
     range_hint = _alive_widget(dialog, "download_speed_limit_range_hint_lbl")
     if range_hint is not None:
@@ -474,9 +474,9 @@ def create_downloads_tab(dialog) -> QWidget:
     act_row = QHBoxLayout()
     act_row.setContentsMargins(2, 2, 2, 2)
     act_row.setSpacing(10)
-    act_title = QLabel("Default Download Behavior:")
+    act_title = QLabel(tr("Default Download Behavior:"))
     act_title.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
-    act_title.setToolTip("What happens when you start a download. Needs AT0-M; without it ASSella downloads the game.")
+    act_title.setToolTip(tr("What happens when you start a download. Needs AT0-M; without it ASSella downloads the game."))
     act_row.addWidget(act_title, 1)
     combo = ModernComboBox()
     combo.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -514,9 +514,9 @@ def create_downloads_tab(dialog) -> QWidget:
     loc_row.setContentsMargins(2, 2, 2, 2)
     loc_row.setSpacing(10)
 
-    dl_dir_label = QLabel("Preferred Library:")
+    dl_dir_label = QLabel(tr("Preferred Library:"))
     dl_dir_label.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
-    dl_dir_label.setToolTip("The library every picker starts on. With \"Ask every time\" off, downloads go here without asking.")
+    dl_dir_label.setToolTip(tr("The library every picker starts on. With \"Ask every time\" off, downloads go here without asking."))
     loc_row.addWidget(dl_dir_label, 1)
 
     dialog.dl_location_combo = ModernComboBox()
@@ -679,7 +679,7 @@ def create_downloads_tab(dialog) -> QWidget:
     speed_limit_layout.setContentsMargins(2, 2, 2, 2)
     speed_limit_layout.setSpacing(10)
 
-    speed_limit_label = QLabel("Download Speed Limit:")
+    speed_limit_label = QLabel(tr("Download Speed Limit:"))
     speed_limit_label.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     speed_limit_label.setToolTip(_SPEED_TOOLTIP_OMEGA)
     speed_limit_layout.addWidget(speed_limit_label)
@@ -742,7 +742,7 @@ def create_downloads_tab(dialog) -> QWidget:
             f"Download Speed Limit: {text}"
         )
         dialog.download_speed_limit_val_lbl.setAccessibleName(
-            "Download speed limit value"
+            tr("Download speed limit value")
         )
         dialog.download_speed_limit_val_lbl.setAccessibleDescription(
             "Unlimited — no speed limit"
@@ -777,20 +777,20 @@ def create_downloads_tab(dialog) -> QWidget:
     speed_range_layout.setContentsMargins(2, 2, 2, 2)
     speed_range_layout.setSpacing(10)
 
-    speed_range_label = QLabel("Slider range:")
+    speed_range_label = QLabel(tr("Slider range:"))
     speed_range_label.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     speed_range_label.setToolTip(_SPEED_RANGE_TOOLTIP_AUTO)
     speed_range_layout.addWidget(speed_range_label)
 
-    dialog.download_speed_limit_auto_checkbox = QCheckBox("Auto")
+    dialog.download_speed_limit_auto_checkbox = QCheckBox(tr("Auto"))
     dialog.download_speed_limit_auto_checkbox.setChecked(
         get_download_speed_range_mode(dialog.settings) == "auto"
     )
     dialog.download_speed_limit_auto_checkbox.setToolTip(_SPEED_RANGE_TOOLTIP_AUTO)
-    dialog.download_speed_limit_auto_checkbox.setAccessibleName("Auto slider range")
+    dialog.download_speed_limit_auto_checkbox.setAccessibleName(tr("Auto slider range"))
     speed_range_layout.addWidget(dialog.download_speed_limit_auto_checkbox)
 
-    speed_max_label = QLabel("Manual max:")
+    speed_max_label = QLabel(tr("Manual max:"))
     speed_max_label.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     speed_max_label.setToolTip(_SPEED_RANGE_TOOLTIP_MANUAL)
     speed_range_layout.addWidget(speed_max_label)
@@ -816,17 +816,17 @@ def create_downloads_tab(dialog) -> QWidget:
         }}
     """)
     dialog.download_speed_limit_max_spinbox.setToolTip(_SPEED_RANGE_TOOLTIP_MANUAL)
-    dialog.download_speed_limit_max_spinbox.setAccessibleName("Manual slider range maximum")
+    dialog.download_speed_limit_max_spinbox.setAccessibleName(tr("Manual slider range maximum"))
     dialog.download_speed_limit_max_spinbox.setAccessibleDescription(_SPEED_RANGE_TOOLTIP_MANUAL)
     speed_max_label.setBuddy(dialog.download_speed_limit_max_spinbox)
     speed_range_layout.addWidget(dialog.download_speed_limit_max_spinbox)
 
-    dialog.download_speed_limit_auto_reset_btn = QPushButton("Reset estimate")
+    dialog.download_speed_limit_auto_reset_btn = QPushButton(tr("Reset estimate"))
     dialog.download_speed_limit_auto_reset_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     dialog.download_speed_limit_auto_reset_btn.setToolTip(
-        "Clear the observed-speed estimate (saved when Settings is "
+        tr("Clear the observed-speed estimate (saved when Settings is "
         "saved). Auto range then falls back to the 20 MB/s default; "
-        "your speed limit and manual max are unchanged."
+        "your speed limit and manual max are unchanged.")
     )
     speed_range_layout.addWidget(dialog.download_speed_limit_auto_reset_btn)
     speed_range_layout.addStretch()
@@ -902,7 +902,7 @@ def create_downloads_tab(dialog) -> QWidget:
     slider_layout.setContentsMargins(2, 2, 2, 2)
     slider_layout.setSpacing(10)
 
-    max_dl_label = QLabel("Concurrent Downloads:")
+    max_dl_label = QLabel(tr("Concurrent Downloads:"))
     max_dl_label.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     max_dl_label.setToolTip(_MAX_DL_TOOLTIP_DDM)
     slider_layout.addWidget(max_dl_label)
@@ -970,7 +970,7 @@ def create_downloads_tab(dialog) -> QWidget:
     region_row.setContentsMargins(2, 2, 2, 2)
     region_row.setSpacing(10)
 
-    region_label = QLabel("Download Region:")
+    region_label = QLabel(tr("Download Region:"))
     region_label.setStyleSheet(f"color: {_ink}; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     region_tooltip = (
         "Steam CDN cell region. Auto (0) picks edges near your IP/proxy geolocation; "
@@ -987,10 +987,10 @@ def create_downloads_tab(dialog) -> QWidget:
     dialog.download_region_combo.setToolTip(region_tooltip)
     for label, cid in STEAM_DOWNLOAD_REGIONS:
         dialog.download_region_combo.addItem(label, cid)
-    dialog.download_region_combo.addItem("Custom Cell ID...", "custom")
+    dialog.download_region_combo.addItem(tr("Custom Cell ID..."), "custom")
 
     dialog.download_cell_id_input = QLineEdit()
-    dialog.download_cell_id_input.setPlaceholderText("Cell ID")
+    dialog.download_cell_id_input.setPlaceholderText(tr("Cell ID"))
     dialog.download_cell_id_input.setValidator(QIntValidator(0, 999999, dialog.download_cell_id_input))
     dialog.download_cell_id_input.setFixedWidth(84)
 
@@ -1017,11 +1017,11 @@ def create_downloads_tab(dialog) -> QWidget:
     def _update_region_hint():
         display = format_download_region(_current_region_cell())
         dialog.download_region_hint_lbl.setText(
-            f"Selected region: {display}. This region is a routing hint only "
-            "and does not guarantee the nearest server or server locality. "
-            "The saved region applies to the next download job; an "
-            "already-running or resumed download keeps the region captured "
-            "when it started."
+            tr("Selected region: {0}. This region is a routing hint only "
+               "and does not guarantee the nearest server or server locality. "
+               "The saved region applies to the next download job; an "
+               "already-running or resumed download keeps the region captured "
+               "when it started.").format(display)
         )
 
     def _on_region_changed(_idx):
@@ -1063,17 +1063,17 @@ def create_downloads_tab(dialog) -> QWidget:
 
     dialog.manifest_provider_combo = ModernComboBox()
     dialog.manifest_provider_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
-    dialog.manifest_provider_combo.addItem("Auto (Race ManifestDeX & Wudrm)", "auto")
-    dialog.manifest_provider_combo.addItem("ManifestDeX", "manifestdex")
-    dialog.manifest_provider_combo.addItem("Wudrm", "wudrm")
-    dialog.manifest_provider_combo.addItem("SteamRun", "steamrun")
-    dialog.manifest_provider_combo.addItem("OpenSteamTool*", "opensteamtool")
+    dialog.manifest_provider_combo.addItem(tr("Auto (Race ManifestDeX & Wudrm)"), "auto")
+    dialog.manifest_provider_combo.addItem(tr("ManifestDeX"), "manifestdex")
+    dialog.manifest_provider_combo.addItem(tr("Wudrm"), "wudrm")
+    dialog.manifest_provider_combo.addItem(tr("SteamRun"), "steamrun")
+    dialog.manifest_provider_combo.addItem(tr("OpenSteamTool*"), "opensteamtool")
     from core.manifest_provider import active_provider_id
 
     hubcap_key_present = bool(str(dialog.settings.value("morrenus_api_key", "", type=str) or "").strip())
     bundle_prov = active_provider_id(dialog.settings)
     if hubcap_key_present and bundle_prov == "hubcap":
-        dialog.manifest_provider_combo.addItem("Hubcap Manifest", "hubcap")
+        dialog.manifest_provider_combo.addItem(tr("Hubcap Manifest"), "hubcap")
 
     current_provider = dialog.settings.value("manifest_provider", "auto", type=str).lower()
     idx = dialog.manifest_provider_combo.findData(current_provider)
@@ -1091,7 +1091,7 @@ def create_downloads_tab(dialog) -> QWidget:
     dialog.manifest_provider_combo.currentIndexChanged.connect(_on_provider_changed)
     mrc_row.addWidget(dialog.manifest_provider_combo)
 
-    test_btn = QPushButton("Test Provider")
+    test_btn = QPushButton(tr("Test Provider"))
     test_btn.setFixedHeight(30)
     test_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     test_btn.setStyleSheet(f"""

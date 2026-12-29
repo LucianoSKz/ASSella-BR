@@ -619,7 +619,7 @@ class MainWindowSystemStatusMixin:
             if not st_enabled:
                 self.stealth_status_value.setText(tr("Inactive"))
                 self.stealth_status_value.setStyleSheet(self._get_status_style("neutral"))
-                self.stealth_status_value.setToolTip("Stealth proxy is disabled. Click to configure.")
+                self.stealth_status_value.setToolTip(tr("Stealth proxy is disabled. Click to configure."))
             else:
                 from utils.kuroko import (
                     StealthPoolManager,
@@ -632,7 +632,7 @@ class MainWindowSystemStatusMixin:
                 if warm_state == "warming":
                     self.stealth_status_value.setText("Warming...")
                     self.stealth_status_value.setStyleSheet(self._get_status_style("warning"))
-                    self.stealth_status_value.setToolTip("Stealth proxy is warming up in the background...")
+                    self.stealth_status_value.setToolTip(tr("Stealth proxy is warming up in the background..."))
                 elif stealth_status.get("backoff_remaining", 0) > 0:
                     remaining = int(stealth_status["backoff_remaining"]) + 1
                     self.stealth_status_value.setText("Bypassing")
@@ -645,7 +645,7 @@ class MainWindowSystemStatusMixin:
                         tip += f"\nLast error: {stealth_status['last_error']}"
                     self.stealth_status_value.setToolTip(tip)
                 elif warm_state == "offline":
-                    self.stealth_status_value.setText("Offline")
+                    self.stealth_status_value.setText(tr("Offline"))
                     self.stealth_status_value.setStyleSheet(self._get_status_style("error"))
                     tip = "Stealth proxy failed to connect. Requests will fall back to direct."
                     if stealth_status.get("last_error"):
@@ -833,7 +833,7 @@ class MainWindowSystemStatusMixin:
                 logger.debug(f"Error updating Health visor status: {e}")
                 # A failed evaluation is not "Checking..." forever and
                 # never a false Good: surface it as Attention.
-                self.health_status_value.setText("Attention")
+                self.health_status_value.setText(tr("Attention"))
                 self.health_status_value.setStyleSheet(self._get_status_style("warning"))
                 self.health_status_value.setToolTip(
                     "Health: Attention required\n"
@@ -1064,10 +1064,10 @@ class MainWindowSystemStatusMixin:
         _active_api_style = f"color: {_api_ink}; font-size: 11px; font-weight: bold; background: transparent; border: none;"
         if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
             self.hubcap_api_value.setStyleSheet(_active_api_style)
-            self.hubcap_api_value.setText("API: Loading...")
+            self.hubcap_api_value.setText(tr("API: Loading..."))
         if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:
             self.active_hubcap_label.setStyleSheet(f"color: {_api_ink}; font-weight: bold;")
-            self.active_hubcap_label.setText(f"{prov_short}: Loading...")
+            self.active_hubcap_label.setText(tr("{0}: Loading...").format(prov_short))
         self._sync_shell_status_strip()
 
         def get_all_hubcap_stats():
@@ -1237,5 +1237,5 @@ class MainWindowSystemStatusMixin:
         if hasattr(self, "hubcap_api_value") and self.hubcap_api_value:
             self.hubcap_api_value.setText(tr("Error"))
         if hasattr(self, "active_hubcap_label") and self.active_hubcap_label:
-            self.active_hubcap_label.setText("Hubcap: Error")
+            self.active_hubcap_label.setText(tr("Hubcap: Error"))
         self._sync_shell_status_strip()

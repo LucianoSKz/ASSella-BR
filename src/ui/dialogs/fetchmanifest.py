@@ -831,7 +831,7 @@ class FetchManifestDialog(QDialog):
         if not has_stats:
             self.api_status_text.setText(f"{prov_short}: offline")
         else:
-            self.api_status_text.setText("offline")
+            self.api_status_text.setText(tr("offline"))
         self.api_status_text.setStyleSheet("font-weight: 600; color: #FF8A80; font-size: 11px;")
         logger.error(tr('Status check failed: {0}').format(error_info))
 
@@ -1849,7 +1849,7 @@ class FetchManifestDialog(QDialog):
                             # downloads the latest build, so refuse instead.
                             reply = ThemedMessageBox.question(
                                 self,
-                                "Manifest IDs Unavailable",
+                                tr("Manifest IDs Unavailable"),
                                 f"Could not resolve depot manifest IDs for recommended build {rec_bid}.\n\n"
                                 "In AT0-M mode, Steam requires ManifestIds in SLSsteam config to install a specific build - "
                                 "otherwise it will download the latest build.\n\n"
@@ -1861,7 +1861,7 @@ class FetchManifestDialog(QDialog):
                                 action = ACTION_BROWSE
                             else:
                                 self._dismiss_loading_overlay()
-                                self.status_label.setText("Download cancelled.")
+                                self.status_label.setText(tr("Download cancelled."))
                                 return
                         else:
                             pin_build = True
@@ -1904,11 +1904,11 @@ class FetchManifestDialog(QDialog):
                                 self._dismiss_loading_overlay()
                                 ThemedMessageBox.warning(
                                     self,
-                                    "Manifest IDs Unavailable",
+                                    tr("Manifest IDs Unavailable"),
                                     f"No depot manifest IDs could be resolved for build {chosen_bid or 'selected'}.\n\n"
                                     "Cannot pin this build in AT0-M mode without ManifestIds.",
                                 )
-                                self.status_label.setText("Download cancelled.")
+                                self.status_label.setText(tr("Download cancelled."))
                                 return
                         else:
                             self._dismiss_loading_overlay()

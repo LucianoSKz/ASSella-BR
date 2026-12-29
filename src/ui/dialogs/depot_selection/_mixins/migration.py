@@ -23,11 +23,11 @@ class MigrationMixin:
 
             ThemedMessageBox.warning(
                 self,
-                "AT0-M Migration Unavailable",
-                "Moving to AT0-M mode refetches depot keys over the "
+                tr("AT0-M Migration Unavailable"),
+                tr("Moving to AT0-M mode refetches depot keys over the "
                 "network, which cannot honor this job's required Stealth "
                 "route. Nothing was changed. Run the move from a job "
-                "dispatched without the required route.",
+                "dispatched without the required route."),
             )
             return
         selected_depots = self.get_selected_depots()
@@ -70,7 +70,7 @@ class MigrationMixin:
             reason = plan.skipped_games[0][1] if plan.skipped_games else "Unknown reason"
             ThemedMessageBox.warning(
                 self,
-                "Cannot Move to AT0-M",
+                tr("Cannot Move to AT0-M"),
                 f"'{self.game_name}' cannot be moved to AT0-M mode:\n\n{reason}",
             )
             return

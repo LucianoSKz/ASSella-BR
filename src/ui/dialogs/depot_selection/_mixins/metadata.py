@@ -214,7 +214,7 @@ class DepotMetadataMixin:
                 targets[str(did)] = gid
         app_id, branch = str(self.app_id), self.branch or "public"
         self.refresh_keys_btn.setEnabled(False)
-        self.refresh_keys_btn.setText("Checking keys…")
+        self.refresh_keys_btn.setText(tr("Checking keys…"))
 
         def work():
             try:
@@ -571,7 +571,7 @@ class DepotMetadataMixin:
         if _invalid:
             ThemedMessageBox.warning(
                 self,
-                "Branch Manifests Unavailable",
+                tr("Branch Manifests Unavailable"),
                 f"Depot(s) {', '.join(_invalid)} have no usable manifest "
                 f"for branch '{_branch}' under this job's required Stealth "
                 "route. Deselect them to continue.",
@@ -591,7 +591,7 @@ class DepotMetadataMixin:
         selected_depots = self.get_selected_depots()
         checked_dlcs = self.get_selected_dlc_data()
         if not selected_depots and not checked_dlcs:
-            ThemedMessageBox.warning(self, "No Depots Selected", "Please select at least one depot or DLC to proceed.")
+            ThemedMessageBox.warning(self, tr("No Depots Selected"), tr("Please select at least one depot or DLC to proceed."))
             return None
         _final = self._validate_required_final_targets(selected_depots)
         if _final is None:
@@ -613,10 +613,10 @@ class DepotMetadataMixin:
         except ValueError:
             ThemedMessageBox.warning(
                 self,
-                "Build Identity Unavailable",
-                "The build ID for the selected branch is not known locally, "
+                tr("Build Identity Unavailable"),
+                tr("The build ID for the selected branch is not known locally, "
                 "so this selection cannot be stamped under the required "
-                "Stealth route. Choose a branch with a known build ID.",
+                "Stealth route. Choose a branch with a known build ID."),
             )
             return None
         self._manifest_overrides = dict(_final)
@@ -653,7 +653,7 @@ class DepotMetadataMixin:
             return False
         ThemedMessageBox.warning(
             self,
-            "Manifest Generation Unavailable",
+            tr("Manifest Generation Unavailable"),
             "Recovered depot(s) " + ", ".join(str(d) for d in needs_gen)
             + " still need their manifests generated, which requires network "
             "generation. That is unavailable under this job's required "

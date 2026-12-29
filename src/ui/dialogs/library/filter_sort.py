@@ -372,9 +372,9 @@ class LibraryFilterSortMixin:
                     (getattr(self, "_active_tab", "") == TAB_STEAM and not searching)
                     or (searching and getattr(self, "_steam_scan_in_progress", False))
                 ) and getattr(self, "_steam_scan_in_progress", False):
-                    self.info_label.setText("Scanning Steam libraries for installed games... Please wait.")
+                    self.info_label.setText(tr("Scanning Steam libraries for installed games... Please wait."))
                 elif searching:
-                    self.info_label.setText(f"Found 0 matching game(s) in {tab_label} - Total Size: 0 B")
+                    self.info_label.setText(tr("Found 0 matching game(s) in {0} - Total Size: 0 B").format(tab_label))
                 else:
                     self.info_label.setText(tr('Found 0 {0} game(s) - Total Size: 0 B').format(tab_label,))
             return
@@ -416,8 +416,9 @@ class LibraryFilterSortMixin:
         if hasattr(self, "info_label") and self.info_label:
             if query:
                 self.info_label.setText(
-                    f"Showing {visible_count} of {filtered_total} {tab_label} game(s) - "
-                    f"Total Size: {format_size(visible_size)}"
+                    tr("Showing {0} of {1} {2} game(s) - Total Size: {3}").format(
+                        visible_count, filtered_total, tab_label, format_size(visible_size)
+                    )
                 )
             else:
                 display_size = getattr(self, "_tab_total_games_size", visible_size)

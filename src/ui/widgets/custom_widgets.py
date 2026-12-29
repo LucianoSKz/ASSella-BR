@@ -458,10 +458,10 @@ class FontSelectionDialog(QDialog):
         lbl_s = QLabel(tr("Style:"), self)
         lbl_s.setProperty("form_label", True)
         self.style_combo = ModernComboBox(self)
-        self.style_combo.addItem(tr("Normal"), "Normal")
-        self.style_combo.addItem(tr("Bold"), "Bold")
-        self.style_combo.addItem(tr("Italic"), "Italic")
-        self.style_combo.addItem(tr("Bold Italic"), "Bold Italic")
+        self.style_combo.addItem(tr("Normal"), tr("Normal"))
+        self.style_combo.addItem(tr("Bold"), tr("Bold"))
+        self.style_combo.addItem(tr("Italic"), tr("Italic"))
+        self.style_combo.addItem(tr("Bold Italic"), tr("Bold Italic"))
 
         if initial_font.bold() and initial_font.italic():
             self.style_combo.setCurrentIndex(3)
@@ -486,7 +486,7 @@ class FontSelectionDialog(QDialog):
         layout.addLayout(form_layout)
 
         preview_group = QVBoxLayout()
-        preview_title = QLabel("Preview:", self)
+        preview_title = QLabel(tr("Preview:"), self)
         _, _preview_ink = _palette_ink(self)
         preview_title.setStyleSheet(
             f"color: {_rgba_css(_preview_ink, 0.55)}; font-size: 8.5pt;"

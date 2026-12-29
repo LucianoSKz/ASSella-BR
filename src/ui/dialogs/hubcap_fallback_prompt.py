@@ -14,6 +14,7 @@ from PyQt6.QtCore import Q_ARG, QMetaObject, QObject, Qt, pyqtSlot
 from PyQt6.QtWidgets import QApplication, QWidget
 
 from ui.dialogs.themed_message_box import ThemedMessageBox
+from utils.i18n import tr
 
 
 class _HubcapFallbackPrompt(QObject):
@@ -48,7 +49,7 @@ class _HubcapFallbackPrompt(QObject):
 
         reply = ThemedMessageBox.question(
             parent,
-            "Use Hubcap fallback?",
+            tr("Use Hubcap fallback?"),
             (
                 f"{reason}\n\nA Hubcap API key is configured. "
                 "Use Hubcap to generate this manifest?"

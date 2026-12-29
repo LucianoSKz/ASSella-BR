@@ -482,11 +482,11 @@ def create_health_tab(dialog) -> QWidget:
     # running ASSella lacks it (e.g. launched with /usr/bin/python3).
     if importlib.util.find_spec("socks") is None:
         pysocks_warning = QLabel(
-            "PySocks missing — Stealth-routed updates will fail. "
-            "Install PySocks in the Python environment running ASSella."
+            tr("PySocks missing — Stealth-routed updates will fail. "
+            "Install PySocks in the Python environment running ASSella.")
         )
         pysocks_warning.setWordWrap(True)
-        pysocks_warning.setAccessibleName("PySocks missing warning")
+        pysocks_warning.setAccessibleName(tr("PySocks missing warning"))
         pysocks_warning.setAccessibleDescription(pysocks_warning.text())
         pysocks_warning.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         pysocks_warning.setStyleSheet(
@@ -506,18 +506,18 @@ def create_health_tab(dialog) -> QWidget:
     summary_layout.setSpacing(12)
     summary_col = QVBoxLayout()
     summary_col.setSpacing(2)
-    dialog.health_summary_title_lbl = QLabel("Checking SLSsteam…")
+    dialog.health_summary_title_lbl = QLabel(tr("Checking SLSsteam…"))
     dialog.health_summary_title_lbl.setWordWrap(True)
     dialog.health_summary_title_lbl.setStyleSheet(f"font-size: 15pt; font-weight: 800; color: {_ink}; border: none; background: transparent;")
     summary_col.addWidget(dialog.health_summary_title_lbl)
-    dialog.health_summary_detail_lbl = QLabel("Checking binary, version and process…")
+    dialog.health_summary_detail_lbl = QLabel(tr("Checking binary, version and process…"))
     dialog.health_summary_detail_lbl.setWordWrap(True)
     dialog.health_summary_detail_lbl.setStyleSheet(f"font-size: 9pt; color: rgba({_ov}, 0.6); border: none; background: transparent;")
     summary_col.addWidget(dialog.health_summary_detail_lbl)
     summary_layout.addLayout(summary_col, 1)
 
     dialog.health_refresh_btn = _pill_button("Refresh")
-    dialog.health_refresh_btn.setToolTip("Re-check SLSsteam binary, version and process.")
+    dialog.health_refresh_btn.setToolTip(tr("Re-check SLSsteam binary, version and process."))
     dialog.health_refresh_btn.clicked.connect(lambda: refresh_health_tab_status(dialog))
     summary_layout.addWidget(dialog.health_refresh_btn, 0, Qt.AlignmentFlag.AlignTop)
     layout.addWidget(summary_frame)
@@ -539,7 +539,7 @@ def create_health_tab(dialog) -> QWidget:
     left_layout.addWidget(dialog.health_sls_bin_btn)
     # The binary row's description is the detected path (set on refresh).
     dialog.health_sls_path_lbl = dialog.health_sls_bin_btn.detail_lbl
-    dialog.health_sls_path_lbl.setText("Checking...")
+    dialog.health_sls_path_lbl.setText(tr("Checking..."))
     dialog.health_sls_path_lbl.setStyleSheet(f"color: rgba({_ov}, 0.5); font-size: 8.5pt; font-family: monospace; border: none; background: transparent;")
 
     dialog.health_sls_ver_btn = HealthStatusTile(tr('Version'))
@@ -572,7 +572,7 @@ def create_health_tab(dialog) -> QWidget:
         dialog.assfixer_check_btn.clicked.connect(lambda: run_assfixer_check(dialog))
         cfg_btns.addWidget(dialog.assfixer_check_btn)
 
-        dialog.assfixer_repair_btn = QPushButton("Fix Config")
+        dialog.assfixer_repair_btn = QPushButton(tr("Fix Config"))
         dialog.assfixer_repair_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         dialog.assfixer_repair_btn.setStyleSheet(STYLE_FIX_CONFIG_BLINK_A)
         dialog.assfixer_repair_btn.setEnabled(False)
@@ -627,7 +627,7 @@ def create_health_tab(dialog) -> QWidget:
         dialog.health_h3adcrab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
         dialog.health_h3adcrab_btn.setToolTip(_crab_unsupported_reason)
     else:
-        dialog.health_h3adcrab_btn.setToolTip("Install or update SLSsteam via Headcrab installer")
+        dialog.health_h3adcrab_btn.setToolTip(tr("Install or update SLSsteam via Headcrab installer"))
         dialog.health_h3adcrab_btn.clicked.connect(lambda: on_h3adcrab_clicked(dialog))
     h3_btns.addWidget(dialog.health_h3adcrab_btn)
     left_layout.addWidget(h3_row)
@@ -636,7 +636,7 @@ def create_health_tab(dialog) -> QWidget:
     dialog.health_smallcrab_btn = _pill_button("Run")
     dialog.health_smallcrab_btn.setEnabled(False)
     dialog.health_smallcrab_btn.setCursor(Qt.CursorShape.ForbiddenCursor)
-    dialog.health_smallcrab_btn.setToolTip("smallcrab installer is temporarily disabled")
+    dialog.health_smallcrab_btn.setToolTip(tr("smallcrab installer is temporarily disabled"))
     small_btns.addWidget(dialog.health_smallcrab_btn)
     left_layout.addWidget(small_row)
 
@@ -651,7 +651,7 @@ def create_health_tab(dialog) -> QWidget:
         dialog.health_r3set_crab_btn.setToolTip(_crab_unsupported_reason)
     else:
         dialog.health_r3set_crab_btn.setStyleSheet(_pill_style(danger=True))
-        dialog.health_r3set_crab_btn.setToolTip("Uninstall SLSsteam/Headcrab and reset Steam to vanilla")
+        dialog.health_r3set_crab_btn.setToolTip(tr("Uninstall SLSsteam/Headcrab and reset Steam to vanilla"))
         dialog.health_r3set_crab_btn.clicked.connect(lambda: on_r3set_crab_clicked(dialog))
     r3_btns.addWidget(dialog.health_r3set_crab_btn)
     left_layout.addWidget(r3_row)
@@ -659,7 +659,7 @@ def create_health_tab(dialog) -> QWidget:
     steam_row, steam_btns, steam_desc = _flat_row("Steam updates", "")
     dialog.health_steam_updates_lbl = steam_desc
     dialog.health_steam_updates_btn = _pill_button("Disable Steam Updates")
-    dialog.health_steam_updates_btn.setToolTip("Steam reads steam.cfg when it starts, so this applies on the next Steam start.")
+    dialog.health_steam_updates_btn.setToolTip(tr("Steam reads steam.cfg when it starts, so this applies on the next Steam start."))
     dialog.health_steam_updates_btn.clicked.connect(lambda: on_steam_updates_clicked(dialog))
     steam_btns.addWidget(dialog.health_steam_updates_btn)
     left_layout.addWidget(steam_row)
@@ -680,7 +680,7 @@ def create_health_tab(dialog) -> QWidget:
 
     rec_header_row = QHBoxLayout()
     rec_header_row.setSpacing(8)
-    rec_title_lbl = QLabel("Recommended settings")
+    rec_title_lbl = QLabel(tr("Recommended settings"))
     rec_title_lbl.setWordWrap(True)
     rec_title_lbl.setStyleSheet(f"font-size: 11pt; font-weight: bold; color: {_ink}; border: none; background: transparent;")
     rec_header_row.addWidget(rec_title_lbl, 1)
@@ -694,7 +694,7 @@ def create_health_tab(dialog) -> QWidget:
     rec_header_row.addWidget(dialog.rec_score_badge, 0, Qt.AlignmentFlag.AlignTop)
     rec_layout.addLayout(rec_header_row)
 
-    rec_desc = QLabel("For the best ASSella workflow.")
+    rec_desc = QLabel(tr("For the best ASSella workflow."))
     rec_desc.setStyleSheet(f"color: rgba({_ov}, 0.6); font-size: 8.5pt; font-weight: 400; border: none; background: transparent;")
     rec_desc.setWordWrap(True)
     rec_layout.addWidget(rec_desc)
@@ -730,7 +730,7 @@ def create_health_tab(dialog) -> QWidget:
         dialog.twp_chk_macos,
     ))
 
-    dialog.health_apply_rec_btn = QPushButton("Apply settings")
+    dialog.health_apply_rec_btn = QPushButton(tr("Apply settings"))
     dialog.health_apply_rec_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     dialog.health_apply_rec_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     dialog.health_apply_rec_btn.setMinimumHeight(34)
@@ -776,7 +776,7 @@ def create_health_tab(dialog) -> QWidget:
     outer_layout.addWidget(scroll)
 
     _sync_health_summary(dialog)
-    dialog.tab_widget.addTab(tab, "Health")
+    dialog.tab_widget.addTab(tab, tr("Health"))
     QTimer.singleShot(50, lambda: refresh_health_tab_status(dialog, automatic=True))
     return tab
 
@@ -815,7 +815,7 @@ def refresh_health_tab_status(dialog, automatic: bool = False) -> None:
 
     # 3. Version Check
     if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-        dialog.health_sls_ver_btn.title_lbl.setText("Version")
+        dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
     if automatic:
         # Automatic opens (build/revisit) must not duplicate the boot
         # network check: apply the cached answer synchronously. A still
@@ -855,13 +855,13 @@ def handle_sls_version_check_done(dialog, result: dict) -> None:
     tag = result.get("release_tag") or ""
     if status == "up_to_date":
         if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-            dialog.health_sls_ver_btn.title_lbl.setText("Version")
+            dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
         if hasattr(dialog.health_sls_ver_btn, "detail_lbl"):
             dialog.health_sls_ver_btn.detail_lbl.setText(tag)
         dialog.health_sls_ver_btn.set_state("ok", "Up to date!")
     elif status == "outdated":
         if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-            dialog.health_sls_ver_btn.title_lbl.setText("Version")
+            dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
         if hasattr(dialog.health_sls_ver_btn, "detail_lbl"):
             dialog.health_sls_ver_btn.detail_lbl.setText(tag)
         dialog.health_sls_ver_btn.set_state("warn", "Update!")
@@ -875,11 +875,11 @@ def handle_sls_version_check_done(dialog, result: dict) -> None:
         if paths.get("detected"):
             if is_headcrab_installed():
                 if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-                    dialog.health_sls_ver_btn.title_lbl.setText("Version")
+                    dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
                 dialog.health_sls_ver_btn.set_state("neutral", "Headcrab")
             else:
                 if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-                    dialog.health_sls_ver_btn.title_lbl.setText("Version")
+                    dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
                 dialog.health_sls_ver_btn.set_state("neutral", "Unverified")
         else:
             if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
@@ -923,7 +923,7 @@ def on_sls_version_tile_clicked(dialog) -> None:
             return
 
     if hasattr(dialog.health_sls_ver_btn, "title_lbl"):
-        dialog.health_sls_ver_btn.title_lbl.setText("Version")
+        dialog.health_sls_ver_btn.title_lbl.setText(tr("Version"))
     dialog.health_sls_ver_btn.set_state("neutral", "Checking...")
     _sync_health_summary(dialog)
 
@@ -1175,7 +1175,7 @@ def handle_assfixer_repair_done(dialog, result) -> None:
         except Exception as _silent_err:
             logger.debug("[health_tab] handle_assfixer_repair_done: ignored %s", _silent_err, exc_info=False)
         _refresh_main_window_status(dialog)
-        ThemedMessageBox.information(dialog, "ASSfixer", msg)
+        ThemedMessageBox.information(dialog, tr("ASSfixer"), msg)
     else:
         dialog.assfixer_repair_btn.setEnabled(True)
         dialog.assfixer_repair_btn.show()

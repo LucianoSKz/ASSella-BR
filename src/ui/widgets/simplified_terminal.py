@@ -224,7 +224,7 @@ class SimplifiedTerminalWidget(QWidget):
         mid_layout.setContentsMargins(2, 4, 2, 4)
         mid_layout.setSpacing(8)
 
-        self.updates_title = QLabel("Pending updates")
+        self.updates_title = QLabel(tr("Pending updates"))
         # Same heading row height as the history column so both titles
         # share a baseline above their lists.
         self.updates_title.setMinimumHeight(24)
@@ -284,19 +284,19 @@ class SimplifiedTerminalWidget(QWidget):
         self.refresh_updates_btn.setObjectName("check_again_button")
         self.refresh_updates_btn.setFixedHeight(36)
         self.refresh_updates_btn.setMinimumWidth(104)
-        self.refresh_updates_btn.setAccessibleName("Check again")
+        self.refresh_updates_btn.setAccessibleName(tr("Check again"))
         self.refresh_updates_btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.refresh_updates_btn.setAutoDefault(False)
         self.refresh_updates_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.refresh_updates_btn.clicked.connect(self.main_window.force_check_all_updates)
-        self.refresh_updates_btn.setToolTip("Force re-check updates for all games")
+        self.refresh_updates_btn.setToolTip(tr("Force re-check updates for all games"))
         self.refresh_updates_btn.setStyleSheet(self._flat_refresh_style(accent, _bg))
 
-        self.update_all_btn = QPushButton("Update all", pill_parent)
+        self.update_all_btn = QPushButton(tr("Update all"), pill_parent)
         self.update_all_btn.setObjectName("update_all_button")
         self.update_all_btn.setFixedHeight(36)
         self.update_all_btn.setMinimumWidth(96)
-        self.update_all_btn.setAccessibleName("Update All")
+        self.update_all_btn.setAccessibleName(tr("Update All"))
         self.update_all_btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.update_all_btn.setAutoDefault(False)
         self.update_all_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -327,7 +327,7 @@ class SimplifiedTerminalWidget(QWidget):
         right_layout.setContentsMargins(2, 4, 2, 4)
         right_layout.setSpacing(8)
 
-        self.history_title = QLabel("Recent activity")
+        self.history_title = QLabel(tr("Recent activity"))
         # Match the updates heading row height/alignment (see above).
         self.history_title.setMinimumHeight(24)
         self.history_title.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
@@ -473,7 +473,7 @@ class SimplifiedTerminalWidget(QWidget):
         """The single reusable empty-state row for the history list."""
         placeholder = getattr(self, "_history_placeholder", None)
         if not self._live_widget(placeholder):
-            placeholder = QLabel("No recent installation activity")
+            placeholder = QLabel(tr("No recent installation activity"))
             _bg, _accent = self._theme_bg_accent()
             placeholder.setStyleSheet(
                 f"color: {self._canvas_muted_hex(_bg)}; font-style: italic; font-size: 9pt;"
@@ -556,7 +556,7 @@ class SimplifiedTerminalWidget(QWidget):
         if hasattr(self, "update_all_btn") and self.update_all_btn:
             if total_updates > 0:
                 if self.update_all_btn.text() != "Update all":
-                    self.update_all_btn.setText("Update all")
+                    self.update_all_btn.setText(tr("Update all"))
 
                 is_all_running = getattr(self.main_window, "_update_all_running", False)
                 self.update_all_btn.setEnabled(not is_all_running)
@@ -844,9 +844,9 @@ class SimplifiedTerminalWidget(QWidget):
     def set_updates_checking_progress(self, current: int, total: int):
         if hasattr(self, "updates_title") and self.updates_title:
             if current >= 0 and total > 0:
-                self.updates_title.setText(f"Pending updates (checking {current}/{total})")
+                self.updates_title.setText(tr("Pending updates (checking {0}/{1})").format(current, total))
             else:
-                self.updates_title.setText("Pending updates")
+                self.updates_title.setText(tr("Pending updates"))
 
     def _canvas_muted_hex(self, bg: str) -> str:
         """Muted ink guaranteed readable on the canvas (for placeholders)."""

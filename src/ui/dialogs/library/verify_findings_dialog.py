@@ -22,6 +22,7 @@ from PyQt6.QtWidgets import (
 
 from ui.dialogs.themed_dialog import install_themed_frame
 from ui.widgets.elided_label import ElidedLabel
+from utils.i18n import tr
 from utils.color_utils import is_light_color, surface_overlay_rgb
 from utils.text_format import format_size
 
@@ -71,12 +72,12 @@ class VerifyFindingsDialog(QDialog):
             body.addWidget(message_lbl)
 
         header = QHBoxLayout()
-        header.addWidget(QLabel("Select files to repair:"))
+        header.addWidget(QLabel(tr("Select files to repair:")))
         header.addStretch(1)
-        self.select_all_btn = QPushButton("Select All")
+        self.select_all_btn = QPushButton(tr("Select All"))
         self.select_all_btn.clicked.connect(self._select_all)
         header.addWidget(self.select_all_btn)
-        self.select_none_btn = QPushButton("Select None")
+        self.select_none_btn = QPushButton(tr("Select None"))
         self.select_none_btn.clicked.connect(self._select_none)
         header.addWidget(self.select_none_btn)
         body.addLayout(header)
@@ -105,14 +106,14 @@ class VerifyFindingsDialog(QDialog):
 
         footer = QHBoxLayout()
         footer.addStretch(1)
-        self.repair_btn = QPushButton("Repair Selected")
+        self.repair_btn = QPushButton(tr("Repair Selected"))
         self.repair_btn.setObjectName("verifyRepairBtn")
         self.repair_btn.clicked.connect(lambda: self._finish("repair"))
         footer.addWidget(self.repair_btn)
-        self.full_btn = QPushButton("Full Verify")
+        self.full_btn = QPushButton(tr("Full Verify"))
         self.full_btn.clicked.connect(lambda: self._finish("full"))
         footer.addWidget(self.full_btn)
-        self.cancel_btn = QPushButton("Cancel")
+        self.cancel_btn = QPushButton(tr("Cancel"))
         self.cancel_btn.clicked.connect(lambda: self._finish("cancel"))
         footer.addWidget(self.cancel_btn)
         body.addLayout(footer)
@@ -160,7 +161,7 @@ class VerifyFindingsDialog(QDialog):
 
     def _refresh_repair_btn(self) -> None:
         count = len(self._selected)
-        self.repair_btn.setText(f"Repair Selected ({count})")
+        self.repair_btn.setText(tr("Repair Selected ({0})").format(count))
         self.repair_btn.setEnabled(count > 0)
 
     def _select_all(self) -> None:

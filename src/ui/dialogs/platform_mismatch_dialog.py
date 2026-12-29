@@ -73,7 +73,7 @@ class PlatformMismatchDialog(QDialog):
 
         self._action = ACTION_CANCEL
 
-        self.setWindowTitle("Platform Mismatch Detected")
+        self.setWindowTitle(tr("Platform Mismatch Detected"))
         self.setWindowModality(Qt.WindowModality.WindowModal)
         self.setMinimumWidth(460)
         self.setMaximumWidth(560)
@@ -94,7 +94,7 @@ class PlatformMismatchDialog(QDialog):
         )
 
         # Main Title
-        title_lbl = QLabel("Platform Compatibility Mismatch")
+        title_lbl = QLabel(tr("Platform Compatibility Mismatch"))
         title_lbl.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         title_lbl.setStyleSheet(
             "font-size: 11.5pt; font-weight: bold; color: rgba(255, 255, 255, 0.95); border: none; background: transparent;"

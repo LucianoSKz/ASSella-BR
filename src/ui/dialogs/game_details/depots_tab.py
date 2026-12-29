@@ -215,7 +215,7 @@ class DepotsTabController(
             if is_category_masked(Category.THIRD_PARTY):
                 self.refetch_btn.setEnabled(False)
                 self.refetch_btn.setToolTip(
-                    "Unavailable while third-party lookups are masked by Stealth"
+                    tr("Unavailable while third-party lookups are masked by Stealth")
                 )
         self._init_quota_checks()
 
@@ -351,7 +351,7 @@ class DepotsTabController(
         self.refetch_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.refetch_btn.setStyleSheet(self._BTN_BASE_STYLE)
         self.refetch_btn.setToolTip(
-            "Download the latest keys and manifests for this game from the configured provider."
+            tr("Download the latest keys and manifests for this game from the configured provider.")
         )
 
         # View / Edit switch (replaces the old Unlock button; same confirmation).

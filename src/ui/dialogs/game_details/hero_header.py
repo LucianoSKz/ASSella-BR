@@ -687,7 +687,7 @@ def init_hero_v2(dialog, root) -> None:
     # lockup on a solid plate so it stays legible over any hero art.
     dialog._steamdb_btn.setFixedSize(_protondb_badge_size())
     # Plain text label (no wordmark icon): exactly "SteamDB", once.
-    dialog._steamdb_btn.setText("SteamDB")
+    dialog._steamdb_btn.setText(tr("SteamDB"))
 
     dialog._steamdb_btn.setStyleSheet("""
         QPushButton {
@@ -843,7 +843,7 @@ def update_title(dialog) -> None:
 
         if d_color:
             dialog._denuvo_badge_lbl.setFixedHeight(_protondb_badge_size().height())
-            dialog._denuvo_badge_lbl.setText("Denuvo")
+            dialog._denuvo_badge_lbl.setText(tr("Denuvo"))
             dialog._denuvo_badge_lbl.setToolTip(d_tip)
             dialog._denuvo_badge_lbl.setStyleSheet(
                 f"color: {d_color}; background: rgba(0,0,0,0.35); border: none;"
@@ -901,7 +901,7 @@ def update_title(dialog) -> None:
             dialog._proton_badge_lbl.show()
         elif tier is None:
             dialog._proton_badge_lbl.setFixedHeight(_protondb_badge_size().height())
-            dialog._proton_badge_lbl.setText("FETCHING...")
+            dialog._proton_badge_lbl.setText(tr("FETCHING..."))
             dialog._proton_badge_lbl.setStyleSheet("""
                 QPushButton {
                     color: #D1D5DB;

@@ -343,7 +343,7 @@ def _require_managed_tier(dialog, action_label: str) -> bool:
             f"ASSella cannot {action_label} it. Use Download DLCs on the "
             "library row to configure its DLC depots."
         )
-    ThemedMessageBox.information(dialog, "Not Available", message)
+    ThemedMessageBox.information(dialog, tr("Not Available"), message)
     return False
 
 
@@ -492,7 +492,7 @@ def refresh_details_aside(dialog) -> None:
         dialog._platform_lbl.setText(
             ", ".join(_PLATFORM_DISPLAY.get(p, p.title()) for p in platforms) or "Unknown"
         )
-        dialog._platform_lbl.setToolTip("Platforms of this game's installed depots")
+        dialog._platform_lbl.setToolTip(tr("Platforms of this game's installed depots"))
 
 
 def _append_duplicate_install_banner(dialog, lay) -> None:
@@ -536,7 +536,7 @@ def _append_duplicate_install_banner(dialog, lay) -> None:
     banner_layout.setContentsMargins(12, 10, 12, 10)
     banner_layout.setSpacing(4)
 
-    title = QLabel("Duplicate install of this game")
+    title = QLabel(tr("Duplicate install of this game"))
     title.setStyleSheet("color: #FFB74D; font-size: 11pt; font-weight: bold;")
     banner_layout.addWidget(title)
 
@@ -764,7 +764,7 @@ def init_info_tab(dialog) -> None:
     # disabled for AT0-M, where Steam checks updates itself). It sits in the
     # title row immediately left of Verify (added below, once the title
     # actions layout exists), sized to match it: 36px high, same min-width.
-    dialog.check_updates_btn = QPushButton("Check for Updates", dialog)
+    dialog.check_updates_btn = QPushButton(tr("Check for Updates"), dialog)
     dialog.check_updates_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     dialog.check_updates_btn.setCursor(Qt.CursorShape.PointingHandCursor)
     _style_header_button(
@@ -773,11 +773,11 @@ def init_info_tab(dialog) -> None:
         hover_background=_at["tint_hover"], hover_border=_at["border_hover"],
         disabled_background=_at["tint_disabled"], disabled_color=_at["ink_disabled"],
     )
-    dialog.check_updates_btn.setToolTip("Check Steam for updates")
+    dialog.check_updates_btn.setToolTip(tr("Check Steam for updates"))
     dialog.check_updates_btn.clicked.connect(lambda: on_status_btn_clicked(dialog))
     if _is_vapor_mode(dialog):
         dialog.check_updates_btn.setEnabled(False)
-        dialog.check_updates_btn.setToolTip("AT0-M games are updated natively by the Steam client.")
+        dialog.check_updates_btn.setToolTip(tr("AT0-M games are updated natively by the Steam client."))
 
     def _detail_value_lbl(attr):
         lbl = QLabel("—")
@@ -873,7 +873,7 @@ def init_info_tab(dialog) -> None:
         _steamdb_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         _steamdb_btn.setFixedHeight(36)
         _steamdb_btn.setIcon(QIcon())
-        _steamdb_btn.setText("SteamDB")
+        _steamdb_btn.setText(tr("SteamDB"))
         _adopt(aside_layout, _steamdb_btn)
 
     dialog.validate_btn = ProgressButton(
@@ -888,11 +888,11 @@ def init_info_tab(dialog) -> None:
     if is_vapor_mode or is_steam_owned:
         dialog.validate_btn.setEnabled(False)
         if tier == TIER_DLC_ONLY:
-            dialog.validate_btn.setToolTip("DLC-Only mode: the base game stays managed by Steam.")
+            dialog.validate_btn.setToolTip(tr("DLC-Only mode: the base game stays managed by Steam."))
         elif is_vapor_mode:
-            dialog.validate_btn.setToolTip("Build verification is not available for AT0-M games.")
+            dialog.validate_btn.setToolTip(tr("Build verification is not available for AT0-M games."))
         else:
-            dialog.validate_btn.setToolTip("Steam manages this installation; ASSella cannot install or verify it.")
+            dialog.validate_btn.setToolTip(tr("Steam manages this installation; ASSella cannot install or verify it."))
         _style_header_button(
             dialog.validate_btn,
             background="rgba(255, 255, 255, 0.04)", color="rgba(255, 255, 255, 0.3)",
@@ -1039,7 +1039,7 @@ def init_info_tab(dialog) -> None:
     # ── Online: SLSonline · Id · Netsock · EOS Proxy · EOS Experimental ───
     # Grouped full-width rows: label + state text left, switch right.
     main_layout.addSpacing(8)
-    online_lbl = QLabel("Online")
+    online_lbl = QLabel(tr("Online"))
     online_lbl.setObjectName("infoSectionTitle")
     main_layout.addWidget(online_lbl)
     bottom_tiles_widget = QWidget()
@@ -1112,13 +1112,13 @@ def init_info_tab(dialog) -> None:
         _t.update_state(False, dialog.accent_color)
     # ── AT0-M Mode Transition Buttons (Move to AT0-M / Move to ASSella) ───
     # (The "Managed by" text lives in the aside's metadata rows above.)
-    dialog.move_to_vapor_btn = QPushButton("Move to AT0-M")
+    dialog.move_to_vapor_btn = QPushButton(tr("Move to AT0-M"))
     dialog.move_to_vapor_btn.setFixedHeight(36)
     dialog.move_to_vapor_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     dialog.move_to_vapor_btn.setMinimumWidth(0)
     dialog.move_to_vapor_btn.setCursor(Qt.CursorShape.PointingHandCursor if not is_vapor_mode else Qt.CursorShape.ArrowCursor)
 
-    dialog.remove_from_vapor_btn = QPushButton("Move to ASSella")
+    dialog.remove_from_vapor_btn = QPushButton(tr("Move to ASSella"))
     dialog.remove_from_vapor_btn.setFixedHeight(36)
     dialog.remove_from_vapor_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
     dialog.remove_from_vapor_btn.setMinimumWidth(0)
@@ -1490,7 +1490,7 @@ def update_validate_button(dialog) -> None:
         dialog._validate_operation = ValidateOperation.VERIFY_BUILD
         dialog.validate_btn.setEnabled(False)
         dialog.validate_btn.setText(validate_operation_label(ValidateOperation.VERIFY_BUILD))
-        dialog.validate_btn.setToolTip("Build verification is not available for AT0-M games.")
+        dialog.validate_btn.setToolTip(tr("Build verification is not available for AT0-M games."))
         _style_header_button(
             dialog.validate_btn,
             background="rgba(255, 255, 255, 0.04)", color="rgba(255, 255, 255, 0.3)",
@@ -1504,7 +1504,7 @@ def update_validate_button(dialog) -> None:
         dialog._validate_operation = ValidateOperation.FETCHING
         dialog.validate_btn.setEnabled(False)
         dialog.validate_btn.setText(validate_operation_label(ValidateOperation.FETCHING))
-        dialog.validate_btn.setToolTip("Fetching branch and depot data from Steam...")
+        dialog.validate_btn.setToolTip(tr("Fetching branch and depot data from Steam..."))
         return
 
     # A fetch/update is already running or just started. Recomputing the label
@@ -1641,7 +1641,7 @@ def on_validate_btn_clicked(dialog) -> None:
 
     dialog.validate_btn.set_loading(True)
     dialog.validate_btn.setEnabled(False)
-    dialog.validate_btn.setToolTip("Task in progress...")
+    dialog.validate_btn.setToolTip(tr("Task in progress..."))
     dialog.validate_btn.setText(busy_operation_label(operation))
     dialog._validate_click_pending = True
     _arm_stuck_header_failsafe(dialog)
@@ -1873,7 +1873,7 @@ def trigger_rollback_job(dialog, depot_id, build_id: str, manifest_id: str = Non
                 except Exception as e:
                     logger.debug(tr('[GameDetails] Could not close the progress dialog: {0}').format(e))
             if error_msg:
-                ThemedMessageBox.critical(dialog, "Manifest Retrieval Failed", f"Failed to generate the manifest:\n\n{error_msg}")
+                ThemedMessageBox.critical(dialog, tr("Manifest Retrieval Failed"), f"Failed to generate the manifest:\n\n{error_msg}")
                 return
             do_package_and_submit_manual_job(dialog, None, None, depots_map, build_id, pin_build=pin_build)
 
@@ -1897,7 +1897,7 @@ def on_manifest_fetch_completed(dialog, error_msg, src_manifest_path_str, manife
         global_manifests_dir = get_base_path() / "manifests"
         ThemedMessageBox.critical(
             dialog,
-            "Manifest Retrieval Failed",
+            tr("Manifest Retrieval Failed"),
             f"Failed to automatically download the manifest.\n\n"
             f"Error: {error_msg}\n\n"
             f"Please manually place your manifest file '{manifest_filename}' into:\n"
@@ -2678,7 +2678,7 @@ def update_status_ui(dialog, status) -> None:
         dialog.status_tile.setEnabled(False)
         if hasattr(dialog, "check_updates_btn") and dialog.check_updates_btn:
             dialog.check_updates_btn.setEnabled(False)
-            dialog.check_updates_btn.setToolTip("AT0-M games are updated natively by the Steam client.")
+            dialog.check_updates_btn.setToolTip(tr("AT0-M games are updated natively by the Steam client."))
         refresh_details_aside(dialog)
         refresh_status_line(dialog, _status_line)
         update_validate_button(dialog)
@@ -2743,7 +2743,7 @@ def update_status_ui(dialog, status) -> None:
     if hasattr(dialog, "check_updates_btn") and dialog.check_updates_btn:
         dialog.check_updates_btn.setEnabled(status != "checking")
         if status != "checking":
-            dialog.check_updates_btn.setToolTip("Check Steam for updates")
+            dialog.check_updates_btn.setToolTip(tr("Check Steam for updates"))
     refresh_details_aside(dialog)
     refresh_status_line(dialog, _status_line)
     update_validate_button(dialog)
@@ -3140,7 +3140,7 @@ def on_move_to_vapor_clicked(dialog) -> None:
         reason = plan.skipped_games[0][1] if plan.skipped_games else "Unknown reason"
         ThemedMessageBox.warning(
             dialog,
-            "Cannot Move to AT0-M",
+            tr("Cannot Move to AT0-M"),
             f"'{game_name}' cannot be moved to AT0-M mode:\n\n{reason}",
         )
         return

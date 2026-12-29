@@ -86,7 +86,7 @@ class SettingsDialog(QDialog):
         # Backwards-compatible alias for callers that still say Integrations.
         if str(self._initial_tab or "").lower() in ("integrations", "morrenus"):
             self._initial_tab = "providers"
-        self.setWindowTitle("Settings")
+        self.setWindowTitle(tr("Settings"))
         if self._embedded:
             self.setWindowFlags(Qt.WindowType.Widget)
             self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -854,7 +854,7 @@ class SettingsDialog(QDialog):
                 if is_arm64():
                     self.experimental_acf_independent_checkbox.setChecked(False)
                     self.experimental_acf_independent_checkbox.setEnabled(False)
-                    self.experimental_acf_independent_checkbox.setToolTip("Disabled: SLSsteam is unavailable on ARM64 architecture.")
+                    self.experimental_acf_independent_checkbox.setToolTip(tr("Disabled: SLSsteam is unavailable on ARM64 architecture."))
                     self._acf_gate_blocked = True
                 elif not sls_detected:
                     self.experimental_acf_independent_checkbox.setChecked(False)

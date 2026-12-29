@@ -251,10 +251,10 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
 
     card, cl = dialog._create_card_frame("Steam store button")
     blurb = QLabel(
-        'Adds an "Add to at0-m" button to Steam Store pages. Turning this on '
+        tr('Adds an "Add to at0-m" button to Steam Store pages. Turning this on '
         "creates Steam's .cef-enable-remote-debugging file and starts the injector; "
         "restart Steam once after that. Steps back automatically when Uran (Decky) "
-        "is actively managing it."
+        "is actively managing it.")
     )
     blurb.setWordWrap(True)
     blurb.setStyleSheet("color: #B8BEC9; font-size: 8.5pt; border: none; background: transparent;")
@@ -273,7 +273,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
     dialog.at0m_store_toggle = toggle
     cl.addWidget(toggle)
 
-    state = QLabel("Checking Steam…")
+    state = QLabel(tr("Checking Steam…"))
     state.setWordWrap(True)
     state.setStyleSheet("color: #B8BEC9; font-size: 8.5pt; border: none; background: transparent;")
     cl.addWidget(state)
@@ -281,7 +281,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
     row = QHBoxLayout()
     row.setContentsMargins(2, 2, 2, 2)
     row.setSpacing(8)
-    check_btn = QPushButton("Check again")
+    check_btn = QPushButton(tr("Check again"))
     cef_btn = QPushButton(
         "Disable CEF debugging" if store_patch.is_cef_sentinel_present() else "Enable CEF debugging"
     )
@@ -314,16 +314,16 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
         cef_btn.setText("Disable CEF debugging" if sentinel_present else "Enable CEF debugging")
         if not master_on():
             cef_btn.setEnabled(False)
-            cef_btn.setToolTip("Enable the at0-m engine first")
+            cef_btn.setToolTip(tr("Enable the at0-m engine first"))
         elif uran_active:
             cef_btn.setEnabled(False)
-            cef_btn.setToolTip("Managed by Uran (Decky is running)")
+            cef_btn.setToolTip(tr("Managed by Uran (Decky is running)"))
         elif toggle.isChecked():
             cef_btn.setEnabled(False)
-            cef_btn.setToolTip("Turn off the Store button before disabling CEF debugging")
+            cef_btn.setToolTip(tr("Turn off the Store button before disabling CEF debugging"))
         else:
             cef_btn.setEnabled(True)
-            cef_btn.setToolTip("Toggle Steam's .cef-enable-remote-debugging file (restart Steam to apply)")
+            cef_btn.setToolTip(tr("Toggle Steam's .cef-enable-remote-debugging file (restart Steam to apply)"))
 
     def paint(data=None) -> None:
         if sip.isdeleted(state):
@@ -374,19 +374,19 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
 
         if not master_on():
             toggle.setEnabled(False)
-            toggle.setToolTip("Enable the at0-m engine first")
+            toggle.setToolTip(tr("Enable the at0-m engine first"))
             return
         if uran_active:
             toggle.setEnabled(False)
-            toggle.setToolTip("Managed by Uran (Decky is running)")
+            toggle.setToolTip(tr("Managed by Uran (Decky is running)"))
             return
         toggle.setEnabled(True)
-        toggle.setToolTip("Shared with Uran and Epsilon. Managed by ASSella when Decky/Uran is not active.")
+        toggle.setToolTip(tr("Shared with Uran and Epsilon. Managed by ASSella when Decky/Uran is not active."))
 
     def start_probe() -> None:
         if sip.isdeleted(state):
             return
-        state.setText("Checking Steam…")
+        state.setText(tr("Checking Steam…"))
         probe = _StoreProbe(dialog)
         probe.done.connect(paint)
         probe.finished.connect(probe.deleteLater)
@@ -414,7 +414,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
                 sentinel_present=present,
             )
             if not ok:
-                ThemedMessageBox.warning(dialog, "CEF debugging", msg)
+                ThemedMessageBox.warning(dialog, tr("CEF debugging"), msg)
             elif not quiet_if_already_open or not (last_probe.get("cef") or {}).get("available"):
                 title = "Steam store button" if quiet_if_already_open else "CEF debugging"
                 ThemedMessageBox.information(dialog, title, msg)
@@ -439,7 +439,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
                 finally:
                     busy["guard"] = False
                 store_patch.set_enabled(False)
-                ThemedMessageBox.information(dialog, "Steam store button", reasons[0])
+                ThemedMessageBox.information(dialog, tr("Steam store button"), reasons[0])
                 paint()
                 return
 
@@ -449,7 +449,7 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
         if value and not last_probe["uran_active"]:
             get_cef_injector().start()
             if not last_probe["sentinel"]:
-                state.setText("On — restart Steam to show the button")
+                state.setText(tr("On — restart Steam to show the button"))
                 run_sentinel_toggle(True, quiet_if_already_open=True)
                 return
             start_probe()
@@ -463,10 +463,10 @@ def _build_store_card(dialog, layout, cfg_path) -> None:
         if last_probe["sentinel"]:
             ThemedMessageBox.information(
                 dialog,
-                "Steam store button",
-                "Button hidden. CEF debugging is still enabled because other tools "
+                tr("Steam store button"),
+                tr("Button hidden. CEF debugging is still enabled because other tools "
                 "may be using it. Use 'Disable CEF debugging' to close Steam's "
-                "debugging port.",
+                "debugging port."),
             )
         start_probe()
 
@@ -1030,7 +1030,7 @@ def create_at0m_tab(dialog) -> QWidget:
                 dialog, display_name,
                 tr('{0} is optional and turned on.\n\nTurning it off removes it from the SLSsteam plugins folder; ASSella will not reinstall it until you turn it on again here.').format(display_name),
                 [("Cancel", "cancel"), ("Turn off", "off"), ("Check for update", "update")],
-                default="update",
+                default=tr("update"),
             )
             if choice == "off":
                 remove = True

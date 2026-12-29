@@ -3265,7 +3265,7 @@ class TaskManager(
             # routed through the status host.
             reply = ThemedMessageBox.question(
                 self.main_window,
-                "Cancel Job",
+                tr("Cancel Job"),
                 f"Are you sure you want to cancel the download for '{display_name}'?",
                 ThemedMessageBox.StandardButton.Yes
                 | ThemedMessageBox.StandardButton.No,

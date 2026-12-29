@@ -65,9 +65,9 @@ class StorageMixin:
             return
 
         if getattr(self, "lock_storage", False):
-            btn = QPushButton("Install location unavailable")
+            btn = QPushButton(tr("Install location unavailable"))
             btn.setEnabled(False)
-            btn.setToolTip("Could not determine the existing install location.")
+            btn.setToolTip(tr("Could not determine the existing install location."))
             layout.addWidget(btn, 1)
             return
 

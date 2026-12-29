@@ -412,7 +412,7 @@ class BranchBuildMixin:
                         "build under this job's required Stealth route. "
                         f"Staying on branch '{getattr(self, 'branch', 'public')}'."
                     )
-                ThemedMessageBox.warning(self, "Branch Change Unavailable", _refusal_text)
+                ThemedMessageBox.warning(self, tr("Branch Change Unavailable"), _refusal_text)
                 return
         self.branch = new_branch
         b_info = self.branches.get(new_branch)
@@ -579,10 +579,10 @@ class BranchBuildMixin:
             # dialog, leaving branch/build/pin/selection untouched.
             ThemedMessageBox.warning(
                 self,
-                "Browse Builds Unavailable",
-                "Browsing historical builds requires network lookups that "
+                tr("Browse Builds Unavailable"),
+                tr("Browsing historical builds requires network lookups that "
                 "cannot honor this job's required Stealth route. Staying on "
-                "the current build.",
+                "the current build."),
             )
             return
         first_depot = next(iter(self.depots.keys())) if self.depots else str(self.app_id)

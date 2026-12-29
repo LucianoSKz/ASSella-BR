@@ -39,6 +39,8 @@ IDENTICAL_OK = frozenset({
     '{0}\nApp {1}',
     'AT0-M ({0})',
     'ASSella ({0})',
+    'Steam (Beta) {0}',
+    'Steam (Beta) …',
     'Hubcap API',
     'Local',
     'Config',

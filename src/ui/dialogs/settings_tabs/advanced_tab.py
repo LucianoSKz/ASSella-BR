@@ -265,30 +265,30 @@ def refresh_download_engine_note(dialog) -> None:
         if sel is None:
             sel = get_selected_download_engine(settings)
         if sel == ENGINE_DDM:
-            note.setText("Active engine: DepotDownloaderMod (Legacy .NET runtime).")
+            note.setText(tr("Active engine: DepotDownloaderMod (Legacy .NET runtime)."))
             return
         if sel != ENGINE_OMEGA:
-            note.setText("Active engine: DepotDownloaderMod (Legacy .NET runtime).")
+            note.setText(tr("Active engine: DepotDownloaderMod (Legacy .NET runtime)."))
             return
         omega_bin = find_omega_binary()
         if omega_bin:
-            note.setText(f"Active engine: omega_factor ({omega_bin}).")
+            note.setText(tr("Active engine: omega_factor ({0}).").format(omega_bin))
         elif capped:
             note.setText(
-                "omega_factor binary not found in deps/ or PATH, and a "
+                tr("omega_factor binary not found in deps/ or PATH, and a "
                 "download speed limit is configured — "
                 "downloads will be refused instead of falling back to "
                 "DepotDownloaderMod (Legacy .NET), which has no "
                 "speed-limit support and would run unlimited. Build the "
                 "worker (scripts/build-omega.sh), set the speed limit to "
                 "Unlimited in the Downloads tab, or explicitly switch "
-                "to DepotDownloaderMod."
+                "to DepotDownloaderMod.")
             )
         else:
             note.setText(
-                "omega_factor binary not found in deps/ or PATH — downloads will automatically "
+                tr("omega_factor binary not found in deps/ or PATH — downloads will automatically "
                 "fall back to DepotDownloaderMod (Legacy .NET) until built (scripts/build-omega.sh). "
-                "No speed limit is configured."
+                "No speed limit is configured.")
             )
     except Exception as err:
         logger.debug("[settings] could not refresh engine note: %s", err)
@@ -373,11 +373,11 @@ def create_advanced_tab(dialog) -> QWidget:
     eng_row.setContentsMargins(2, 2, 2, 2)
     eng_row.setSpacing(10)
 
-    eng_label = QLabel("Download Engine:")
+    eng_label = QLabel(tr("Download Engine:"))
     eng_label.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     eng_label.setToolTip(
-        "omega_factor is ASSella's default native Rust engine (faster resume, honest wire speed, cooperative pause). "
-        "Switch to DepotDownloaderMod (.NET) if troubleshooting a legacy edge case."
+        tr("omega_factor is ASSella's default native Rust engine (faster resume, honest wire speed, cooperative pause). "
+        "Switch to DepotDownloaderMod (.NET) if troubleshooting a legacy edge case.")
     )
     eng_row.addWidget(eng_label, 1)
 
@@ -474,7 +474,7 @@ def create_advanced_tab(dialog) -> QWidget:
     ws_grid.setColumnStretch(0, 0)
     ws_grid.setColumnStretch(1, 1)
 
-    ws_max_dl_label = QLabel("Max Concurrent Workshop Downloads:")
+    ws_max_dl_label = QLabel(tr("Max Concurrent Workshop Downloads:"))
     ws_max_dl_label.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     ws_max_dl_label.setToolTip(_WORKSHOP_MAX_TOOLTIP_DDM)
     dialog.workshop_max_dl_label = ws_max_dl_label
@@ -505,7 +505,7 @@ def create_advanced_tab(dialog) -> QWidget:
     ws_grid.addWidget(ws_max_dl_label, 0, 0)
     ws_grid.addLayout(ws_slider_layout, 0, 1)
 
-    ws_cell_id_label = QLabel("Cell ID:")
+    ws_cell_id_label = QLabel(tr("Cell ID:"))
     ws_cell_id_label.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: 500; border: none; background: transparent;")
     dialog.workshop_cell_id_label = ws_cell_id_label
     dialog.workshop_cell_id_input = QLineEdit()
@@ -564,8 +564,8 @@ def create_advanced_tab(dialog) -> QWidget:
         dialog.enable_workshop_downloader_checkbox.blockSignals(False)
         dialog.enable_workshop_downloader_checkbox.setEnabled(False)
         dialog.enable_workshop_downloader_checkbox.setToolTip(
-            "Workshop Downloader is disabled when the primary provider does not "
-            "support Workshop content."
+            tr("Workshop Downloader is disabled when the primary provider does not "
+            "support Workshop content.")
         )
         refresh_workshop_policy_controls(dialog)
     else:

@@ -635,7 +635,7 @@ class UIStateManager:
             if self.queue_widget:
                 self.queue_widget.setVisible(False)
             if not is_processing:
-                self.main_window.drop_text_label.setText("Drag and Drop Zip here")
+                self.main_window.drop_text_label.setText(tr("Drag and Drop Zip here"))
         else:
             if self.queue_widget:
                 self.queue_widget.setVisible(True)

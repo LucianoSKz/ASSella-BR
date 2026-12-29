@@ -99,8 +99,8 @@ class MainWindowWebBridgeMixin:
             if allow_lan:
                 self.web_ui_status_value.setText(f"http://{get_local_ip()}:{port}/")
                 self.web_ui_status_value.setToolTip(
-                    "Anyone on your local network can open this link while the server is running.\n"
-                    "The page receives a fresh session token when it loads."
+                    tr("Anyone on your local network can open this link while the server is running.\n"
+                    "The page receives a fresh session token when it loads.")
                 )
             else:
                 self.web_ui_status_value.setText(tr('http://127.0.0.1:{0}').format(port,))

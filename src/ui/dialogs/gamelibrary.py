@@ -291,7 +291,7 @@ class GameLibraryDialog(
 
     def _setup_window(self) -> None:
         """Configure main window properties and styles."""
-        self.setWindowTitle("Game Library")
+        self.setWindowTitle(tr("Game Library"))
         if getattr(self, "_embedded", False):
             self.setWindowFlags(Qt.WindowType.Widget)
             self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -538,7 +538,7 @@ class GameLibraryDialog(
         # Hidden compatibility controls for the scanner mixin (it sets
         # text/enabled on these). The visible entry points live in the
         # toolbar overflow menu below; these are never laid out.
-        self.scan_button = QPushButton("Scan Libraries")
+        self.scan_button = QPushButton(tr("Scan Libraries"))
         self.scan_button.clicked.connect(self._scan_for_games)
         self.scan_imports_button = QPushButton(tr("Scan for LUA"))
         self.scan_imports_button.clicked.connect(self._on_scan_imports_clicked)
@@ -604,12 +604,12 @@ class GameLibraryDialog(
         search_layout.addWidget(_search_icon)
 
         self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText("Search all sources\u2026")
+        self.search_input.setPlaceholderText(tr("Search all sources\u2026"))
         self.search_input.setFixedHeight(36)
         self.search_input.setMinimumWidth(90)
         self.search_input.setClearButtonEnabled(True)
-        self.search_input.setAccessibleName("Search games in all sources")
-        self.search_input.setToolTip("Search ASSella, AT0-M and Steam games")
+        self.search_input.setAccessibleName(tr("Search games in all sources"))
+        self.search_input.setToolTip(tr("Search ASSella, AT0-M and Steam games"))
         self.search_input.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         _input_palette = self.search_input.palette()
         _input_palette.setColor(QPalette.ColorRole.PlaceholderText, QColor(_muted_ink))
@@ -703,11 +703,11 @@ class GameLibraryDialog(
         self.sort_button.clicked.connect(self._show_sort_menu)
         toolbar_layout.addWidget(self.sort_button)
 
-        self.select_mode_button = QPushButton("Select")
+        self.select_mode_button = QPushButton(tr("Select"))
         self.select_mode_button.setCheckable(True)
         self.select_mode_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.select_mode_button.setFixedHeight(34)
-        self.select_mode_button.setToolTip("Select games for bulk actions")
+        self.select_mode_button.setToolTip(tr("Select games for bulk actions"))
         self.select_mode_button.setStyleSheet(_toolbar_btn_style)
         self.select_mode_button.clicked.connect(self._toggle_select_mode)
         toolbar_layout.addWidget(self.select_mode_button)
@@ -718,7 +718,7 @@ class GameLibraryDialog(
         self.overflow_button.setFixedHeight(34)
         self.overflow_button.setMinimumWidth(34)
         self.overflow_button.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
-        self.overflow_button.setToolTip("More options")
+        self.overflow_button.setToolTip(tr("More options"))
         self.overflow_button.setStyleSheet(_toolbar_btn_style)
         self.overflow_button.clicked.connect(self._show_options_menu)
         toolbar_layout.addWidget(self.overflow_button)
@@ -738,27 +738,27 @@ class GameLibraryDialog(
         bulk_layout.addWidget(self.selection_count_label)
         bulk_layout.addStretch(1)
 
-        self.btn_select_all = QPushButton("Select All")
+        self.btn_select_all = QPushButton(tr("Select All"))
         self.btn_select_all.clicked.connect(self._on_select_all_action_clicked)
         bulk_layout.addWidget(self.btn_select_all)
 
-        self.btn_move_atom = QPushButton("Move to AT0-M")
+        self.btn_move_atom = QPushButton(tr("Move to AT0-M"))
         self.btn_move_atom.clicked.connect(self._on_move_to_atom_action_clicked)
         bulk_layout.addWidget(self.btn_move_atom)
 
-        self.btn_update = QPushButton("Update Selected")
+        self.btn_update = QPushButton(tr("Update Selected"))
         self.btn_update.clicked.connect(self._on_update_action_clicked)
         bulk_layout.addWidget(self.btn_update)
 
-        self.btn_uninstall = QPushButton("Uninstall Selected")
+        self.btn_uninstall = QPushButton(tr("Uninstall Selected"))
         self.btn_uninstall.clicked.connect(self._on_uninstall_action_clicked)
         bulk_layout.addWidget(self.btn_uninstall)
 
-        self.btn_clear = QPushButton("Clear")
+        self.btn_clear = QPushButton(tr("Clear"))
         self.btn_clear.clicked.connect(self._on_clear_selection_clicked)
         bulk_layout.addWidget(self.btn_clear)
 
-        self.btn_done_selection = QPushButton("Done")
+        self.btn_done_selection = QPushButton(tr("Done"))
         self.btn_done_selection.clicked.connect(lambda: self._toggle_select_mode(False))
         bulk_layout.addWidget(self.btn_done_selection)
 
@@ -811,7 +811,7 @@ class GameLibraryDialog(
         self.fab_menu_container = None
 
         # --- Status footer (compact; always visible under the grid) ---
-        self.info_label = QLabel("Found 0 installed Steam games")
+        self.info_label = QLabel(tr("Found 0 installed Steam games"))
         self.info_label.setObjectName("LibraryFooter")
         self.info_label.setStyleSheet(
             f"color: rgba({_ov}, 0.55); font-size: 11px; background: transparent; border: none; padding: 0px;"

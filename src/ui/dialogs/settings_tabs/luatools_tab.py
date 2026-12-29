@@ -100,11 +100,11 @@ def create_luatools_tab(dialog) -> QWidget:
     prov_card, prov_layout = dialog._create_card_frame("Manifest Provider & Account")
     prov_layout.setSpacing(6)
 
-    dialog.luatools_primary_checkbox = QCheckBox("Use LuaTools (Luie) as primary manifest provider")
+    dialog.luatools_primary_checkbox = QCheckBox(tr("Use LuaTools (Luie) as primary manifest provider"))
     dialog.luatools_primary_checkbox.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: bold;")
     prov_desc = QLabel(
-        "Requires being logged in to lua.tools below. When enabled, manifest bundles are downloaded "
-        "from lua.tools (Luie) with live availability checks."
+        tr("Requires being logged in to lua.tools below. When enabled, manifest bundles are downloaded "
+        "from lua.tools (Luie) with live availability checks.")
     )
     prov_desc.setStyleSheet("color: rgba(255, 255, 255, 0.65); font-size: 8.5pt;")
     prov_desc.setWordWrap(True)
@@ -228,13 +228,13 @@ def create_luatools_tab(dialog) -> QWidget:
     prov_layout.addWidget(dialog.luatools_login_container)
     prov_layout.addSpacing(10)
 
-    dialog.luatools_allow_sushi_checkbox = QCheckBox("Allow Sushi as fallback manifest source")
+    dialog.luatools_allow_sushi_checkbox = QCheckBox(tr("Allow Sushi as fallback manifest source"))
     dialog.luatools_allow_sushi_checkbox.setStyleSheet("color: #FFFFFF; font-size: 9pt;")
     dialog.luatools_allow_sushi_checkbox.setChecked(
         dialog.settings.value("luatools_allow_sushi", False, type=bool) if dialog.settings else False
     )
     sushi_desc = QLabel(
-        "Optional fallback: if Luie does not have a manifest for a game, attempt downloading from Sushi's GitHub manifest repository."
+        tr("Optional fallback: if Luie does not have a manifest for a game, attempt downloading from Sushi's GitHub manifest repository.")
     )
     sushi_desc.setStyleSheet("color: rgba(255, 255, 255, 0.55); font-size: 8pt;")
     sushi_desc.setWordWrap(True)
@@ -252,14 +252,14 @@ def create_luatools_tab(dialog) -> QWidget:
     fixes_card, fixes_layout = dialog._create_card_frame("Community Fixes & Patches")
     fixes_layout.setSpacing(8)
 
-    dialog.luatools_show_fixes_checkbox = QCheckBox("Show LuaTools fixes")
+    dialog.luatools_show_fixes_checkbox = QCheckBox(tr("Show LuaTools fixes"))
     dialog.luatools_show_fixes_checkbox.setStyleSheet("color: #FFFFFF; font-size: 9.5pt; font-weight: bold;")
     show_fixes_init = (
         dialog.settings.value("luatools_show_fixes", False, type=bool) if dialog.settings else False
     )
     dialog.luatools_show_fixes_checkbox.setChecked(show_fixes_init)
     fixes_desc = QLabel(
-        "Enable to display community fixes and multiplayer bypasses in the LuaFix game details tab."
+        tr("Enable to display community fixes and multiplayer bypasses in the LuaFix game details tab.")
     )
     fixes_desc.setStyleSheet("color: rgba(255, 255, 255, 0.65); font-size: 8.5pt;")
     fixes_desc.setWordWrap(True)
