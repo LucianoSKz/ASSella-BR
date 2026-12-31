@@ -43,7 +43,10 @@ class _TestConnectionWorker(QThread):
 
     def run(self):
         try:
-            ok, msg, elapsed = test_byparr_connection(self.url, self.auth, timeout_seconds=15)
+            if self.url.rstrip("/") == BYPARR_DEFAULT_URL:
+                ByparrManager.ensure_running()
+            # Cold start of Xvfb + stealth browser can exceed 15s.
+            ok, msg, elapsed = test_byparr_connection(self.url, self.auth, timeout_seconds=45)
             self.finished_signal.emit(ok, msg, elapsed)
         except Exception as exc:
             self.finished_signal.emit(False, str(exc), 0.0)
@@ -106,7 +109,7 @@ class CustomByparrDialog(QDialog):
 
         self.url_input = QLineEdit()
         current_url = self.settings.value("byparr_url", BYPARR_DEFAULT_URL, type=str).strip()
-        self.url_input.setText(current_url)
+        self.url_input.setText(current_url or BYPARR_DEFAULT_URL)
         self.url_input.setPlaceholderText(tr('http://127.0.0.1:8191 or http://host:port'))
         self.url_input.setStyleSheet("""
             QLineEdit {

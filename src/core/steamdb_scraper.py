@@ -342,7 +342,9 @@ class ByparrManager:
                 cargo_bin = str(Path.home() / ".cargo" / "bin")
                 env["PATH"] = f"{local_bin}:{cargo_bin}:{env.get('PATH', '')}"
 
-                env["INVPW_TRUE_HEADLESS"] = "1"
+                # invisible-playwright >=0.63 refuses INVPW_TRUE_HEADLESS (retired);
+                # it always runs a real browser window on a hidden display.
+                env.pop("INVPW_TRUE_HEADLESS", None)
                 env["PORT"] = str(BYPARR_DEFAULT_PORT)
                 env["HOST"] = "127.0.0.1"
                 # Pass ASSELLA PID so Byparr supervisor can self-terminate if ASSELLA crashes

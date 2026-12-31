@@ -97,10 +97,24 @@ EOF
 chmod +x "$BYPARR_DIR/assella_runner.py"
 cp -f "$BYPARR_DIR/assella_runner.py" "$BYPARR_DIR/accela_runner.py" 2>/dev/null || true
 
+# 3b. Xvfb is required by invisible-playwright for its hidden browser display
+if ! command -v Xvfb &>/dev/null; then
+    echo "[3/4] Xvfb not found; installing virtual framebuffer..."
+    if command -v pacman &>/dev/null; then
+        sudo pacman -S --noconfirm --needed xorg-server-xvfb || echo "WARNING: install xorg-server-xvfb manually."
+    elif command -v apt-get &>/dev/null; then
+        sudo apt-get install -y xvfb || echo "WARNING: install xvfb manually."
+    elif command -v dnf &>/dev/null; then
+        sudo dnf install -y xorg-x11-server-Xvfb || echo "WARNING: install xorg-x11-server-Xvfb manually."
+    else
+        echo "WARNING: install Xvfb (xorg-server-xvfb / xvfb) manually."
+    fi
+fi
+
 # 4. Initialize Python 3.14 & download the stealth browser
 echo "[4/4] Initializing Python environment and downloading stealth browser..."
 cd "$BYPARR_DIR"
-INVPW_TRUE_HEADLESS=1 uv run python main.py --init
+uv run python main.py --init
 
 # Copy script to data dir for easy offline access
 cp -f "$0" "$DATA_DIR/setup_byparr.sh" 2>/dev/null || true
