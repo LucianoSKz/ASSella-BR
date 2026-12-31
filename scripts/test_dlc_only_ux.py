@@ -243,10 +243,9 @@ class TestDLCOnlyUX(unittest.TestCase):
             self.assertIn("900000", dlc_data)
             self.assertNotIn(test_appid, dlc_data, "Base AppID must NEVER be a DLC in DlcData")
 
-        # Inode preservation check
-        new_inode = self.cfg_path.stat().st_ino
-        self.assertEqual(self.orig_inode, new_inode, "System inode was not preserved!")
-        print("  [PASS] Invariants verified: Base AppID excluded, AdditionalApps (<64) and DlcData (>=64) correct, inode preserved")
+        # Atomic write permissions check
+        self.assertEqual(oct(self.cfg_path.stat().st_mode)[-3:], "600", "Config permissions must stay 0600!")
+        print("  [PASS] Invariants verified: Base AppID excluded, AdditionalApps (<64) and DlcData (>=64) correct, permissions 0600")
 
     def test_05_depot_selection_dialog_dlc_mode_properties(self):
         """Verify DepotSelectionDialog in DLC mode: is_atom_mode sets button text to 'Register to AT0-M'."""
@@ -298,6 +297,68 @@ class TestDLCOnlyUX(unittest.TestCase):
         assert resolve_game_tier(
             {"appid": "990004", "game_name": "Atom", "is_atom": True}
         ) == TIER_MANAGED, "AT0-M installs stay managed"
+
+        # Explicit is_dlc_only=False must win over a stale dlc_only_mode QSettings entry
+        # (e.g. Two Point Museum 2185060 scanned as an unowned ACCELA install).
+        from utils.settings import get_settings
+        _s = get_settings()
+        _s.setValue("dlc_only_mode/990006", True)
+        try:
+            assert resolve_game_tier(
+                {"appid": "990006", "game_name": "Unowned ACCELA", "is_accela_install": True, "is_dlc_only": False}
+            ) == TIER_MANAGED, "Explicit is_dlc_only=False must not fall back to stale QSettings"
+        finally:
+            _s.remove("dlc_only_mode/990006")
+
+        # Scoped Verify/Update is allowed for ASSella DLC-only games with an install
+        # folder and selected depots, but never for AT0-M/native DLC-only games.
+        from ui.dialogs.game_details.info_tab import _can_verify_dlc_only
+        install_dir = Path(_DLC_UX_ROOT) / "dlc_verify_dir"
+        install_dir.mkdir(exist_ok=True)
+        assella_dlc = SimpleNamespace(
+            appid="990007",
+            game_data={
+                "appid": "990007",
+                "is_dlc_only": True,
+                "install_path": str(install_dir),
+                "selected_depots": ["990071"],
+            },
+            settings=_s,
+        )
+        assert _can_verify_dlc_only(assella_dlc) is True
+        # Real scanned records carry selected_depots_list, not selected_depots.
+        assella_dlc_list = SimpleNamespace(
+            appid="990008",
+            game_data={
+                "appid": "990008",
+                "is_dlc_only": True,
+                "install_path": str(install_dir),
+                "selected_depots_list": ["990081"],
+            },
+            settings=_s,
+        )
+        assert _can_verify_dlc_only(assella_dlc_list) is True
+        # QSettings depot selection alone must satisfy the gate (no .depot file).
+        from utils.depot_selection_store import save_depot_selection
+        save_depot_selection("990009", ["990091"], {"990091": {"desc": "DLC"}}, _s)
+        try:
+            assella_stored = SimpleNamespace(
+                appid="990009",
+                game_data={
+                    "appid": "990009",
+                    "is_dlc_only": True,
+                    "install_path": str(install_dir),
+                },
+                settings=_s,
+            )
+            assert _can_verify_dlc_only(assella_stored) is True
+        finally:
+            _s.remove("depot_selection/990009")
+        _s.setValue("dlc_mode_source/990007", "native")
+        try:
+            assert _can_verify_dlc_only(assella_dlc) is False
+        finally:
+            _s.remove("dlc_mode_source/990007")
 
         # Game Details opened without a library row (updates panel/terminal)
         # must still land on the catalog tier and not offer install/verify.
@@ -573,6 +634,42 @@ class TestDLCOnlyUX(unittest.TestCase):
             finally:
                 dlg.close()
                 dlg.deleteLater()
+
+        # ASSella DLC-only with selected depots exposes scoped Verify/Update;
+        # the AT0-M/native source keeps them hidden behind the Steam pill.
+        dlc_dir = Path(_DLC_UX_ROOT) / "dlc_details_dir"
+        dlc_dir.mkdir(exist_ok=True)
+        base_dlc = {
+            "appid": "991110",
+            "game_name": "DLC Scoped",
+            "is_dlc_only": True,
+            "is_installed": True,
+            "install_path": str(dlc_dir),
+            "selected_depots_list": ["9911101"],
+        }
+        dlg = GameDetailsDialogV2(None, dict(base_dlc))
+        try:
+            dlg.branches_loaded.emit({"public": {"buildid": "111"}})
+            assert not dlg.validate_btn.isHidden(), "ASSella DLC-only Verify must be visible"
+            assert not dlg.check_updates_btn.isHidden(), "ASSella DLC-only Check Updates must be visible"
+            assert dlg.validate_btn.isEnabled(), "ASSella DLC-only Verify must be enabled"
+            assert dlg.check_updates_btn.isEnabled(), "ASSella DLC-only Check Updates must be enabled"
+        finally:
+            dlg.close()
+            dlg.deleteLater()
+
+        native_dlc = dict(base_dlc, appid="991111", is_atom=True, source="at0-m")
+        get_settings().setValue("dlc_mode_source/991111", "native")
+        try:
+            dlg = GameDetailsDialogV2(None, native_dlc)
+            try:
+                assert dlg.validate_btn.isHidden(), "Native DLC-only Verify must stay hidden"
+                assert dlg.check_updates_btn.isHidden(), "Native DLC-only Check Updates must stay hidden"
+            finally:
+                dlg.close()
+                dlg.deleteLater()
+        finally:
+            get_settings().remove("dlc_mode_source/991111")
         print("  [PASS] Game Details gating verified for catalog, DLC-only and managed")
 
     def test_10_dlc_only_content_dialog_locked_storage_and_atom_button_hidden(self):
@@ -735,6 +832,27 @@ class TestDLCOnlyUX(unittest.TestCase):
             "1435790", plugin_lib={"1435790": {"is_atom": True, **plugin_lib["1435790"]}}
         ) == "native"
         print("  [PASS] DLC mode detection order (Escape regression) verified")
+
+    def test_13_explicit_dlc_flag_precedence(self):
+        """explicit_dlc_only_flag: any-True wins, explicit False blocks settings."""
+        from unittest.mock import patch
+
+        from utils.game_modes import TIER_DLC_ONLY, explicit_dlc_only_flag, resolve_game_tier
+
+        assert explicit_dlc_only_flag({}) is None
+        assert explicit_dlc_only_flag({"is_dlc_only": False}) is False
+        # Transient force-on override beats a persisted False (manual DLC enable).
+        assert explicit_dlc_only_flag({"is_dlc_only": False, "_dlc_only": True}) is True
+        assert explicit_dlc_only_flag({"is_dlc_only": True, "_dlc_only": False}) is True
+        assert explicit_dlc_only_flag({"dlc_only": True}) is True
+
+        with patch("utils.dlc_helpers.is_dlc_only_mode", return_value=True):
+            # Explicit False must not be resurrected by the settings fallback.
+            assert resolve_game_tier({"appid": "123", "is_dlc_only": False}) != TIER_DLC_ONLY
+            assert resolve_game_tier({"appid": "123", "_dlc_only": True}) == TIER_DLC_ONLY
+            # No explicit flag at all: settings fallback still applies.
+            assert resolve_game_tier({"appid": "123"}) == TIER_DLC_ONLY
+        print("  [PASS] explicit DLC flag precedence verified")
 
 
 if __name__ == "__main__":
