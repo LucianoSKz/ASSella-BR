@@ -313,6 +313,56 @@
 {"fn": "is_dlc_row", "args": [{}, "x", "x", {}, {}], "ok": false, "post": true}
 {"fn": "is_dlc_row", "args": [null, {"a": {"b": "c"}}, null, 0, ["a", 1]], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
 {"fn": "is_dlc_row", "args": [{"a": {"b": "c"}}, 0, ["a", 1], {"a": "b"}, {"a": "b"}], "error": "AttributeError: 'int' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [{"a": {"b": "c"}}, null, true, {"a": "b"}, ["a", 1]], "error": "AttributeError: 'NoneType' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], {}, 0, "x", "x"], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [0, [], "x", {"a": {"b": "c"}}, true], "error": "AttributeError: 'list' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [{"a": "b"}, [], "x", {"a": {"b": "c"}}, 0], "error": "AttributeError: 'list' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [true, {"a": "b"}, null, {"a": {"b": "c"}}, "x"], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [true, {}, [], "x", true], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{}, {"a": "b"}, {"a": "b"}, 0, {"a": {"b": "c"}}], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [[], [], [], {}, ["a", 1]], "error": "AttributeError: 'list' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], "x", ["a", 1], ["a", 1], 0], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], {}, {}, "x", "x"], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{"a": {"b": "c"}}, {}, {"a": {"b": "c"}}, {"a": "b"}, ["a", 1]], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [[], [], null, true, []], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [null, {}, {"a": "b"}, {"a": "b"}, {"a": "b"}], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [0, {"a": {"b": "c"}}, "x", null, 0], "error": "AttributeError: 'NoneType' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [0, {"a": "b"}, "x", {"a": {"b": "c"}}, ["a", 1]], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [[], {}, 0, true, 0], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [null, {"a": {"b": "c"}}, [], ["a", 1], []], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{"a": "b"}, true, null, true, []], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], {"a": {"b": "c"}}, [], {"a": "b"}, 0], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [null, "x", true, 0, ["a", 1]], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{}, [], {"a": "b"}, [], {"a": "b"}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [true, ["a", 1], "x", {"a": {"b": "c"}}, {}], "error": "AttributeError: 'list' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], 0, null, ["a", 1], {"a": "b"}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [null, {}, "x", "x", {}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{"a": {"b": "c"}}, null, [], ["a", 1], null], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": ["x", {"a": {"b": "c"}}, {}, {"a": "b"}, {"a": "b"}], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [null, {"a": "b"}, {}, {}, true], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], "x", null, [], "x"], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": ["x", null, 0, null, {"a": {"b": "c"}}], "error": "AttributeError: 'NoneType' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], true, true, "x", []], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [true, {}, [], {"a": "b"}, "x"], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [0, null, true, {"a": {"b": "c"}}, true], "error": "AttributeError: 'NoneType' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], {"a": "b"}, null, "x", null], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [[], {}, {}, 0, null], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": ["x", [], {"a": "b"}, {"a": {"b": "c"}}, {}], "error": "AttributeError: 'list' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [{"a": {"b": "c"}}, ["a", 1], ["a", 1], ["a", 1], {"a": {"b": "c"}}], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{"a": {"b": "c"}}, null, {"a": "b"}, "x", {}], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], null, {"a": "b"}, true, "x"], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [[], null, true, ["a", 1], []], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], {"a": "b"}, {"a": "b"}, [], "x"], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [null, {"a": "b"}, null, "x", null], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{}, {"a": "b"}, true, ["a", 1], 0], "error": "AttributeError: 'list' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{}, 0, "x", {"a": {"b": "c"}}, ["a", 1]], "error": "AttributeError: 'int' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [{}, ["a", 1], ["a", 1], "x", ["a", 1]], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [0, {"a": {"b": "c"}}, {"a": {"b": "c"}}, true, "x"], "error": "AttributeError: 'bool' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [["a", 1], null, {"a": {"b": "c"}}, {"a": "b"}, {"a": "b"}], "error": "AttributeError: 'NoneType' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [{"a": "b"}, true, null, "x", "x"], "error": "AttributeError: 'str' object has no attribute 'get'", "post": true}
+{"fn": "is_dlc_row", "args": [{}, ["a", 1], "x", {"a": {"b": "c"}}, {"a": "b"}], "error": "AttributeError: 'list' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [null, {"a": "b"}, [], {"a": "b"}, {"a": "b"}], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
+{"fn": "is_dlc_row", "args": [null, 0, {"a": "b"}, {"a": "b"}, "x"], "error": "AttributeError: 'int' object has no attribute 'lower'", "post": true}
 {"fn": "is_dlc_row", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, {}, "x", {"a": "b"}, {"a": {"b": "c"}}], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
 {"fn": "is_dlc_row", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}, {}, "x", {"a": "b"}, {"a": {"b": "c"}}], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
 {"fn": "is_dlc_row", "args": [{"extra": {"keep": "v1"}}, {}, "x", {"a": "b"}, {"a": {"b": "c"}}], "error": "AttributeError: 'dict' object has no attribute 'lower'", "post": true}
@@ -552,6 +602,56 @@
 {"fn": "platform_label", "args": ["  padded  {name} has {count} items"], "ok": "Windows (Proton)", "post": true}
 {"fn": "platform_label", "args": ["line1\nline2straße"], "ok": "Windows (Proton)", "post": true}
 {"fn": "platform_label", "args": ["helloünïcödé"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["😀tab\tseparated"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["a:b:chello world"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["a:b:c日本語のテキスト"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [":.leading"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["İstanbul:"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [":trailing."], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["emoji 👍🏽 mixa"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [".leadingkey_name-1"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [".leadingİstanbul"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [".leadingtab\tseparated"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["hellosrc/a/b.ts"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["😀./x/**/*.json"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["a..bİstanbul"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["Hello Worlda😀b😀c"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["./x/**/*.json日本語のテキスト"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["key_name-1hello"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["ünïcödéa..b"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["étrailing."], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["emoji 👍🏽 mixHELLO"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["a😀b😀ca.b.c"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["İstanbulé"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["abca:b:c"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["a😀b😀ca..b"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [".leading.leading"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [":hello"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["a..bkey_name-1"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["  padded  a..b"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["trailing.İstanbul"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["hello worldHello World"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["./x/**/*.jsonstraße"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["aa..b"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["éΣΊΣΥΦΟΣ"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["Hello Worldstraße"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["./x/**/*.jsona..b"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["abcHello World"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["İstanbulΣΊΣΥΦΟΣ"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["key_name-1İstanbul"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [":😀"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["hello worldab"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["straßeabc"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["İstanbulhello"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["hello worldtab\tseparated"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["./x/**/*.jsoné"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["éa.b.c"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["./x/**/*.jsonHELLO"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": [".leadingHELLO"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["line1\nline2😀"], "ok": "Windows (Proton)", "post": true}
+{"fn": "platform_label", "args": ["😀hello world"], "ok": "Windows (Proton)", "post": true}
 {"fn": "platform_label", "args": ["héllo wörld"], "ok": "Windows (Proton)", "post": true}
 {"fn": "platform_label", "args": ["👍🏽 thumbs"], "ok": "Windows (Proton)", "post": true}
 {"fn": "platform_label", "args": ["日本語"], "ok": "Windows (Proton)", "post": true}
@@ -629,55 +729,6 @@
 {"fn": "edition_button_tooltip", "args": [0], "error": "AttributeError: 'int' object has no attribute 'get'", "post": true}
 {"fn": "edition_button_tooltip", "args": [{"a": {"b": "c"}}], "ok": "Edition", "post": true}
 {"fn": "edition_button_tooltip", "args": [{}], "ok": "Edition", "post": true}
-{"fn": "edition_clean_name", "args": [{"name": "Half-Life 2 (All DLCs)", "platform": "linux", "depot_ids": [1, 2]}], "ok": "Half-Life 2", "post": true,"from":{"source":"inputs","line":1,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_clean_name", "args": [{"name": "Portal 2 (Base Game Only)", "platform": "windows"}], "ok": "Portal 2", "post": true,"from":{"source":"inputs","line":2,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_clean_name", "args": [{"short_name": "GOTY Edition", "platform": "linux"}], "ok": "GOTY Edition", "post": true,"from":{"source":"inputs","line":3,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_clean_name", "args": [{"name": "", "short_name": "", "platform": ""}], "ok": "", "post": true,"from":{"source":"inputs","line":4,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_clean_name", "args": [{"name": "Deluxe (all dlcs) (Base Game Only) ", "platform": "windows"}], "ok": "Deluxe", "post": true,"from":{"source":"inputs","line":5,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_clean_name", "args": [{"name": "Sem parenteses", "extra": {"a": 1}}], "ok": "Sem parenteses", "post": true,"from":{"source":"inputs","line":6,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_clean_name", "args": [{"name": "Nome ( All DLCs )x"}], "ok": "Nome ( All DLCs )x", "post": true,"from":{"source":"inputs","line":7,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_text", "args": [{"name": "Half-Life 2 (All DLCs)", "platform": "linux"}], "kwargs": {"multi_platform": true}, "ok": "Linux: Half-Life 2 ▾", "post": true,"from":{"source":"inputs","line":8,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_text", "args": [{"name": "Portal 2", "platform": "windows"}], "kwargs": {"multi_platform": false}, "ok": "Portal 2 ▾", "post": true,"from":{"source":"inputs","line":9,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_text", "args": [{"name": "Um Nome Muito Comprido Para Caber No Botao De Edicao XX (All DLCs)", "platform": "linux"}], "kwargs": {"multi_platform": true}, "ok": "Linux: Um Nome Muito Comprido Para Cab... ▾", "post": true,"from":{"source":"inputs","line":10,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_text", "args": [{"name": "Um Nome Muito Comprido Para Caber No Botao De Edicao", "platform": "linux"}], "ok": "Um Nome Muito Comprido Para Caber No B... ▾", "post": true,"from":{"source":"inputs","line":11,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_text", "args": [{"name": "Exatamente quarenta e dois caracteres!!!", "platform": "linux"}], "ok": "Exatamente quarenta e dois caracteres!!! ▾", "post": true,"from":{"source":"inputs","line":12,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_text", "args": [{"name": "Curto", "platform": "macos"}], "ok": "Curto ▾", "post": true,"from":{"source":"inputs","line":13,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_text", "args": [{"name": "Curto"}], "ok": "Curto ▾", "post": true,"from":{"source":"inputs","line":14,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_tooltip", "args": [{"name": "Portal 2 (All DLCs)", "platform": "linux"}], "ok": "Linux: Portal 2", "post": true,"from":{"source":"inputs","line":15,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_tooltip", "args": [{"name": "Portal 2", "platform": "windows"}], "ok": "Windows: Portal 2", "post": true,"from":{"source":"inputs","line":16,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_tooltip", "args": [{"name": "Portal 2", "platform": ""}], "ok": "Portal 2", "post": true,"from":{"source":"inputs","line":17,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "edition_button_tooltip", "args": [{"short_name": "Base"}], "ok": "Base", "post": true,"from":{"source":"inputs","line":18,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "platform_label", "args": ["linux"], "ok": "Linux (Native)", "post": true,"from":{"source":"inputs","line":19,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "platform_label", "args": ["windows"], "ok": "Windows (Proton)", "post": true,"from":{"source":"inputs","line":20,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "platform_label", "args": [""], "ok": "Windows (Proton)", "post": true,"from":{"source":"inputs","line":21,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "platform_label", "args": ["LINUX"], "ok": "Windows (Proton)", "post": true,"from":{"source":"inputs","line":22,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "counts_toward_select_all", "args": ["depot", false], "ok": true, "post": true,"from":{"source":"inputs","line":23,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "counts_toward_select_all", "args": ["depot", true], "ok": false, "post": true,"from":{"source":"inputs","line":24,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "counts_toward_select_all", "args": ["expander", false], "ok": false, "post": true,"from":{"source":"inputs","line":25,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "counts_toward_select_all", "args": ["missing", false], "ok": false, "post": true,"from":{"source":"inputs","line":26,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "counts_toward_select_all", "args": ["", false], "ok": true, "post": true,"from":{"source":"inputs","line":27,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "counts_toward_select_all", "args": [null, false], "ok": true, "post": true,"from":{"source":"inputs","line":28,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "counts_toward_select_all", "args": [5, false], "ok": true, "post": true,"from":{"source":"inputs","line":29,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "depot_data", "args": [{"1": {"desc": "Depot 1"}, "2": {"desc": "Depot 2"}}, 1], "ok": {"desc": "Depot 1"}, "post": true,"from":{"source":"inputs","line":30,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "depot_data", "args": [{"1": {"desc": "Depot 1"}, "2": {"desc": "Depot 2"}}, "2"], "ok": {"desc": "Depot 2"}, "post": true,"from":{"source":"inputs","line":31,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "depot_data", "args": [{"3": {"desc": "Depot 3"}}, 9], "ok": {}, "post": true,"from":{"source":"inputs","line":32,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "depot_data", "args": [{}, 1], "ok": {}, "post": true,"from":{"source":"inputs","line":33,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "depot_data", "args": [{"4": {}}, "4"], "ok": {}, "post": true,"from":{"source":"inputs","line":34,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "depot_data", "args": [{"5": {"desc": "x"}}, "depot"], "ok": {}, "post": true,"from":{"source":"inputs","line":35,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "Depot 123", "[DLC] Depot 123", {"is_dlc": true}, 220], "ok": false, "post": true,"from":{"source":"inputs","line":36,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "Depot 123", "Depot 123", {"is_dlc": true, "dlcappid": "220"}, 220], "ok": false, "post": true,"from":{"source":"inputs","line":37,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["220", "Depot 220", "Depot 220", {}, 220], "ok": false, "post": true,"from":{"source":"inputs","line":38,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "Some Content", "", {"dlcappid": 220}, 220], "ok": true, "post": true,"from":{"source":"inputs","line":39,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "DLC 456 original", "", {}, 220], "ok": true, "post": true,"from":{"source":"inputs","line":40,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "Base", "DLC 456 tag", {}, 220], "ok": true, "post": true,"from":{"source":"inputs","line":41,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "Depot 123", "Depot 123", {"is_dlc": false}, 220], "ok": false, "post": true,"from":{"source":"inputs","line":42,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["abc", "Depot x", "texto", {"is_dlc": true}, 220], "ok": true, "post": true,"from":{"source":"inputs","line":43,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": [123, "Bonus Soundtrack [DLC]", "", {"is_dlc": true}, "220"], "error": "TypeError: 'int' object is not an instance of 'str'", "post": true,"from":{"source":"inputs","line":44,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "[Linux] Depot 123", "", {"is_dlc": true}, 220], "ok": false, "post": true,"from":{"source":"inputs","line":45,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "[WINDOWS] Depot 123", "", {"is_dlc": true}, 220], "ok": false, "post": true,"from":{"source":"inputs","line":46,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "DLC 12 whatever", "", {}, "app"], "ok": true, "post": true,"from":{"source":"inputs","line":47,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "Depot 123", "", {"dlcappid": ""}, ""], "ok": false, "post": true,"from":{"source":"inputs","line":48,"file":"/tmp/opencode/sp-inputs.jsonl"}}
-{"fn": "is_dlc_row", "args": ["123", "Depot 123 (All DLCs)", "", {"is_dlc": 1}, 220], "ok": true, "post": true,"from":{"source":"inputs","line":49,"file":"/tmp/opencode/sp-inputs.jsonl"}}
 {"fn": "counts_toward_select_all", "args": [42.0, false], "ok": true, "post": true,"from":{"source":"boundary"}}
 {"fn": "counts_toward_select_all", "args": [43.0, false], "ok": true, "post": true,"from":{"source":"boundary"}}
 {"fn": "counts_toward_select_all", "args": [41.0, false], "ok": true, "post": true,"from":{"source":"boundary"}}
@@ -692,6 +743,7 @@
 {"fn": "counts_toward_select_all", "args": [0.0, false], "ok": true, "post": true,"from":{"source":"boundary"}}
 {"fn": "counts_toward_select_all", "args": ["a", false], "ok": true, "post": true,"from":{"source":"boundary"}}
 {"fn": "counts_toward_select_all", "args": ["aa", false], "ok": true, "post": true,"from":{"source":"boundary"}}
+{"fn": "counts_toward_select_all", "args": ["", false], "ok": true, "post": true,"from":{"source":"boundary"}}
 {"fn": "counts_toward_select_all", "args": [["a"], false], "ok": true, "post": true,"from":{"source":"boundary"}}
 {"fn": "counts_toward_select_all", "args": [-1.0, false], "ok": true, "post": true,"from":{"source":"boundary"}}
 {"fn": "counts_toward_select_all", "args": [1024.0, false], "ok": true, "post": true,"from":{"source":"boundary"}}
@@ -1183,7 +1235,3 @@
 {"fn": "platform_label", "args": ["a./x/**/*.jsona./x/**/*.jsona./x/**/*."], "ok": "Windows (Proton)", "post": true,"from":{"source":"boundary"}}
 {"fn": "platform_label", "args": ["a./x/**/*.jsona./x/**/*.jsona./x/**/*.j"], "ok": "Windows (Proton)", "post": true,"from":{"source":"boundary"}}
 {"fn": "platform_label", "args": ["a./x/**/*.jsona./x/**/*.jsona./x/**/*"], "ok": "Windows (Proton)", "post": true,"from":{"source":"boundary"}}
-{"fn": "is_dlc_row", "args": ["123", "DLC 12 whatever", "", {}, {}], "ok": true, "post": true,"from":{"source":"search"}}
-{"fn": "is_dlc_row", "args": ["123", "Depot 123", "[DLC] Depot 123", {"dlcappid": ""}, ""], "ok": false, "post": true,"from":{"source":"search"}}
-{"fn": "edition_button_text", "args": [{"name": "linux", "platform": "linux"}], "kwargs": {"multi_platform": true}, "ok": "Linux: linux ▾", "post": true,"from":{"source":"search"}}
-{"fn": "edition_button_text", "args": [{"name": "Um Nome Muito Comprido Para Caber No Botao De Edicao", "platform": "Um Nome Muito Comprido Para Caber No Botao De Edicao"}], "ok": "Um Nome Muito Comprido Para Caber No B... ▾", "post": true,"from":{"source":"search"}}

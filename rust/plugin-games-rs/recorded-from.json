@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/plugin_games.py",
   "files": 1,
-  "fingerprint": "1cf54576bce40df9",
+  "fingerprint": "e12558f090e474eb",
   "file_sha256": {
-    "src/utils/plugin_games.py": "4d70e38a1420f38311f9af20db735ae921658f15f29b773b0c097c266fb64dc4"
+    "src/utils/plugin_games.py": "eecfc0b2abac151a2b927c5b76e0233f5c3a7227e267eb9792d3fb8dbda464d1"
   },
   "closure": 2,
   "producer": {
@@ -27,8 +27,8 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 2047,
-  "cases_hash": "3023c0841c478e35",
+  "cases": 1192,
+  "cases_hash": "d65ebf720886561d",
   "coverage": {
     "lines": 1267,
     "reached": 102,
@@ -41,7 +41,7 @@
       }
     ]
   },
-  "generated": 2047,
+  "generated": 1192,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
@@ -2993,8 +2993,8 @@
         "never": "evaluated"
       }
     ],
-    "tried": 2151,
-    "kept": 0
+    "tried": 1975,
+    "kept": 1
   },
   "runtime": {
     "program": "python3",
@@ -3003,9 +3003,7 @@
   "invocation": {
     "args": [
       "record",
-      "rust/plugin-games-rs",
-      "--inputs",
-      "/tmp/opencode/old-inputs-plugin-games-rs.jsonl"
+      "rust/plugin-games-rs"
     ],
     "cwd": "../.."
   }

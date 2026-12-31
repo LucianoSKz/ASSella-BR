@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/assfixer.py",
   "files": 1,
-  "fingerprint": "0cfca481141abefa",
+  "fingerprint": "46926331264b8754",
   "file_sha256": {
-    "src/utils/assfixer.py": "0e19371e631480dfe161116dbc8b1a116c250bba8b2d5a3995d9e31311929491"
+    "src/utils/assfixer.py": "8b4244c5962e097aba83666f790820ac25772a5338a98d87ef493a2f73055677"
   },
   "closure": 2,
   "producer": {
@@ -27,8 +27,8 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 3012,
-  "cases_hash": "9e8b24dceaf63de3",
+  "cases": 2458,
+  "cases_hash": "d853499df06c1ca0",
   "coverage": {
     "lines": 1435,
     "reached": 237,
@@ -37,11 +37,11 @@
         "file": "src/utils/assfixer.py",
         "lines": 1435,
         "reached": 237,
-        "missed": "150-156, 159-161, 163, 166-168, 170, 173-175, 177, 180-182, 184, 208-210, 215, 220-222, 224-234, 236-238, 240-247, 249-258, 270-278, 280-287, 292-293, 295-296, 298-310, 313-316, 318, 332-334, 336-338, 342-349, 367-370, 372-374, 399-400, 417, 420, 440, 443-446, 460-461, 464, 467-470, 472-477, 479-482, 484-486, 488, 493-497, 499-502, 504, 506, 510, 512-516, 518-522, 524-526, 528-530, 533-535, 537-541, 543-547, 549-550, 552, 555-572, 574-577, 583-586, 588-590, 592-594, 596-598, 600-602, 604-608, 610-616, 618-626, 628-634, 636-639, 641-643, 645-649, 651, 653-657, 660-678, 680-696, 698-700, 704-706, 708-711, 713, 716-731, 734-740, 743-749, 751-754, 756-757, 759-761, 763-764, 766, 769-777, 780-794, 807, 815, 836-839, 841-848, 851-852, 854-855, 857-860, 862-866, 868-869, 876-878, 880-883, 885, 887, 893-898, 903-914, 916-938, 940, 944, 946-954, 956-957, 959-960, 962-963, 966-972, 974, 976-980, 982-983, 986-990, 992, 994-999, 1001-1003, 1006-1008, 1016-1025, 1029-1031, 1033-1037, 1039-1040, 1042-1043, 1045-1054, 1056-1061, 1063, 1065-1067, 1069-1072, 1074, 1076-1084, 1086-1093, 1095-1102, 1104-1106, 1114-1116, 1118-1120, 1125-1132, 1134-1139, 1141-1143, 1145, 1153, 1157-1171, 1175-1179, 1189-1204, 1207, 1221-1223, 1245-1246, 1250-1262, 1264-1266, 1283, 1285-1287, 1289, 1291-1292, 1294-1296, 1298-1300, 1302-1304, 1315-1322, 1338-1339, 1341-1344, 1347-1349, 1353-1355, 1357-1359, 1361-1363, 1365-1366, 1368-1369, 1373-1376, 1381, 1383-1388, 1397-1398, 1400-1405, 1407-1415, 1417-1419, 1421-1422, 1424-1432, 1434-1435, 1437-1444, 1446-1448, 1451-1453, 1462-1468, 1470, 1472-1474, 1476-1480, 1482-1484, 1486-1501, 1503, 1506-1510, 1512-1517, 1519-1529, 1531-1536, 1538-1543, 1545-1547, 1549-1556, 1558-1560, 1562-1563, 1581-1586, 1588-1589, 1591-1594, 1596-1602, 1604-1610, 1612, 1614-1615, 1617-1618, 1620-1627, 1629-1630, 1632-1634, 1636-1637, 1639-1641, 1644-1645, 1652, 1654-1655, 1658-1662, 1664-1670, 1672-1674, 1679-1685, 1690-1696, 1701, 1710-1712, 1722, 1740-1742, 1744-1746, 1748-1758, 1760-1762, 1764, 1766, 1768-1770, 1772-1780, 1783-1787, 1789-1790, 1792-1811, 1814-1823, 1825-1829, 1831-1839, 1842-1846, 1848-1852, 1855-1864, 1866-1869, 1871-1874, 1876-1877, 1880-1885, 1887, 1889-1892, 1894-1898, 1901-1906, 1908, 1910-1914, 1916-1918, 1921-1924, 1926-1932, 1934-1936, 1939-1945, 1947-1950, 1953-1963, 1966-1967, 1969-1974, 1976-1978, 1980-1981, 1984-1989, 1991, 1993-1996, 1998-2000, 2002, 2004, 2006-2008, 2010-2012, 2014-2019, 2021-2023, 2033-2043, 2045-2046, 2053"
+        "missed": "150-156, 159-161, 163, 166-168, 170, 173-175, 177, 180-182, 184, 208-210, 215, 220-222, 224-234, 236-238, 240-247, 249-258, 270-278, 280-287, 292-293, 295-296, 298-310, 313-316, 318, 332-334, 336-338, 342-349, 367-370, 372-374, 399-400, 417, 420, 440, 443-446, 460-461, 464, 467-470, 472-477, 479-482, 484-486, 488, 493-497, 499-502, 504, 506, 510, 512-516, 518-522, 524-526, 528-530, 533-535, 537-541, 543-547, 549-550, 552, 555-572, 574-577, 583-586, 588-590, 592-594, 596-598, 600-602, 604-608, 610-616, 618-626, 628-634, 636-639, 641-643, 645-649, 651, 653-657, 660-678, 680-696, 698-700, 704-706, 708-711, 713, 716-731, 734-740, 743-749, 751-754, 756-757, 759-761, 763-764, 766, 769-777, 780-794, 807, 815, 836-839, 841-848, 851-852, 854-855, 857-860, 862-866, 868-869, 876-878, 880-883, 885, 887, 893-898, 903-914, 916-938, 940, 944, 946-954, 956-957, 959-960, 962-963, 966-972, 974, 976-980, 982-983, 986-990, 992, 994-999, 1001-1003, 1006-1008, 1016-1025, 1029-1031, 1033-1037, 1039-1040, 1042-1043, 1045-1054, 1056-1061, 1063, 1065-1067, 1069-1072, 1074, 1076-1084, 1086-1093, 1095-1102, 1104-1106, 1114-1116, 1118-1120, 1125-1132, 1134-1139, 1141-1143, 1145, 1153, 1157-1171, 1175-1179, 1189-1204, 1207, 1221-1223, 1245-1246, 1250-1262, 1264-1266, 1283, 1285-1287, 1289, 1291-1292, 1294-1296, 1298-1300, 1302-1304, 1315-1322, 1338-1339, 1341-1344, 1347-1349, 1353-1355, 1357-1359, 1361-1363, 1365-1366, 1368-1369, 1373-1376, 1381, 1383-1388, 1397-1398, 1400-1405, 1407-1415, 1417-1419, 1421-1422, 1424-1432, 1434-1435, 1437-1444, 1446-1448, 1451-1453, 1462-1468, 1470, 1472-1474, 1476-1480, 1482-1484, 1486-1501, 1503, 1506-1510, 1512-1517, 1519-1529, 1531-1536, 1538-1543, 1545-1547, 1549-1556, 1558-1560, 1562-1563, 1581-1586, 1588-1589, 1591-1594, 1596-1602, 1604-1610, 1612, 1614-1615, 1617-1618, 1620-1627, 1629-1630, 1632-1634, 1636-1637, 1639-1641, 1644-1645, 1651, 1653-1654, 1657-1661, 1663-1669, 1671-1673, 1678-1684, 1689-1695, 1700, 1709-1711, 1721, 1739-1741, 1743-1745, 1747-1757, 1759-1761, 1763, 1765, 1767-1769, 1771-1779, 1782-1786, 1788-1789, 1791-1810, 1813-1822, 1824-1828, 1830-1838, 1841-1845, 1847-1851, 1854-1863, 1865-1868, 1870-1873, 1875-1876, 1879-1884, 1886, 1888-1891, 1893-1897, 1900-1905, 1907, 1909-1913, 1915-1917, 1920-1923, 1925-1931, 1933-1935, 1938-1944, 1946-1949, 1952-1962, 1965-1966, 1968-1973, 1975-1977, 1979-1980, 1983-1988, 1990, 1992-1995, 1997-1999, 2001, 2003-2006, 2008-2010, 2012-2017, 2019-2021, 2031-2041, 2043-2044, 2051"
       }
     ]
   },
-  "generated": 3012,
+  "generated": 2458,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
@@ -437,77 +437,77 @@
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1661,
+        "line": 1660,
         "column": 9,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1673,
+        "line": 1672,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1683,
+        "line": 1682,
         "column": 9,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1694,
+        "line": 1693,
         "column": 9,
         "condition": "except Exception",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1801,
+        "line": 1800,
         "column": 13,
         "condition": "except (KeyboardInterrupt, EOFError)",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1819,
+        "line": 1818,
         "column": 13,
         "condition": "except (KeyboardInterrupt, EOFError)",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1835,
+        "line": 1834,
         "column": 9,
         "condition": "except Exception as exc",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1849,
+        "line": 1848,
         "column": 9,
         "condition": "except (KeyboardInterrupt, EOFError)",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1860,
+        "line": 1859,
         "column": 13,
         "condition": "except (KeyboardInterrupt, EOFError)",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1883,
+        "line": 1882,
         "column": 5,
         "condition": "except Exception as exc",
         "never": "run"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 2052,
+        "line": 2050,
         "column": 4,
         "condition": "__name__ == \"[hidden]\"",
         "never": "true"
@@ -2952,420 +2952,420 @@
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1654,
+        "line": 1653,
         "column": 16,
         "condition": "_atomic_write(config_path, merged)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1665,
+        "line": 1664,
         "column": 12,
         "condition": "new_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1667,
+        "line": 1666,
         "column": 12,
         "condition": "removed_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1669,
+        "line": 1668,
         "column": 12,
         "condition": "issues",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1679,
+        "line": 1678,
         "column": 8,
         "condition": "config_path is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1690,
+        "line": 1689,
         "column": 8,
         "condition": "config_path is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1696,
+        "line": 1695,
         "column": 12,
         "condition": "get_latest_backup_path(config_path) is not None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1768,
+        "line": 1767,
         "column": 8,
         "condition": "args.manifests",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1778,
-        "column": 17,
-        "condition": "args.no_resolve_names",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/assfixer.py",
         "line": 1777,
         "column": 17,
-        "condition": "args.validate_only",
+        "condition": "args.no_resolve_names",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
         "line": 1776,
         "column": 17,
-        "condition": "args.no_backup",
+        "condition": "args.validate_only",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
         "line": 1775,
         "column": 17,
+        "condition": "args.no_backup",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/assfixer.py",
+        "line": 1774,
+        "column": 17,
         "condition": "args.dry_run",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1773,
+        "line": 1772,
         "column": 9,
         "condition": "args.config == DEFAULT_CONFIG_PATH",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1774,
+        "line": 1773,
         "column": 13,
         "condition": "args.output is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1779,
+        "line": 1778,
         "column": 13,
         "condition": "args.template_url == TEMPLATE_SOURCE_URL",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1780,
+        "line": 1779,
         "column": 13,
         "condition": "args.manifests is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1792,
+        "line": 1791,
         "column": 8,
         "condition": "interactive",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1804,
+        "line": 1803,
         "column": 20,
         "condition": "user_choice",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1807,
+        "line": 1806,
         "column": 16,
         "condition": "user_choice in (\"1\", \"2\", \"3\", \"4\")",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1814,
+        "line": 1813,
         "column": 8,
         "condition": "interactive",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1814,
+        "line": 1813,
         "column": 24,
         "condition": "choice == 2",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1823,
+        "line": 1822,
         "column": 60,
         "condition": "user_input",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1826,
+        "line": 1825,
         "column": 16,
         "condition": "bak_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1842,
+        "line": 1841,
         "column": 8,
         "condition": "interactive",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1842,
+        "line": 1841,
         "column": 24,
         "condition": "choice == 4",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1845,
+        "line": 1844,
         "column": 16,
         "condition": "appid_input",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1855,
+        "line": 1854,
         "column": 8,
         "condition": "interactive",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1864,
+        "line": 1863,
         "column": 60,
         "condition": "user_input",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1866,
+        "line": 1865,
         "column": 16,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1871,
+        "line": 1870,
         "column": 16,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1890,
+        "line": 1889,
         "column": 12,
         "condition": "template_yaml",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1895,
+        "line": 1894,
         "column": 51,
         "condition": "t == TYPE_UNKNOWN",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1896,
+        "line": 1895,
         "column": 8,
         "condition": "unknown",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1903,
+        "line": 1902,
         "column": 8,
         "condition": "issues",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1910,
+        "line": 1909,
         "column": 8,
         "condition": "args.validate_only",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1912,
+        "line": 1911,
         "column": 12,
         "condition": "issues",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1927,
+        "line": 1926,
         "column": 12,
         "condition": "val is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1929,
+        "line": 1928,
         "column": 14,
         "condition": "isinstance(val, str)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1931,
+        "line": 1930,
         "column": 14,
         "condition": "isinstance(val, (list, dict))",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1934,
+        "line": 1933,
         "column": 12,
         "condition": "args.no_resolve_names",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1939,
+        "line": 1938,
         "column": 8,
         "condition": "interactive",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1939,
+        "line": 1938,
         "column": 24,
         "condition": "choice == 3",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1957,
+        "line": 1956,
         "column": 8,
         "condition": "new_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1959,
+        "line": 1958,
         "column": 8,
         "condition": "removed_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1961,
+        "line": 1960,
         "column": 29,
         "condition": "removed_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1961,
+        "line": 1960,
         "column": 12,
         "condition": "new_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1971,
+        "line": 1970,
         "column": 12,
         "condition": "isinstance(old_val, dict)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1973,
+        "line": 1972,
         "column": 14,
         "condition": "isinstance(old_val, list)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1977,
+        "line": 1976,
         "column": 12,
         "condition": "before != after",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1984,
+        "line": 1983,
         "column": 8,
         "condition": "args.dry_run",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1991,
+        "line": 1990,
         "column": 22,
         "condition": "args.output",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1993,
+        "line": 1992,
         "column": 8,
         "condition": "out_path == config_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1993,
+        "line": 1992,
         "column": 36,
         "condition": "merged == config_text",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 1998,
+        "line": 1997,
         "column": 12,
         "condition": "args.no_backup",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 2004,
+        "line": 2003,
         "column": 8,
         "condition": "out_path == config_path",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 2006,
+        "line": 2004,
         "column": 16,
         "condition": "_atomic_write(out_path, merged)",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 2014,
+        "line": 2012,
         "column": 8,
         "condition": "issues",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 2016,
+        "line": 2014,
         "column": 8,
         "condition": "new_keys",
         "never": "evaluated"
       },
       {
         "file": "src/utils/assfixer.py",
-        "line": 2018,
+        "line": 2016,
         "column": 8,
         "condition": "removed_keys",
         "never": "evaluated"
       }
     ],
-    "tried": 6000,
-    "kept": 13
+    "tried": 5248,
+    "kept": 12
   },
   "runtime": {
     "program": "python3",
@@ -3375,8 +3375,8 @@
     "args": [
       "record",
       "rust/assfixer-rs",
-      "--inputs",
-      "/tmp/opencode/old-inputs-assfixer-rs.jsonl"
+      "--count",
+      "330"
     ],
     "cwd": "../.."
   }

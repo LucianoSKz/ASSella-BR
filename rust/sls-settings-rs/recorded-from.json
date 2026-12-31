@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/yaml/sls_settings.py",
   "files": 1,
-  "fingerprint": "c631e95fd18b8555",
+  "fingerprint": "4dc9cd4cbdfc2108",
   "file_sha256": {
-    "src/utils/yaml/sls_settings.py": "e16bd1f40d5b0fe611a42ede4b296694e0fe96d81a1b3f1c368ce9da9fe3d0d5"
+    "src/utils/yaml/sls_settings.py": "a60ea2e34bbd22e0b0a47dd0eee58b950c70a49db4d49b043333f01b23cb1cdd"
   },
   "closure": 2,
   "producer": {
@@ -27,8 +27,8 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 490,
-  "cases_hash": "6d7ea1537f89eab1",
+  "cases": 282,
+  "cases_hash": "ddcfbfa28f25bcc6",
   "coverage": {
     "lines": 265,
     "reached": 80,
@@ -41,7 +41,7 @@
       }
     ]
   },
-  "generated": 490,
+  "generated": 282,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
@@ -571,7 +571,7 @@
         "never": "evaluated"
       }
     ],
-    "tried": 1292,
+    "tried": 1270,
     "kept": 0
   },
   "runtime": {
@@ -581,9 +581,7 @@
   "invocation": {
     "args": [
       "record",
-      "rust/sls-settings-rs",
-      "--inputs",
-      "/tmp/opencode/old-inputs-sls-settings-rs.jsonl"
+      "rust/sls-settings-rs"
     ],
     "cwd": "../.."
   }

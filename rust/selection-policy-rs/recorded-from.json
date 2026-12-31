@@ -1,9 +1,9 @@
 {
   "unit": "src/ui/dialogs/depot_selection/selection_policy.py",
   "files": 1,
-  "fingerprint": "d8ba570e23a9c821",
+  "fingerprint": "5e7de0f9e7061e55",
   "file_sha256": {
-    "src/ui/dialogs/depot_selection/selection_policy.py": "b19b76162cfb7517c94ab70e9cfad0b0820e50bf3da7ea8774c1e78e6f99325c"
+    "src/ui/dialogs/depot_selection/selection_policy.py": "4f7a17dda9d7823c825efa3e17f9069e2ea21505f3640f5722ca6c62e5a8ccfe"
   },
   "closure": 2,
   "producer": {
@@ -27,28 +27,28 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 1189,
-  "cases_hash": "3aeaed844bab6917",
+  "cases": 1237,
+  "cases_hash": "d5ef619bccbe11a9",
   "coverage": {
-    "lines": 147,
-    "reached": 81,
+    "lines": 177,
+    "reached": 86,
     "files": [
       {
         "file": "src/ui/dialogs/depot_selection/selection_policy.py",
-        "lines": 147,
-        "reached": 81,
-        "missed": "21, 23-24, 122-125, 127-130, 132-136, 138-141, 143-146, 149, 151-154, 156-157, 160-164, 177-180, 182-185, 187-194, 196, 198, 262, 264-269, 271, 274-275, 277-278"
+        "lines": 177,
+        "reached": 86,
+        "missed": "21, 23-24, 108, 110, 122-125, 127-130, 132-136, 138-141, 143-146, 149, 151-154, 156-157, 160-164, 177-180, 182-185, 187-194, 196, 198, 224, 268-269, 271-278, 280-285, 287, 290-291, 293-294, 302-312, 314-315"
       }
     ]
   },
-  "generated": 1189,
+  "generated": 1237,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 85,
-    "reached": 33,
+    "outcomes": 95,
+    "reached": 21,
     "unreached": [
       {
         "file": "src/ui/dialogs/depot_selection/selection_policy.py",
@@ -59,9 +59,65 @@
       },
       {
         "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 53,
+        "column": 12,
+        "condition": "role not in NON_SELECTABLE_ROLES",
+        "never": "false"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 102,
+        "column": 12,
+        "condition": "bool(re.search(r\"[hidden]\", config_text, re.IGNORECASE))",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 101,
+        "column": 12,
+        "condition": "bool(re.search(r\"[hidden]\", desc, re.IGNORECASE))",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 98,
+        "column": 9,
+        "condition": "data.get(\"is_dlc\", False)",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
         "line": 99,
         "column": 12,
         "condition": "\"[hidden]\" in desc.lower()",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 100,
+        "column": 12,
+        "condition": "\"[hidden]\" in config_text.lower()",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 101,
+        "column": 17,
+        "condition": "re.search(r\"[hidden]\", desc, re.IGNORECASE)",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 102,
+        "column": 17,
+        "condition": "re.search(r\"[hidden]\", config_text, re.IGNORECASE)",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 105,
+        "column": 12,
+        "condition": "is_dlc",
         "never": "true"
       },
       {
@@ -77,6 +133,34 @@
         "column": 13,
         "condition": "except Exception as err",
         "never": "run"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 203,
+        "column": 32,
+        "condition": "platform == \"linux\"",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 208,
+        "column": 17,
+        "condition": "edition.get(\"name\")",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 218,
+        "column": 31,
+        "condition": "plat == \"linux\"",
+        "never": "true"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 223,
+        "column": 8,
+        "condition": "len(btn_text) > 42",
+        "never": "true"
       }
     ],
     "never_evaluated": [
@@ -230,27 +314,62 @@
       {
         "file": "src/ui/dialogs/depot_selection/selection_policy.py",
         "line": 269,
-        "column": 25,
-        "condition": "{str(d) for d in ed.get(\"depot_ids\", set())} == current",
+        "column": 33,
+        "condition": "covered_ids",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/selection_policy.py",
-        "line": 274,
+        "line": 273,
+        "column": 16,
+        "condition": "ed_ids",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 275,
+        "column": 12,
+        "condition": "covered",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 277,
+        "column": 20,
+        "condition": "bool(expected)",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 277,
+        "column": 39,
+        "condition": "expected == current",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 278,
+        "column": 16,
+        "condition": "ed_ids == current",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/ui/dialogs/depot_selection/selection_policy.py",
+        "line": 290,
         "column": 8,
         "condition": "len(platforms) > 1",
         "never": "evaluated"
       },
       {
         "file": "src/ui/dialogs/depot_selection/selection_policy.py",
-        "line": 277,
+        "line": 293,
         "column": 28,
         "condition": "platforms",
         "never": "evaluated"
       }
     ],
-    "tried": 2249,
-    "kept": 4
+    "tried": 2772,
+    "kept": 0
   },
   "runtime": {
     "program": "python3",
@@ -259,9 +378,9 @@
   "invocation": {
     "args": [
       "record",
-      "--inputs",
-      "/tmp/opencode/sp-inputs.jsonl",
-      "rust/selection-policy-rs"
+      "rust/selection-policy-rs",
+      "--count",
+      "250"
     ],
     "cwd": "../.."
   }

@@ -1,9 +1,9 @@
 {
   "unit": "src/utils/yaml/slssteam.py",
   "files": 1,
-  "fingerprint": "c8fcd4250000c74b",
+  "fingerprint": "b597a9c318807e0b",
   "file_sha256": {
-    "src/utils/yaml/slssteam.py": "8c56bf5246d1cf0788e5736f74334aa1d0a9e48c177e567c95af5b0cf8833235"
+    "src/utils/yaml/slssteam.py": "ed658f80c0b0adf17499081453f47cd2c53a7fad41d15b8d153f6d91f6b0060e"
   },
   "closure": 2,
   "producer": {
@@ -27,27 +27,27 @@
     "LC_MESSAGES": null,
     "LANG": "pt_BR.UTF-8"
   },
-  "cases": 90,
-  "cases_hash": "1e82308632c78283",
+  "cases": 45,
+  "cases_hash": "d4f8fe4e7ed15d77",
   "coverage": {
-    "lines": 194,
-    "reached": 31,
+    "lines": 202,
+    "reached": 34,
     "files": [
       {
         "file": "src/utils/yaml/slssteam.py",
-        "lines": 194,
-        "reached": 31,
-        "missed": "35-41, 52-57, 59-62, 64-66, 69-71, 73-77, 79-81, 83-85, 88-90, 92-96, 98-99, 101-102, 105-107, 109-113, 115-117, 119-121, 124-127, 129-130, 132-133, 135-136, 138-139, 141-143, 152-153, 155-156, 158-160, 162-168, 181-185, 195-203, 205-212, 214-215, 231-232, 234-236, 238-240, 242-245, 247-250, 252-255, 257-260, 262, 265-276, 284-294, 296-297"
+        "lines": 202,
+        "reached": 34,
+        "missed": "35-41, 52-57, 59-62, 64-66, 69-71, 73-77, 79-81, 83-85, 88-90, 92-96, 98-99, 101-102, 105-107, 109-113, 115-117, 119-121, 124-127, 129-130, 132-133, 135-136, 138-139, 141-143, 152-153, 155-156, 158-160, 162-168, 181-185, 195-203, 205-212, 214-215, 236-237, 239-241, 243-245, 247-250, 252-255, 257-260, 262-265, 267-271, 273, 276-287, 295-305, 307-308"
       }
     ]
   },
-  "generated": 90,
+  "generated": 45,
   "dropped": 0,
   "inapplicable": 0,
   "explored": [],
   "sources": true,
   "reach": {
-    "outcomes": 86,
+    "outcomes": 90,
     "reached": 0,
     "unreached": [
       {
@@ -87,7 +87,7 @@
       },
       {
         "file": "src/utils/yaml/slssteam.py",
-        "line": 274,
+        "line": 285,
         "column": 5,
         "condition": "except Exception as e",
         "never": "run"
@@ -313,30 +313,23 @@
       },
       {
         "file": "src/utils/yaml/slssteam.py",
-        "line": 231,
+        "line": 236,
         "column": 8,
         "condition": "config_path is None",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/slssteam.py",
-        "line": 234,
+        "line": 239,
         "column": 12,
         "condition": "config_path.exists()",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/slssteam.py",
-        "line": 238,
+        "line": 243,
         "column": 12,
         "condition": "is_slssteam_config_management_enabled()",
-        "never": "evaluated"
-      },
-      {
-        "file": "src/utils/yaml/slssteam.py",
-        "line": 248,
-        "column": 16,
-        "condition": "new_content is not None",
         "never": "evaluated"
       },
       {
@@ -355,21 +348,42 @@
       },
       {
         "file": "src/utils/yaml/slssteam.py",
-        "line": 262,
+        "line": 263,
+        "column": 16,
+        "condition": "new_content is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 267,
+        "column": 30,
+        "condition": "extra_booleans",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 269,
+        "column": 20,
+        "condition": "new_content is not None",
+        "never": "evaluated"
+      },
+      {
+        "file": "src/utils/yaml/slssteam.py",
+        "line": 273,
         "column": 16,
         "condition": "changed",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/slssteam.py",
-        "line": 268,
+        "line": 279,
         "column": 16,
         "condition": "editor.committed_successfully",
         "never": "evaluated"
       },
       {
         "file": "src/utils/yaml/slssteam.py",
-        "line": 271,
+        "line": 282,
         "column": 12,
         "condition": "changed",
         "never": "evaluated"
@@ -385,9 +399,7 @@
   "invocation": {
     "args": [
       "record",
-      "rust/slssteam-rs",
-      "--inputs",
-      "/tmp/opencode/old-inputs-slssteam-rs.jsonl"
+      "rust/slssteam-rs"
     ],
     "cwd": "../.."
   }
