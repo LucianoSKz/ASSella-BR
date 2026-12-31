@@ -42,6 +42,7 @@ IDENTICAL_OK = frozenset({
     'Ryu (beta)',
     'Pool ({0})',
     '[!] {0}',
+    'SLS',
     '{0}m {1:04.1f}s',
     '{0} v{1}',
     '{0}\nApp {1}',

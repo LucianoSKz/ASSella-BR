@@ -601,7 +601,14 @@ class SettingsDialog(QDialog):
                     )
                     return self._stack.indexOf(capture)
                 idx = self._stack.addWidget(widget)
-                item = QListWidgetItem(tr(label))
+                # Raw tab keys stay stable; display them translated.
+                labels = {
+                    "Services": tr("Services"),
+                    "Providers": tr("Providers"),
+                    "Companions": tr("Companions"),
+                    "SLS": tr("SLS"),
+                }
+                item = QListWidgetItem(labels.get(label, tr(label)))
                 item.setData(Qt.ItemDataRole.UserRole, label)
                 item.setFont(self._nav.font())
                 item.setTextAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
