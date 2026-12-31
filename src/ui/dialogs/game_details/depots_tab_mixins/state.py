@@ -309,10 +309,13 @@ class DepotsStateMixin:
         except Exception as e:
             logger.debug(tr('[DepotsTab] Could not read Steam DLC ownership: {0}').format(e))
             steam_owned_dlcs = set()
-        is_dlc_only = bool(
-            gd.get("is_dlc_only")
-            or gd.get("_dlc_only")
-            or is_dlc_only_mode(self.appid_str)
+        from utils.game_modes import explicit_dlc_only_flag
+
+        _explicit_dlc = explicit_dlc_only_flag(gd)
+        is_dlc_only = (
+            _explicit_dlc
+            if _explicit_dlc is not None
+            else bool(is_dlc_only_mode(self.appid_str))
         )
         is_dlc_context = bool(getattr(self, "is_dlc_setup", False) or is_dlc_only)
         is_base_owned = bool(is_steam_owned_base or is_dlc_only)

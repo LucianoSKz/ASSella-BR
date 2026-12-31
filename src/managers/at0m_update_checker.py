@@ -200,7 +200,8 @@ class At0mUpdateChecker(QObject):
         except Exception as e:
             logger.debug(tr('[At0mChecker] Error reading plugin library: {0}').format(e))
 
-        # 4. Check DLC-only games in settings (never ACCELA installs)
+        # 4. Check DLC-only games in settings (never ACCELA installs or games
+        # whose scan explicitly resolved is_dlc_only=False)
         settings = get_settings()
         for k in settings.allKeys():
             if k.startswith("dlc_only_mode/"):
@@ -209,6 +210,8 @@ class At0mUpdateChecker(QObject):
                     if aid in accela_installed:
                         continue
                     if aid in discovered:
+                        if discovered[aid].get("source") == "installed_atom" and discovered[aid].get("is_dlc_only") is False:
+                            continue
                         discovered[aid]["is_dlc_only"] = True
                     else:
                         discovered[aid] = {
