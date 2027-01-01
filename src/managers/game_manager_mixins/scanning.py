@@ -17,12 +17,6 @@ from core.steam_helpers import (
     get_steam_libraries,
 )
 from managers.game_manager_mixins.updates import UPDATE_STATUS
-from utils.steam_install_paths import (
-    ACF_INSTALL_DIR_KEY,
-    TRACKED_INSTALL_KEY,
-    is_install_tracked_by_steam,
-    read_acf_installdir,
-)
 from utils.helpers import get_base_path
 from utils.settings import get_settings
 from utils.steam_acf import (

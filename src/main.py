@@ -1,4 +1,4 @@
-from utils.i18n import tr
+from utils.i18n import tr, init_i18n
 import multiprocessing
 import os
 import sys
