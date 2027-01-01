@@ -1,0 +1,91 @@
+# zrowui
+
+> GPU-accelerated retained UI engine written in pure Blood, drop-in C ABI (`libzrowui.dylib`, `112` `@export` symbols, `0x9dd9a725`, `servicesBuilt = 0x3ea9f`), pure-Blood native UI framework (`pkg/zrowui_ui`), modular plugin/extension SDK generator (`ext-init` / `ext-codegen`), and headless Metal/Vulkan AI DevTools (`zrowui`).
+
+Site: https://ui.zrow.dev. Documentation: https://ui.zrow.dev/docs/.
+
+## Three Modes
+
+- **Pure Blood Native UI (`pkg/zrowui_ui`)**: Declarative flat-arena `View<Msg>`, RN-canonical fluent `Style`, keyed `Reconciler<Msg>`, `Theme.dark()/light()`, `AppSession`, live macOS `NSWindow` + `CAMetalLayer` host (`run`, Retina `2.0x`, `NSTextInputClient` IME), embedded prebuilt Metal `.metallib` (`ZRMTLLB\0` + 23 builtin effects), and `<100ms` JSON-preserving cdylib `HotReloader`. Zero JS/TS, zero Bun/Node, zero wire encoding.
+- **Headless AI-First DevTools (`app/zrowui_cli` + `pkg/ai_harness`)**: Zero OS windows, zero Screen Recording permissions, zero JS runtime. Screenshot + DOM JSON, automated WCAG 2.1 / A11y / layout audit, magenta diff heatmap, filmstrip PNG + lossless `.y4m` + animated GIF89a recording, deterministic `.zrepro` replay, p50/p95/p99 UI benchmarks, Blood-as-SSOT codegen, and modular Extension ABI `1.5` plugin SDK (`ext-init` / `ext-codegen --target ts|c|all`). Supports `--gpu auto|metal|vulkan`.
+- **Drop-in C ABI (`pkg/root_abi`)**: `libzrowui.dylib` (`112` `@export` symbols incl. `zrowui_platform_request/cancel/poll/take`, `zrowui_window_*`, `zrowui_gpu_backend_set`, real macOS shims `servicesBuilt = 0x3ea9f`, `ABI_HASH = 0x9dd9a725`, `18` domains, `EXT_ABI_HASH = 0x0f18d535` v1.5) for TypeScript / Bun / Solid via `bun:ffi` with 256 KiB zero-copy `EventRing`, Worker thread hooks (`zrowui_brt_thread_enter/leave`), and trap firewall (`zrowui_brt_last_trap_code`).
+
+## Agent Skills & Full Reference
+
+- [Full Reference](llms-full.txt): Complete verbatim-verified API signatures (`zrowui_ui`, `zrowui_ai_harness`, `zrowui_engine`, `zrowui_root_abi`, `zrowui_terminal`), every function of `View`, `AppSession` and `UiDriver` with what it does, the packages, C ABI symbols, and Blood traps.
+- [Upgrade Guide](UPGRADE.txt): Plain-text release-to-release upgrade index and `upgrades/vX.Y.Z.txt` migration notes (ABI hashes, remote `blood pkg add` pin, transitive `Grant` rules).
+- [zrowui Skill](skills/zrowui/SKILL.md): Writing Pure Blood native UI apps, start here (`View<Msg>`, `AppSession`, `HotReloader`, Counter template, Blood quick card); [input](skills/zrowui-input/SKILL.md) for scrolling, pointer, keys, drags and layers, [motion](skills/zrowui-motion/SKILL.md) for transitions, enters and exits, [style](skills/zrowui-style/SKILL.md) for layout, colors and themes, [lists](skills/zrowui-lists/SKILL.md) for long lists and kept views, [feel](skills/zrowui-feel/SKILL.md) for sounds and haptics, [shaders](skills/zrowui-shaders/SKILL.md) for shaders of an application on every system, [phone](skills/zrowui-phone/SKILL.md) for iOS, Android and `PhoneStage`, [glance](skills/zrowui-glance/SKILL.md) for live activities and widgets, [abilities](skills/zrowui-abilities/SKILL.md) for camera, sound, place and permissions, and [sensors](skills/zrowui-sensors/SKILL.md), [contacts](skills/zrowui-contacts/SKILL.md), [calendar](skills/zrowui-calendar/SKILL.md), [bluetooth](skills/zrowui-bluetooth/SKILL.md), [nfc](skills/zrowui-nfc/SKILL.md), [tray](skills/zrowui-tray/SKILL.md) for the tray icon, its window and badges.
+- [zrowui-measure Skill](skills/zrowui-measure/SKILL.md): Benchmarking a component or an app with `pkg/measure`, covering frame p50/p95/p99, instructions, allocations, `Memory` footprint, regression comparison, profiling, and `--fuzz` CLI flags.
+- [zrowui-diagnose Skill](skills/zrowui-diagnose/SKILL.md): Diagnosing jerks, freezes, stale interaction styles and kept views (non-mutating reference diff, `handler_tag`), ambiguous anchors/focus targets, engine interaction lifecycle invariants, opt-in return contracts, main-thread stalls, and round-trip DOM-guided stateful UI fuzzing (`--fuzz`, `fuzz`, `fuzz_with`, `fuzz_app`) with automatic shrinking.
+- [zrowui-lane Skill](skills/zrowui-lane/SKILL.md): Slow work (files, processes, network, sockets, long computation) beside the main thread: `Lane`, `serve`, `serve_each`, `ears`, `run_jobs`, and how to find what holds the interface.
+- [zrowui-ui-testing Skill](skills/zrowui-ui-testing/SKILL.md): Testing an interface headless: `AppSession` tests, PNG, contact sheets, GIF, `audit`, `diff`, `.zrepro` replay.
+- [zrowui-film Skill](skills/zrowui-film/SKILL.md): Making promo videos with `pkg/film`, start here; [app](skills/zrowui-film-app/SKILL.md) for the filmed app, pointer and camera, [graphics](skills/zrowui-film-graphics/SKILL.md) for titles, transitions and shaders, [sound](skills/zrowui-film-sound/SKILL.md) for interface sounds and music.
+- [zrowui-ai-devtools Skill](skills/zrowui-ai-devtools/SKILL.md): The rest of `zrowui`: `codegen`, plugin SDK, all flags.
+- [zrowui-ts Skill](skills/zrowui-ts/SKILL.md): Driving `libzrowui.dylib` from TypeScript / Bun / Solid (`bun:ffi`, Worker threads, 256 KiB `EventRing`, binary wire transactions, trap firewall).
+- [zrowui-abilities Skill](skills/zrowui-abilities/SKILL.md): Mobile device permissions, live camera, microphone, speech-to-text, location, `HostAsk`/`SystemEvent`, and `PretendHost` tests.
+- [zrowui-release Skill](skills/zrowui-release/SKILL.md): Handoff for desktop packaging, installers, signing, and updates via external tools such as standalone [Zroship](https://github.com/StringNick/zroship) (`v0.2.0`); mobile stays in `zrowui` (`zrowui run`/`pack ios|android` with `zrowui.pack.json`).
+- [zrowui-lib-release Skill](skills/zrowui-lib-release/SKILL.md): Cutting a new tagged `zrowui` release (`vX.Y.Z`), bumping package versions, writing `UPGRADE.txt` / `upgrades/vX.Y.Z.txt`, regenerating docs/skills, and tagging.
+
+Add `zrowui-ui` as a remote Blood package (Blood `0.0.29+`), or install skills into a project (`.agents/skills`, linked from `.claude/skills`):
+```sh
+blood pkg add github:StringNick/zrowui@latest --name zrowui_ui --path pkg/zrowui_ui --caps Clock,Env,Fs,Scheduler,Stdio --allow-ffi
+blood pkg lock
+zrowui install-skills --dir . --llms
+zrowui llms --full --out llms-full.txt
+```
+
+## CLI (`zrowui`)
+
+- `zrowui shot --scene <name> --out <frame.png> [--json <dom.json>] [--width 400] [--height 300] [--fonts <dir>] [--gpu auto|metal|vulkan]`
+- `zrowui record --scene <name> --frames <12> --fps <60> [--filmstrip <p>] [--y4m <p>] [--gif <p>] [--json <p>] [--width 400] [--height 300] [--fonts <dir>] [--gpu auto|metal|vulkan]`
+- `zrowui audit --scene <name> [--json <audit.json>] [--ignore <kind,...>] [--width 400] [--height 300]`
+- `zrowui diff --a <a.png> --b <b.png> --heatmap <diff.png> [--tolerance 0]`
+- `zrowui replay --repro <file.zrepro> --frame <N> --out <frame.png> [--fonts <dir>] [--gpu auto|metal|vulkan]`
+- `zrowui bench --suite <all|name> --rounds <5> [--warmups 1] [--width 400] [--height 300] [--json <p>] [--compare <base.json>] [--fonts <dir>] [--gpu auto|metal|vulkan]`
+- `zrowui shaders [DIR] [--out FILE] [--check] [--tools DIR]`
+- `zrowui codegen --out-dir <DIR>`
+- `zrowui ext-init --name <name> --out-dir <DIR> [--ext-id <id>]`
+- `zrowui ext-codegen --manifest <path-or-dir> --out-dir <DIR> [--target ts|c|all]`
+- `zrowui install-skills [--dir .] [--llms]`
+- `zrowui llms [--full] [--out <path>]`
+
+Built-in scenes: `counter`, `button_grid`, `text_input`, `scroll_list`, `virtual_list`, `flex_grid`, `modal`, `terminal`, `audit_bad_demo`.
+
+## Blood as Single Source of Truth (`codegen`)
+
+`zrowui codegen --out-dir <DIR>` emits 8 artifacts directly from `pkg/abi` + `pkg/vulkan_gen`:
+`abi.gen.ts`, `key-codes.gen.ts`, `style-values.gen.ts`, `ext-abi.gen.ts`, `zrowui_ext.h`, `inst.gen.glsl`, `shader_layout.metal`, `shader_layout.wgsl`.
+Temporary reverse TS->Blood ABI generator scripts have been removed; Blood is the canonical source of truth.
+
+## Key Packages
+
+- `pkg/abi` (`zrowui_abi`): `ABI_HASH = 0x9dd9a725`, 18 domain slots, 165 `KeyCode`s, Extension ABI 1.5 (`0x0f18d535`).
+- `pkg/engine` (`zrowui_engine`): Unified `EngineContext` (direct Mode 2 API + wire Mode 1 API).
+- `pkg/zrowui_ui` (`zrowui_ui`): Fluent `Style`, flat `View<Msg>` arena, keyed `Reconciler<Msg>`, `Theme`, `AppSession`, `HotReloader`.
+- `pkg/ai_harness` (`zrowui_ai_harness`): Headless `shot`, `diff`, `record`, `video_codecs` (PNG/filmstrip/Y4M/GIF89a), `audit`, `repro`, `ui_bench`, `codegen`, `ext_codegen` (`--target ts|c|all`), `skills_docs`.
+- `pkg/root_abi` (`zrowui_root_abi`): `112` C ABI `@export` functions + generational handle table (`libzrowui.dylib`).
+- `pkg/gpu_metal` / `pkg/gpu_vulkan` / `pkg/gpu_webgl2`: Metal (embedded `ZRMTLLB\0` `.metallib` + 23 builtin effects), Vulkan (full image batches + FX6a), WebGL2 (WASM32) backends.
+- `pkg/image` (`zrowui_image`): PNG, multi-frame APNG, and Animated WebP codecs.
+- `pkg/mobile` (`zrowui_mobile`): Mobile-only packaging and device helpers for `zrowui run`, `zrowui pack ios|android`, and `zrowui bench ios|android` (`zrowui.pack.json`).
+- `pkg/terminal` (`zrowui_terminal`): Pure-Blood terminal emulator built on `pkg/vt` + `pkg/pty`.
+- `pkg/measure` (`zrowui_measure`): Benchmarks, memory reporting, non-mutating kept/stale diagnostics, identity/anchor/focus audits, engine interaction invariants, opt-in return contracts, and round-trip stateful UI fuzzing (`Subject`, `Scenario`, `Bench`, `Memory`, `Diag`, `Fuzz`, `fuzz`, `fuzz_with`, `fuzz_app`) with shrunk repros.
+- `pkg/bench_suite` (`zrowui_bench_suite`): Reproducible Blood vs Zig engine & GPU benchmark runner.
+- `pkg/platform_macos` / `pkg/platform_linux` / `pkg/platform_ios` / `pkg/platform_android` / `pkg/platform_wasm`: Platform hosts (live macOS `NSWindow` + `CAMetalLayer`, Retina `2.0x`, `NSTextInputClient` IME).
+- `app/counter_demo`, `app/gallery_demo`, `app/zrowui_cli`: Runnable demos (`--headless`) and standalone native CLI (`11` subcommands).
+
+## Quick Commands
+
+```sh
+blood run app/counter_demo -- --headless
+blood run app/gallery_demo -- --headless
+blood test pkg/ai_harness/
+zrowui ext-init --name zrow-editor --out-dir /tmp/zrow-editor
+zrowui ext-codegen --manifest /tmp/zrow-editor --out-dir /tmp/zrow-editor/gen --target all
+ZROWUI_DYLIB=target/libzrowui.dylib bun tools/verify_dropin_bun.ts
+ZROWUI_DYLIB=target/libzrowui.dylib bun tools/verify_solid_runtime.ts
+```
+
+## Optional
+
+- [README.md](README.md): What the library is, how to install it, and the platform matrix.
+- [docs/CROSS_PLATFORM_VERIFICATION.md](docs/CROSS_PLATFORM_VERIFICATION.md): iOS, Android, WASM32 & Linux build verification matrix.

@@ -1,0 +1,12 @@
+namespace assella_ui
+
+// ASSella in zrowui (Blood) — visual mock of the library/settings/health screens.
+// Data is static (rust/zrowui-ui/app/model.blood); no Steam or filesystem access.
+// Palette: #111318 canvas with #C06C84 accent, matching src/ui/theme.py defaults.
+
+pub fn main() -> u8 {
+    provide { zrowui_ui.Native, std.sys.Host } {
+        let window = zrowui_ui.AppConfig.default_with("ASSella", 1280u32, 800u32)
+        zrowui_ui.run_text<AppState, Msg>(window, AppState.new(), view, update).to_u8()
+    }
+}

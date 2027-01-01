@@ -1,0 +1,26 @@
+namespace assella_ui
+
+@derive(Copy, Eq, Show)
+pub enum Msg {
+    Go(Page),
+    PickTab(LibTab),
+    PickSettings(SettingsTab),
+    OpenGame(u64),
+    Back,
+    Typed,
+    ToggleUpdates,
+    ToggleVerifyDlc,
+}
+
+pub fn update(mut s: AppState, move msg: Msg, move typed: str) {
+    match move msg {
+        .Go(page) => s.page = page,
+        .PickTab(tab) => { s.lib_tab = tab; s.page = .Library },
+        .PickSettings(tab) => { s.settings_tab = tab; s.page = .Settings },
+        .OpenGame(id) => { s.selected = id; s.page = .Details },
+        .Back => s.page = .Library,
+        .Typed => s.query = typed,
+        .ToggleUpdates => s.updates_on_start = !s.updates_on_start,
+        .ToggleVerifyDlc => s.verify_dlc = !s.verify_dlc,
+    }
+}

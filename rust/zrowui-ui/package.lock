@@ -1,0 +1,418 @@
+Lock {
+  deps: [
+    LockedDep {
+      name: "color"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.29"
+      commit: "e81cbcb1b714fe58b5f7105029795fb684385674"
+      hash: "blake3:9cb46064a6e66cc55a359c3e91f9c18f2f21995791c74699faa47ee4bf82123f"
+      path: "pkg/color"
+    }
+    LockedDep {
+      name: "image"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.29"
+      commit: "e81cbcb1b714fe58b5f7105029795fb684385674"
+      hash: "blake3:8aaa27cadfc5679d94e1f2318e46d7585da73fc8a3e0a0219c65487ca7d1b53b"
+      path: "pkg/image"
+    }
+    LockedDep {
+      name: "math"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.29"
+      commit: "e81cbcb1b714fe58b5f7105029795fb684385674"
+      hash: "blake3:9ca2ae53055a594eab8a151232bc9ec82487f2d86c8d0161b794c75ec026577c"
+      path: "pkg/math"
+    }
+    LockedDep {
+      name: "motion"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.29"
+      commit: "e81cbcb1b714fe58b5f7105029795fb684385674"
+      hash: "blake3:e0fbc2433a88a72735f1f34e0edc7455e286ec71bb3fa415cb9e18f02223f40e"
+      path: "pkg/motion"
+    }
+    LockedDep {
+      name: "pty"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.29"
+      commit: "e81cbcb1b714fe58b5f7105029795fb684385674"
+      hash: "blake3:f3591d5776612f440566680ff7c0b8040a167819b6704875838a60a6f6ab90dd"
+      path: "pkg/pty"
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "ui.tokens"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      commit: "e81cbcb1b714fe58b5f7105029795fb684385674"
+      hash: "blake3:af5bfe939b4dddacb9a910e3bdeb1a7caf8ab304218b64d25d1350fd54d75646"
+      path: "pkg/ui/tokens"
+    }
+    LockedDep {
+      name: "vt"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.29"
+      commit: "e81cbcb1b714fe58b5f7105029795fb684385674"
+      hash: "blake3:727078b87fad68ad301e751a433b162e2fa9280cf1bbd3f55bb462bb14eac7f4"
+      path: "pkg/vt"
+      deps: ["ui.tokens"]
+      caps: [.Env]
+    }
+    LockedDep {
+      name: "zrowui_abi"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:a96fe7e76b325d6fa87cec8bfe8995453d596ea430701dab92076fa307d63d01"
+      path: "pkg/abi"
+    }
+    LockedDep {
+      name: "zrowui_chrome"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:9e89f05594c5a3f8d52b5579348849a214ca3e07a89bfae55df8fb0c2b0eeb53"
+      path: "pkg/chrome"
+      deps: ["zrowui_abi", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_render_raster", "zrowui_window"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_core_anim"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      ref: "refs/tags/latest"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:c8f6caf690ccaa51ec3766654bdcea3cf2f1eedec13326005b8601263637c70d"
+      path: "pkg/core_anim"
+      deps: ["color", "math", "motion", "zrowui_abi"]
+    }
+    LockedDep {
+      name: "zrowui_core_ax"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:68e270cf1bfa87ca211811f1fe57d8e1c04b0e47eefe0042b2a403595e1fe220"
+      path: "pkg/core_ax"
+      deps: ["zrowui_abi", "zrowui_core_anim", "zrowui_core_wire"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_core_input"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:768c3dc12b36ad0234efc51f34b23a3f219e85b36290e3ffa64fd71a38c0d285"
+      path: "pkg/core_input"
+      deps: ["zrowui_abi", "zrowui_core_anim", "zrowui_core_ax", "zrowui_core_text_doc", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ffi_shims"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_core_text_doc"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:5c9341e377facf0c401faa7f494cf897487b18a8d846a3f4666db9b8325a3e4c"
+      path: "pkg/core_text_doc"
+      deps: ["zrowui_abi", "zrowui_core_wire", "zrowui_text", "zrowui_unicode_tables"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_core_tree"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      ref: "refs/tags/latest"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:a0a31a4b21737fae05cd3b330c7f18fc63ad00db2961eff8a9c6f96015b0e242"
+      path: "pkg/core_tree"
+      deps: ["zrowui_abi", "zrowui_core_anim", "zrowui_core_text_doc", "zrowui_core_wire", "zrowui_ffi_shims", "zrowui_image", "zrowui_text"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_core_wire"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:73e387e82813145eb22959caf84a95379f4f4a37f162ff9a79c8b91663e79228"
+      path: "pkg/core_wire"
+      deps: ["zrowui_abi", "zrowui_ffi_shims"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_engine"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:6a323f4e8b10d6219b431b5a2f0b3ef408c5d5f61421f6eca8ffa9093c350f32"
+      path: "pkg/engine"
+      deps: ["zrowui_abi", "zrowui_chrome", "zrowui_core_anim", "zrowui_core_ax", "zrowui_core_input", "zrowui_core_text_doc", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ext", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_gpu_d3d12", "zrowui_gpu_metal", "zrowui_gpu_vulkan", "zrowui_image", "zrowui_inspect", "zrowui_layout", "zrowui_render", "zrowui_render_raster", "zrowui_services", "zrowui_text", "zrowui_text_engine", "zrowui_window"]
+      caps: [.Fs]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_ext"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:4fa2108f52622d3bb31c37cc331fd92484b7907bf2b0f52870e98e49eed9b277"
+      path: "pkg/ext"
+      deps: ["zrowui_abi", "zrowui_core_wire", "zrowui_ffi_shims", "zrowui_text"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_feel"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:6dc0434804c60464e96fbaf1fbd3f3880db1c77684168189f6309d1ce1298376"
+      path: "pkg/feel"
+      deps: ["zrowui_haptics"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_ffi_shims"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:a5acb56c146ec37bcbd54cd80ec0e6e29c82ee2c3b30d9eefd90d8477a412dbe"
+      path: "pkg/ffi_shims"
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_gpu_core"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:de64d6706a647425f3a80bd6ef5b700782dc6bedcad0a4c98305c14319491bd0"
+      path: "pkg/gpu_core"
+      deps: ["zrowui_abi", "zrowui_core_wire", "zrowui_vulkan_gen"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_gpu_d3d12"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:be4e55291df2fba3662ec510cc38931b8957887f2f8f44cee852ed7581350d21"
+      path: "pkg/gpu_d3d12"
+      deps: ["zrowui_abi", "zrowui_core_wire", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_vulkan_gen"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_gpu_metal"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:66816c0f6f804603e6ca417b6e63126adca3f69e7e2f0e12715c2f4f8638440c"
+      path: "pkg/gpu_metal"
+      deps: ["zrowui_abi", "zrowui_core_wire", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_vulkan_gen"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_gpu_vulkan"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:338e38a9076864b9484780363ade1440deb82d16c2852a245084fe77e8ff80c0"
+      path: "pkg/gpu_vulkan"
+      deps: ["zrowui_abi", "zrowui_core_wire", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_vulkan_gen"]
+      caps: [.Fs]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_haptics"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:b358e7bb80bc0c59a98bf639631cca68217cd6de788c88bb617397dcb3383fee"
+      path: "pkg/haptics"
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_host"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:9fe4f674afa4d1dee7b0c06c794940b87996c9d907497794e14cee34ed796327"
+      path: "pkg/host"
+      deps: ["zrowui_lane"]
+      caps: [.Clock, .Scheduler]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_image"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:1840952448e7d355a12161cd713453b8e34a2775b7fed5c611c41e57f24982dd"
+      path: "pkg/image"
+      deps: ["image", "zrowui_abi"]
+    }
+    LockedDep {
+      name: "zrowui_inspect"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:f3fbf949611446418816efd8dd86ccc94c98d5bc6d27791eb7406a093e0ebcb9"
+      path: "pkg/inspect"
+      deps: ["zrowui_abi", "zrowui_chrome", "zrowui_core_anim", "zrowui_core_ax", "zrowui_core_input", "zrowui_core_text_doc", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ext", "zrowui_image", "zrowui_layout", "zrowui_render", "zrowui_window"]
+      caps: [.Fs]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_lane"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:c9342cf153f67cc1a4ae0167d1bab06a419a0fd827e74262067ba574e11010b1"
+      path: "pkg/lane"
+      caps: [.Clock, .Scheduler]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_layout"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:85ec6eced5effe56da84a64cda656a41d1d30f8b8fa3647a5e9a460f1570f736"
+      path: "pkg/layout"
+      deps: ["zrowui_abi", "zrowui_core_anim", "zrowui_core_ax", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ext"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_platform_macos"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:f37a7c7ccb399ac2ad125db46abc71bde6e301cf58d3f8171d28971803baccc5"
+      path: "pkg/platform_macos"
+      deps: ["zrowui_abi", "zrowui_core_ax", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ext", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_gpu_metal", "zrowui_lane", "zrowui_services", "zrowui_window"]
+      caps: [.Clock, .Scheduler]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_platform_windows"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:d3c409399405fea74197bb40c90d4db61ff97f4464d898898f65d264a0d7ea8d"
+      path: "pkg/platform_windows"
+      deps: ["zrowui_abi", "zrowui_core_ax", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ext", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_lane", "zrowui_services", "zrowui_window"]
+      caps: [.Clock, .Scheduler]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_render"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:127130495df2835e97e07429d1a55d0d9562b5adc0f0b5b81e6a0a690a0cae3c"
+      path: "pkg/render"
+      deps: ["zrowui_abi", "zrowui_core_anim", "zrowui_core_ax", "zrowui_core_text_doc", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ext", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_gpu_d3d12", "zrowui_gpu_metal", "zrowui_gpu_vulkan", "zrowui_image", "zrowui_render_raster", "zrowui_text", "zrowui_text_engine", "zrowui_vulkan_gen"]
+      caps: [.Fs]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_render_raster"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:396a3276bb9917adefd11a6e54e8f8c27f956da441e72a72640835b5342fffaf"
+      path: "pkg/render_raster"
+      deps: ["zrowui_abi", "zrowui_core_anim", "zrowui_core_wire", "zrowui_gpu_core", "zrowui_image", "zrowui_vulkan_gen"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_services"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:e2f81ed1d75f0fa2271072aa9846839a3cefed659c8d877544b1b2367171ff6f"
+      path: "pkg/services"
+      deps: ["zrowui_abi", "zrowui_core_text_doc", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ffi_shims", "zrowui_text_engine"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_terminal"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:99186ea6280af65750a534fee5e6fd08fb6e981ed4b3659879738ae18f6080a2"
+      path: "pkg/terminal"
+      deps: ["pty", "vt", "zrowui_abi", "zrowui_core_wire", "zrowui_ext", "zrowui_text"]
+      caps: [.Env]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_text"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:0354b6a867491d7ed71cfad7f6f50c9ce7281031946cd9c2c8146f54c6f9f334"
+      path: "pkg/text"
+      deps: ["zrowui_unicode_tables"]
+    }
+    LockedDep {
+      name: "zrowui_text_engine"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:583cda7900d0c0e3dd7e110da025f5e24da2a5c7dec30f46babcb6aa764a8ea0"
+      path: "pkg/text_engine"
+      deps: ["image", "zrowui_abi", "zrowui_ffi_shims", "zrowui_ucd_tables", "zrowui_unicode_tables"]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_ucd_tables"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:fe1bf19581ae31111540f420b99d1c8b7066aee0637ec01a19cde4ff8aaf9a96"
+      path: "pkg/ucd_tables"
+    }
+    LockedDep {
+      name: "zrowui_ui"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      ref: "refs/tags/latest"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:a8f9047c9e10417f5eb1e81f7466a2ac82c8355820ddcd49349620097bb4de6b"
+      path: "pkg/zrowui_ui"
+      deps: ["zrowui_abi", "zrowui_core_anim", "zrowui_core_ax", "zrowui_core_input", "zrowui_core_text_doc", "zrowui_core_tree", "zrowui_core_wire", "zrowui_engine", "zrowui_feel", "zrowui_ffi_shims", "zrowui_gpu_core", "zrowui_gpu_d3d12", "zrowui_gpu_metal", "zrowui_gpu_vulkan", "zrowui_haptics", "zrowui_host", "zrowui_image", "zrowui_lane", "zrowui_layout", "zrowui_platform_macos", "zrowui_platform_windows", "zrowui_render", "zrowui_services", "zrowui_terminal", "zrowui_text", "zrowui_text_engine", "zrowui_window"]
+      caps: [.Clock, .Env, .Fs, .Scheduler, .Stdio]
+      allow_ffi: true
+    }
+    LockedDep {
+      name: "zrowui_unicode_tables"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:fed1aece4022595099e4cfbcf6bcc20c90532318151a1818d40a64cbc5a74e3e"
+      path: "pkg/unicode_tables"
+    }
+    LockedDep {
+      name: "zrowui_vulkan_gen"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:066b48b098c6cf9462fcfd978408a8ab77122e1ccecf1cebb4bf751ffed1adfb"
+      path: "pkg/vulkan_gen"
+    }
+    LockedDep {
+      name: "zrowui_window"
+      url: "https://github.com/StringNick/zrowui.git"
+      version: "0.4.2"
+      commit: "5d4366b14e076f6f5963830a9018b2d9d51966c5"
+      hash: "blake3:95ec906beeba1df0b5831c6b29f3fdd086096e74492767a69223c251c10e6a90"
+      path: "pkg/window"
+      deps: ["zrowui_abi", "zrowui_core_anim", "zrowui_core_ax", "zrowui_core_text_doc", "zrowui_core_tree", "zrowui_core_wire", "zrowui_ext", "zrowui_gpu_core"]
+      allow_ffi: true
+    }
+  ]
+}

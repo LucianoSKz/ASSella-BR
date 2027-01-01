@@ -1,0 +1,454 @@
+namespace assella_ui
+
+// Chrome and pages: titlebar with shell tabs, library, home, settings, health,
+// downloads and game details. Every control carries `.with_test_id` for headless tests.
+
+fn pill(th: Palette, label: str, active: bool) -> zrowui_ui.Style {
+    let s = zrowui_ui.Style.new()
+        .padding_xy(12.0f32, 6.0f32)
+        .border_radius(8.0f32)
+        .font_size(12.5f32)
+        .cursor(.Pointer)
+    if active {
+        s.background_color(th.accent)
+            .color(zrowui_ui.hex(0x101216u32))
+            .bold()
+    } else {
+        s.color(th.text_2)
+    }
+}
+
+fn tab_button(tab: LibTab, label: str, count: u32, state: AppState, th: Palette) -> zrowui_ui.View<Msg> {
+    let active = state.lib_tab == tab && state.page == .Library
+    let text = "${label} (${count})"
+    zrowui_ui.text<Msg>(text, pill(th, text, active))
+        .with_test_id("tab-${label}")
+        .on_click(.PickTab(tab))
+}
+
+fn titlebar(s: AppState) -> zrowui_ui.View<Msg> {
+    let th = Palette.dark()
+    let bar = zrowui_ui.Style.new()
+        .flex_grow(0.0f32)
+        .width(1280.0f32)
+        .height(44.0f32)
+        .padding_xy(14.0f32, 0.0f32)
+        .align_items(.Center)
+        .gap(14.0f32)
+        .background_color(th.bg)
+        .border(1.0f32, th.border)
+    let nav = zrowui_ui.Style.new().gap(4.0f32).align_items(.Center)
+    let actions = zrowui_ui.Style.new().gap(8.0f32).align_items(.Center)
+    zrowui_ui.row<Msg>(bar, [
+        zrowui_ui.text<Msg>("ASSella", zrowui_ui.Style.new().color(th.accent).font_size(14.0f32).bold()).with_key("brand"),
+        zrowui_ui.text<Msg>("3.3.0beta10", zrowui_ui.Style.new().color(th.muted).font_size(11.5f32)).with_key("ver"),
+        zrowui_ui.spacer<Msg>(1.0f32).with_key("sp1"),
+        zrowui_ui.row<Msg>(nav.clone(), [
+            zrowui_ui.text<Msg>("Início", pill(th, "Início", s.page == .Home)).with_test_id("nav-home").on_click(.Go(.Home)),
+            zrowui_ui.text<Msg>("Saúde", pill(th, "Saúde", s.page == .Health)).with_test_id("nav-health").on_click(.Go(.Health)),
+            zrowui_ui.text<Msg>("Biblioteca", pill(th, "Biblioteca", s.page == .Library || s.page == .Details)).with_test_id("nav-library").on_click(.Go(.Library)),
+            zrowui_ui.text<Msg>("Configurações", pill(th, "Configurações", s.page == .Settings)).with_test_id("nav-settings").on_click(.Go(.Settings)),
+            zrowui_ui.text<Msg>("Downloads", pill(th, "Downloads", s.page == .Downloads)).with_test_id("nav-downloads").on_click(.Go(.Downloads)),
+        ]).with_key("nav"),
+        zrowui_ui.spacer<Msg>(1.0f32).with_key("sp2"),
+        zrowui_ui.row<Msg>(actions, [
+            icon<Msg>(0u32, 15.0f32, th.muted),
+            icon<Msg>(1u32, 15.0f32, th.muted).on_click(.Go(.Settings)),
+            icon<Msg>(3u32, 15.0f32, th.muted),
+            icon<Msg>(2u32, 15.0f32, th.muted),
+            icon<Msg>(4u32, 15.0f32, th.muted),
+            icon<Msg>(5u32, 15.0f32, th.muted),
+            icon<Msg>(6u32, 15.0f32, th.muted),
+        ]).with_key("actions"),
+    ])
+}
+
+fn status_bar(s: AppState) -> zrowui_ui.View<Msg> {
+    let th = Palette.dark()
+    let st = zrowui_ui.Style.new()
+        .width(1280.0f32)
+        .height(54.0f32)
+        .flex_col()
+        .justify_content(.Center)
+        .padding_xy(18.0f32, 0.0f32)
+        .gap(2.0f32)
+        .background_color(th.surface)
+        .border(1.0f32, th.border)
+    let row1 = zrowui_ui.Style.new().gap(22.0f32).align_items(.Center)
+    let k = zrowui_ui.Style.new().color(th.muted).font_size(11.0f32)
+    let v = zrowui_ui.Style.new().color(th.text_2).font_size(11.0f32)
+    let ok = zrowui_ui.Style.new().color(th.ok).font_size(11.0f32)
+    let _ = s
+    zrowui_ui.col<Msg>(st, [
+        zrowui_ui.row<Msg>(row1.clone(), [
+            zrowui_ui.text<Msg>("Hubcap:", k.clone()).with_key("k1"),
+            zrowui_ui.text<Msg>("5/25 · 27d", v.clone()).with_key("v1"),
+            zrowui_ui.text<Msg>("SLSsteam:", k.clone()).with_key("k2"),
+            zrowui_ui.text<Msg>("Online", ok.clone()).with_key("v2"),
+            zrowui_ui.text<Msg>("Steam:", k.clone()).with_key("k3"),
+            zrowui_ui.text<Msg>("1792618285", v.clone()).with_key("v3"),
+            zrowui_ui.text<Msg>("Saúde:", k.clone()).with_key("k4"),
+            zrowui_ui.text<Msg>("Verificando...", v.clone()).with_key("v4"),
+            zrowui_ui.text<Msg>("SteamDB:", k.clone()).with_key("k5"),
+            zrowui_ui.text<Msg>("Off-line", k.clone()).with_key("v5"),
+        ]).with_key("r1"),
+        zrowui_ui.row<Msg>(row1, [
+            zrowui_ui.text<Msg>("Hubcap:", k.clone()).with_key("k6"),
+            zrowui_ui.text<Msg>("Online (Direto)", v.clone()).with_key("v6"),
+            zrowui_ui.text<Msg>("Stealth:", k.clone()).with_key("k7"),
+            zrowui_ui.text<Msg>("WARP", v.clone()).with_key("v7"),
+            zrowui_ui.text<Msg>("ASSella:", k.clone()).with_key("k8"),
+            zrowui_ui.text<Msg>("Mais recente", v.clone()).with_key("v8"),
+            zrowui_ui.text<Msg>("Biblioteca:", k.clone()).with_key("k9"),
+            zrowui_ui.text<Msg>("38,4 GB (10 jogos)", v).with_key("v9"),
+        ]).with_key("r2"),
+    ])
+}
+
+fn game_card(g: Game, th: Palette) -> zrowui_ui.View<Msg> {
+    let card = zrowui_ui.Style.new()
+        .flex_row()
+        .flex_grow(1.0f32)
+        .align_items(.Center)
+        .gap(14.0f32)
+        .padding(12.0f32)
+        .margin(0.0f32)
+        .margin_xy(0.0f32, 4.0f32)
+        .background_color(th.surface)
+        .border(1.0f32, th.border)
+        .border_radius(10.0f32)
+        .cursor(.Pointer)
+    let art = zrowui_ui.Style.new()
+        .size(112.0f32, 58.0f32)
+        .border_radius(6.0f32)
+        .background_color(th.surface_hi)
+        .align_items(.Center)
+        .justify_content(.Center)
+    let name = zrowui_ui.Style.new().color(th.text).font_size(14.0f32).bold()
+    let info = zrowui_ui.Style.new().flex_col().gap(2.0f32).flex_grow(1.0f32).flex_shrink(1.0f32)
+    let small = zrowui_ui.Style.new().color(th.muted).font_size(11.0f32)
+    let badge_style = zrowui_ui.Style.new().color(th.accent_soft).font_size(10.5f32).bold().padding_xy(6.0f32, 2.0f32)
+    let state_dot = if g.installed { th.ok } else { th.muted }
+    let state_style = zrowui_ui.Style.new().color(state_dot).font_size(11.0f32)
+    let right = zrowui_ui.Style.new().flex_col().gap(6.0f32).align_items(.End).width(130.0f32)
+    let pill_style = zrowui_ui.Style.new()
+        .color(th.accent_soft).font_size(11.0f32).bold()
+        .padding_xy(10.0f32, 3.0f32)
+        .border(1.0f32, th.accent)
+        .border_radius(11.0f32)
+    let initial = g.name
+    zrowui_ui.row<Msg>(card, [
+        zrowui_ui.box_view<Msg>(art, []).with_key("art")
+            .with_vector("cover-${g.id}", move cover_vector(g.id.to_u32()), .None),
+        zrowui_ui.col<Msg>(info, [
+            zrowui_ui.text<Msg>(g.name, name.clone()).with_key("name"),
+            zrowui_ui.text<Msg>("Tamanho: ${g.size}", small.clone()).with_key("size"),
+            zrowui_ui.text<Msg>(g.state, state_style).with_key("state"),
+        ]).with_key("info"),
+        zrowui_ui.col<Msg>(right, [
+            zrowui_ui.text<Msg>(g.state, pill_style).with_key("pill"),
+            if g.badge.is_empty() { zrowui_ui.spacer<Msg>(0.0f32) } else { zrowui_ui.text<Msg>(g.badge, badge_style) }.with_key("badge"),
+        ]).with_key("right"),
+    ]).with_key("game-${g.id}").with_test_id("game-${g.id}").on_click(.OpenGame(g.id))
+}
+
+fn library_page(s: AppState, th: Palette) -> zrowui_ui.View<Msg> {
+    let page = zrowui_ui.Style.new().flex_grow(1.0f32).flex_col().gap(10.0f32)
+        .padding(18.0f32)
+    let search_style = zrowui_ui.Style.new()
+        .height(34.0f32).flex_grow(1.0f32).padding_xy(12.0f32, 6.0f32)
+        .background_color(th.input).border_radius(17.0f32)
+        .border(1.0f32, th.border).color(th.text).font_size(12.5f32)
+    let search = zrowui_ui.text_input<Msg>(1u32, s.query, "Buscar jogos...", search_style)
+        .on_text_change(1u32, .Typed).with_key("search").with_test_id("search")
+    let tabs = zrowui_ui.Style.new().gap(8.0f32).align_items(.Center)
+    let count = 0u32
+    for g in s.games { if g.tab == .Assella { count += 1u32 } }
+    let a = count
+    let count2 = 0u32
+    for g in s.games { if g.tab == .Atom { count2 += 1u32 } }
+    let b = count2
+    let count3 = 0u32
+    for g in s.games { if g.tab == .Steam { count3 += 1u32 } }
+    let c = count3
+    let sort_style = zrowui_ui.Style.new().color(th.muted).font_size(11.5f32)
+    let header = zrowui_ui.row<Msg>(zrowui_ui.Style.new().gap(8.0f32).align_items(.Center), [
+        tab_button(.Assella, "ASSella", a, s, th),
+        tab_button(.Atom, "AT0-M", b, s, th),
+        tab_button(.Steam, "Steam (Beta)", c, s, th),
+        zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+        zrowui_ui.text<Msg>("Ordenar por: Fixadas primeiro ⌄", sort_style).with_key("sort"),
+    ]).with_key("tabs")
+    let cards: Vec<zrowui_ui.View<Msg>> = []
+    for g in s.games {
+        if g.tab == s.lib_tab && g.matches(s.query) { cards.push(move game_card(g.clone(), th)) }
+    }
+    let body: Vec<zrowui_ui.View<Msg>> = []
+    if cards.is_empty() {
+        body.push(zrowui_ui.text<Msg>("Nenhum jogo encontrado.", zrowui_ui.Style.new().color(th.muted).font_size(13.0f32)))
+    }
+    for v in cards { body.push(move v.clone()) }
+    let list = zrowui_ui.scroll_area<Msg>(zrowui_ui.Style.new().flex_grow(1.0f32).flex_col().gap(2.0f32), move body)
+    zrowui_ui.col<Msg>(page, [
+        zrowui_ui.row<Msg>(zrowui_ui.Style.new().gap(8.0f32), [search]).with_key("searchrow"),
+        header,
+        zrowui_ui.divider<Msg>(th.border, 1.0f32).with_key("div"),
+        list.with_key("list"),
+    ])
+}
+
+fn home_page(s: AppState, th: Palette) -> zrowui_ui.View<Msg> {
+    let page = zrowui_ui.Style.new().flex_grow(1.0f32).padding(22.0f32).gap(16.0f32)
+    let _ = s
+    let card_style = zrowui_ui.Style.new().flex_grow(1.0f32).flex_col().gap(8.0f32)
+        .padding(14.0f32).background_color(th.surface).border(1.0f32, th.border).border_radius(12.0f32)
+    let art = zrowui_ui.Style.new().flex_grow(1.0f32).min_height(320.0f32)
+        .background_color(th.surface_hi).border_radius(10.0f32)
+        .justify_content(.End).padding(18.0f32).gap(4.0f32)
+    let name = zrowui_ui.Style.new().color(th.text).font_size(20.0f32).bold()
+    let sub = zrowui_ui.Style.new().color(th.text_2).font_size(12.0f32)
+    let bar = zrowui_ui.Style.new().height(8.0f32).border_radius(4.0f32)
+        .background_color(zrowui_ui.hex(0x222833u32))
+    let fill = zrowui_ui.Style.new().height(8.0f32).flex_grow(0.73f32).border_radius(4.0f32)
+        .background_color(th.accent)
+    zrowui_ui.col<Msg>(page, [
+        zrowui_ui.row<Msg>(zrowui_ui.Style.new().align_items(.Center).gap(8.0f32), [
+            zrowui_ui.text<Msg>("20.30%  [DOWNLOADING...]", zrowui_ui.Style.new().color(th.text_2).font_size(11.5f32).mono()).with_key("hdr"),
+            zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+            zrowui_ui.text<Msg>("Velocidade: 13.17 MB/s | ETA: 9m 24s remaining", zrowui_ui.Style.new().color(th.muted).font_size(11.5f32)).with_key("spd"),
+        ]).with_key("top"),
+        zrowui_ui.col<Msg>(zrowui_ui.Style.new().flex_grow(1.0f32).gap(6.0f32), [
+            zrowui_ui.text<Msg>("Download ativo", zrowui_ui.Style.new().color(th.text).font_size(13.0f32).bold()).with_key("dl-title"),
+            zrowui_ui.box_view<Msg>(art, [
+                zrowui_ui.spacer<Msg>(1.0f32).with_key("asp"),
+                zrowui_ui.text<Msg>("Kane & Lynch: Dead Men", name).with_key("hero-name"),
+                zrowui_ui.text<Msg>("Target Build: 251878", sub.clone()).with_key("hero-build"),
+                zrowui_ui.text<Msg>("Downloading game files...", sub).with_key("hero-state"),
+            ]).with_key("hero").with_vector("hero-cover", move cover_vector(5u32), .None)
+            .with_background_gradient([0.0f32, 0.0f32], [0.0f32, 1.0f32], [
+                zrowui_ui.GradientStop.at(th.surface_hi, 0.0f32),
+                zrowui_ui.GradientStop.at(zrowui_ui.hex(0x11151Cu32), 1.0f32),
+            ]),
+            zrowui_ui.row<Msg>(bar.clone().flex_row(), [
+                zrowui_ui.box_view<Msg>(fill, []).with_key("fill"),
+                zrowui_ui.box_view<Msg>(zrowui_ui.Style.new().height(8.0f32).flex_grow(0.27f32), []).with_key("rest"),
+            ]).with_key("progress"),
+            zrowui_ui.row<Msg>(zrowui_ui.Style.new().gap(10.0f32).align_items(.Center), [
+                zrowui_ui.spacer<Msg>(1.0f32).with_key("sp2"),
+                icon<Msg>(9u32, 16.0f32, th.accent),
+                zrowui_ui.text<Msg>("Pause", zrowui_ui.Style.new().color(th.text_2).font_size(12.0f32).cursor(.Pointer)).with_key("pause"),
+                icon<Msg>(10u32, 16.0f32, th.danger),
+                zrowui_ui.text<Msg>("Parar", zrowui_ui.Style.new().color(th.danger).font_size(12.0f32).cursor(.Pointer)).with_key("stop"),
+            ]).with_key("controls"),
+        ]).with_key("active"),
+        zrowui_ui.col<Msg>(card_style, [
+            zrowui_ui.text<Msg>("\"Ei! Olhe! Escute!\" — The Legend of Zelda: Ocarina of Time", zrowui_ui.Style.new().color(th.muted).font_size(11.5f32).italic()).with_key("quote"),
+        ]).with_key("footer"),
+    ])
+}
+
+fn settings_page(s: AppState, th: Palette) -> zrowui_ui.View<Msg> {
+    let root = zrowui_ui.Style.new().flex_grow(1.0f32).flex_row().gap(18.0f32)
+        .padding(18.0f32)
+    let nav = zrowui_ui.Style.new().flex_col().gap(2.0f32).width(220.0f32)
+        .padding(10.0f32).background_color(th.surface)
+        .border(1.0f32, th.border).border_radius(12.0f32)
+    let item = zrowui_ui.Style.new().padding_xy(12.0f32, 9.0f32).border_radius(8.0f32)
+        .font_size(12.5f32).cursor(.Pointer)
+    let active = item.clone().background_color(th.accent).color(zrowui_ui.hex(0x101216u32)).bold()
+    let idle = item.clone().color(th.text_2)
+    let nav_items: Vec<zrowui_ui.View<Msg>> = [
+        zrowui_ui.text<Msg>("Configurações do ASSella", if s.settings_tab == .Assella { active.clone() } else { idle.clone() }).with_key("s0").with_test_id("set-assella").on_click(.PickSettings(.Assella)),
+        zrowui_ui.text<Msg>("Downloads", if s.settings_tab == .Downloads { active.clone() } else { idle.clone() }).with_key("s1").with_test_id("set-downloads").on_click(.PickSettings(.Downloads)),
+        zrowui_ui.text<Msg>("Avançado", if s.settings_tab == .Advanced { active.clone() } else { idle.clone() }).with_key("s2").with_test_id("set-advanced").on_click(.PickSettings(.Advanced)),
+        zrowui_ui.text<Msg>("Integrações", if s.settings_tab == .Integrations { active.clone() } else { idle.clone() }).with_key("s3").with_test_id("set-integrations").on_click(.PickSettings(.Integrations)),
+        zrowui_ui.text<Msg>("SLS", if s.settings_tab == .Sls { active.clone() } else { idle.clone() }).with_key("s4").with_test_id("set-sls").on_click(.PickSettings(.Sls)),
+        zrowui_ui.text<Msg>("at0-m", if s.settings_tab == .Atom { active.clone() } else { idle.clone() }).with_key("s5").with_test_id("set-atom").on_click(.PickSettings(.Atom)),
+        zrowui_ui.text<Msg>("Companheiros", if s.settings_tab == .Companions { active.clone() } else { idle.clone() }).with_key("s6").with_test_id("set-companions").on_click(.PickSettings(.Companions)),
+        zrowui_ui.text<Msg>("Saúde", if s.settings_tab == .Health { active.clone() } else { idle.clone() }).with_key("s7").with_test_id("set-health").on_click(.PickSettings(.Health)),
+        zrowui_ui.text<Msg>("Ferramentas", if s.settings_tab == .Tools { active.clone() } else { idle }).with_key("s8").with_test_id("set-tools").on_click(.PickSettings(.Tools)),
+        zrowui_ui.text<Msg>("Tema", if s.settings_tab == .Theme { active } else { idle.clone() }).with_key("s9").with_test_id("set-theme").on_click(.PickSettings(.Theme)),
+    ]
+    let content = zrowui_ui.Style.new().flex_grow(1.0f32).flex_col().gap(10.0f32)
+        .padding(18.0f32).background_color(th.surface)
+        .border(1.0f32, th.border).border_radius(12.0f32)
+    let title = zrowui_ui.Style.new().color(th.text).font_size(14.0f32).bold()
+    let label = zrowui_ui.Style.new().color(th.text_2).font_size(12.5f32)
+    let hint = zrowui_ui.Style.new().color(th.muted).font_size(11.0f32)
+    let field = zrowui_ui.Style.new().width(190.0f32).height(30.0f32)
+        .padding_xy(10.0f32, 4.0f32).background_color(th.input)
+        .border(1.0f32, th.border).border_radius(8.0f32)
+        .color(th.text).font_size(12.0f32)
+    let row_style = zrowui_ui.Style.new().flex_row().align_items(.Center).gap(12.0f32)
+        .padding_xy(4.0f32, 6.0f32)
+    let rows: Vec<zrowui_ui.View<Msg>> = match s.settings_tab {
+        .Assella => [
+            zrowui_ui.text<Msg>("Configurações do ASSella", title).with_key("t"),
+            zrowui_ui.text<Msg>("Verificar atualizações na inicialização", label.clone()).with_key("l1"),
+            zrowui_ui.text<Msg>("Verifica atualizações de jogos em segundo plano na inicialização.", hint.clone()).with_key("h1"),
+            zrowui_ui.row<Msg>(row_style.clone(), [
+                zrowui_ui.text<Msg>("Canal de atualização:", label.clone()).with_key("l2"),
+                zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+                zrowui_ui.text<Msg>("Estável ⌄", field.clone()).with_key("f1").with_test_id("field-channel"),
+            ]).with_key("r2"),
+            zrowui_ui.row<Msg>(row_style.clone(), [
+                zrowui_ui.text<Msg>("Servidor de atualizações:", label.clone()).with_key("l3"),
+                zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+                zrowui_ui.text<Msg>("Automático ⌄", field.clone()).with_key("f2"),
+            ]).with_key("r3"),
+            zrowui_ui.row<Msg>(row_style.clone(), [
+                zrowui_ui.text<Msg>("Idioma:", label.clone()).with_key("l4"),
+                zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+                zrowui_ui.text<Msg>("Português (Brasil) ⌄", field.clone()).with_key("f3"),
+            ]).with_key("r4"),
+            zrowui_ui.row<Msg>(row_style.clone(), [
+                zrowui_ui.text<Msg>("Widget de busca na barra de título", label.clone()).with_key("l5"),
+                zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+                icon<Msg>(12u32, 15.0f32, th.ok),
+            ]).with_key("r5"),
+            zrowui_ui.row<Msg>(row_style.clone(), [
+                zrowui_ui.text<Msg>("Animação de download:", label.clone()).with_key("l6"),
+                zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+                zrowui_ui.text<Msg>("Shinobi Duel ⌄", field.clone()).with_key("f4"),
+            ]).with_key("r6"),
+            zrowui_ui.row<Msg>(row_style, [
+                zrowui_ui.text<Msg>("Provedor da SteamAPI:", label.clone()).with_key("l7"),
+                zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+                zrowui_ui.text<Msg>("Automático (híbrido) ⌄", field.clone()).with_key("f5"),
+            ]).with_key("r7"),
+        ],
+        .Downloads => [
+            zrowui_ui.text<Msg>("Downloads", title).with_key("t"),
+            zrowui_ui.text<Msg>("Pasta de downloads: ~/Games/ASSella", label).with_key("l1"),
+            zrowui_ui.text<Msg>("Limite de velocidade e conexões simultâneas.", hint).with_key("h1"),
+        ],
+        .Health => [
+            zrowui_ui.text<Msg>("Saúde", title).with_key("t"),
+            zrowui_ui.text<Msg>("SLSsteam: Online", zrowui_ui.Style.new().color(th.ok).font_size(12.5f32)).with_key("l1"),
+            zrowui_ui.text<Msg>("Steam: Online", zrowui_ui.Style.new().color(th.ok).font_size(12.5f32)).with_key("l2"),
+            zrowui_ui.text<Msg>("SteamDB: Off-line", zrowui_ui.Style.new().color(th.warn).font_size(12.5f32)).with_key("l3"),
+        ],
+        .Theme => [
+            zrowui_ui.text<Msg>("Tema", title).with_key("t"),
+            zrowui_ui.text<Msg>("Cor de destaque: #C06C84", label).with_key("l1"),
+            zrowui_ui.text<Msg>("Fundo: #111318", hint).with_key("l2"),
+        ],
+        _ => [
+            zrowui_ui.text<Msg>("Configurações", title).with_key("t"),
+            zrowui_ui.text<Msg>("Página de demonstração (mock).", hint).with_key("l1"),
+        ],
+    }
+    zrowui_ui.row<Msg>(root, [
+        zrowui_ui.col<Msg>(nav, move nav_items).with_key("nav"),
+        zrowui_ui.col<Msg>(content, move rows).with_key("content"),
+    ])
+}
+
+fn health_page(s: AppState, th: Palette) -> zrowui_ui.View<Msg> {
+    let _ = s
+    let page = zrowui_ui.Style.new().flex_grow(1.0f32).flex_col().gap(12.0f32)
+        .padding(22.0f32)
+    let card = zrowui_ui.Style.new().flex_col().gap(8.0f32).padding(16.0f32)
+        .background_color(th.surface).border(1.0f32, th.border).border_radius(12.0f32)
+    let title = zrowui_ui.Style.new().color(th.text).font_size(18.0f32).bold()
+    let row = zrowui_ui.Style.new().flex_row().align_items(.Center).gap(10.0f32)
+    let k = zrowui_ui.Style.new().color(th.text_2).font_size(12.5f32)
+    let ok = zrowui_ui.Style.new().color(th.ok).font_size(12.5f32)
+    let warn = zrowui_ui.Style.new().color(th.warn).font_size(12.5f32)
+    zrowui_ui.col<Msg>(page, [
+        zrowui_ui.text<Msg>("Saúde do sistema", title).with_key("t"),
+        zrowui_ui.col<Msg>(card, [
+            zrowui_ui.row<Msg>(row.clone(), [zrowui_ui.text<Msg>("SLSsteam", k.clone()).with_key("k1"), zrowui_ui.spacer<Msg>(1.0f32).with_key("s1"), zrowui_ui.text<Msg>("Online", ok.clone()).with_key("v1")]).with_key("r1"),
+            zrowui_ui.row<Msg>(row.clone(), [zrowui_ui.text<Msg>("Steam", k.clone()).with_key("k2"), zrowui_ui.spacer<Msg>(1.0f32).with_key("s2"), zrowui_ui.text<Msg>("Online", ok.clone()).with_key("v2")]).with_key("r2"),
+            zrowui_ui.row<Msg>(row.clone(), [zrowui_ui.text<Msg>("SteamDB", k.clone()).with_key("k3"), zrowui_ui.spacer<Msg>(1.0f32).with_key("s3"), zrowui_ui.text<Msg>("Off-line", warn.clone()).with_key("v3")]).with_key("r3"),
+            zrowui_ui.row<Msg>(row, [zrowui_ui.text<Msg>("Provedor ativo", k.clone()).with_key("k4"), zrowui_ui.spacer<Msg>(1.0f32).with_key("s4"), zrowui_ui.text<Msg>("Hubcap", ok).with_key("v4")]).with_key("r4"),
+        ]).with_key("card"),
+    ])
+}
+
+fn downloads_page(s: AppState, th: Palette) -> zrowui_ui.View<Msg> {
+    let _ = s
+    let page = zrowui_ui.Style.new().flex_grow(1.0f32).flex_col().gap(12.0f32)
+        .padding(22.0f32)
+    let card = zrowui_ui.Style.new().flex_col().gap(8.0f32).padding(16.0f32)
+        .background_color(th.surface).border(1.0f32, th.border).border_radius(12.0f32)
+    zrowui_ui.col<Msg>(page, [
+        zrowui_ui.text<Msg>("Downloads", zrowui_ui.Style.new().color(th.text).font_size(18.0f32).bold()).with_key("t"),
+        zrowui_ui.col<Msg>(card, [
+            zrowui_ui.text<Msg>("Nenhum download ativo", zrowui_ui.Style.new().color(th.text_2).font_size(13.0f32)).with_key("l1"),
+            zrowui_ui.text<Msg>("A fila e o progresso aparecem aqui.", zrowui_ui.Style.new().color(th.muted).font_size(11.5f32)).with_key("l2"),
+        ]).with_key("card"),
+    ])
+}
+
+fn details_page(s: AppState, th: Palette) -> zrowui_ui.View<Msg> {
+    let g = s.game(s.selected)
+    let page = zrowui_ui.Style.new().flex_grow(1.0f32).flex_col().gap(12.0f32)
+        .padding(22.0f32)
+    let hero = zrowui_ui.Style.new().flex_col().justify_content(.End).gap(6.0f32)
+        .min_height(170.0f32).padding(18.0f32)
+        .background_color(th.surface_hi).border_radius(12.0f32)
+    let pill_style = zrowui_ui.Style.new().color(th.accent_soft).font_size(11.0f32).bold()
+        .padding_xy(10.0f32, 3.0f32).border(1.0f32, th.accent).border_radius(11.0f32)
+    let tab = zrowui_ui.Style.new().padding_xy(10.0f32, 5.0f32).border_radius(7.0f32)
+        .font_size(12.0f32).color(th.text_2).cursor(.Pointer)
+    let act = tab.clone().background_color(th.surface_hi).color(th.text).bold()
+    let line = zrowui_ui.Style.new().color(th.text_2).font_size(12.0f32)
+    let _ = (act, line)
+    zrowui_ui.col<Msg>(page, [
+        zrowui_ui.row<Msg>(zrowui_ui.Style.new().align_items(.Center).gap(10.0f32), [
+            zrowui_ui.row<Msg>(zrowui_ui.Style.new().gap(6.0f32).align_items(.Center).cursor(.Pointer), [
+                icon<Msg>(7u32, 14.0f32, th.accent_soft),
+                zrowui_ui.text<Msg>("Voltar", zrowui_ui.Style.new().color(th.accent_soft).font_size(12.5f32)),
+            ]).with_test_id("back").on_click(.Back),
+            zrowui_ui.spacer<Msg>(1.0f32).with_key("sp"),
+            zrowui_ui.text<Msg>("Gerenciado pela Steam", if g.installed { pill_style.clone() } else { pill_style.clone() }).with_key("managed"),
+        ]).with_key("top"),
+        zrowui_ui.box_view<Msg>(zrowui_ui.Style.new().position(.Static).flex_col().justify_content(.End).gap(6.0f32)
+            .min_height(180.0f32).padding(18.0f32).border_radius(12.0f32).clip(true), [
+            zrowui_ui.box_view<Msg>(zrowui_ui.Style.new().position(.Absolute).inset(0.0f32), [])
+                .with_key("hero-art").with_vector("hero-${g.id}", move cover_vector(g.id.to_u32() + 2u32), .None),
+            zrowui_ui.text<Msg>(g.name, zrowui_ui.Style.new().color(th.text).font_size(22.0f32).bold()).with_key("name"),
+            zrowui_ui.text<Msg>("AppID ${g.id} · Tamanho: ${g.size}", tab.clone()).with_key("sub"),
+        ]).with_key("hero"),
+        zrowui_ui.row<Msg>(zrowui_ui.Style.new().gap(6.0f32).align_items(.Center), [
+            zrowui_ui.text<Msg>("Info", if s.verify_dlc { tab.clone() } else { tab.clone() }).with_key("t1"),
+            zrowui_ui.text<Msg>("Depots", tab.clone()).with_key("t2"),
+            zrowui_ui.text<Msg>("Builds", tab.clone()).with_key("t3"),
+            zrowui_ui.text<Msg>("Ferramentas", tab.clone()).with_key("t4"),
+            zrowui_ui.text<Msg>("Workshop", tab).with_key("t5"),
+        ]).with_key("tabs"),
+        zrowui_ui.col<Msg>(zrowui_ui.Style.new().flex_col().gap(6.0f32).padding(16.0f32)
+            .background_color(th.surface).border(1.0f32, th.border).border_radius(12.0f32), [
+            zrowui_ui.text<Msg>("Status: ${g.state}", zrowui_ui.Style.new().color(th.text_2).font_size(12.5f32)).with_key("st"),
+            zrowui_ui.text<Msg>("Modo DLC-Only: o jogo base continua gerenciado pela Steam. Verificar / Atualizar aplica-se apenas aos depots de DLC selecionados.", zrowui_ui.Style.new().color(th.muted).font_size(11.5f32)).with_key("dlc"),
+            zrowui_ui.row<Msg>(zrowui_ui.Style.new().gap(8.0f32), [
+                zrowui_ui.primary_button<Msg>(zrowui_ui.Theme.dark(), "Verificar / Atualizar", .ToggleVerifyDlc).with_key("verify"),
+                zrowui_ui.secondary_button<Msg>(zrowui_ui.Theme.dark(), "Opções", .Back).with_key("opts"),
+            ]).with_key("actions"),
+        ]).with_key("body"),
+    ])
+}
+
+pub fn view(s: AppState) -> zrowui_ui.View<Msg> {
+    let th = Palette.dark()
+    let content = match s.page {
+        .Home => home_page(s, th),
+        .Health => health_page(s, th),
+        .Library => library_page(s, th),
+        .Downloads => downloads_page(s, th),
+        .Settings => settings_page(s, th),
+        .Details => details_page(s, th),
+    }
+    let root = zrowui_ui.Style.new().flex_grow(1.0f32).flex_col()
+        .width(1280.0f32).height(800.0f32).background_color(th.bg).position(.Static)
+    let chrome = zrowui_ui.col<Msg>(zrowui_ui.Style.new().flex_grow(1.0f32).flex_col(), [
+        titlebar(s),
+        status_bar(s),
+        content,
+    ]).with_key("chrome")
+    zrowui_ui.box_view<Msg>(root, [
+        starfield(),
+        chrome,
+    ])
+}

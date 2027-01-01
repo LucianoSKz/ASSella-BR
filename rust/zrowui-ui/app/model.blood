@@ -1,0 +1,67 @@
+namespace assella_ui
+
+// Static mock of the ASSella apps screens. No backend: data only for the UI.
+@derive(Copy, Eq, Show)
+pub enum Page { Home, Health, Library, Downloads, Settings, Details }
+
+@derive(Copy, Eq, Show)
+pub enum LibTab { Assella, Atom, Steam }
+
+@derive(Copy, Eq, Show)
+pub enum SettingsTab {
+    Assella, Downloads, Advanced, Integrations, Sls, Atom, Companions, Health, Tools, Theme,
+}
+
+@derive(Eq, Show)
+pub struct Game {
+    pub id: u64,
+    pub name: str,
+    pub size: str,
+    pub state: str,
+    pub badge: str,
+    pub tab: LibTab,
+    pub installed: bool,
+}
+
+pub struct AppState {
+    pub page: Page,
+    pub lib_tab: LibTab,
+    pub settings_tab: SettingsTab,
+    pub query: str,
+    pub selected: u64,
+    pub games: Vec<Game>,
+    pub updates_on_start: bool,
+    pub verify_dlc: bool,
+}
+
+pub fn AppState.new() -> AppState {
+    AppState {
+        page: .Library,
+        lib_tab: .Assella,
+        settings_tab: .Assella,
+        query: "",
+        selected: 0u64,
+        updates_on_start: true,
+        verify_dlc: false,
+        games: [
+            Game { id: 1u64, name: "Grand Theft Auto V Legacy", size: "0 B", state: "Não baixado", badge: "GOLD", tab: .Assella, installed: false },
+            Game { id: 2u64, name: "A Space for the Unbound", size: "0 B", state: "Não baixado", badge: "PLATINUM", tab: .Assella, installed: false },
+            Game { id: 3u64, name: "A Space For The Unbound - Prologue", size: "0 B", state: "Não baixado", badge: "PLATINUM", tab: .Assella, installed: false },
+            Game { id: 4u64, name: "Celeste", size: "0 B", state: "Não baixado", badge: "PLATINUM", tab: .Assella, installed: false },
+            Game { id: 5u64, name: "CHRONO TRIGGER", size: "0 B", state: "Não baixado", badge: "", tab: .Assella, installed: false },
+            Game { id: 6u64, name: "Kane & Lynch: Dead Men", size: "12,4 GB", state: "Instalado", badge: "", tab: .Assella, installed: true },
+            Game { id: 7u64, name: "Hollow Knight", size: "3,1 GB", state: "Instalado", badge: "", tab: .Atom, installed: true },
+            Game { id: 8u64, name: "Stardew Valley", size: "512 MB", state: "Na biblioteca", badge: "", tab: .Steam, installed: false },
+        ],
+    }
+}
+
+pub fn AppState.game(state: AppState, id: u64) -> Game {
+    for g in state.games { if g.id == id { return g.clone() } }
+    state.games[0].clone()
+}
+
+pub fn Game.matches(g: Game, q: str) -> bool {
+    if q.is_empty() { return true }
+    return g.name.contains(q)
+}

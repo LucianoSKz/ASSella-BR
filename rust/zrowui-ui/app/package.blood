@@ -1,0 +1,22 @@
+Package {
+    name: "assella_ui"
+    version: "0.1.0"
+    entry: "assella_ui.main"
+    ffi: Ffi {}
+    deps: [
+        Dep {
+            name: "zrowui_ui"
+            source: .Git { url: "https://github.com/StringNick/zrowui.git", tag: "latest", path: "pkg/zrowui_ui" }
+            caps: [.Clock, .Env, .Fs, .Scheduler, .Stdio], allow_ffi: true
+        }
+        Dep {
+            name: "zrowui_core_anim"
+            source: .Git { url: "https://github.com/StringNick/zrowui.git", tag: "latest", path: "pkg/core_anim" }
+        }
+        Dep {
+            name: "zrowui_core_tree"
+            source: .Git { url: "https://github.com/StringNick/zrowui.git", tag: "latest", path: "pkg/core_tree" }
+            allow_ffi: true
+        }
+    ]
+}

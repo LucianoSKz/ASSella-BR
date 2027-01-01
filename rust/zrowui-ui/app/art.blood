@@ -1,0 +1,245 @@
+namespace assella_ui
+
+// Vector art (VZEC via zrowui_core_anim) and the drifting starfield backdrop.
+// No bitmaps: covers are layered shapes, icons are stroked paths.
+
+fn word(r: u8, g: u8, b: u8, a: u8) -> u32 {
+    zrowui_core_anim.color_to_word(zrowui_core_anim.Color { r: r, g: g, b: b, a: a })
+}
+
+/// (r, g, b) accent per palette index; 7 sets cover the mock library and the active download.
+fn cover_palette(idx: u32) -> ([u8; 3], [u8; 3]) {
+    match idx % 7u32 {
+        0u32 => ([48u8, 86u8, 112u8], [224u8, 160u8, 64u8]),
+        1u32 => ([96u8, 64u8, 132u8], [236u8, 170u8, 200u8]),
+        2u32 => ([40u8, 112u8, 96u8], [140u8, 224u8, 180u8]),
+        3u32 => ([112u8, 58u8, 74u8], [240u8, 190u8, 120u8]),
+        4u32 => ([62u8, 82u8, 130u8], [168u8, 200u8, 240u8]),
+        5u32 => ([74u8, 102u8, 74u8], [226u8, 200u8, 130u8]),
+        _ => ([122u8, 66u8, 92u8], [244u8, 166u8, 152u8]),
+    }
+}
+
+fn rect(mut b: zrowui_core_anim.VectorBuilder, x0: f32, y0: f32, x1: f32, y1: f32) {
+    zrowui_core_anim.vector_builder_move_to(mut b, x0, y0)
+    zrowui_core_anim.vector_builder_line_to(mut b, x1, y0)
+    zrowui_core_anim.vector_builder_line_to(mut b, x1, y1)
+    zrowui_core_anim.vector_builder_line_to(mut b, x0, y1)
+    zrowui_core_anim.vector_builder_close(mut b)
+}
+
+/// Layered 16:9 cover: base field, skyline blocks, accent sweep, horizon bar.
+pub fn cover_vector(idx: u32) -> Vec<u8> {
+    let (base, hi) = cover_palette(idx)
+    let b = zrowui_core_anim.vector_builder_new([0.0f32, 0.0f32, 320.0f32, 180.0f32])
+    zrowui_core_anim.vector_builder_fill(mut b, word(base[0], base[1], base[2], 255u8))
+    rect(mut b, 0.0f32, 0.0f32, 320.0f32, 180.0f32)
+    // darker skyline band
+    zrowui_core_anim.vector_builder_fill(mut b, word(base[0] / 2u8, base[1] / 2u8, base[2] / 2u8, 255u8))
+    rect(mut b, 0.0f32, 104.0f32, 320.0f32, 180.0f32)
+    let x = 18u32
+    while x < 300u32 {
+        let h = 26u32 + ((x * 37u32 + idx * 53u32) % 58u32)
+        let w = 18u32 + ((x * 11u32) % 16u32)
+        rect(mut b, x.to_f32(), (104u32 - h).to_f32(), (x + w).to_f32(), 104.0f32)
+        x += w + 6u32
+    }
+    // accent sweep
+    zrowui_core_anim.vector_builder_fill(mut b, word(hi[0], hi[1], hi[2], 235u8))
+    let y0 = 22.0f32 + ((idx % 3u32).to_f32() * 18.0f32)
+    zrowui_core_anim.vector_builder_move_to(mut b, 0.0f32, 180.0f32)
+    zrowui_core_anim.vector_builder_line_to(mut b, 0.0f32, 120.0f32 + y0)
+    zrowui_core_anim.vector_builder_line_to(mut b, 320.0f32, 60.0f32 + y0)
+    zrowui_core_anim.vector_builder_line_to(mut b, 320.0f32, 180.0f32)
+    zrowui_core_anim.vector_builder_close(mut b)
+    // horizon bar
+    zrowui_core_anim.vector_builder_fill(mut b, word(255u8, 255u8, 255u8, 210u8))
+    rect(mut b, 20.0f32, 150.0f32, 120.0f32, 156.0f32)
+    rect(mut b, 20.0f32, 162.0f32, 76.0f32, 166.0f32)
+    zrowui_core_anim.vector_builder_finish(move b)
+}
+
+fn star_bits(n: u32) -> u32 {
+    let v = n.to_u64() * 1103515245u64 + 12345u64
+    let w = (v ^ (v >> 13u64)) & 0x7fffffffu64
+    let z = (w * 1274126177u64) & 0x7fffffffu64
+    ((z >> 8u64) & 0xffffu64).to_u32()
+}
+
+/// Deterministic starfield: 56 flecks in a diagonal band, three sizes/tints.
+pub fn starfield_vector() -> Vec<u8> {
+    let b = zrowui_core_anim.vector_builder_new([0.0f32, 0.0f32, 1280.0f32, 800.0f32])
+    let i = 0u32
+    while i < 56u32 {
+        let h1 = star_bits(i * 3u32 + 1u32)
+        let h2 = star_bits(i * 3u32 + 2u32)
+        let h3 = star_bits(i * 3u32 + 3u32)
+        let x = (h1 % 1260u32).to_f32()
+        let band = ((h1 % 1280u32).to_f32() * 0.32f32) + 40.0f32
+        let spread = ((h2 % 260u32).to_f32()) - 130.0f32
+        let y = band + spread
+        if y > 8.0f32 && y < 792.0f32 {
+            let r = 1.1f32 + ((h3 % 10u32).to_f32()) * 0.13f32
+            let alpha = 70u8 + ((h3 % 120u32)).to_u8()
+            zrowui_core_anim.vector_builder_fill(mut b, word(255u8, 255u8, 255u8, alpha))
+            zrowui_core_anim.vector_builder_move_to(mut b, x, y - r)
+            zrowui_core_anim.vector_builder_line_to(mut b, x + r, y)
+            zrowui_core_anim.vector_builder_line_to(mut b, x, y + r)
+            zrowui_core_anim.vector_builder_line_to(mut b, x - r, y)
+            zrowui_core_anim.vector_builder_close(mut b)
+        }
+        i += 1u32
+    }
+    zrowui_core_anim.vector_builder_finish(move b)
+}
+
+/// 24x24 stroked icons. `kind`: 0 search, 1 gear, 2 power, 3 github, 4 minimize, 5 maximize,
+/// 6 close, 7 back, 8 play, 9 pause, 10 stop, 11 download, 12 check, 13 chevron-down.
+pub fn icon_vector(kind: u32) -> Vec<u8> {
+    let b = zrowui_core_anim.vector_builder_new([0.0f32, 0.0f32, 24.0f32, 24.0f32])
+    zrowui_core_anim.vector_builder_stroke(mut b, word(255u8, 255u8, 255u8, 255u8), 1.8f32)
+    match kind {
+        0u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 15.6f32, 15.6f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 20.0f32, 20.0f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 16.0f32, 11.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 16.0f32, 16.0f32, 11.0f32, 16.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 6.0f32, 16.0f32, 6.0f32, 11.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 6.0f32, 6.0f32, 11.0f32, 6.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 16.0f32, 6.0f32, 16.0f32, 11.0f32)
+            zrowui_core_anim.vector_builder_close(mut b)
+        },
+        1u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 14.4f32, 15.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 15.0f32, 14.4f32, 15.0f32, 13.2f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 15.0f32, 10.8f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 15.0f32, 9.0f32, 13.2f32, 9.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 10.8f32, 9.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 9.0f32, 9.0f32, 9.0f32, 10.8f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 9.0f32, 13.2f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 9.0f32, 15.0f32, 10.8f32, 15.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 13.2f32, 15.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 14.4f32, 15.0f32, 14.4f32, 15.0f32)
+            zrowui_core_anim.vector_builder_close(mut b)
+            zrowui_core_anim.vector_builder_move_to(mut b, 15.0f32, 13.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 18.6f32, 14.4f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 18.6f32, 16.8f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 15.0f32, 18.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 13.0f32, 16.6f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 15.0f32, 11.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 18.6f32, 9.6f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 18.6f32, 7.2f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 15.0f32, 6.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 13.0f32, 7.4f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 9.0f32, 11.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 5.4f32, 9.6f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 5.4f32, 7.2f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 9.0f32, 6.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 11.0f32, 7.4f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 9.0f32, 13.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 5.4f32, 14.4f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 5.4f32, 16.8f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 9.0f32, 18.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 11.0f32, 16.6f32)
+        },
+        2u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 12.0f32, 3.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 12.0f32, 11.0f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 18.4f32, 6.6f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 21.0f32, 9.0f32, 21.0f32, 13.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 21.0f32, 20.0f32, 12.0f32, 20.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 3.0f32, 20.0f32, 3.0f32, 13.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 3.0f32, 9.0f32, 5.6f32, 6.6f32)
+        },
+        3u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 9.0f32, 19.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 5.0f32, 20.0f32, 5.0f32, 14.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 5.0f32, 12.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 5.0f32, 11.0f32, 6.0f32, 10.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 9.0f32, 7.0f32, 9.0f32, 4.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 10.0f32, 4.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 14.0f32, 4.0f32, 15.0f32, 8.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 17.0f32, 9.0f32, 18.0f32, 9.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 19.0f32, 9.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 19.0f32, 15.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 16.0f32, 15.0f32)
+            zrowui_core_anim.vector_builder_quad_to(mut b, 15.0f32, 19.0f32, 12.0f32, 19.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 10.0f32, 19.0f32)
+        },
+        4u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 6.0f32, 12.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 18.0f32, 12.0f32)
+        },
+        5u32 => {
+            rect(mut b, 5.0f32, 7.0f32, 19.0f32, 17.0f32)
+        },
+        6u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 6.0f32, 6.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 18.0f32, 18.0f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 18.0f32, 6.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 6.0f32, 18.0f32)
+        },
+        7u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 19.0f32, 12.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 5.0f32, 12.0f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 11.0f32, 6.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 5.0f32, 12.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 11.0f32, 18.0f32)
+        },
+        8u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 8.0f32, 5.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 19.0f32, 12.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 8.0f32, 19.0f32)
+            zrowui_core_anim.vector_builder_close(mut b)
+        },
+        9u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 9.0f32, 5.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 9.0f32, 19.0f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 15.0f32, 5.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 15.0f32, 19.0f32)
+        },
+        10u32 => {
+            rect(mut b, 6.0f32, 6.0f32, 18.0f32, 18.0f32)
+        },
+        11u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 12.0f32, 4.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 12.0f32, 15.0f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 7.0f32, 10.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 12.0f32, 15.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 17.0f32, 10.0f32)
+            zrowui_core_anim.vector_builder_move_to(mut b, 5.0f32, 19.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 19.0f32, 19.0f32)
+        },
+        12u32 => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 5.0f32, 12.6f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 10.0f32, 17.4f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 19.0f32, 7.2f32)
+        },
+        _ => {
+            zrowui_core_anim.vector_builder_move_to(mut b, 6.0f32, 9.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 12.0f32, 15.0f32)
+            zrowui_core_anim.vector_builder_line_to(mut b, 18.0f32, 9.0f32)
+        },
+    }
+    zrowui_core_anim.vector_builder_finish(move b)
+}
+
+/// Icon node: `size` DIPs, tinted, optionally clickable. Keys are unique per kind.
+pub fn icon<Msg>(kind: u32, size: f32, tint: zrowui_core_tree.Color) -> zrowui_ui.View<Msg> {
+    zrowui_ui.box_view<Msg>(
+        zrowui_ui.Style.new().size(size, size).flex_shrink(0.0f32),
+        [],
+    )
+    .with_key("ic-${kind}")
+    .with_vector("ic-${kind}", move icon_vector(kind), .Some(tint))
+}
+
+/// Titlebar backdrop: base colour plus a drifting starfield band, behind the chrome.
+pub fn starfield() -> zrowui_ui.View<Msg> {
+    let band = zrowui_ui.Style.new()
+        .position(.Absolute)
+        .left(0.0f32).top(0.0f32).width(1280.0f32).height(800.0f32)
+        .z_index(-1i32).pointer_events(.None)
+    zrowui_ui.box_view<Msg>(band, []).with_key("stars")
+        .with_vector("stars", move starfield_vector(), .None)
+}
