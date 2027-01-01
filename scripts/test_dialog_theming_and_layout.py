@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 _THEMING_ROOT = tempfile.mkdtemp(prefix="dialog-theming-env-")
 atexit.register(lambda: shutil.rmtree(_THEMING_ROOT, ignore_errors=True))
@@ -52,15 +53,21 @@ def test_dialog_titlebar_update_accent():
     assert titlebar.maximize_btn.icon() is not None and not titlebar.maximize_btn.icon().isNull(), "Maximize button icon must be set"
     print("  [ok] control buttons re-rendered with new accent color icons")
 
+def _no_edition_prefetch():
+    """Keep the theming tests offline: no store-edition worker thread outlives the process."""
+    return patch.object(DepotSelectionDialog, "_start_edition_prefetch", lambda self: None)
+
+
 def test_depot_dialog_normal_mode_layout():
     print("\n=== Testing DepotSelectionDialog Normal Mode Layout ===")
-    dialog = DepotSelectionDialog(
-        app_id="123456",
-        depots={"123457": {"name": "Test Depot 1", "size": 1000}, "123458": {"name": "Test Depot 2", "size": 2000}},
-        game_name="Test Game",
-        dlc_only_mode=False,
-        show_storage=True,
-    )
+    with _no_edition_prefetch():
+        dialog = DepotSelectionDialog(
+            app_id="123456",
+            depots={"123457": {"name": "Test Depot 1", "size": 1000}, "123458": {"name": "Test Depot 2", "size": 2000}},
+            game_name="Test Game",
+            dlc_only_mode=False,
+            show_storage=True,
+        )
 
     # 1. DLC Only button must be removed (None)
     assert dialog._dlc_only_btn is None, "_dlc_only_btn should be None in normal mode"
@@ -81,13 +88,14 @@ def test_depot_dialog_normal_mode_layout():
 
 def test_depot_dialog_dlc_only_layout():
     print("\n=== Testing DepotSelectionDialog DLC-Only Mode Layout ===")
-    dialog = DepotSelectionDialog(
-        app_id="123456",
-        depots={"123457": {"name": "Test Depot 1", "size": 1000}, "123458": {"name": "Test Depot 2", "size": 2000}},
-        game_name="Test Game",
-        dlc_only_mode=True,
-        show_storage=True,
-    )
+    with _no_edition_prefetch():
+        dialog = DepotSelectionDialog(
+            app_id="123456",
+            depots={"123457": {"name": "Test Depot 1", "size": 1000}, "123458": {"name": "Test Depot 2", "size": 2000}},
+            game_name="Test Game",
+            dlc_only_mode=True,
+            show_storage=True,
+        )
 
     # In DLC mode, DLC Only button is also None (not shown, as dialog is already DLC mode)
     assert dialog._dlc_only_btn is None, "_dlc_only_btn should be None in DLC mode"
