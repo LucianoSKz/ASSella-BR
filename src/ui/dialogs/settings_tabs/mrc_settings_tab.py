@@ -76,7 +76,7 @@ def create_mrc_settings_tab(dialog) -> QWidget:
 
     # 1. Welcome Screen
     welcome_seen = settings.value("canary_welcome_seen", False, type=bool)
-    welcome_status = QLabel("Welcome: " + ("Seen" if welcome_seen else tr("Will show next boot")))
+    welcome_status = QLabel(tr("Welcome: {0}").format(tr("Seen") if welcome_seen else tr("Will show next boot")))
     welcome_status.setStyleSheet("color: #FFFFFF; font-size: 8.5pt; font-weight: 500;")
     t_grid.addWidget(welcome_status, 0, 0)
 

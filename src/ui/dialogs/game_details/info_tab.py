@@ -529,7 +529,7 @@ def refresh_details_aside(dialog) -> None:
             branch_text += f" (selected: {sel_branch})"
         dialog._installed_branch_lbl.setText(branch_text)
         dialog._installed_branch_lbl.setToolTip(
-            f"Installed branch: {installed_branch}\nSelected branch: {sel_branch}"
+            tr("Installed branch: {0}\nSelected branch: {1}").format(installed_branch, sel_branch)
         )
     if hasattr(dialog, "_platform_lbl"):
         platforms = _installed_platforms(dialog)

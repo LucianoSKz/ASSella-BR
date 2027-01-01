@@ -144,7 +144,7 @@ class VerifyFindingsDialog(QDialog):
         row.addWidget(size_lbl)
 
         if depot_id:
-            badge = QLabel(f"depot {depot_id}")
+            badge = QLabel(tr("depot {0}").format(depot_id))
             badge.setStyleSheet(
                 f"color: {self._faint_css}; font-size: 8pt;"
                 " background: transparent; border: none;"

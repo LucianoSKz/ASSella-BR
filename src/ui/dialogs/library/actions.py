@@ -3607,7 +3607,7 @@ class LibraryActionsMixin:
         if dialog and hasattr(dialog, "validate_btn") and dialog.validate_btn:
             dialog.validate_btn.setText(tr("Fetching depot keys..."))
             dialog.validate_btn.setToolTip(
-                f"Asking {provider_label} for the depot keys Smart Update needs."
+                tr("Asking {0} for the depot keys Smart Update needs.").format(provider_label)
             )
         overlay = getattr(self, "_steam_tab_loading_overlay", None)
         if overlay:

@@ -21,6 +21,8 @@ I18N_DIR = SRC / "res" / "i18n"
 
 # Chaves legitimamente idênticas em qualquer idioma (marcas, CSS, IDs, unidades, URLs).
 IDENTICAL_OK = frozenset({
+    'Depot {0}: {1}',
+    'depot {0}',
     '[SmartUpdate] {0}',
     '[SlsAdvanced] {0}: {1}',
     '[at0mTab] {0}: {1}',

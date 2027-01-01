@@ -160,7 +160,7 @@ class FetchManifestDialog(QDialog):
         self._provider_full = get_active_provider_label(full=True)
         self._provider_short = get_active_provider_label(full=False)
 
-        self.setWindowTitle(f"Fetch Manifest from {self._provider_full}")
+        self.setWindowTitle(tr("Fetch Manifest from {0}").format(self._provider_full))
         self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Dialog)
         self.setMinimumWidth(600)
         self.setMinimumHeight(500)

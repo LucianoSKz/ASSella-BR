@@ -927,9 +927,9 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
     def _cs_platforms_text(self, plats) -> str:
         plats = tuple(plats or ())
         if plats == ALL_PLATFORMS:
-            return "Shared (any platform)"
+            return tr("Shared (any platform)")
         if not plats:
-            return "Unknown OS"
+            return tr("Unknown OS")
         return ", ".join(self._PLATFORM_LABELS.get(p, p.capitalize()) for p in plats)
 
     def _cs_os_badges(self, d: Depot) -> List[str]:
@@ -938,42 +938,42 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             return []
         plats = tuple(d.platforms or ())
         if plats == ALL_PLATFORMS:
-            return ["Shared"]
+            return [tr("Shared")]
         if not plats:
-            return ["Other OS"]
+            return [tr("Other OS")]
         return [self._PLATFORM_LABELS.get(p, p.capitalize()) for p in plats]
 
     def _cs_status_text(self, d: Depot) -> str:
         if d.tag == "owned":
-            return "Steam Owned"
+            return tr("Steam Owned")
         if d.tag == "unreleased":
-            return "Unreleased"
+            return tr("Unreleased")
         if d.tag == "no key":
-            return "No key / missing manifest"
+            return tr("No key / missing manifest")
         if d.tag == "license":
-            return "DLC data (no depot content)"
+            return tr("DLC data (no depot content)")
         if d.kind == "hidden_depot":
-            return f"Hidden depot ({self._cs_platforms_text(d.platforms)})"
+            return tr("Hidden depot ({0})").format(self._cs_platforms_text(d.platforms))
         if d.tag == "shared":
-            return "Shared redistributable"
+            return tr("Shared redistributable")
         if not d.selectable:
-            return "Not selectable"
-        return "Selected" if d.checked else "Not selected"
+            return tr("Not selectable")
+        return tr("Selected") if d.checked else tr("Not selected")
 
     def _cs_depot_tooltip(self, d: Depot) -> str:
         lines = [
-            f"Depot {d.depot_id}: {self._cs_clean_row_name(d.name) or d.name}",
-            f"Status: {self._cs_status_text(d)}",
-            f"Platform: {self._cs_platforms_text(d.platforms)}",
+            tr("Depot {0}: {1}").format(d.depot_id, self._cs_clean_row_name(d.name) or d.name),
+            tr("Status: {0}").format(self._cs_status_text(d)),
+            tr("Platform: {0}").format(self._cs_platforms_text(d.platforms)),
         ]
         if d.arch:
-            lines.append(f"Architecture: {d.arch}")
+            lines.append(tr("Architecture: {0}").format(d.arch))
         if d.language:
-            lines.append(f"Language: {d.language}")
+            lines.append(tr("Language: {0}").format(d.language))
         if d.steamdeck:
-            lines.append("Steam Deck: Yes")
+            lines.append(tr("Steam Deck: Yes"))
         if d.size_text:
-            lines.append(f"Size: {d.size_text}")
+            lines.append(tr("Size: {0}").format(d.size_text))
         if d.tooltip:
             lines.append(d.tooltip)
         return "\n".join(lines)
@@ -981,10 +981,10 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
     def _cs_group_tooltip(self, g: Group) -> str:
         lines = [g.full_name or g.name]
         if not str(g.key).startswith("name:"):
-            lines.append(f"App {g.key}")
-        lines.append(f"Category: {CAT_HEADERS.get(g.category, 'Content')}")
+            lines.append(tr("App {0}").format(g.key))
+        lines.append(tr("Category: {0}").format(CAT_HEADERS.get(g.category, tr("Content"))))
         if g.selectable:
-            lines.append(f"Status: {g.checked_count} of {len(g.selectable)} depots selected")
+            lines.append(tr("Status: {0} of {1} depots selected").format(g.checked_count, len(g.selectable)))
         else:
             lines.append(f"Status: {g.status}")
         for d in g.depots:
@@ -1041,8 +1041,8 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.setAutoDefault(False)
-            btn.setToolTip(f"Select the depots Steam installs for {label} (keeps shared depots)")
-            btn.setAccessibleName(f"{label} platform preset")
+            btn.setToolTip(tr("Select the depots Steam installs for {0} (keeps shared depots)").format(label))
+            btn.setAccessibleName(tr("{0} platform preset").format(label))
             btn.clicked.connect(lambda _c=False, p=platform: self._select_platform(p))
             self._platform_buttons[platform] = btn
             row.addWidget(btn, 0)
@@ -1185,7 +1185,7 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
         self._summary_sub.setObjectName("csSub")
         self._summary_sub.setWordWrap(True)
         v.addWidget(self._summary_sub)
-        self._summary_platform = QLabel("Platform: —")
+        self._summary_platform = QLabel(tr("Platform: —"))
         self._summary_platform.setObjectName("csSub")
         self._summary_platform.setWordWrap(True)
         self._summary_platform.setAccessibleName(tr("Selected platform"))
@@ -2035,8 +2035,8 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
 
     def _on_advanced_toggled(self, checked: bool) -> None:
         self._content_stack.setCurrentIndex(1 if checked else 0)
-        self._advanced_btn.setText("Back to content" if checked else "Advanced: raw depot list")
-        self._advanced_btn.setAccessibleName("Show content groups" if checked else "Show raw depot list")
+        self._advanced_btn.setText(tr("Back to content") if checked else tr("Advanced: raw depot list"))
+        self._advanced_btn.setAccessibleName(tr("Show content groups") if checked else tr("Show raw depot list"))
         if checked:
             self._scroll_to_highlight = False
 
@@ -2333,13 +2333,13 @@ class ContentDepotSelectionDialog(CoverScrollMixin, DepotSelectionDialog):
             sub.setText(text)
         platform_lbl = getattr(self, "_summary_platform", None)
         if platform_lbl is not None:
-            platform_lbl.setText(f"Platform: {self._cs_summary_platform_text(picked)}")
+            platform_lbl.setText(tr("Platform: {0}").format(self._cs_summary_platform_text(picked)))
         sizes_lbl = getattr(self, "_summary_sizes", None)
         if sizes_lbl is not None:
             download, disk = self._cs_size_estimates([d.depot_id for d in picked])
-            download_text = _fmt_size(download) if download is not None else "unknown"
-            disk_text = _fmt_size(disk) if disk is not None else "unknown"
-            sizes_lbl.setText(f"Download est.: {download_text} · Additional disk: {disk_text}")
+            download_text = _fmt_size(download) if download is not None else tr("unknown")
+            disk_text = _fmt_size(disk) if disk is not None else tr("unknown")
+            sizes_lbl.setText(tr("Download est.: {0} · Additional disk: {1}").format(download_text, disk_text))
 
     # -------------------------------------------------------- interactions
     def _on_filter(self, text: str) -> None:

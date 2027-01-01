@@ -74,7 +74,7 @@ class SingleDepotSelectionDialog(QDialog):
         # Contextual operation resolved before any UI is built (default Download).
         self._operation = operation if operation is not None else kwargs.get("operation")
         self._operation_label = operation_label(self._operation)
-        self.setWindowTitle(f"Select Depots to {self._operation_label}")
+        self.setWindowTitle(tr("Select Depots to {0}").format(self._operation_label))
 
         self.app_id = str(app_id)
         self.game_name = game_name or "Unknown Game"
@@ -1259,7 +1259,7 @@ class SingleDepotSelectionDialog(QDialog):
             self.current_build_id = new_bid
             self._selected_build_id = new_bid
             if hasattr(self, "builds_btn") and self.builds_btn is not None:
-                self.builds_btn.setText(f"Build: {new_bid}")
+                self.builds_btn.setText(tr("Build: {0}").format(new_bid))
 
         self._is_build_pinned = (new_branch != "public")
         if hasattr(self, "builds_btn") and self.builds_btn is not None:

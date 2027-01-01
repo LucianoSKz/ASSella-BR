@@ -1460,7 +1460,7 @@ class DownloadsPreview(QWidget):
             self._last_pause_label = "Pause"
 
         if self._active_name:
-            self.active_thumbnail.setAccessibleName(f"Artwork for {self._active_name}")
+            self.active_thumbnail.setAccessibleName(tr("Artwork for {0}").format(self._active_name))
         self._show_active_card(True)
         self._refresh_active_texts(self._rendered_phase)
         self._apply_control_state()
@@ -1544,7 +1544,7 @@ class DownloadsPreview(QWidget):
                 parent=row_widget,
             )
             thumbnail.setObjectName("queueThumbnail")
-            thumbnail.setAccessibleName(f"Artwork for {name}" if name else "Abstract artwork")
+            thumbnail.setAccessibleName(tr("Artwork for {0}").format(name) if name else tr("Abstract artwork"))
             thumbnail.setFixedSize(38, 38)
             row_layout.addWidget(thumbnail)
             self._queue_thumbnails.append(thumbnail)
