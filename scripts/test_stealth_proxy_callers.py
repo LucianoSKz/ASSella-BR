@@ -280,8 +280,10 @@ class TestSmartUpdateKeyRepairProxy(unittest.TestCase):
         host._handle_smart_update = lambda *a, **kw: retries.append((a, kw))
 
         class FakeDKM:
+            imported = False
+
             def get_depot_keys(self, appid):
-                return dict(keys or {})
+                return dict(keys or {}) if FakeDKM.imported else {}
 
         events = []
 
@@ -291,6 +293,7 @@ class TestSmartUpdateKeyRepairProxy(unittest.TestCase):
             def run(self, path, **kwargs):
                 FakeProcessZip.ran.append(path)
                 events.append(("parse", kwargs))
+                FakeDKM.imported = True
 
         download = _RecorderFn(result=download_result)
         release_calls = []
@@ -323,7 +326,7 @@ class TestSmartUpdateKeyRepairProxy(unittest.TestCase):
         out = self._run_key_repair(
             acquire_result=(_PROXY, mgr, True),
             download_result=("/tmp/bundle.zip", None),
-            keys={"10": "k" * 64},
+            keys={"10": "a" * 64},
             require_proxy=True,
         )
         self.assertEqual(out["acquire_calls"], [((True,), {})],
@@ -468,6 +471,7 @@ class TestUpdateAllClassicFallbackProxy(unittest.TestCase):
         host._update_all_running = False
         host._set_update_all_btn_preparing = lambda *a, **kw: None
         host._main_thread_callable = types.SimpleNamespace(emit=lambda fn: fn())
+        host._emit_to_main = lambda fn: fn()
         host.settings = settings_fake
         host.game_manager = type("GM", (), {
             "manifest_check_task": None,
