@@ -38,6 +38,8 @@ class TestUninstallConfirmDialog(unittest.TestCase):
             "appid": "99999",
             "install_path": str(self.install_path),
             "library_path": str(self.library_path),
+            "source": "ACCELA",
+            "is_accela_install": True,
         }
 
     def tearDown(self):

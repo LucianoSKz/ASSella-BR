@@ -54,6 +54,37 @@ def check(cond, label):
     return bool(cond)
 
 
+def _varint(value):
+    out = bytearray()
+    while True:
+        b = value & 0x7F
+        value >>= 7
+        out.append(b | 0x80 if value else b)
+        if not value:
+            return bytes(out)
+
+
+def _len_field(field_num, data):
+    return _varint((field_num << 3) | 2) + _varint(len(data)) + data
+
+
+def _var_field(field_num, val):
+    return _varint((field_num << 3) | 0) + _varint(val)
+
+
+def manifest_bytes(depot_id, manifest_id):
+    """Minimal structurally valid V4 DepotManifest naming depot/gid."""
+    mapping = _len_field(1, b"bin/game.exe") + _var_field(2, 0) + _var_field(3, 0x20)
+    payload = _len_field(1, mapping)
+    meta = _var_field(1, int(depot_id)) + _var_field(2, int(manifest_id))
+    return (
+        b"\xd0\x17\xf6\x71" + len(payload).to_bytes(4, "little") + payload
+        + b"\xbe\x12\x48\x1f" + len(meta).to_bytes(4, "little") + meta
+        + b"\x17\xb8\x81\x1b\x00\x00\x00\x00"
+        + b"\xab\x15\xc4\x32"
+    )
+
+
 class Heartbeat:
     """GUI-thread QTimer counter: ticks only advance while the loop pumps."""
 
@@ -467,7 +498,7 @@ def depot_scenarios(app, heartbeat):
             return None, "nope"
         if did == "2002":
             raise RuntimeError("kaboom")
-        return b"bytes-" + did.encode(), None
+        return manifest_bytes(did, mid), None
 
     items = [("2000", "900"), ("2001", "901"), ("2002", "902"), ("2003", "903")]
     result = _generate_recovered_manifests(
@@ -518,7 +549,7 @@ def depot_scenarios(app, heartbeat):
 
     orig_generate = morrenus_mod.generate_single_manifest
     orig_sanitize = resolver_mod.sanitize_manifest_bytes
-    resolver_mod.sanitize_manifest_bytes = lambda b: b"SAN:" + b
+    resolver_mod.sanitize_manifest_bytes = lambda b: b
 
     def make_dialog():
         depots = {
@@ -555,7 +586,7 @@ def depot_scenarios(app, heartbeat):
                 idents.append(threading.get_ident())
                 ticks_seen.append(heartbeat.ticks)
                 time.sleep(0.05)
-                return b"bytes-" + did.encode(), None
+                return manifest_bytes(did, mid), None
 
             morrenus_mod.generate_single_manifest = gen_ok
             dlg = make_dialog()
@@ -571,7 +602,7 @@ def depot_scenarios(app, heartbeat):
             check(all(i != MAIN_IDENT for i in idents), "depot success: generation ran off GUI thread")
             check(ticks_seen and ticks_seen[-1] > ticks_seen[0],
                   f"depot success: heartbeat advanced during generation {ticks_seen}")
-            check(all((d / "1000_999.manifest").read_bytes() == b"SAN:bytes-1000" for d in dirs),
+            check(all((d / "1000_999.manifest").read_bytes() == manifest_bytes("1000", "999") for d in dirs),
                   "depot success: sanitized manifests written to both cache dirs")
             dlg.deleteLater()
             pump_for(app, 0.2)
@@ -585,7 +616,7 @@ def depot_scenarios(app, heartbeat):
                 gen_calls.append(did)
                 started.set()
                 time.sleep(0.3 if did == "1000" else 0.02)
-                return b"bytes-" + did.encode(), None
+                return manifest_bytes(did, mid), None
 
             morrenus_mod.generate_single_manifest = gen_slow_first
             dlg = make_dialog()
@@ -615,7 +646,7 @@ def depot_scenarios(app, heartbeat):
                 gen_calls.append(did)
                 started.set()
                 time.sleep(0.25)
-                return b"bytes-" + did.encode(), None
+                return manifest_bytes(did, mid), None
 
             morrenus_mod.generate_single_manifest = gen_close
             dlg = make_dialog()

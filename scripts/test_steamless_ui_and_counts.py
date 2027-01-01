@@ -430,7 +430,15 @@ class _StubDialog(QDialog):
         self.resize(640, 480)
         self.appid = "99999"
         self.accent_color = "#a1c9fd"
-        self.game_data = {"install_path": game_dir, "game_name": "Test Game"}
+        marker = os.path.join(game_dir, ".DepotDownloader")
+        with open(marker, "w", encoding="utf-8") as fh:
+            fh.write("")
+        self.game_data = {
+            "install_path": game_dir,
+            "game_name": "Test Game",
+            "source": "ACCELA",
+            "accela_marker_path": marker,
+        }
         self.parent_window = SimpleNamespace(
             main_window=SimpleNamespace(task_manager=tm),
             _last_goldberg_applied=False,
