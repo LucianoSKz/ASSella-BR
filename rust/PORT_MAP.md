@@ -6,8 +6,8 @@
 | --- | ---: | --- |
 | Ported | 68 of 68 units | `████████████████████` 100% |
 | Recorded | 68 of 68 ports | `████████████████████` 100% |
-| Matching the original | 8 of 68 ports | `██░░░░░░░░░░░░░░░░░░` 12% |
-| Gate passed | 8 of 68 ports | `██░░░░░░░░░░░░░░░░░░` 12% |
+| Matching the original | 1 of 68 ports | `█░░░░░░░░░░░░░░░░░░░` 1% |
+| Gate passed | 1 of 68 ports | `█░░░░░░░░░░░░░░░░░░░` 1% |
 | Switched on | 67 of 68 ports | `███████████████████░` 99% |
 
 **Next:** `src/core/branch_bundle.py` (recorded): diff it with `rust-anything diff rust/branch-bundle-rs`. 66 more ports have a next step in the table below.
@@ -19,19 +19,19 @@
 | [`src/core/branch_bundle.py`](../src/core/branch_bundle.py) | [`rust/branch-bundle-rs`](../rust/branch-bundle-rs) | recorded, switched on | 548 | 548/548 (not current) | passed (previous port) | diff it with `rust-anything diff rust/branch-bundle-rs` |
 | [`src/core/lua_tools_api.py`](../src/core/lua_tools_api.py) | [`rust/lua-tools-api-rs`](../rust/lua-tools-api-rs) | recorded, switched on | 416 | 416/416 (not current) | passed (previous port) | diff it with `rust-anything diff rust/lua-tools-api-rs` |
 | [`src/core/native_steam/steam_manifest_pinning.py`](../src/core/native_steam/steam_manifest_pinning.py) | [`rust/steam-manifest-pinning-rs`](../rust/steam-manifest-pinning-rs) | recorded, switched on | 147 | 147/147 (not current) | passed (not current) | diff it with `rust-anything diff rust/steam-manifest-pinning-rs` |
-| [`src/core/steamdb_scraper.py`](../src/core/steamdb_scraper.py) | [`rust/steamdb-scraper-rs`](../rust/steamdb-scraper-rs) | recorded, switched on | 1232 | 1232/1232 (not current) | passed (previous port) | diff it with `rust-anything diff rust/steamdb-scraper-rs` |
+| [`src/core/steamdb_scraper.py`](../src/core/steamdb_scraper.py) | [`rust/steamdb-scraper-rs`](../rust/steamdb-scraper-rs) | gate passed, switched on | 1296 | 1296/1296 | passed | none |
 | [`src/core/tasks/depot_reconcile.py`](../src/core/tasks/depot_reconcile.py) | [`rust/depot-reconcile-rs`](../rust/depot-reconcile-rs) | recorded, switched on | 1312 | 1312/1312 (not current) | passed (previous port) | diff it with `rust-anything diff rust/depot-reconcile-rs` |
 | [`src/core/verify_flow.py`](../src/core/verify_flow.py) | [`rust/verify-flow-rs`](../rust/verify-flow-rs) | recorded, switched on | 494 | 494/494 (not current) | passed (previous port) | diff it with `rust-anything diff rust/verify-flow-rs` |
 | [`src/deps/steamless.py`](../src/deps/steamless.py) | [`rust/steamless-rs`](../rust/steamless-rs) | recorded, switched on | 1627 | 1627/1627 (not current) | passed (not current) | diff it with `rust-anything diff rust/steamless-rs` |
 | [`src/ui/dialogs/depot_selection/depot_metadata.py`](../src/ui/dialogs/depot_selection/depot_metadata.py) | [`rust/depot-metadata-rs`](../rust/depot-metadata-rs) | recorded, switched on | 607 | 607/607 (not current) | passed (previous port) | diff it with `rust-anything diff rust/depot-metadata-rs` |
 | [`src/ui/dialogs/depot_selection/executable_probe.py`](../src/ui/dialogs/depot_selection/executable_probe.py) | [`rust/executable-probe-rs`](../rust/executable-probe-rs) | recorded, switched on | 132 | 132/132 (not current) | passed (not current) | diff it with `rust-anything diff rust/executable-probe-rs` |
 | [`src/ui/dialogs/depot_selection/rules.py`](../src/ui/dialogs/depot_selection/rules.py) | [`rust/rules-rs`](../rust/rules-rs) | recorded, switched on | 1198 | 1198/1198 (not current) | passed (not current) | diff it with `rust-anything diff rust/rules-rs` |
-| [`src/ui/dialogs/depot_selection/selection_policy.py`](../src/ui/dialogs/depot_selection/selection_policy.py) | [`rust/selection-policy-rs`](../rust/selection-policy-rs) | gate passed, switched on | 1237 | 1237/1237 | passed | measure the speedup with `rust-anything report rust/selection-policy-rs` |
+| [`src/ui/dialogs/depot_selection/selection_policy.py`](../src/ui/dialogs/depot_selection/selection_policy.py) | [`rust/selection-policy-rs`](../rust/selection-policy-rs) | recorded, switched on | 1237 | 1237/1237 (not current) | passed (not current) | diff it with `rust-anything diff rust/selection-policy-rs` |
 | [`src/ui/dialogs/storage_lock.py`](../src/ui/dialogs/storage_lock.py) | [`rust/storage-lock-rs`](../rust/storage-lock-rs) | recorded, switched on | 504 | 504/504 (not current) | passed (previous port) | diff it with `rust-anything diff rust/storage-lock-rs` |
 | [`src/ui/text_menus.py`](../src/ui/text_menus.py) | [`rust/text-menus-rs`](../rust/text-menus-rs) | recorded, switched on | 2370 | 2370/2370 (not current) | passed (not current) | diff it with `rust-anything diff rust/text-menus-rs` |
 | [`src/utils/activity.py`](../src/utils/activity.py) | [`rust/activity-rs`](../rust/activity-rs) | recorded, switched on | 211 | 211/211 (not current) | passed (not current) | diff it with `rust-anything diff rust/activity-rs` |
 | [`src/utils/assella_pending.py`](../src/utils/assella_pending.py) | [`rust/assella-pending-rs`](../rust/assella-pending-rs) | recorded, switched on | 140 | 140/140 (not current) | passed (not current) | diff it with `rust-anything diff rust/assella-pending-rs` |
-| [`src/utils/assfixer.py`](../src/utils/assfixer.py) | [`rust/assfixer-rs`](../rust/assfixer-rs) | gate passed, switched on | 2458 | 2458/2458 | passed | measure the speedup with `rust-anything report rust/assfixer-rs` |
+| [`src/utils/assfixer.py`](../src/utils/assfixer.py) | [`rust/assfixer-rs`](../rust/assfixer-rs) | recorded, switched on | 2458 | 2458/2458 (not current) | passed (not current) | diff it with `rust-anything diff rust/assfixer-rs` |
 | [`src/utils/atom_pending.py`](../src/utils/atom_pending.py) | [`rust/atom-pending-rs`](../rust/atom-pending-rs) | recorded, switched on | 242 | 242/242 (not current) | passed (not current) | diff it with `rust-anything diff rust/atom-pending-rs` |
 | `src/utils/auto_tune.py` | [`rust/auto-tune-rs`](../rust/auto-tune-rs) | recorded | 2019 | 2019/2019 (not current) | passed (not current) | diff it with `rust-anything diff rust/auto-tune-rs` |
 | [`src/utils/branch_helpers.py`](../src/utils/branch_helpers.py) | [`rust/branch-helpers-rs`](../rust/branch-helpers-rs) | recorded, switched on | 276 | 276/276 (not current) | passed (not current) | diff it with `rust-anything diff rust/branch-helpers-rs` |
@@ -48,7 +48,7 @@
 | [`src/utils/edition_catalog.py`](../src/utils/edition_catalog.py) | [`rust/edition-catalog-rs`](../rust/edition-catalog-rs) | recorded, switched on | 385 | 385/385 (not current) | passed (not current) | diff it with `rust-anything diff rust/edition-catalog-rs` |
 | [`src/utils/edition_helpers.py`](../src/utils/edition_helpers.py) | [`rust/edition-helpers-rs`](../rust/edition-helpers-rs) | recorded, switched on | 1546 | 1546/1546 (not current) | passed (previous port) | diff it with `rust-anything diff rust/edition-helpers-rs` |
 | [`src/utils/executable_scanner.py`](../src/utils/executable_scanner.py) | [`rust/executable-scanner-rs`](../rust/executable-scanner-rs) | recorded, switched on | 485 | 485/485 (not current) | passed (not current) | diff it with `rust-anything diff rust/executable-scanner-rs` |
-| [`src/utils/game_modes.py`](../src/utils/game_modes.py) | [`rust/game-modes-rs`](../rust/game-modes-rs) | gate passed, switched on | 73 | 73/73 | passed | measure the speedup with `rust-anything report rust/game-modes-rs` |
+| [`src/utils/game_modes.py`](../src/utils/game_modes.py) | [`rust/game-modes-rs`](../rust/game-modes-rs) | recorded, switched on | 73 | 73/73 (not current) | passed (not current) | diff it with `rust-anything diff rust/game-modes-rs` |
 | [`src/utils/helpers.py`](../src/utils/helpers.py) | [`rust/helpers-rs`](../rust/helpers-rs) | recorded, switched on | 53 | 53/53 (not current) | passed (previous port) | diff it with `rust-anything diff rust/helpers-rs` |
 | [`src/utils/i18n.py`](../src/utils/i18n.py) | [`rust/i18n-rs`](../rust/i18n-rs) | recorded, switched on | 214 | 214/214 (not current) | passed (not current) | diff it with `rust-anything diff rust/i18n-rs` |
 | [`src/utils/isp_bypass.py`](../src/utils/isp_bypass.py) | [`rust/isp-bypass-rs`](../rust/isp-bypass-rs) | recorded, switched on | 2 | 2/2 (not current) | passed (previous port) | diff it with `rust-anything diff rust/isp-bypass-rs` |
@@ -61,7 +61,7 @@
 | [`src/utils/lua_parsing.py`](../src/utils/lua_parsing.py) | [`rust/lua-parsing-rs`](../rust/lua-parsing-rs) | recorded, switched on | 4318 | 4318/4318 (not current) | passed (previous port) | diff it with `rust-anything diff rust/lua-parsing-rs` |
 | [`src/utils/manifest_verifier.py`](../src/utils/manifest_verifier.py) | [`rust/manifest-verifier-rs`](../rust/manifest-verifier-rs) | recorded, switched on | 262 | 262/262 (not current) | passed (not current) | diff it with `rust-anything diff rust/manifest-verifier-rs` |
 | [`src/utils/paths.py`](../src/utils/paths.py) | [`rust/paths-rs`](../rust/paths-rs) | recorded, switched on | 422 | 422/422 (not current) | passed (not current) | diff it with `rust-anything diff rust/paths-rs` |
-| [`src/utils/plugin_games.py`](../src/utils/plugin_games.py) | [`rust/plugin-games-rs`](../rust/plugin-games-rs) | gate passed, switched on | 1192 | 1192/1192 | passed | measure the speedup with `rust-anything report rust/plugin-games-rs` |
+| [`src/utils/plugin_games.py`](../src/utils/plugin_games.py) | [`rust/plugin-games-rs`](../rust/plugin-games-rs) | recorded, switched on | 1192 | 1192/1192 (not current) | passed (not current) | diff it with `rust-anything diff rust/plugin-games-rs` |
 | [`src/utils/plugin_manager.py`](../src/utils/plugin_manager.py) | [`rust/plugin-manager-rs`](../rust/plugin-manager-rs) | recorded, switched on | 935 | 935/935 (not current) | passed (previous port) | diff it with `rust-anything diff rust/plugin-manager-rs` |
 | [`src/utils/release_gate.py`](../src/utils/release_gate.py) | [`rust/release-gate-rs`](../rust/release-gate-rs) | recorded, switched on | 200 | 200/200 (not current) | passed (not current) | diff it with `rust-anything diff rust/release-gate-rs` |
 | [`src/utils/safe_paths.py`](../src/utils/safe_paths.py) | [`rust/safe-paths-rs`](../rust/safe-paths-rs) | recorded, switched on | 436 | 436/436 (not current) | passed (not current) | diff it with `rust-anything diff rust/safe-paths-rs` |
@@ -77,13 +77,13 @@
 | [`src/utils/workshop_helpers.py`](../src/utils/workshop_helpers.py) | [`rust/workshop-helpers-rs`](../rust/workshop-helpers-rs) | recorded, switched on | 805 | 805/805 (not current) | passed (not current) | diff it with `rust-anything diff rust/workshop-helpers-rs` |
 | [`src/utils/wrapper_metadata.py`](../src/utils/wrapper_metadata.py) | [`rust/wrapper-metadata-rs`](../rust/wrapper-metadata-rs) | recorded, switched on | 234 | 234/234 (not current) | passed (not current) | diff it with `rust-anything diff rust/wrapper-metadata-rs` |
 | [`src/utils/yaml/apps.py`](../src/utils/yaml/apps.py) | [`rust/yaml-apps-rs`](../rust/yaml-apps-rs) | recorded, switched on | 685 | 685/685 (not current) | passed (previous port) | diff it with `rust-anything diff rust/yaml-apps-rs` |
-| [`src/utils/yaml/core.py`](../src/utils/yaml/core.py) | [`rust/yaml-core-rs`](../rust/yaml-core-rs) | gate passed, switched on | 2130 | 2130/2130 | passed | measure the speedup with `rust-anything report rust/yaml-core-rs` |
+| [`src/utils/yaml/core.py`](../src/utils/yaml/core.py) | [`rust/yaml-core-rs`](../rust/yaml-core-rs) | recorded, switched on | 2130 | 2130/2130 (not current) | passed (not current) | diff it with `rust-anything diff rust/yaml-core-rs` |
 | [`src/utils/yaml/maintenance.py`](../src/utils/yaml/maintenance.py) | [`rust/maintenance-rs`](../rust/maintenance-rs) | recorded, switched on | 1361 | 1361/1361 (not current) | passed (previous port) | diff it with `rust-anything diff rust/maintenance-rs` |
-| [`src/utils/yaml/sls_settings.py`](../src/utils/yaml/sls_settings.py) | [`rust/sls-settings-rs`](../rust/sls-settings-rs) | gate passed, switched on | 282 | 282/282 | passed | measure the speedup with `rust-anything report rust/sls-settings-rs` |
-| [`src/utils/yaml/slssteam.py`](../src/utils/yaml/slssteam.py) | [`rust/slssteam-rs`](../rust/slssteam-rs) | gate passed, switched on | 45 | 45/45 | passed | measure the speedup with `rust-anything report rust/slssteam-rs` |
+| [`src/utils/yaml/sls_settings.py`](../src/utils/yaml/sls_settings.py) | [`rust/sls-settings-rs`](../rust/sls-settings-rs) | recorded, switched on | 282 | 282/282 (not current) | passed (not current) | diff it with `rust-anything diff rust/sls-settings-rs` |
+| [`src/utils/yaml/slssteam.py`](../src/utils/yaml/slssteam.py) | [`rust/slssteam-rs`](../rust/slssteam-rs) | recorded, switched on | 45 | 45/45 (not current) | passed (not current) | diff it with `rust-anything diff rust/slssteam-rs` |
 | [`src/utils/yaml/tokens.py`](../src/utils/yaml/tokens.py) | [`rust/yaml-tokens-rs`](../rust/yaml-tokens-rs) | recorded, switched on | 501 | 501/501 (not current) | passed (not current) | diff it with `rust-anything diff rust/yaml-tokens-rs` |
 | [`src/utils/yaml/validation.py`](../src/utils/yaml/validation.py) | [`rust/yaml-validation-rs`](../rust/yaml-validation-rs) | recorded, switched on | 718 | 718/718 (not current) | passed (not current) | diff it with `rust-anything diff rust/yaml-validation-rs` |
-| [`src/utils/yaml/yaml_values.py`](../src/utils/yaml/yaml_values.py) | [`rust/yaml-values-rs`](../rust/yaml-values-rs) | gate passed, switched on | 307 | 307/307 | passed | none |
+| [`src/utils/yaml/yaml_values.py`](../src/utils/yaml/yaml_values.py) | [`rust/yaml-values-rs`](../rust/yaml-values-rs) | recorded, switched on | 307 | 307/307 (not current) | passed (not current) | diff it with `rust-anything diff rust/yaml-values-rs` |
 
 ## Not ported yet
 
@@ -141,14 +141,13 @@ Every unit `analyze` found has a port.
 
 ### `src/core/steamdb_scraper.py` in `rust/steamdb-scraper-rs`
 
-- **Status:** recorded, switched on
-- **Next step:** diff it with `rust-anything diff rust/steamdb-scraper-rs`
+- **Status:** gate passed, switched on
 - **Source:** [`src/core/steamdb_scraper.py`](../src/core/steamdb_scraper.py)
 - **Crate:** [`rust/steamdb-scraper-rs`](../rust/steamdb-scraper-rs), Python (`pyo3`): [`src/port.rs`](../rust/steamdb-scraper-rs/src/port.rs), [`cases.jsonl`](../rust/steamdb-scraper-rs/cases.jsonl), [`rust-anything.json`](../rust/steamdb-scraper-rs/rust-anything.json), [`report/REPORT.md`](../rust/steamdb-scraper-rs/report/REPORT.md)
-- **Recording:** 1232 cases, 260.3 KB
+- **Recording:** 1296 cases, 171.4 KB
 - **Original:** unchanged
-- **Last diff:** 1232/1232 cases match, 2026-12-27 (not current)
-- **Last gate:** passed, 775/775 cases match, 2026-12-27 (previous port)
+- **Last diff:** 1296/1296 cases match, 2027-01-01
+- **Last gate:** passed, 1296/1296 cases match, 2027-01-01
 - **Speed:** 1.8x faster (`report`, 2026-12-27 (previous port))
 - **In Rust:** `_looks_rate_limited`, `parse_size_to_bytes`
 - **Kept in the original:** -
@@ -253,14 +252,14 @@ Every unit `analyze` found has a port.
 
 ### `src/ui/dialogs/depot_selection/selection_policy.py` in `rust/selection-policy-rs`
 
-- **Status:** gate passed, switched on
-- **Next step:** measure the speedup with `rust-anything report rust/selection-policy-rs`
+- **Status:** recorded, switched on
+- **Next step:** diff it with `rust-anything diff rust/selection-policy-rs`
 - **Source:** [`src/ui/dialogs/depot_selection/selection_policy.py`](../src/ui/dialogs/depot_selection/selection_policy.py)
 - **Crate:** [`rust/selection-policy-rs`](../rust/selection-policy-rs), Python (`pyo3`): [`src/port.rs`](../rust/selection-policy-rs/src/port.rs), [`cases.jsonl`](../rust/selection-policy-rs/cases.jsonl), [`rust-anything.json`](../rust/selection-policy-rs/rust-anything.json)
 - **Recording:** 1237 cases, 226.7 KB
 - **Original:** unchanged
-- **Last diff:** 1237/1237 cases match, 2026-12-31
-- **Last gate:** passed, 1237/1237 cases match, 2026-12-31
+- **Last diff:** 1237/1237 cases match, 2026-12-31 (not current)
+- **Last gate:** passed, 1237/1237 cases match, 2026-12-31 (not current)
 - **Speed:** not measured (`rust-anything report` measures it)
 - **In Rust:** `counts_toward_select_all`, `depot_data`, `is_dlc_row`, `platform_label`, `edition_clean_name`, `edition_button_text`, `edition_button_tooltip`
 - **Kept in the original:** `DepotRowFacts`, `DlcAutoSelection`, `EditionChoice`, `EditionMenuGroup`, `dlc_auto_selection`, `recommended_depots`, `edition_menu`, `tr`
@@ -333,14 +332,14 @@ Every unit `analyze` found has a port.
 
 ### `src/utils/assfixer.py` in `rust/assfixer-rs`
 
-- **Status:** gate passed, switched on
-- **Next step:** measure the speedup with `rust-anything report rust/assfixer-rs`
+- **Status:** recorded, switched on
+- **Next step:** diff it with `rust-anything diff rust/assfixer-rs`
 - **Source:** [`src/utils/assfixer.py`](../src/utils/assfixer.py)
 - **Crate:** [`rust/assfixer-rs`](../rust/assfixer-rs), Python (`pyo3`): [`src/port.rs`](../rust/assfixer-rs/src/port.rs), [`cases.jsonl`](../rust/assfixer-rs/cases.jsonl), [`rust-anything.json`](../rust/assfixer-rs/rust-anything.json)
 - **Recording:** 2458 cases, 301.2 KB
 - **Original:** unchanged
-- **Last diff:** 2458/2458 cases match, 2026-12-31
-- **Last gate:** passed, 2458/2458 cases match, 2026-12-31
+- **Last diff:** 2458/2458 cases match, 2026-12-31 (not current)
+- **Last gate:** passed, 2458/2458 cases match, 2026-12-31 (not current)
 - **Speed:** not measured (`rust-anything report` measures it)
 - **In Rust:** `extract_template_yaml`, `sanitize_title`, `infer_key_types`, `dedup_list`, `dedup_map`, `is_generic_or_missing_comment`, `merge_config`
 - **Kept in the original:** `ConfigEntry`, `SimpleYAMLReader`, `info`, `ok`, `warn`, `error`, `get_bundled_or_cached_template`, `get_boot_template`, `fetch_template`, `get_app_details`, `get_formatted_name`, `get_depot_to_app_map`, `resolve_missing_names`, `fetch_raw_app_info`, `resolve_and_print_manifests`, `validate_config`, `make_backup_with_rotation`, `get_latest_backup_path`, `restore_latest_backup`, `run_boot_config_check`, `check_config_status`, `repair_and_sync_config`, `restore_config_backup`, `has_config_backup`, `run_asshead_migration`, `main`, `DEFAULT_CONFIG_PATH`
@@ -605,14 +604,14 @@ Every unit `analyze` found has a port.
 
 ### `src/utils/game_modes.py` in `rust/game-modes-rs`
 
-- **Status:** gate passed, switched on
-- **Next step:** measure the speedup with `rust-anything report rust/game-modes-rs`
+- **Status:** recorded, switched on
+- **Next step:** diff it with `rust-anything diff rust/game-modes-rs`
 - **Source:** [`src/utils/game_modes.py`](../src/utils/game_modes.py)
 - **Crate:** [`rust/game-modes-rs`](../rust/game-modes-rs), Python (`pyo3`): [`src/port.rs`](../rust/game-modes-rs/src/port.rs), [`cases.jsonl`](../rust/game-modes-rs/cases.jsonl), [`rust-anything.json`](../rust/game-modes-rs/rust-anything.json)
 - **Recording:** 73 cases, 6.8 KB
 - **Original:** unchanged
-- **Last diff:** 73/73 cases match, 2026-12-31
-- **Last gate:** passed, 73/73 cases match, 2026-12-31
+- **Last diff:** 73/73 cases match, 2026-12-31 (not current)
+- **Last gate:** passed, 73/73 cases match, 2026-12-31 (not current)
 - **Speed:** not measured (`rust-anything report` measures it)
 - **In Rust:** `is_accela_managed`, `is_atom_managed`
 - **Kept in the original:** `resolve_install_layout`, `is_standalone_game`
@@ -813,14 +812,14 @@ Every unit `analyze` found has a port.
 
 ### `src/utils/plugin_games.py` in `rust/plugin-games-rs`
 
-- **Status:** gate passed, switched on
-- **Next step:** measure the speedup with `rust-anything report rust/plugin-games-rs`
+- **Status:** recorded, switched on
+- **Next step:** diff it with `rust-anything diff rust/plugin-games-rs`
 - **Source:** [`src/utils/plugin_games.py`](../src/utils/plugin_games.py)
 - **Crate:** [`rust/plugin-games-rs`](../rust/plugin-games-rs), Python (`pyo3`): [`src/port.rs`](../rust/plugin-games-rs/src/port.rs), [`cases.jsonl`](../rust/plugin-games-rs/cases.jsonl), [`rust-anything.json`](../rust/plugin-games-rs/rust-anything.json)
 - **Recording:** 1192 cases, 180.8 KB
 - **Original:** unchanged
-- **Last diff:** 1192/1192 cases match, 2026-12-31
-- **Last gate:** passed, 1192/1192 cases match, 2026-12-31
+- **Last diff:** 1192/1192 cases match, 2026-12-31 (not current)
+- **Last gate:** passed, 1192/1192 cases match, 2026-12-31 (not current)
 - **Speed:** not measured (`rust-anything report` measures it)
 - **In Rust:** `build_depot_comment`, `build_key_comment`, `comment_has_owner_tag`
 - **Kept in the original:** `PluginLibraryCorruptError`, `get_plugin_library_path`, `load_plugin_library`, `save_plugin_library`, `is_valid_plugin_record`, `get_plugin_game`, `is_plugin_game`, `get_all_plugin_games`, `get_game_for_depot`, `build_dlc_reverse_map`, `register_plugin_game`, `unregister_plugin_game`, `convert_plugin_game_to_accela`, `sync_plugin_game_to_config`, `sync_all_plugin_games_to_config`, `get_atom_game_install_info`, `get_atom_game_install_path`, `collect_game_depots_and_keys`, `revert_goldberg_if_applied`, `revert_eos_proxy_if_applied`, `detect_migration_complications`, `can_use_atom_mode`, `refetch_missing_keys`, `migrate_game_to_atom`, `batch_convert_games_to_atom`
@@ -1069,14 +1068,14 @@ Every unit `analyze` found has a port.
 
 ### `src/utils/yaml/core.py` in `rust/yaml-core-rs`
 
-- **Status:** gate passed, switched on
-- **Next step:** measure the speedup with `rust-anything report rust/yaml-core-rs`
+- **Status:** recorded, switched on
+- **Next step:** diff it with `rust-anything diff rust/yaml-core-rs`
 - **Source:** [`src/utils/yaml/core.py`](../src/utils/yaml/core.py)
 - **Crate:** [`rust/yaml-core-rs`](../rust/yaml-core-rs), Python (`pyo3`): [`src/port.rs`](../rust/yaml-core-rs/src/port.rs), [`cases.jsonl`](../rust/yaml-core-rs/cases.jsonl), [`rust-anything.json`](../rust/yaml-core-rs/rust-anything.json)
 - **Recording:** 2130 cases, 306.4 KB
 - **Original:** unchanged
-- **Last diff:** 2130/2130 cases match, 2026-12-31
-- **Last gate:** passed, 2130/2130 cases match, 2026-12-31
+- **Last diff:** 2130/2130 cases match, 2026-12-31 (not current)
+- **Last gate:** passed, 2130/2130 cases match, 2026-12-31 (not current)
 - **Speed:** not measured (`rust-anything report` measures it)
 - **In Rust:** `_newline_style`, `_get_section_bounds`, `_expand_flow_section_if_needed`, `_find_section_insert_pos`, `_fix_additional_apps_indentation`
 - **Kept in the original:** -
@@ -1101,14 +1100,14 @@ Every unit `analyze` found has a port.
 
 ### `src/utils/yaml/sls_settings.py` in `rust/sls-settings-rs`
 
-- **Status:** gate passed, switched on
-- **Next step:** measure the speedup with `rust-anything report rust/sls-settings-rs`
+- **Status:** recorded, switched on
+- **Next step:** diff it with `rust-anything diff rust/sls-settings-rs`
 - **Source:** [`src/utils/yaml/sls_settings.py`](../src/utils/yaml/sls_settings.py)
 - **Crate:** [`rust/sls-settings-rs`](../rust/sls-settings-rs), Python (`pyo3`): [`src/port.rs`](../rust/sls-settings-rs/src/port.rs), [`cases.jsonl`](../rust/sls-settings-rs/cases.jsonl), [`rust-anything.json`](../rust/sls-settings-rs/rust-anything.json)
 - **Recording:** 282 cases, 151.0 KB
 - **Original:** unchanged
-- **Last diff:** 282/282 cases match, 2026-12-31
-- **Last gate:** passed, 282/282 cases match, 2026-12-31
+- **Last diff:** 282/282 cases match, 2026-12-31 (not current)
+- **Last gate:** passed, 282/282 cases match, 2026-12-31 (not current)
 - **Speed:** not measured (`rust-anything report` measures it)
 - **In Rust:** `format_value`
 - **Kept in the original:** `SlsSetting`, `read_sls_settings`, `read_descriptions`, `write_sls_setting`, `ADVANCED_SETTINGS`, `LOGGING_SETTINGS`
@@ -1117,14 +1116,14 @@ Every unit `analyze` found has a port.
 
 ### `src/utils/yaml/slssteam.py` in `rust/slssteam-rs`
 
-- **Status:** gate passed, switched on
-- **Next step:** measure the speedup with `rust-anything report rust/slssteam-rs`
+- **Status:** recorded, switched on
+- **Next step:** diff it with `rust-anything diff rust/slssteam-rs`
 - **Source:** [`src/utils/yaml/slssteam.py`](../src/utils/yaml/slssteam.py)
 - **Crate:** [`rust/slssteam-rs`](../rust/slssteam-rs), Python (`pyo3`): [`src/port.rs`](../rust/slssteam-rs/src/port.rs), [`cases.jsonl`](../rust/slssteam-rs/cases.jsonl), [`rust-anything.json`](../rust/slssteam-rs/rust-anything.json)
 - **Recording:** 45 cases, 4.7 KB
 - **Original:** unchanged
-- **Last diff:** 45/45 cases match, 2026-12-31
-- **Last gate:** passed, 45/45 cases match, 2026-12-31
+- **Last diff:** 45/45 cases match, 2026-12-31 (not current)
+- **Last gate:** passed, 45/45 cases match, 2026-12-31 (not current)
 - **Speed:** not measured (`rust-anything report` measures it)
 - **In Rust:** `ensure_smart_tickets_enabled`
 - **Kept in the original:** `ensure_slssteam_api_enabled`, `ensure_slssteam_logging_enabled`, `is_smart_tickets_enabled`, `ensure_slssteam_prerequisites`
@@ -1165,13 +1164,14 @@ Every unit `analyze` found has a port.
 
 ### `src/utils/yaml/yaml_values.py` in `rust/yaml-values-rs`
 
-- **Status:** gate passed, switched on
+- **Status:** recorded, switched on
+- **Next step:** diff it with `rust-anything diff rust/yaml-values-rs`
 - **Source:** [`src/utils/yaml/yaml_values.py`](../src/utils/yaml/yaml_values.py)
 - **Crate:** [`rust/yaml-values-rs`](../rust/yaml-values-rs), Python (`pyo3`): [`src/port.rs`](../rust/yaml-values-rs/src/port.rs), [`cases.jsonl`](../rust/yaml-values-rs/cases.jsonl), [`rust-anything.json`](../rust/yaml-values-rs/rust-anything.json), [`report/REPORT.md`](../rust/yaml-values-rs/report/REPORT.md)
 - **Recording:** 307 cases, 40.3 KB
 - **Original:** unchanged
-- **Last diff:** 307/307 cases match, 2026-12-31
-- **Last gate:** passed, 307/307 cases match, 2026-12-31
+- **Last diff:** 307/307 cases match, 2026-12-31 (not current)
+- **Last gate:** passed, 307/307 cases match, 2026-12-31 (not current)
 - **Speed:** 6.4x faster (`report`, 2026-12-25)
 - **In Rust:** `set_yaml_boolean_content`
 - **Kept in the original:** `get_yaml_boolean_value`, `update_yaml_boolean_value`
