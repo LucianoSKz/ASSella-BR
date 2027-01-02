@@ -12,7 +12,7 @@ pub enum Msg {
     ToggleVerifyDlc,
 }
 
-pub fn update(mut s: AppState, move msg: Msg, move typed: str) {
+pub fn reduce(mut s: AppState, move msg: Msg, move typed: str) {
     match move msg {
         .Go(page) => s.page = page,
         .PickTab(tab) => { s.lib_tab = tab; s.page = .Library },

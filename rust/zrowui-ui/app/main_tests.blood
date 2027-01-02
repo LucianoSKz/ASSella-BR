@@ -4,63 +4,70 @@ namespace assella_ui
 // Leaves one PNG per screen in `.shots/`.
 test "navega pela biblioteca, detalhes, configuracoes e busca" {
     provide { zrowui_ui.Headless, std.sys.Host } {
-        let s = zrowui_ui.AppSession.new<Msg>(zrowui_ui.AppConfig.default_with("test", 1280u32, 800u32))?
+        let s = zrowui_ui.AppSession.new<Msg>(zrowui_ui.AppConfig.default_with("test", 800u32, 860u32))?
         defer s.close()
-        let state = AppState.new()
+        let state = with_assets()
         std.sys.Fs.make_dir_all(".shots")?
 
+        let _ = upload_assets(mut state, mut s)
+        s.mount(view(state))
+        let _ = s.step_frame()?
+        s.save_png(".shots/home.png")?
+
+        for m in s.click_test_id("nav-library") { reduce(mut state, m, "") }
+        assert state.page == .Library
         s.mount(view(state))
         let _ = s.step_frame()?
         s.save_png(".shots/library.png")?
 
-        for m in s.click_test_id("tab-AT0-M") { update(mut state, m, "") }
+        for m in s.click_test_id("tab-AT0-M") { reduce(mut state, m, "") }
         assert state.lib_tab == .Atom
         s.mount(view(state))
         let _ = s.step_frame()?
 
-        for m in s.click_test_id("tab-Steam (Beta)") { update(mut state, m, "") }
+        for m in s.click_test_id("tab-Steam (Beta)") { reduce(mut state, m, "") }
         assert state.lib_tab == .Steam
-        for m in s.click_test_id("tab-ASSella") { update(mut state, m, "") }
+        for m in s.click_test_id("tab-ASSella") { reduce(mut state, m, "") }
         assert state.lib_tab == .Assella
 
         s.mount(view(state))
         let _ = s.step_frame()?
-        for m in s.click_test_id("game-6") { update(mut state, m, "") }
+        for m in s.click_test_id("game-6") { reduce(mut state, m, "") }
         assert state.page == .Details && state.selected == 6u64
         s.mount(view(state))
         let _ = s.step_frame()?
         s.save_png(".shots/details.png")?
 
-        for m in s.click_test_id("back") { update(mut state, m, "") }
+        for m in s.click_test_id("back") { reduce(mut state, m, "") }
         assert state.page == .Library
 
-        for m in s.click_test_id("nav-home") { update(mut state, m, "") }
+        for m in s.click_test_id("nav-home") { reduce(mut state, m, "") }
         assert state.page == .Home
         s.mount(view(state))
         let _ = s.step_frame()?
         s.save_png(".shots/home.png")?
 
-        for m in s.click_test_id("nav-settings") { update(mut state, m, "") }
+        for m in s.click_test_id("nav-settings") { reduce(mut state, m, "") }
         assert state.page == .Settings
         s.mount(view(state))
         let _ = s.step_frame()?
         s.save_png(".shots/settings.png")?
 
-        for m in s.click_test_id("set-theme") { update(mut state, m, "") }
+        for m in s.click_test_id("set-theme") { reduce(mut state, m, "") }
         assert state.settings_tab == .Theme
 
-        for m in s.click_test_id("nav-health") { update(mut state, m, "") }
+        for m in s.click_test_id("nav-health") { reduce(mut state, m, "") }
         assert state.page == .Health
 
-        for m in s.click_test_id("nav-downloads") { update(mut state, m, "") }
+        for m in s.click_test_id("nav-downloads") { reduce(mut state, m, "") }
         assert state.page == .Downloads
 
-        for m in s.click_test_id("nav-library") { update(mut state, m, "") }
+        for m in s.click_test_id("nav-library") { reduce(mut state, m, "") }
         assert state.page == .Library
         s.mount(view(state))
         let _ = s.step_frame()?
         let _ = s.type_text(1u32, "Celeste")
-        update(mut state, .Typed, s.input_value(1u32))
+        reduce(mut state, .Typed, s.input_value(1u32))
         assert state.query == "Celeste"
         let shown = 0u32
         for g in state.games {

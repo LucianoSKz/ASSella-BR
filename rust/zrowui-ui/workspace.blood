@@ -17,7 +17,6 @@ Workspace {
         Grant { via: ["zrowui_ui", "zrowui_gpu_metal"], source: .Git { url: "https://github.com/StringNick/zrowui.git", path: "pkg/gpu_metal" }, allow_ffi: true },
         Grant { via: ["zrowui_ui", "zrowui_gpu_vulkan"], source: .Git { url: "https://github.com/StringNick/zrowui.git", path: "pkg/gpu_vulkan" }, caps: [.Fs], allow_ffi: true },
         Grant { via: ["zrowui_ui", "zrowui_haptics"], source: .Git { url: "https://github.com/StringNick/zrowui.git", path: "pkg/haptics" }, allow_ffi: true },
-        Grant { via: ["zrowui_ui", "zrowui_host"], source: .Git { url: "https://github.com/StringNick/zrowui.git", path: "pkg/host" }, caps: [.Clock, .Scheduler], allow_ffi: true },
         Grant { via: ["zrowui_ui", "zrowui_lane"], source: .Git { url: "https://github.com/StringNick/zrowui.git", path: "pkg/lane" }, caps: [.Clock, .Scheduler], allow_ffi: true },
         Grant { via: ["zrowui_ui", "zrowui_layout", "zrowui_ext"], source: .Git { url: "https://github.com/StringNick/zrowui.git", path: "pkg/ext" }, allow_ffi: true },
         Grant { via: ["zrowui_ui", "zrowui_layout"], source: .Git { url: "https://github.com/StringNick/zrowui.git", path: "pkg/layout" }, allow_ffi: true },

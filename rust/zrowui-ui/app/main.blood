@@ -2,11 +2,89 @@ namespace assella_ui
 
 // ASSella in zrowui (Blood) — visual mock of the library/settings/health screens.
 // Data is static (rust/zrowui-ui/app/model.blood); no Steam or filesystem access.
-// Palette: #111318 canvas with #C06C84 accent, matching src/ui/theme.py defaults.
+// Palette: theme.blood (halloween, matching the real app's ACCELA.conf defaults).
 
 pub fn main() -> u8 {
     provide { zrowui_ui.Native, std.sys.Host } {
-        let window = zrowui_ui.AppConfig.default_with("ASSella", 1280u32, 800u32)
-        zrowui_ui.run_text<AppState, Msg>(window, AppState.new(), view, update).to_u8()
+        let window = zrowui_ui.AppConfig.default_with("ASSella", 800u32, 860u32)
+        zrowui_ui.run_of<AppState, Msg>(window, with_assets()).to_u8()
     }
+}
+
+/// Decodes the bundled backdrop JPEGs into state so `settle` only uploads them.
+pub fn with_assets() -> AppState needs { std.sys.Fs } {
+    let bg = decode_file("assets/halloween_bg.jpg")
+    let sky = decode_file("assets/titlebar_sky.jpg")
+    let discord = decode_file("assets/icon_discord.png")
+    let github = decode_file("assets/icon_github.png")
+    let logo = decode_file("assets/icon_logo.png")
+    let s = AppState.new()
+    s.bg_w = bg.w
+    s.bg_h = bg.h
+    s.bg_pixels = move bg.pixels
+    s.sky_w = sky.w
+    s.sky_h = sky.h
+    s.sky_pixels = move sky.pixels
+    s.discord_pixels = move discord.pixels
+    s.github_pixels = move github.pixels
+    s.logo_pixels = move logo.pixels
+    s
+}
+
+struct Decoded { w: u32, h: u32, pixels: Vec<u8> }
+
+fn decode_file(path: str) -> Decoded needs { std.sys.Fs } {
+    let data = std.sys.Fs.read(path) catch { std.sys.IoError { .. } => [] }
+    if data.is_empty() { return Decoded { w: 0u32, h: 0u32, pixels: [] } }
+    let cancel = std.sync.Atomic.new(0u32)
+    let img = zrowui_image.decode(data.view_of(), 64u64 * 1024u64 * 1024u64, cancel) catch {
+        zrowui_image.ImageError.Malformed | zrowui_image.ImageError.Unsupported | zrowui_image.ImageError.TooLarge | zrowui_image.ImageError.Limit | zrowui_image.ImageError.Canceled | zrowui_image.ImageError.OutOfMemory | zrowui_image.ImageError.Stale | zrowui_image.ImageError.Encrypted => return Decoded { w: 0u32, h: 0u32, pixels: [] }
+    }
+    Decoded { w: img.width, h: img.height, pixels: move img.pixels }
+}
+
+impl zrowui_ui.App<Msg> for AppState {
+    fn view(mut s: AppState, _screen: zrowui_host.Screen) -> zrowui_ui.View<Msg> {
+        view(s)
+    }
+    fn update(mut s: AppState, move msg: Msg, move ev: zrowui_ui.UiEvent, mut _desk: zrowui_host.Desk) {
+        let zrowui_ui.UiEvent { value, .. } = move ev
+        reduce(mut s, move msg, move value)
+    }
+    fn system(mut s: AppState, move _e: zrowui_host.SystemEvent, mut _desk: zrowui_host.Desk) {}
+    fn settle(mut s: AppState, mut sess: zrowui_ui.AppSession<Msg>) -> bool {
+        upload_assets(mut s, mut sess)
+    }
+}
+
+pub fn upload_assets(mut s: AppState, mut sess: zrowui_ui.AppSession<Msg>) -> bool {
+    if s.assets_loaded { return false }
+    s.assets_loaded = true
+    let changed = false
+    if s.bg_image == 0u64 && s.bg_pixels.len() > 0u64 {
+        s.bg_image = sess.upload_image_rgba(s.bg_w, s.bg_h, s.bg_pixels.view_of())
+        s.bg_pixels = []
+        changed = s.bg_image != 0u64
+    }
+    if s.sky_image == 0u64 && s.sky_pixels.len() > 0u64 {
+        s.sky_image = sess.upload_image_rgba(s.sky_w, s.sky_h, s.sky_pixels.view_of())
+        s.sky_pixels = []
+        changed = changed || s.sky_image != 0u64
+    }
+    if s.discord_image == 0u64 && s.discord_pixels.len() > 0u64 {
+        s.discord_image = sess.upload_image_rgba(17u32, 17u32, s.discord_pixels.view_of())
+        s.discord_pixels = []
+        changed = changed || s.discord_image != 0u64
+    }
+    if s.github_image == 0u64 && s.github_pixels.len() > 0u64 {
+        s.github_image = sess.upload_image_rgba(17u32, 17u32, s.github_pixels.view_of())
+        s.github_pixels = []
+        changed = changed || s.github_image != 0u64
+    }
+    if s.logo_image == 0u64 && s.logo_pixels.len() > 0u64 {
+        s.logo_image = sess.upload_image_rgba(16u32, 16u32, s.logo_pixels.view_of())
+        s.logo_pixels = []
+        changed = changed || s.logo_image != 0u64
+    }
+    changed
 }
